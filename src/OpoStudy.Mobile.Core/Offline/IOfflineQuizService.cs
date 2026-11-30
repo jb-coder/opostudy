@@ -15,6 +15,21 @@ public interface IOfflineQuizService
     Task<QuizResponse> CreateAsync(Guid examId, Guid? topicId, int questionCount, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Creates a <c>Review</c> quiz with known mistakes (see <see cref="GetKnownMistakesAsync"/>) of the topic or the whole exam.
+    /// Throws <see cref="OfflineQuizException"/> without content, without a copy of the mistakes or without mistakes.
+    /// </summary>
+    Task<QuizResponse> CreateReviewAsync(Guid examId, Guid? topicId, int questionCount, CancellationToken cancellationToken = default);
+
+    /// <summary>Stores the server's mistakes of the exam as the local copy, keeping the answers not yet synced.</summary>
+    Task SaveMistakesAsync(Guid examId, MistakeSummaryResponse summary, CancellationToken cancellationToken = default);
+
+    /// <summary>The local copy of the mistakes limited to the cached content, or <c>null</c> without a copy or without content.</summary>
+    Task<MistakeSummaryResponse?> GetKnownMistakesAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    /// <summary>Applies an answer given online to the local copy of the mistakes.</summary>
+    Task RecordAnswerAsync(Guid examId, Guid questionId, bool isCorrect, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Stores an online quiz that lost its connection, with the answers already given. Those answers are already on the
     /// server, so they are never queued. Adopting a quiz twice does nothing.
     /// </summary>

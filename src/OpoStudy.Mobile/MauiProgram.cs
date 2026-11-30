@@ -100,6 +100,7 @@ public static class MauiProgram
         services.AddSingleton(new OfflineDatabaseOptions(Path.Combine(FileSystem.AppDataDirectory, "offline.db3")));
         services.AddSingleton<OfflineDatabase>();
         services.AddSingleton<LocalQuizStore>();
+        services.AddSingleton<KnownMistakeStore>();
         services.AddSingleton<IOfflineContentStore, OfflineContentStore>();
         services.AddSingleton<IOfflineQuizService, OfflineQuizService>();
         services.AddSingleton<IQuizSyncService, QuizSyncService>();

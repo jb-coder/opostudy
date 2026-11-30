@@ -2,7 +2,7 @@
 
 - **Issue:** #94
 - **Milestone:** v0.5.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Reunir en una pantalla de ajustes lo que hoy está repartido por el inicio (recordatorio, objetivo diario, cuenta y catálogo de estilos), dejar elegir cualquier hora para el recordatorio y recordar la oposición elegida entre sesiones para no pasar cada vez por la lista de oposiciones. Aplazado en la spec 0013.
@@ -69,13 +69,13 @@ Sin cambios en BD. Preferencias locales (`IPreferencesStore`):
 - Borrar la cuenta mantiene la confirmación y el orden actual (API antes que Firebase).
 
 ## Criterios de aceptación
-- [ ] Desde el inicio, «Ajustes» abre la pantalla; el inicio ya no tiene recordatorio, cambio de objetivo, cuenta ni catálogo de estilos.
-- [ ] El recordatorio se activa, desactiva y programa a cualquier hora y minuto desde ajustes; la hora se recuerda al volver a abrir la app; con el permiso denegado se ve el aviso.
-- [ ] El objetivo diario se cambia desde ajustes y el inicio lo refleja al volver.
-- [ ] La oposición elegida (en ajustes o en la lista de oposiciones) se recuerda entre sesiones: «Empezar test» va directo a sus temas y Estadísticas la muestra por defecto; si no hay ninguna, se abre la lista de oposiciones.
-- [ ] Cerrar sesión y borrar la cuenta están en ajustes, funcionan como antes y olvidan la oposición elegida.
-- [ ] Ajustes muestra la versión y el build de la app.
-- [ ] Revisión visual con capturas en claro y oscuro de ajustes (con el recordatorio activado) y del inicio, con auditoría de accesibilidad. Build sin warnings (backend y `net10.0-android`).
+- [x] Desde el inicio, «Ajustes» abre la pantalla; el inicio ya no tiene recordatorio, cambio de objetivo, cuenta ni catálogo de estilos.
+- [x] El recordatorio se activa, desactiva y programa a cualquier hora y minuto desde ajustes; la hora se recuerda al volver a abrir la app; con el permiso denegado se ve el aviso.
+- [x] El objetivo diario se cambia desde ajustes y el inicio lo refleja al volver.
+- [x] La oposición elegida (en ajustes o en la lista de oposiciones) se recuerda entre sesiones: «Empezar test» va directo a sus temas y Estadísticas la muestra por defecto; si no hay ninguna, se abre la lista de oposiciones.
+- [x] Cerrar sesión y borrar la cuenta están en ajustes, funcionan como antes y olvidan la oposición elegida.
+- [x] Ajustes muestra la versión y el build de la app.
+- [x] Revisión visual con capturas en claro y oscuro de ajustes (con el recordatorio activado) y del inicio, con auditoría de accesibilidad. Build sin warnings (backend y `net10.0-android`).
 
 ## Plan de tests
 - Unitarios (`OpoStudy.Mobile.Core.Tests`):

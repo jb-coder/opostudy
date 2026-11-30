@@ -75,7 +75,10 @@ public sealed class MistakesEndpointsTests(ApiFactory factory)
         var summary = await GetMistakesAsync(client, content.Exam.Id);
 
         summary.Total.ShouldBe(3);
-        summary.Topics.ShouldBe([new TopicMistakeCountResponse(content.Topic1.Id, 2), new TopicMistakeCountResponse(content.Topic2.Id, 1)]);
+        summary.Topics.Select(t => t.TopicId).ShouldBe([content.Topic1.Id, content.Topic2.Id]);
+        summary.Topics.ShouldAllBe(t => t.Count == t.QuestionIds.Count);
+        summary.Topics[0].QuestionIds.ShouldBe(new[] { topic1[0].QuestionId, topic1[1].QuestionId }.Order());
+        summary.Topics[1].QuestionIds.ShouldBe([topic2[0].QuestionId]);
     }
 
     [Fact]
