@@ -13,6 +13,9 @@ internal static class DomainErrors
     public const string ExamNotFound = "exam.not_found";
     public const string TopicNotFound = "topic.not_found";
     public const string PracticalCaseNotFound = "practical_case.not_found";
+    public const string PracticalCaseNotTest = "practical_case.not_test";
+    public const string PracticalCaseNoQuestions = "practical_case.no_questions";
+    public const string PracticalCaseNotGradable = "practical_case.not_gradable";
     public const string QuizNotFound = "quiz.not_found";
     public const string MockExamNotFound = "mock_exam.not_found";
     public const string ExerciseNotFound = "exercise.not_found";
@@ -75,6 +78,9 @@ internal static class DomainErrors
             [MockExamNotFound] = (StatusCodes.Status404NotFound, "El simulacro no existe."),
             [ExerciseNotFound] = (StatusCodes.Status404NotFound, "El ejercicio no existe."),
             [GradingNotFound] = (StatusCodes.Status404NotFound, "La corrección no existe."),
+            [PracticalCaseNotTest] = (StatusCodes.Status422UnprocessableEntity, "Este supuesto no es tipo test."),
+            [PracticalCaseNoQuestions] = (StatusCodes.Status422UnprocessableEntity, "Este supuesto no tiene preguntas."),
+            [PracticalCaseNotGradable] = (StatusCodes.Status422UnprocessableEntity, "Este supuesto es tipo test: se hace como un test, sin corrección."),
             [PracticalCaseNotFound] = (StatusCodes.Status404NotFound, "El supuesto práctico no existe."),
         }.ToFrozenDictionary();
 

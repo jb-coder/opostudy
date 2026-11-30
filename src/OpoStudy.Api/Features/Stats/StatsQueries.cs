@@ -19,7 +19,7 @@ internal static class StatsQueries
             from x in db.Set<QuizAnswer>()
             join a in db.QuizAttempts on x.QuizAttemptId equals a.Id
             join q in db.Questions on x.QuestionId equals q.Id
-            where a.UserId == userId && a.ExamId == examId && x.IsCorrect != null
+            where a.UserId == userId && a.ExamId == examId && x.IsCorrect != null && q.TopicId != null
             group x by q.TopicId into g
             select new
             {
@@ -50,10 +50,10 @@ internal static class StatsQueries
 
         var byTopic = topics.ToDictionary(t => t.Id);
         var rows = answered
-            .Where(r => byTopic.ContainsKey(r.TopicId) && r.Last is not null)
+            .Where(r => r.TopicId is { } answeredTopicId && byTopic.ContainsKey(answeredTopicId) && r.Last is not null)
             .Select(r =>
             {
-                var t = byTopic[r.TopicId];
+                var t = byTopic[r.TopicId!.Value];
                 return new TopicStatsResponse(t.Id, t.Number, t.Title, t.Section, r.Answered, r.Correct, r.Last!.Value, t.Available);
             })
             .ToList();

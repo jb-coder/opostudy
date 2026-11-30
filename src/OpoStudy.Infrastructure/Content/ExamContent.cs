@@ -55,4 +55,10 @@ public sealed record PracticalCaseContent(
     string? Section,
     string Statement,
     int EstimatedMinutes,
-    IReadOnlyList<PracticalCasePartData> Parts);
+    IReadOnlyList<PracticalCasePartData> Parts,
+    PracticalCaseFormat Format = PracticalCaseFormat.Developed,
+    IReadOnlyList<QuestionContent>? Questions = null)
+{
+    /// <summary>The questions of a test case, in file (and key) order; empty for a developed case.</summary>
+    public IReadOnlyList<QuestionContent> TestQuestions => Questions ?? [];
+}

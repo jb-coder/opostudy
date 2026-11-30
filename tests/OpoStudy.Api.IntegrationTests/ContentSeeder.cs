@@ -111,6 +111,41 @@ internal static class ContentSeeder
             exercise2);
     }
 
+    /// <summary>
+    /// Adds a test practical case to <c>content.Exam</c> (spec 0038) with <paramref name="questionCount"/> active questions
+    /// (keys ordered 01, 02… but inserted in reverse) and one more, inactive, question.
+    /// </summary>
+    public static async Task<SeededTestCase> SeedTestCaseAsync(IServiceProvider services, SeededContent content, int questionCount = 5)
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var practicalCase = PracticalCase.CreateTest(content.Exam.Id, $"{id}/practical-cases/test", "Test case", "Section test", "COMMON-STATEMENT of the test case", 25);
+        var questions = Enumerable.Range(1, questionCount)
+            .Select(i => Question.CreateForPracticalCase(
+                practicalCase.Id,
+                $"{id}/practical-cases/test/{i:00}",
+                $"Case question {i}?",
+                $"Case explanation {i}",
+                $"PostgreSQL 17, {i}",
+                [.. Enumerable.Range(0, 4).Select(o => new AnswerOptionData($"Case option {o}", o == 1))]))
+            .ToList();
+        var inactive = Question.CreateForPracticalCase(
+            practicalCase.Id,
+            $"{id}/practical-cases/test/99",
+            "Inactive case question?",
+            "Inactive explanation",
+            "PostgreSQL 17, 99",
+            [new("A", true), new("B", false)]);
+        inactive.Deactivate();
+
+        using var scope = services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+        db.Add(practicalCase);
+        db.AddRange(Enumerable.Reverse(questions));
+        db.Add(inactive);
+        await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+        return new SeededTestCase(practicalCase, questions, inactive);
+    }
+
     private static Question NewQuestion(Topic topic, string id, string prefix, int index, int correctIndex) =>
         Question.Create(
             topic.Id,
@@ -139,3 +174,5 @@ internal sealed record SeededPracticalCases(
     PracticalCase CaseB,
     PracticalCase InactiveCase,
     PracticalCase CaseOfInactiveExam);
+/// <summary>A test practical case: its active questions in key order and one inactive question.</summary>
+internal sealed record SeededTestCase(PracticalCase Case, IReadOnlyList<Question> Questions, Question InactiveQuestion);

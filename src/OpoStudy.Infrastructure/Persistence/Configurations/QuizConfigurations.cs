@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 using OpoStudy.Domain.Common;
 using OpoStudy.Domain.Exams;
+using OpoStudy.Domain.PracticalCases;
 using OpoStudy.Domain.Questions;
 using OpoStudy.Domain.Quizzes;
 using OpoStudy.Domain.Users;
@@ -45,6 +46,8 @@ internal sealed class QuizAttemptConfiguration : IEntityTypeConfiguration<QuizAt
         builder.HasOne<User>().WithMany().HasForeignKey(a => a.UserId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne<Exam>().WithMany().HasForeignKey(a => a.ExamId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Topic>().WithMany().HasForeignKey(a => a.TopicId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<PracticalCase>().WithMany().HasForeignKey(a => a.PracticalCaseId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(a => a.PracticalCaseId);
         builder.HasIndex(a => new { a.UserId, a.StartedAt });
 
         builder.HasMany(a => a.Answers).WithOne().HasForeignKey(a => a.QuizAttemptId).OnDelete(DeleteBehavior.Cascade);

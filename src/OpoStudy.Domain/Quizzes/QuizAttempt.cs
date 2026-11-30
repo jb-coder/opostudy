@@ -19,6 +19,9 @@ public sealed class QuizAttempt
     /// <summary>Topic of the quiz; <c>null</c> for random quizzes and for reviews of the whole exam.</summary>
     public Guid? TopicId { get; private set; }
 
+    /// <summary>Practical case of the quiz; only for <see cref="QuizMode.PracticalCase"/>.</summary>
+    public Guid? PracticalCaseId { get; private set; }
+
     public QuizMode Mode { get; private set; }
     public DateTimeOffset StartedAt { get; private set; }
     public DateTimeOffset? FinishedAt { get; private set; }
@@ -81,6 +84,11 @@ public sealed class QuizAttempt
             throw new DomainRuleException("quiz.invalid_mode", "Un simulacro solo se crea con sus reglas.");
         }
 
+        if (mode == QuizMode.PracticalCase)
+        {
+            throw new DomainRuleException("quiz.invalid_mode", "Un test de supuesto solo se crea desde su supuesto.");
+        }
+
         return Build(id, userId, examId, topicId, mode, questionIds, now);
     }
 
@@ -104,6 +112,19 @@ public sealed class QuizAttempt
 
         var attempt = Build(Guid.CreateVersion7(), userId, examId, null, QuizMode.MockExam, questionIds, now);
         attempt.MockExam = rules;
+        return attempt;
+    }
+
+    /// <summary>Creates the test of a practical case: no topic, the questions of the case in the given order.</summary>
+    public static QuizAttempt CreateForPracticalCase(
+        Guid userId,
+        Guid examId,
+        Guid practicalCaseId,
+        IReadOnlyList<Guid> questionIds,
+        DateTimeOffset now)
+    {
+        var attempt = Build(Guid.CreateVersion7(), userId, examId, null, QuizMode.PracticalCase, questionIds, now);
+        attempt.PracticalCaseId = practicalCaseId;
         return attempt;
     }
 

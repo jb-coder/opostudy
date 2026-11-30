@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using OpoStudy.Api.Errors;
 using OpoStudy.Api.Features.Progress;
 using OpoStudy.Api.Features.Users;
+using OpoStudy.Contracts.PracticalCases;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Domain.Common;
 using OpoStudy.Domain.Questions;
@@ -243,6 +244,7 @@ internal static class QuizzesEndpoints
                 a.TopicId,
                 TopicTitle = db.Topics.Where(t => t.Id == a.TopicId).Select(t => t.Title).FirstOrDefault(),
                 a.Mode,
+                PracticalCaseTitle = db.PracticalCases.Where(c => c.Id == a.PracticalCaseId).Select(c => c.Title).FirstOrDefault(),
                 a.StartedAt,
                 a.FinishedAt,
                 QuestionCount = a.Answers.Count,
@@ -263,7 +265,8 @@ internal static class QuizzesEndpoints
                 r.FinishedAt,
                 r.QuestionCount,
                 r.CorrectCount,
-                r.IncorrectCount)),
+                r.IncorrectCount,
+                r.PracticalCaseTitle)),
         ];
         return TypedResults.Ok(summaries);
     }
@@ -287,7 +290,8 @@ internal static class QuizzesEndpoints
         var quizQuestionIds = attempt.Answers.Select(a => a.QuestionId).ToList();
         var questions = await LoadQuestionsAsync(db, quizQuestionIds, cancellationToken);
         var bookmarked = await LoadBookmarkedAsync(db, user.Id, quizQuestionIds, cancellationToken);
-        return TypedResults.Ok(BuildQuizResponse(attempt, questions, bookmarked));
+        var practicalCase = await LoadPracticalCaseAsync(db, attempt, cancellationToken);
+        return TypedResults.Ok(BuildQuizResponse(attempt, questions, bookmarked, practicalCase));
     }
 
     private static async Task<Results<Ok<AnswerFeedbackResponse>, ValidationProblem, ProblemHttpResult>> SubmitAnswer(
@@ -342,7 +346,8 @@ internal static class QuizzesEndpoints
         // Domain rule violations are translated by DomainRuleExceptionHandler; so is a concurrency conflict on save.
         var now = timeProvider.GetUtcNow();
         var result = attempt.Answer(question, request.OptionId, now);
-        var recorded = await progress.RecordAnswerAsync(user, request.QuestionId, result.IsCorrect, now, cancellationToken);
+        var recorded = await progress.RecordAnswerAsync(
+            user, request.QuestionId, result.IsCorrect, now, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
         await db.SaveChangesAsync(cancellationToken);
 
         var feedback = new AnswerFeedback(
@@ -453,7 +458,8 @@ internal static class QuizzesEndpoints
             else
             {
                 var result = attempt.Answer(question, answer.OptionId, at);
-                var recorded = await progress.RecordAnswerAsync(user, answer.QuestionId, result.IsCorrect, at, cancellationToken);
+                var recorded = await progress.RecordAnswerAsync(
+                    user, answer.QuestionId, result.IsCorrect, at, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
                 xp += recorded.Xp.Gained;
                 answered.Add(answer.QuestionId);
                 accepted++;
@@ -506,10 +512,28 @@ internal static class QuizzesEndpoints
         return errors;
     }
 
+    /// <summary>The practical case of a test of a case (even if it was deactivated since, so the test can be resumed); <c>null</c> otherwise.</summary>
+    internal static async Task<QuizPracticalCaseResponse?> LoadPracticalCaseAsync(
+        OpoStudyDbContext db,
+        QuizAttempt attempt,
+        CancellationToken cancellationToken)
+    {
+        if (attempt.PracticalCaseId is not { } caseId)
+        {
+            return null;
+        }
+
+        return await db.PracticalCases
+            .AsNoTracking()
+            .Where(c => c.Id == caseId)
+            .Select(c => new QuizPracticalCaseResponse(c.Id, c.Title, c.Statement))
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
     // Every question of an attempt is guaranteed to exist: the importer never deletes questions (it
     // deactivates them) and the QuizAnswer -> Question foreign key is Restrict, so the database rejects
     // deleting a question that has answers. Inactive questions are loaded on purpose (see SubmitAnswer).
-    private static async Task<Dictionary<Guid, Question>> LoadQuestionsAsync(
+    internal static async Task<Dictionary<Guid, Question>> LoadQuestionsAsync(
         OpoStudyDbContext db,
         List<Guid> questionIds,
         CancellationToken cancellationToken) =>
@@ -530,7 +554,11 @@ internal static class QuizzesEndpoints
             .Select(b => b.QuestionId)
             .ToListAsync(cancellationToken)];
 
-    private static QuizResponse BuildQuizResponse(QuizAttempt attempt, Dictionary<Guid, Question> questions, HashSet<Guid> bookmarked)
+    internal static QuizResponse BuildQuizResponse(
+        QuizAttempt attempt,
+        Dictionary<Guid, Question> questions,
+        HashSet<Guid> bookmarked,
+        QuizPracticalCaseResponse? practicalCase = null)
     {
         var items = attempt.Answers
             .Select(answer =>
@@ -563,6 +591,7 @@ internal static class QuizzesEndpoints
             attempt.FinishedAt,
             attempt.CorrectCount,
             attempt.IncorrectCount,
-            items);
+            items,
+            practicalCase);
     }
 }

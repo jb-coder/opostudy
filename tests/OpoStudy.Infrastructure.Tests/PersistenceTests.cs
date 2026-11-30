@@ -254,7 +254,7 @@ public sealed class PersistenceTests(PostgresFixture postgres)
         await using (var db = postgres.CreateContext())
         {
             var question = await db.Questions.SingleAsync(q => q.Id == questions[0].Id, Ct);
-            question.Update(question.TopicId, "New statement?", "New explanation", "CE art. 2",
+            question.Update(question.TopicId!.Value, "New statement?", "New explanation", "CE art. 2",
                 [new("W", false), new("X", false), new("Y", true), new("Z", false)]);
             await db.SaveChangesAsync(Ct);
         }

@@ -21,9 +21,16 @@ internal sealed class ProgressRecorder(OpoStudyDbContext db, ProgressTracker tra
     /// <summary>
     /// Counts one answered question on the day of <paramref name="now"/> (in the user's time zone) and grants its XP.
     /// <paramref name="now"/> is the time of the answer, not the server's: an answer synced late passes its own time.
-    /// It also updates the spaced review schedule of <paramref name="questionId"/>.
+    /// It also updates the spaced review schedule of <paramref name="questionId"/>, unless <paramref name="scheduleReview"/> is false
+    /// (the questions of a practical case are not part of the spaced review).
     /// </summary>
-    public async Task<AnswerProgress> RecordAnswerAsync(User user, Guid questionId, bool isCorrect, DateTimeOffset now, CancellationToken cancellationToken)
+    public async Task<AnswerProgress> RecordAnswerAsync(
+        User user,
+        Guid questionId,
+        bool isCorrect,
+        DateTimeOffset now,
+        CancellationToken cancellationToken,
+        bool scheduleReview = true)
     {
         ArgumentNullException.ThrowIfNull(user);
 
@@ -47,14 +54,17 @@ internal sealed class ProgressRecorder(OpoStudyDbContext db, ProgressTracker tra
         activity.AddXp(gained);
 
         // FindAsync also finds schedules already tracked in this request (e.g. two answers of one sync).
-        var schedule = await db.ReviewSchedules.FindAsync([user.Id, questionId], cancellationToken);
-        if (schedule is null)
+        if (scheduleReview)
         {
-            db.ReviewSchedules.Add(ReviewSchedule.Start(user.Id, questionId, isCorrect, today, now));
-        }
-        else
-        {
-            schedule.Register(isCorrect, today, now);
+            var schedule = await db.ReviewSchedules.FindAsync([user.Id, questionId], cancellationToken);
+            if (schedule is null)
+            {
+                db.ReviewSchedules.Add(ReviewSchedule.Start(user.Id, questionId, isCorrect, today, now));
+            }
+            else
+            {
+                schedule.Register(isCorrect, today, now);
+            }
         }
 
         return new AnswerProgress(

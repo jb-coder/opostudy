@@ -60,8 +60,9 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         return !current.Where((o, i) => o.Text != content.Options[i].Text.Trim() || o.IsCorrect != content.Options[i].IsCorrect).Any();
     }
 
-    private static bool SameQuestion(Question question, Guid topicId, QuestionContent content) =>
+    private static bool SameQuestion(Question question, Guid? topicId, Guid? practicalCaseId, QuestionContent content) =>
         question.TopicId == topicId
+        && question.PracticalCaseId == practicalCaseId
         && question.Statement == content.Statement.Trim()
         && question.Explanation == content.Explanation.Trim()
         && question.LegalReference == content.LegalReference.Trim()
@@ -77,7 +78,9 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         var warnings = new List<string>();
 
         var slugs = exams.Select(e => e.Slug).ToList();
-        var contentKeys = exams.SelectMany(e => e.Topics).SelectMany(t => t.Questions).Select(q => q.Key).ToHashSet(StringComparer.Ordinal);
+        var contentKeys = exams.SelectMany(e => e.Topics).SelectMany(t => t.Questions)
+            .Concat(exams.SelectMany(e => e.PracticalCases).SelectMany(c => c.TestQuestions))
+            .Select(q => q.Key).ToHashSet(StringComparer.Ordinal);
         var keyList = contentKeys.ToList();
         var contentCaseKeys = exams.SelectMany(e => e.PracticalCases).Select(c => c.Key).ToHashSet(StringComparer.Ordinal);
         var caseKeyList = contentCaseKeys.ToList();
@@ -86,15 +89,17 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         var examIds = dbExams.Values.Select(e => e.Id).ToList();
         var dbTopics = await db.Topics.Where(t => examIds.Contains(t.ExamId)).ToListAsync(ct);
         var topicIds = dbTopics.Select(t => t.Id).ToList();
-        var dbQuestions = await db.Questions
-            .Where(q => topicIds.Contains(q.TopicId) || keyList.Contains(q.Key))
-            .ToDictionaryAsync(q => q.Key, StringComparer.Ordinal, ct);
-
-        var dbExercises = await db.ExamExercises.Where(x => examIds.Contains(x.ExamId)).ToListAsync(ct);
-
         var dbCases = await db.PracticalCases
             .Where(c => examIds.Contains(c.ExamId) || caseKeyList.Contains(c.Key))
             .ToDictionaryAsync(c => c.Key, StringComparer.Ordinal, ct);
+        var caseIds = dbCases.Values.Select(c => c.Id).ToList();
+        var dbQuestions = await db.Questions
+            .Where(q => (q.TopicId != null && topicIds.Contains(q.TopicId.Value))
+                || (q.PracticalCaseId != null && caseIds.Contains(q.PracticalCaseId.Value))
+                || keyList.Contains(q.Key))
+            .ToDictionaryAsync(q => q.Key, StringComparer.Ordinal, ct);
+
+        var dbExercises = await db.ExamExercises.Where(x => examIds.Contains(x.ExamId)).ToListAsync(ct);
 
         foreach (var content in exams)
         {
@@ -106,7 +111,7 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             {
                 foreach (var question in topic.Questions)
                 {
-                    UpsertQuestion(question, topicIdsBySlug[topic.Slug], dbQuestions, questionCounts);
+                    UpsertQuestion(question, topicIdsBySlug[topic.Slug], null, dbQuestions, questionCounts);
                 }
             }
 
@@ -114,7 +119,11 @@ public sealed class ContentImporter(OpoStudyDbContext db)
 
             foreach (var practicalCase in content.PracticalCases)
             {
-                UpsertPracticalCase(practicalCase, exam.Id, dbCases, caseCounts);
+                var dbCase = UpsertPracticalCase(practicalCase, exam.Id, dbCases, caseCounts);
+                foreach (var question in practicalCase.TestQuestions)
+                {
+                    UpsertQuestion(question, null, dbCase.Id, dbQuestions, questionCounts);
+                }
             }
 
             foreach (var practicalCase in dbCases.Values.Where(c => c.IsActive && c.ExamId == exam.Id && !contentCaseKeys.Contains(c.Key)))
@@ -125,7 +134,19 @@ public sealed class ContentImporter(OpoStudyDbContext db)
 
             // Questions of this exam's topics (including topics no longer in the content) that are gone from the content.
             var examTopicIds = existingTopics.Select(t => t.Id).ToHashSet();
-            foreach (var question in dbQuestions.Values.Where(q => q.IsActive && examTopicIds.Contains(q.TopicId) && !contentKeys.Contains(q.Key)))
+            foreach (var question in dbQuestions.Values.Where(q => q.IsActive && q.TopicId is { } ownerTopicId && examTopicIds.Contains(ownerTopicId) && !contentKeys.Contains(q.Key)))
+            {
+                question.Deactivate();
+                questionCounts.Deactivated++;
+            }
+
+            // Questions of this exam's test cases that are gone from the content (or whose case is gone).
+            var examCaseIds = dbCases.Values.Where(c => c.ExamId == exam.Id).Select(c => c.Id).ToHashSet();
+            var caseKeysById = dbCases.Values.ToDictionary(c => c.Id, c => c.Key);
+            foreach (var question in dbQuestions.Values.Where(q => q.IsActive
+                && q.PracticalCaseId is { } ownerCaseId
+                && examCaseIds.Contains(ownerCaseId)
+                && (!contentCaseKeys.Contains(caseKeysById[ownerCaseId]) || !contentKeys.Contains(q.Key))))
             {
                 question.Deactivate();
                 questionCounts.Deactivated++;
@@ -235,23 +256,32 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         return ids;
     }
 
-    private void UpsertQuestion(QuestionContent content, Guid topicId, Dictionary<string, Question> dbQuestions, Counter counts)
+    private void UpsertQuestion(QuestionContent content, Guid? topicId, Guid? practicalCaseId, Dictionary<string, Question> dbQuestions, Counter counts)
     {
         var options = content.Options;
         if (!dbQuestions.TryGetValue(content.Key, out var question))
         {
-            question = Question.Create(topicId, content.Key, content.Statement, content.Explanation, content.LegalReference, options);
+            question = practicalCaseId is { } caseId
+                ? Question.CreateForPracticalCase(caseId, content.Key, content.Statement, content.Explanation, content.LegalReference, options)
+                : Question.Create(topicId!.Value, content.Key, content.Statement, content.Explanation, content.LegalReference, options);
             db.Questions.Add(question);
             dbQuestions[content.Key] = question;
             counts.Created++;
             return;
         }
 
-        if (!SameQuestion(question, topicId, content))
+        if (!SameQuestion(question, topicId, practicalCaseId, content))
         {
             try
             {
-                question.Update(topicId, content.Statement, content.Explanation, content.LegalReference, options);
+                if (practicalCaseId is { } caseId)
+                {
+                    question.UpdateForPracticalCase(caseId, content.Statement, content.Explanation, content.LegalReference, options);
+                }
+                else
+                {
+                    question.Update(topicId!.Value, content.Statement, content.Explanation, content.LegalReference, options);
+                }
             }
             catch (DomainRuleException ex)
             {
@@ -270,7 +300,8 @@ public sealed class ContentImporter(OpoStudyDbContext db)
 
     private static bool SamePracticalCase(PracticalCase practicalCase, Guid examId, PracticalCaseContent content)
     {
-        if (practicalCase.ExamId != examId
+        if (practicalCase.Format != content.Format
+            || practicalCase.ExamId != examId
             || practicalCase.Title != content.Title.Trim()
             || practicalCase.Section != (string.IsNullOrWhiteSpace(content.Section) ? null : content.Section.Trim())
             || practicalCase.Statement != content.Statement.Trim()
@@ -288,22 +319,31 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         && part.ModelAnswer == data.ModelAnswer.Trim()
         && part.Criteria.SequenceEqual(data.Criteria.Select(c => new GradingCriterion(c.Description.Trim(), c.Points)));
 
-    private void UpsertPracticalCase(PracticalCaseContent content, Guid examId, Dictionary<string, PracticalCase> dbCases, Counter counts)
+    private PracticalCase UpsertPracticalCase(PracticalCaseContent content, Guid examId, Dictionary<string, PracticalCase> dbCases, Counter counts)
     {
         if (!dbCases.TryGetValue(content.Key, out var practicalCase))
         {
-            practicalCase = PracticalCase.Create(examId, content.Key, content.Title, content.Section, content.Statement, content.EstimatedMinutes, content.Parts);
+            practicalCase = content.Format == PracticalCaseFormat.Test
+                ? PracticalCase.CreateTest(examId, content.Key, content.Title, content.Section, content.Statement, content.EstimatedMinutes)
+                : PracticalCase.Create(examId, content.Key, content.Title, content.Section, content.Statement, content.EstimatedMinutes, content.Parts);
             db.PracticalCases.Add(practicalCase);
             dbCases[content.Key] = practicalCase;
             counts.Created++;
-            return;
+            return practicalCase;
         }
 
         if (!SamePracticalCase(practicalCase, examId, content))
         {
             try
             {
-                practicalCase.Update(examId, content.Title, content.Section, content.Statement, content.EstimatedMinutes, content.Parts);
+                if (content.Format == PracticalCaseFormat.Test)
+                {
+                    practicalCase.UpdateTest(examId, content.Title, content.Section, content.Statement, content.EstimatedMinutes);
+                }
+                else
+                {
+                    practicalCase.Update(examId, content.Title, content.Section, content.Statement, content.EstimatedMinutes, content.Parts);
+                }
             }
             catch (DomainRuleException ex)
             {
@@ -318,6 +358,8 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             practicalCase.Activate();
             counts.Reactivated++;
         }
+
+        return practicalCase;
     }
 
     private sealed class Counter
