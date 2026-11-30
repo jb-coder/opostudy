@@ -40,6 +40,7 @@ public static class MauiProgram
 #if ANDROID
         ProgressBarTrack.Register();
         ButtonInsets.Register();
+        SelectableLabelSupport.Register();
 #endif
 
 #if DEBUG

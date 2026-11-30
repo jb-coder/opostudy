@@ -18,6 +18,7 @@ internal sealed class PracticalCaseConfiguration : IEntityTypeConfiguration<Prac
         builder.Property(c => c.Title).HasMaxLength(Limits.Name);
         builder.Property(c => c.Section).HasMaxLength(Limits.Name);
         builder.Property(c => c.Statement).HasMaxLength(Limits.CaseStatement);
+        builder.Property(c => c.Format).HasConversion<int>().HasDefaultValue(PracticalCaseFormat.Developed);
         builder.Ignore(c => c.MaxPoints);
 
         builder.HasOne<Exam>().WithMany().HasForeignKey(c => c.ExamId).OnDelete(DeleteBehavior.Restrict);

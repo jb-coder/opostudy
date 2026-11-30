@@ -49,7 +49,8 @@ internal static class QuestionsEndpoints
     {
         var user = await currentUser.GetOrCreateAsync(cancellationToken);
 
-        if (!await IsAvailableAsync(db, questionId, cancellationToken))
+        // Questions of a practical case cannot be bookmarked: without the common statement they make no sense on their own.
+        if (!await IsAvailableAsync(db, questionId, includePracticalCases: false, cancellationToken))
         {
             return DomainErrors.Problem(DomainErrors.QuestionNotFound);
         }
@@ -130,7 +131,7 @@ internal static class QuestionsEndpoints
         var user = await currentUser.GetOrCreateAsync(cancellationToken);
         var userId = user.Id;
 
-        if (!await IsAvailableAsync(db, questionId, cancellationToken))
+        if (!await IsAvailableAsync(db, questionId, includePracticalCases: true, cancellationToken))
         {
             return DomainErrors.Problem(DomainErrors.QuestionNotFound);
         }
@@ -148,11 +149,16 @@ internal static class QuestionsEndpoints
         return TypedResults.NoContent();
     }
 
-    /// <summary>Active question of an active exam; anything else is reported as not found.</summary>
-    private static Task<bool> IsAvailableAsync(OpoStudyDbContext db, Guid questionId, CancellationToken cancellationToken) =>
+    /// <summary>
+    /// Active question of an active exam (of a topic or, if <paramref name="includePracticalCases"/>, of an active practical case); anything else is reported as not found.
+    /// </summary>
+    private static Task<bool> IsAvailableAsync(OpoStudyDbContext db, Guid questionId, bool includePracticalCases, CancellationToken cancellationToken) =>
         db.Questions.AnyAsync(
             q => q.Id == questionId
                 && q.IsActive
-                && db.Topics.Any(t => t.Id == q.TopicId && db.Exams.Any(e => e.Id == t.ExamId && e.IsActive)),
+                && (db.Topics.Any(t => t.Id == q.TopicId && db.Exams.Any(e => e.Id == t.ExamId && e.IsActive))
+                    || (includePracticalCases
+                        && db.PracticalCases.Any(c => c.Id == q.PracticalCaseId && c.IsActive
+                            && db.Exams.Any(e => e.Id == c.ExamId && e.IsActive)))),
             cancellationToken);
 }

@@ -139,7 +139,7 @@ public sealed class OfflineContentEndpointsTests(ApiFactory factory)
             var id = content.ActiveQuestionsOf(content.Topic2).First().Id;
             var question = await db.Questions.FirstAsync(q => q.Id == id, Ct);
             question.Update(
-                question.TopicId,
+                question.TopicId!.Value,
                 "Changed statement?",
                 question.Explanation,
                 question.LegalReference,

@@ -15,7 +15,12 @@ public sealed class Question
     }
 
     public Guid Id { get; private set; }
-    public Guid TopicId { get; private set; }
+
+    /// <summary>Topic the question belongs to; <c>null</c> for the questions of a test practical case.</summary>
+    public Guid? TopicId { get; private set; }
+
+    /// <summary>Practical case the question belongs to; <c>null</c> for the questions of a topic.</summary>
+    public Guid? PracticalCaseId { get; private set; }
 
     /// <summary>Stable identifier coming from the versioned content (e.g. <c>malaga-c1/t01/0001</c>).</summary>
     public string Key { get; private set; }
@@ -28,10 +33,34 @@ public sealed class Question
     /// <summary>The options sorted by <see cref="AnswerOption.Order"/>, whatever order the persistence loaded them in.</summary>
     public IReadOnlyList<AnswerOption> Options => [.. _options.OrderBy(o => o.Order)];
 
+    public bool IsPracticalCaseQuestion => PracticalCaseId is not null;
+
     public AnswerOption CorrectOption => _options.Single(o => o.IsCorrect);
 
     public static Question Create(
         Guid topicId,
+        string key,
+        string statement,
+        string explanation,
+        string legalReference,
+        IReadOnlyList<AnswerOptionData> options)
+    {
+        return Build(topicId, null, key, statement, explanation, legalReference, options);
+    }
+
+    /// <summary>Creates a question of a test practical case (no topic).</summary>
+    public static Question CreateForPracticalCase(
+        Guid practicalCaseId,
+        string key,
+        string statement,
+        string explanation,
+        string legalReference,
+        IReadOnlyList<AnswerOptionData> options) =>
+        Build(null, practicalCaseId, key, statement, explanation, legalReference, options);
+
+    private static Question Build(
+        Guid? topicId,
+        Guid? practicalCaseId,
         string key,
         string statement,
         string explanation,
@@ -45,6 +74,7 @@ public sealed class Question
         {
             Id = Guid.CreateVersion7(),
             TopicId = topicId,
+            PracticalCaseId = practicalCaseId,
             Key = Guard.RequiredText(key, Limits.Key, "question.invalid_key"),
             IsActive = true,
         };
@@ -69,6 +99,42 @@ public sealed class Question
         string legalReference,
         IReadOnlyList<AnswerOptionData> options)
     {
+        if (IsPracticalCaseQuestion)
+        {
+            throw OwnerKindChanged();
+        }
+
+        Apply(statement, explanation, legalReference, options);
+        TopicId = topicId;
+    }
+
+    /// <summary>Updates a question of a test practical case; same rules as <see cref="Update"/>.</summary>
+    public void UpdateForPracticalCase(
+        Guid practicalCaseId,
+        string statement,
+        string explanation,
+        string legalReference,
+        IReadOnlyList<AnswerOptionData> options)
+    {
+        if (!IsPracticalCaseQuestion)
+        {
+            throw OwnerKindChanged();
+        }
+
+        Apply(statement, explanation, legalReference, options);
+        PracticalCaseId = practicalCaseId;
+    }
+
+    private static DomainRuleException OwnerKindChanged() => new(
+        "question.owner_kind_changed",
+        "No se puede mover una pregunta entre un tema y un supuesto; crea otra con una key nueva y desactiva esta.");
+
+    private void Apply(
+        string statement,
+        string explanation,
+        string legalReference,
+        IReadOnlyList<AnswerOptionData> options)
+    {
         ArgumentNullException.ThrowIfNull(options);
         ValidateOptions(options);
         if (options.Count != _options.Count)
@@ -82,7 +148,6 @@ public sealed class Question
         var texts = ValidateTexts(statement, explanation, legalReference);
         var optionTexts = options.Select(AnswerOption.ValidateText).ToArray();
 
-        TopicId = topicId;
         (Statement, Explanation, LegalReference) = texts;
         foreach (var option in _options)
         {

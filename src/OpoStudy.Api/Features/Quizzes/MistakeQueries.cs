@@ -33,9 +33,10 @@ internal static class MistakeQueries
                 && (y.AnsweredAt > x.AnsweredAt
                     || (y.AnsweredAt == x.AnsweredAt && y.QuizId.ToString().CompareTo(x.QuizId.ToString()) > 0))))
             .Join(
-                db.Questions.Where(q => q.IsActive),
+                // Questions of a practical case have no topic and are never reviewed on their own.
+                db.Questions.Where(q => q.IsActive && q.TopicId != null),
                 x => x.QuestionId,
                 q => q.Id,
-                (x, q) => new PendingMistake { QuestionId = q.Id, TopicId = q.TopicId });
+                (x, q) => new PendingMistake { QuestionId = q.Id, TopicId = q.TopicId!.Value });
     }
 }

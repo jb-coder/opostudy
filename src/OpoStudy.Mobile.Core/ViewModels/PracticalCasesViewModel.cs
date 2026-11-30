@@ -23,7 +23,12 @@ public sealed record PracticalCaseItem(PracticalCaseSummaryResponse Case, bool H
 
     public string Title => Case.Title;
 
-    public string Details => PracticalCaseTexts.CaseDetails(Case.PartCount, Case.MaxPoints, Case.EstimatedMinutes);
+    /// <summary>Whether it is a test case (done as a quiz, with no grading) instead of a developed one.</summary>
+    public bool IsTest => Case.Format == PracticalCaseFormats.Test;
+
+    public string Details => IsTest
+        ? PracticalCaseTexts.TestCaseDetails(Case.QuestionCount, Case.EstimatedMinutes)
+        : PracticalCaseTexts.CaseDetails(Case.PartCount, Case.MaxPoints, Case.EstimatedMinutes);
 
     public string AccessibilityText => HasDraft ? $"{Title}. {Details}. {PracticalCaseTexts.DraftMark}" : $"{Title}. {Details}";
 }
@@ -164,11 +169,44 @@ public sealed partial class PracticalCasesViewModel(
     }
 
     [RelayCommand]
-    private Task OpenCaseAsync(PracticalCaseItem item)
+    private async Task OpenCaseAsync(PracticalCaseItem item, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(item);
 
-        return navigation.GoToAsync(Routes.PracticalCase, new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = item.Id });
+        if (!item.IsTest)
+        {
+            await navigation.GoToAsync(Routes.PracticalCase, new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = item.Id });
+            return;
+        }
+
+        // A test case is a quiz: it is created on the server (no grading quota involved) and opened in the quiz screen.
+        if (IsBusy)
+        {
+            return;
+        }
+
+        ErrorMessage = null;
+        IsBusy = true;
+        try
+        {
+            var quiz = await api.CreatePracticalCaseQuizAsync(item.Id, cancellationToken);
+            await navigation.GoToAsync(
+                Routes.Quiz,
+                new Dictionary<string, object> { [QueryKeys.QuizId] = quiz.Id, [QueryKeys.QuizTitle] = item.Title });
+        }
+        catch (OperationCanceledException)
+        {
+            // The page went away before the quiz was created.
+        }
+        catch (Exception ex)
+        {
+            LogCreateQuizFailed(ex, ex.GetType().FullName);
+            ErrorMessage = ApiErrorMessages.From(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 
     [RelayCommand]
@@ -267,6 +305,9 @@ public sealed partial class PracticalCasesViewModel(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the practical cases ({ExceptionType})")]
     private partial void LogLoadFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not create the quiz of a practical case ({ExceptionType})")]
+    private partial void LogCreateQuizFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the grading quota or the latest grading ({ExceptionType})")]
     private partial void LogSecondaryLoadFailed(Exception exception, string? exceptionType);

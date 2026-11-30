@@ -26,6 +26,7 @@ public sealed class PracticalCase
     public string Statement { get; private set; }
     public int EstimatedMinutes { get; private set; }
     public bool IsActive { get; private set; }
+    public PracticalCaseFormat Format { get; private set; }
 
     /// <summary>The parts sorted by <see cref="PracticalCasePart.Order"/>, whatever order the persistence loaded them in.</summary>
     public IReadOnlyList<PracticalCasePart> Parts => [.. _parts.OrderBy(p => p.Order)];
@@ -62,6 +63,37 @@ public sealed class PracticalCase
         return practicalCase;
     }
 
+    /// <summary>Creates a test case: a common statement whose questions are separate <c>Question</c> aggregates.</summary>
+    public static PracticalCase CreateTest(
+        Guid examId,
+        string key,
+        string title,
+        string? section,
+        string statement,
+        int estimatedMinutes)
+    {
+        var practicalCase = new PracticalCase
+        {
+            Id = Guid.CreateVersion7(),
+            ExamId = examId,
+            Key = Guard.RequiredText(key, Limits.Key, "practical_case.invalid_key"),
+            IsActive = true,
+            Format = PracticalCaseFormat.Test,
+        };
+        (practicalCase.Title, practicalCase.Section, practicalCase.Statement, practicalCase.EstimatedMinutes) =
+            ValidateTexts(title, section, statement, estimatedMinutes);
+        return practicalCase;
+    }
+
+    /// <summary>Updates the texts of a test case.</summary>
+    public void UpdateTest(Guid examId, string title, string? section, string statement, int estimatedMinutes)
+    {
+        EnsureFormat(PracticalCaseFormat.Test);
+        var texts = ValidateTexts(title, section, statement, estimatedMinutes);
+        ExamId = examId;
+        (Title, Section, Statement, EstimatedMinutes) = texts;
+    }
+
     /// <summary>
     /// Updates the texts and the parts (matched by order). The number of parts cannot change because
     /// the answers point to them: in that case create a new case with another key and deactivate this one.
@@ -75,6 +107,7 @@ public sealed class PracticalCase
         IReadOnlyList<PracticalCasePartData> parts)
     {
         ArgumentNullException.ThrowIfNull(parts);
+        EnsureFormat(PracticalCaseFormat.Developed);
         ValidatePartCount(parts.Count);
         if (parts.Count != _parts.Count)
         {
@@ -98,6 +131,16 @@ public sealed class PracticalCase
     public void Activate() => IsActive = true;
 
     public void Deactivate() => IsActive = false;
+
+    private void EnsureFormat(PracticalCaseFormat expected)
+    {
+        if (Format != expected)
+        {
+            throw new DomainRuleException(
+                "practical_case.format_changed",
+                "No se puede cambiar el formato de un supuesto existente; crea otro con una key nueva y desactiva este.");
+        }
+    }
 
     private static (string Title, string? Section, string Statement, int EstimatedMinutes) ValidateTexts(string title, string? section, string statement, int estimatedMinutes)
     {

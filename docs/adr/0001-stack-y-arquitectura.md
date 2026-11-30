@@ -114,6 +114,9 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Respuesta pendiente (de sincronizar) | `PendingAnswer` |
   | Sincronización (de un test hecho sin conexión) | `QuizSync` |
   | Supuesto práctico | `PracticalCase` |
+  | Formato de un supuesto (de desarrollo o tipo test) | `PracticalCaseFormat` (`Developed`, `Test`) |
+  | Supuesto tipo test | `PracticalCase` con `Format = Test`; sus preguntas son `Question` con `PracticalCaseId` |
+  | Test de un supuesto | `QuizAttempt` con `Mode = PracticalCase` |
   | Apartado (de un supuesto) | `PracticalCasePart` |
   | Criterio de corrección (de la rúbrica de un apartado) | `GradingCriterion` |
   | Respuesta modelo (de un apartado) | `ModelAnswer` |

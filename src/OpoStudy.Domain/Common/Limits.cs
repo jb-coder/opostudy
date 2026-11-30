@@ -22,6 +22,8 @@ public static class Limits
     public const int MaxCriteriaPerPart = 10;
     public const int MinCriterionPoints = 1;
     public const int MaxCriterionPoints = 10;
+    public const int MinCaseQuestions = 5;
+    public const int MaxCaseQuestions = 40;
     public const int MinEstimatedMinutes = 5;
     public const int MaxEstimatedMinutes = 240;
 

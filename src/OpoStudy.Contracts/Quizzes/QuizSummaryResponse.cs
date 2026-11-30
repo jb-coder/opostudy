@@ -1,6 +1,6 @@
 namespace OpoStudy.Contracts.Quizzes;
 
-/// <summary>Summary of a quiz for the history list. <paramref name="Mode"/> is <c>"ByTopic"</c>, <c>"Random"</c>, <c>"Review"</c>, <c>"SpacedReview"</c> or <c>"Bookmarks"</c>.</summary>
+/// <summary>Summary of a quiz for the history list. <paramref name="Mode"/> is <c>"ByTopic"</c>, <c>"Random"</c>, <c>"Review"</c>, <c>"SpacedReview"</c>, <c>"Bookmarks"</c> or <c>"PracticalCase"</c> (then <paramref name="PracticalCaseTitle"/> is set).</summary>
 public sealed record QuizSummaryResponse(
     Guid Id,
     Guid ExamId,
@@ -11,4 +11,5 @@ public sealed record QuizSummaryResponse(
     DateTimeOffset? FinishedAt,
     int QuestionCount,
     int CorrectCount,
-    int IncorrectCount);
+    int IncorrectCount,
+    string? PracticalCaseTitle = null);

@@ -94,6 +94,9 @@ public static class PracticalCaseTexts
     public static string CaseDetails(int partCount, int maxPoints, int estimatedMinutes) =>
         $"{partCount} apartados · {maxPoints} puntos · ~{estimatedMinutes} min";
 
+    public static string TestCaseDetails(int questionCount, int estimatedMinutes) =>
+        $"Tipo test · {questionCount} {(questionCount == 1 ? "pregunta" : "preguntas")} · ~{estimatedMinutes} min";
+
     public static string CaseHeader(int estimatedMinutes, int maxPoints) => $"~{estimatedMinutes} min · {maxPoints} puntos";
 
     public static string PartTitle(int order, int maxPoints) => $"Apartado {order + 1} · {maxPoints} puntos";

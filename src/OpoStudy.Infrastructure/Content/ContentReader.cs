@@ -187,7 +187,7 @@ public static partial class ContentReader
         {
             foreach (var casePath in Directory.GetFiles(casesDir, "*.json").Where(f => !IsLink(f)).Order(StringComparer.Ordinal))
             {
-                ReadPracticalCaseFile(root, casePath, Guid.Empty, caseKeys, cases, errors);
+                ReadPracticalCaseFile(root, casePath, Guid.Empty, keys, caseKeys, cases, errors);
             }
         }
 
@@ -352,10 +352,26 @@ public static partial class ContentReader
             errors.Add(new ContentError(file, "$.topic", $"El tema '{topicFile.Topic}' no figura en exam.json."));
         }
 
+        var questions = ReadQuestions(file, topicFile.Questions, keys, null, errors);
+
+        questionsByTopic[topicFile.Topic] = questions;
+    }
+
+    /// <summary>
+    /// Validates the questions of a file. For the questions of a test case, <paramref name="caseKey"/> adds the key prefix and order rules.
+    /// </summary>
+    private static List<QuestionContent> ReadQuestions(
+        string file,
+        IReadOnlyList<TopicFileQuestion> source,
+        Dictionary<string, string> keys,
+        string? caseKey,
+        List<ContentError> errors)
+    {
         var questions = new List<QuestionContent>();
-        for (var i = 0; i < topicFile.Questions.Count; i++)
+        string? previousKey = null;
+        for (var i = 0; i < source.Count; i++)
         {
-            var q = topicFile.Questions[i];
+            var q = source[i];
             var path = $"$.questions[{i}]";
             var options = q.Options.Select(o => new AnswerOptionData(o.Text, o.IsCorrect)).ToList();
             var ok = Guarded(() => Question.Create(Guid.Empty, q.Key, q.Statement, q.Explanation, q.LegalReference, options), file, path, errors);
@@ -377,19 +393,37 @@ public static partial class ContentReader
                 keys[q.Key] = $"{file} {path}";
             }
 
+            if (caseKey is not null)
+            {
+                if (!q.Key.StartsWith(caseKey + "/", StringComparison.Ordinal))
+                {
+                    errors.Add(new ContentError(file, $"{path}.key", $"[practical_case.invalid_question_key] La key '{q.Key}' debe empezar por '{caseKey}/'."));
+                    ok = false;
+                }
+
+                if (previousKey is not null && string.CompareOrdinal(previousKey, q.Key) >= 0)
+                {
+                    errors.Add(new ContentError(file, $"{path}.key", $"[practical_case.questions_out_of_order] La key '{q.Key}' debe ir después de '{previousKey}' (orden ordinal estrictamente creciente)."));
+                    ok = false;
+                }
+
+                previousKey = q.Key;
+            }
+
             if (ok)
             {
                 questions.Add(new QuestionContent(q.Key, q.Statement, q.Explanation, q.LegalReference, options));
             }
         }
 
-        questionsByTopic[topicFile.Topic] = questions;
+        return questions;
     }
 
     private static void ReadPracticalCaseFile(
         string root,
         string casePath,
         Guid examId,
+        Dictionary<string, string> keys,
         Dictionary<string, string> caseKeys,
         List<PracticalCaseContent> cases,
         List<ContentError> errors)
@@ -401,13 +435,31 @@ public static partial class ContentReader
             return;
         }
 
-        var parts = caseFile.Parts
+        var isTest = caseFile.Questions is not null;
+        if ((caseFile.Parts is not null) == isTest)
+        {
+            errors.Add(new ContentError(
+                file,
+                "$",
+                isTest
+                    ? "Un supuesto tiene 'parts' (desarrollo) o 'questions' (tipo test), no los dos."
+                    : "Falta 'parts' (supuesto de desarrollo) o 'questions' (supuesto tipo test)."));
+            return;
+        }
+
+        var parts = (caseFile.Parts ?? [])
             .Select(p => new PracticalCasePartData(
                 p.Statement,
                 p.ModelAnswer,
                 [.. p.Criteria.Select(c => new GradingCriterionData(c.Description, c.Points))]))
             .ToList();
-        var ok = ValidatePracticalCase(examId, caseFile, parts, file, errors);
+        var ok = isTest
+            ? Guarded(
+                () => PracticalCase.CreateTest(examId, caseFile.Key, caseFile.Title, caseFile.Section, caseFile.Statement, caseFile.EstimatedMinutes),
+                file,
+                "$",
+                errors)
+            : ValidatePracticalCase(examId, caseFile, parts, file, errors);
 
         // The domain treats a blank section as "no section", but in a file it is a mistake (the JSON Schema forbids it too).
         if (caseFile.Section is not null && string.IsNullOrWhiteSpace(caseFile.Section))
@@ -436,9 +488,35 @@ public static partial class ContentReader
             caseKeys[caseFile.Key] = file;
         }
 
+        List<QuestionContent>? questions = null;
+        if (isTest)
+        {
+            var source = caseFile.Questions!;
+            if (source.Count is < Limits.MinCaseQuestions or > Limits.MaxCaseQuestions)
+            {
+                errors.Add(new ContentError(
+                    file,
+                    "$.questions",
+                    $"[practical_case.invalid_question_count] Un supuesto tipo test debe tener entre {Limits.MinCaseQuestions} y {Limits.MaxCaseQuestions} preguntas."));
+                ok = false;
+            }
+
+            var before = errors.Count;
+            questions = ReadQuestions(file, source, keys, caseFile.Key, errors);
+            ok &= errors.Count == before;
+        }
+
         if (ok)
         {
-            cases.Add(new PracticalCaseContent(caseFile.Key, caseFile.Title, caseFile.Section, caseFile.Statement, caseFile.EstimatedMinutes, parts));
+            cases.Add(new PracticalCaseContent(
+                caseFile.Key,
+                caseFile.Title,
+                caseFile.Section,
+                caseFile.Statement,
+                caseFile.EstimatedMinutes,
+                parts,
+                isTest ? PracticalCaseFormat.Test : PracticalCaseFormat.Developed,
+                questions));
         }
     }
 
