@@ -3,10 +3,13 @@ using System.Text.Json.Serialization;
 
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Gradings;
+using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.PracticalCases;
 using OpoStudy.Contracts.Progress;
+using OpoStudy.Contracts.Questions;
 using OpoStudy.Contracts.Quizzes;
+using OpoStudy.Contracts.Reviews;
 using OpoStudy.Contracts.Stats;
 using OpoStudy.Contracts.SystemInfo;
 using OpoStudy.Contracts.Users;
@@ -25,9 +28,11 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(MistakeSummaryResponse))]
 [JsonSerializable(typeof(IReadOnlyList<QuizSummaryResponse>))]
 [JsonSerializable(typeof(CreateQuizRequest))]
+[JsonSerializable(typeof(CreateQuestionReportRequest))]
 [JsonSerializable(typeof(QuizResponse))]
 [JsonSerializable(typeof(SubmitAnswerRequest))]
 [JsonSerializable(typeof(AnswerFeedbackResponse))]
+[JsonSerializable(typeof(DueReviewSummaryResponse))]
 [JsonSerializable(typeof(StreakResponse))]
 [JsonSerializable(typeof(LevelResponse))]
 [JsonSerializable(typeof(UpdateDailyGoalRequest))]
@@ -43,4 +48,10 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(GradingQuotaResponse))]
 [JsonSerializable(typeof(StatsResponse))]
 [JsonSerializable(typeof(ActivityResponse))]
+[JsonSerializable(typeof(IReadOnlyList<ExamExerciseResponse>))]
+[JsonSerializable(typeof(CreateMockExamRequest))]
+[JsonSerializable(typeof(MockExamResponse))]
+[JsonSerializable(typeof(SubmitMockExamRequest))]
+[JsonSerializable(typeof(SubmitMockExamResponse))]
+[JsonSerializable(typeof(MockExamResultResponse))]
 public sealed partial class ApiJsonContext : JsonSerializerContext;

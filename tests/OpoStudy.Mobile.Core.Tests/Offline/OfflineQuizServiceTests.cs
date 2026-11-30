@@ -6,6 +6,7 @@ using Microsoft.Extensions.Time.Testing;
 using NSubstitute;
 
 using OpoStudy.Contracts.Offline;
+using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Offline;
@@ -24,12 +25,14 @@ public sealed class OfflineQuizServiceTests : IDisposable
     private readonly IAuthService _auth = Substitute.For<IAuthService>();
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 3, 1, 8, 0, 0, TimeSpan.Zero));
     private readonly LocalQuizStore _store;
+    private readonly KnownMistakeStore _mistakes;
     private readonly OfflineContentStore _content;
 
     public OfflineQuizServiceTests()
     {
         _auth.UserId.Returns("user-a");
         _store = new LocalQuizStore(_temp.Database);
+        _mistakes = new KnownMistakeStore(_temp.Database);
         var api = Substitute.For<IOpoStudyApi>();
         api.GetOfflineContentAsync(ExamId, Arg.Any<string?>(), Arg.Any<CancellationToken>())
             .Returns(OfflineTestData.ContentResponse(HttpStatusCode.OK, OfflineTestData.Content()));
@@ -41,7 +44,193 @@ public sealed class OfflineQuizServiceTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _content, _auth, _time, random ?? new Random(1));
+    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
+
+    private static MistakeSummaryResponse Mistakes(params (int Topic, int Question)[] mistakes)
+    {
+        IReadOnlyList<TopicMistakeCountResponse> topics =
+        [
+            .. mistakes.GroupBy(m => m.Topic).OrderBy(g => g.Key).Select(g => new TopicMistakeCountResponse(
+                OfflineTestData.TopicId(g.Key),
+                g.Count(),
+                [.. g.Select(m => OfflineTestData.QuestionId(m.Topic, m.Question))])),
+        ];
+        return new MistakeSummaryResponse(topics.Sum(t => t.Count), topics);
+    }
+
+    [Fact]
+    public async Task GetKnownMistakesAsync_WithoutCopy_ReturnsNull() =>
+        (await CreateSut().GetKnownMistakesAsync(ExamId, Ct)).ShouldBeNull();
+
+    [Fact]
+    public async Task GetKnownMistakesAsync_IdsNotInCacheAreDroppedAndTopicsAreGroupedInOrder()
+    {
+        var sut = CreateSut();
+        var summary = new MistakeSummaryResponse(
+            4,
+            [
+                new TopicMistakeCountResponse(OfflineTestData.TopicId(2), 2, [OfflineTestData.QuestionId(2, 1), OfflineTestData.QuestionId(2, 3)]),
+                new TopicMistakeCountResponse(OfflineTestData.TopicId(1), 2, [OfflineTestData.QuestionId(1, 2), Guid.NewGuid()]),
+            ]);
+        await sut.SaveMistakesAsync(ExamId, summary, Ct);
+
+        var known = await sut.GetKnownMistakesAsync(ExamId, Ct);
+
+        known.ShouldNotBeNull();
+        known.Total.ShouldBe(3);
+        known.Topics.Select(t => (t.TopicId, t.Count)).ShouldBe([(OfflineTestData.TopicId(1), 1), (OfflineTestData.TopicId(2), 2)]);
+        known.Topics[1].QuestionIds.ShouldBe(new[] { OfflineTestData.QuestionId(2, 1), OfflineTestData.QuestionId(2, 3) }.Order());
+    }
+
+    [Fact]
+    public async Task GetKnownMistakesAsync_CopyWithoutMistakes_ReturnsEmptySummary()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, new MistakeSummaryResponse(0, []), Ct);
+
+        var known = await sut.GetKnownMistakesAsync(ExamId, Ct);
+
+        known.ShouldNotBeNull();
+        known.Total.ShouldBe(0);
+        known.Topics.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task CreateReviewAsync_WithTopic_UsesOnlyKnownMistakesOfThatTopic()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1), (1, 3), (2, 2)), Ct);
+
+        var quiz = await sut.CreateReviewAsync(ExamId, OfflineTestData.TopicId(1), 10, Ct);
+
+        quiz.Mode.ShouldBe("Review");
+        quiz.TopicId.ShouldBe(OfflineTestData.TopicId(1));
+        quiz.Questions.Select(q => q.QuestionId).Order().ShouldBe(new[] { OfflineTestData.QuestionId(1, 1), OfflineTestData.QuestionId(1, 3) }.Order());
+        quiz.Id.ToString()[14].ShouldBe('7');
+        (await _store.GetAsync(quiz.Id, "user-a", Ct))!.Title.ShouldBe("Repaso: Tema 1");
+    }
+
+    [Fact]
+    public async Task CreateReviewAsync_WithoutTopic_UsesEveryMistakeCappedAtTheCount()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1), (1, 3), (2, 2)), Ct);
+
+        var all = await sut.CreateReviewAsync(ExamId, null, 10, Ct);
+        var capped = await sut.CreateReviewAsync(ExamId, null, 2, Ct);
+
+        all.TopicId.ShouldBeNull();
+        all.Questions.Count.ShouldBe(3);
+        capped.Questions.Count.ShouldBe(2);
+        (await _store.GetAsync(all.Id, "user-a", Ct))!.Title.ShouldBe("Repaso de falladas");
+    }
+
+    [Fact]
+    public async Task CreateReviewAsync_WithoutCopy_ThrowsNeedsConnection()
+    {
+        var exception = await Should.ThrowAsync<OfflineQuizException>(() => CreateSut().CreateReviewAsync(ExamId, null, 5, Ct));
+
+        exception.Message.ShouldBe(OfflineQuizException.MistakesNeedConnection);
+    }
+
+    [Fact]
+    public async Task CreateReviewAsync_NoContent_ThrowsNoContentDownloaded()
+    {
+        var exception = await Should.ThrowAsync<OfflineQuizException>(() => CreateSut().CreateReviewAsync(Guid.NewGuid(), null, 5, Ct));
+
+        exception.Message.ShouldBe(OfflineQuizException.NoContentDownloaded);
+    }
+
+    [Fact]
+    public async Task CreateReviewAsync_EmptyPool_ThrowsNoQuestionsAvailable()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((2, 1)), Ct);
+
+        var exception = await Should.ThrowAsync<OfflineQuizException>(() => sut.CreateReviewAsync(ExamId, OfflineTestData.TopicId(1), 5, Ct));
+
+        exception.Message.ShouldBe(OfflineQuizException.NoQuestionsAvailable);
+    }
+
+    [Fact]
+    public async Task AnswerAsync_UpdatesTheKnownMistakes()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1)), Ct);
+        var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
+        var fixedQuestion = quiz.Questions.Single(q => q.QuestionId == OfflineTestData.QuestionId(1, 1));
+        var other = quiz.Questions.First(q => q.QuestionId != OfflineTestData.QuestionId(1, 1));
+        var otherNumber = Locate(other.QuestionId).Number;
+
+        await sut.AnswerAsync(quiz.Id, fixedQuestion.QuestionId, OfflineTestData.CorrectOptionId(1, 1), Ct);
+        await sut.AnswerAsync(quiz.Id, other.QuestionId, OfflineTestData.WrongOptionId(1, otherNumber), Ct);
+
+        var known = await sut.GetKnownMistakesAsync(ExamId, Ct);
+        known.ShouldNotBeNull();
+        known.Topics.ShouldHaveSingleItem().QuestionIds.ShouldBe([other.QuestionId]);
+    }
+
+    [Fact]
+    public async Task AnswerAsync_KnownMistakesFail_StillSavesTheAnswer()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1)), Ct);
+        var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
+        await using (var connection = await _temp.Database.OpenAsync(Ct))
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "DROP TABLE known_mistakes";
+            await command.ExecuteNonQueryAsync(Ct);
+        }
+
+        var result = await sut.AnswerAsync(quiz.Id, OfflineTestData.QuestionId(1, 1), OfflineTestData.CorrectOptionId(1, 1), Ct);
+
+        result.Feedback.IsCorrect.ShouldBeTrue();
+        result.AnsweredCount.ShouldBe(1);
+        (await sut.PendingAnswerCountAsync(Ct)).ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task RecordAnswerAsync_IncorrectAnswer_AddsTheMistakeWithItsTopic()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, new MistakeSummaryResponse(0, []), Ct);
+
+        await sut.RecordAnswerAsync(ExamId, OfflineTestData.QuestionId(2, 2), isCorrect: false, Ct);
+
+        var known = await sut.GetKnownMistakesAsync(ExamId, Ct);
+        known.ShouldNotBeNull();
+        known.Topics.ShouldHaveSingleItem().TopicId.ShouldBe(OfflineTestData.TopicId(2));
+    }
+
+    [Fact]
+    public async Task SaveMistakesAsync_WithUnsyncedOfflineAnswers_KeepsThem()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1)), Ct);
+        var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
+        var question = quiz.Questions[0];
+        var number = Locate(question.QuestionId).Number;
+        await sut.AnswerAsync(quiz.Id, question.QuestionId, OfflineTestData.WrongOptionId(1, number), Ct);
+
+        // The server still reports the old state.
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1)), Ct);
+
+        var known = await sut.GetKnownMistakesAsync(ExamId, Ct);
+        known.ShouldNotBeNull();
+        known.Topics.ShouldHaveSingleItem().QuestionIds.ShouldContain(question.QuestionId);
+    }
+
+    [Fact]
+    public async Task DeleteUserDataAsync_AlsoDeletesTheKnownMistakes()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1)), Ct);
+
+        await sut.DeleteUserDataAsync("user-a", Ct);
+
+        (await sut.GetKnownMistakesAsync(ExamId, Ct)).ShouldBeNull();
+    }
 
     [Fact]
     public async Task CreateAsync_ByTopic_UsesOnlyQuestionsOfThatTopicWithoutFeedback()
@@ -383,5 +572,6 @@ public sealed class OfflineQuizServiceTests : IDisposable
                     OfflineTestData.CorrectOptionId(1, n),
                     $"Aclaración 1.{n}",
                     $"Art. {n} de la ley 1")
-                : null))]);
+                : null,
+            false))]);
 }

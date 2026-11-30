@@ -30,7 +30,7 @@ internal static class QuizzesEndpoints
         api.MapGet("/quizzes", ListQuizzes)
             .WithName("ListQuizzes")
             .WithTags("Quizzes")
-            .WithSummary("Historial de tests del usuario, del más reciente al más antiguo")
+            .WithSummary("Historial de tests del usuario (sin simulacros), del más reciente al más antiguo")
             .ProducesValidationProblem();
 
         api.MapGet("/quizzes/{quizId:guid}", GetQuiz)
@@ -83,6 +83,16 @@ internal static class QuizzesEndpoints
             errors["questionCount"] = [$"El número de preguntas debe estar entre 1 y {Limits.MaxQuestionsPerQuiz}."];
         }
 
+        if (request is { MistakesOnly: true, DueOnly: true })
+        {
+            errors["dueOnly"] = ["Elige solo un tipo de repaso."];
+        }
+
+        if (request is { BookmarkedOnly: true } and ({ MistakesOnly: true } or { DueOnly: true }))
+        {
+            errors["bookmarkedOnly"] = ["Elige solo un tipo de repaso."];
+        }
+
         if (errors.Count > 0)
         {
             return TypedResults.ValidationProblem(errors);
@@ -98,6 +108,7 @@ internal static class QuizzesEndpoints
         var examId = request.ExamId;
         IQueryable<Guid> candidates;
         QuizMode mode;
+        var overdueFirst = false;
         if (request.TopicId is { } topicId
             && !await db.Topics.AnyAsync(t => t.Id == topicId && t.ExamId == examId, cancellationToken))
         {
@@ -116,6 +127,45 @@ internal static class QuizzesEndpoints
 
             candidates = mistakes.Select(m => m.QuestionId);
         }
+        else if (request.BookmarkedOnly)
+        {
+            mode = QuizMode.Bookmarks;
+            var bookmarkUserId = user.Id;
+            var bookmarkedQuestions = db.QuestionBookmarks
+                .Where(b => b.UserId == bookmarkUserId)
+                .Join(
+                    db.Questions.Where(q => q.IsActive && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId)),
+                    b => b.QuestionId,
+                    q => q.Id,
+                    (b, q) => new { q.Id, q.TopicId });
+            if (request.TopicId is { } bookmarkTopicId)
+            {
+                bookmarkedQuestions = bookmarkedQuestions.Where(q => q.TopicId == bookmarkTopicId);
+            }
+
+            candidates = bookmarkedQuestions.Select(q => q.Id);
+        }
+        else if (request.DueOnly)
+        {
+            mode = QuizMode.SpacedReview;
+            overdueFirst = true;
+            var userId = user.Id;
+            var today = user.TodayAt(timeProvider.GetUtcNow());
+            var due = db.ReviewSchedules
+                .Where(r => r.UserId == userId && r.DueOn <= today)
+                .Join(
+                    db.Questions.Where(q => q.IsActive && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId)),
+                    r => r.QuestionId,
+                    q => q.Id,
+                    (r, q) => new { r.QuestionId, q.TopicId, r.DueOn });
+            if (request.TopicId is { } dueTopicId)
+            {
+                due = due.Where(r => r.TopicId == dueTopicId);
+            }
+
+            // Most overdue first, then random among the same day.
+            candidates = due.OrderBy(r => r.DueOn).ThenBy(_ => EF.Functions.Random()).Select(r => r.QuestionId);
+        }
         else if (request.TopicId is { } byTopicId)
         {
             mode = QuizMode.ByTopic;
@@ -129,13 +179,16 @@ internal static class QuizzesEndpoints
                 .Select(q => q.Id);
         }
 
-        var questionIds = await candidates
-            .OrderBy(_ => EF.Functions.Random())
+        var questionIds = await (overdueFirst ? candidates : candidates.OrderBy(_ => EF.Functions.Random()))
             .Take(request.QuestionCount)
             .ToListAsync(cancellationToken);
         if (questionIds.Count == 0)
         {
-            return DomainErrors.Problem(request.MistakesOnly ? DomainErrors.QuizNoMistakes : DomainErrors.QuizNoQuestionsAvailable);
+            return DomainErrors.Problem(
+                request.MistakesOnly ? DomainErrors.QuizNoMistakes
+                : request.BookmarkedOnly ? DomainErrors.QuizNoBookmarks
+                : request.DueOnly ? DomainErrors.QuizNoDueReviews
+                : DomainErrors.QuizNoQuestionsAvailable);
         }
 
         var attempt = QuizAttempt.Create(user.Id, examId, request.TopicId, mode, questionIds, timeProvider.GetUtcNow());
@@ -143,7 +196,8 @@ internal static class QuizzesEndpoints
         await db.SaveChangesAsync(cancellationToken);
 
         var questions = await LoadQuestionsAsync(db, questionIds, cancellationToken);
-        return TypedResults.Created($"/api/v1/quizzes/{attempt.Id}", BuildQuizResponse(attempt, questions));
+        var bookmarked = await LoadBookmarkedAsync(db, user.Id, questionIds, cancellationToken);
+        return TypedResults.Created($"/api/v1/quizzes/{attempt.Id}", BuildQuizResponse(attempt, questions, bookmarked));
     }
 
     private static async Task<Results<Ok<IReadOnlyList<QuizSummaryResponse>>, ValidationProblem>> ListQuizzes(
@@ -176,6 +230,8 @@ internal static class QuizzesEndpoints
         var rows = await db.QuizAttempts
             .AsNoTracking()
             .Where(a => a.UserId == userId)
+            // Mock exams have their own routes and cannot be resumed as a quiz (spec 0033).
+            .Where(a => a.Mode != QuizMode.MockExam)
             .OrderByDescending(a => a.StartedAt)
             .ThenByDescending(a => a.Id)
             .Skip(skip)
@@ -228,8 +284,10 @@ internal static class QuizzesEndpoints
             return DomainErrors.Problem(DomainErrors.QuizNotFound);
         }
 
-        var questions = await LoadQuestionsAsync(db, [.. attempt.Answers.Select(a => a.QuestionId)], cancellationToken);
-        return TypedResults.Ok(BuildQuizResponse(attempt, questions));
+        var quizQuestionIds = attempt.Answers.Select(a => a.QuestionId).ToList();
+        var questions = await LoadQuestionsAsync(db, quizQuestionIds, cancellationToken);
+        var bookmarked = await LoadBookmarkedAsync(db, user.Id, quizQuestionIds, cancellationToken);
+        return TypedResults.Ok(BuildQuizResponse(attempt, questions, bookmarked));
     }
 
     private static async Task<Results<Ok<AnswerFeedbackResponse>, ValidationProblem, ProblemHttpResult>> SubmitAnswer(
@@ -284,7 +342,7 @@ internal static class QuizzesEndpoints
         // Domain rule violations are translated by DomainRuleExceptionHandler; so is a concurrency conflict on save.
         var now = timeProvider.GetUtcNow();
         var result = attempt.Answer(question, request.OptionId, now);
-        var recorded = await progress.RecordAnswerAsync(user, result.IsCorrect, now, cancellationToken);
+        var recorded = await progress.RecordAnswerAsync(user, request.QuestionId, result.IsCorrect, now, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
 
         var feedback = new AnswerFeedback(
@@ -336,12 +394,13 @@ internal static class QuizzesEndpoints
         else
         {
             if (!Enum.TryParse<QuizMode>(request.Mode, ignoreCase: true, out var mode)
-                || mode is not (QuizMode.ByTopic or QuizMode.Random)
-                || (mode == QuizMode.ByTopic) != (request.TopicId is not null))
+                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review)
+                || (mode == QuizMode.ByTopic && request.TopicId is null)
+                || (mode == QuizMode.Random && request.TopicId is not null))
             {
                 return TypedResults.ValidationProblem(new Dictionary<string, string[]>
                 {
-                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema o aleatorios."],
+                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios o repasos de falladas."],
                 });
             }
 
@@ -394,7 +453,7 @@ internal static class QuizzesEndpoints
             else
             {
                 var result = attempt.Answer(question, answer.OptionId, at);
-                var recorded = await progress.RecordAnswerAsync(user, result.IsCorrect, at, cancellationToken);
+                var recorded = await progress.RecordAnswerAsync(user, answer.QuestionId, result.IsCorrect, at, cancellationToken);
                 xp += recorded.Xp.Gained;
                 answered.Add(answer.QuestionId);
                 accepted++;
@@ -459,7 +518,19 @@ internal static class QuizzesEndpoints
             .Where(q => questionIds.Contains(q.Id))
             .ToDictionaryAsync(q => q.Id, cancellationToken);
 
-    private static QuizResponse BuildQuizResponse(QuizAttempt attempt, Dictionary<Guid, Question> questions)
+    // One query with the bookmarks of the user among the questions of the quiz.
+    private static async Task<HashSet<Guid>> LoadBookmarkedAsync(
+        OpoStudyDbContext db,
+        Guid userId,
+        List<Guid> questionIds,
+        CancellationToken cancellationToken) =>
+        [.. await db.QuestionBookmarks
+            .AsNoTracking()
+            .Where(b => b.UserId == userId && questionIds.Contains(b.QuestionId))
+            .Select(b => b.QuestionId)
+            .ToListAsync(cancellationToken)];
+
+    private static QuizResponse BuildQuizResponse(QuizAttempt attempt, Dictionary<Guid, Question> questions, HashSet<Guid> bookmarked)
     {
         var items = attempt.Answers
             .Select(answer =>
@@ -478,7 +549,8 @@ internal static class QuizzesEndpoints
                     answer.Order,
                     question.Statement,
                     [.. question.Options.Select(o => new QuizOptionResponse(o.Id, o.Order, o.Text))],
-                    feedback);
+                    feedback,
+                    bookmarked.Contains(question.Id));
             })
             .ToList();
 

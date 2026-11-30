@@ -9,6 +9,8 @@ using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Stats;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Stats;
@@ -22,6 +24,8 @@ namespace OpoStudy.Mobile.Core.ViewModels;
 public sealed partial class StatsViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
+    IAuthService auth,
+    ISelectedExamStore selectedExams,
     TimeProvider time,
     OfflineState offlineState,
     ILogger<StatsViewModel> logger) : OfflineAwareViewModel(offlineState)
@@ -295,9 +299,12 @@ public sealed partial class StatsViewModel(
                     Exams.Add(new ExamItem(exam));
                 }
 
-                _examId = exams[0].Id;
-                _examName = exams[0].Name;
-                SelectedExam = Exams[0];
+                // The exam saved on the device when it is still in the list; otherwise the first one. Nothing is saved here.
+                var saved = auth.UserId is { } userId ? selectedExams.Find(userId) : null;
+                var initial = Exams.FirstOrDefault(e => saved is not null && e.Exam.Id == saved.ExamId) ?? Exams[0];
+                _examId = initial.Exam.Id;
+                _examName = initial.Exam.Name;
+                SelectedExam = initial;
             }
             finally
             {

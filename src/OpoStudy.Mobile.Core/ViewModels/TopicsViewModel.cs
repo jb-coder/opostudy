@@ -10,8 +10,11 @@ using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+
+using Refit;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
@@ -61,6 +64,7 @@ public sealed partial class TopicItem(TopicResponse topic) : ObservableObject
 public sealed partial class TopicsViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
+    ISelectedExamStore selectedExams,
     IOfflineContentStore offlineContent,
     IOfflineQuizService offlineQuizzes,
     OfflineState offlineState,
@@ -69,6 +73,8 @@ public sealed partial class TopicsViewModel(
     private const string MistakesNeedConnectionMessage = "El repaso de falladas necesita conexión.";
 
     private const string MissingExamMessage = "No se ha podido abrir la oposición. Vuelve atrás e inténtalo de nuevo.";
+
+    private const string ExamGoneMessage = "Esta oposición ya no está disponible. Elige otra en Ajustes o en la lista de oposiciones.";
 
     private const string NoMistakesCode = "quiz.no_mistakes";
 
@@ -106,6 +112,16 @@ public sealed partial class TopicsViewModel(
     [NotifyCanExecuteChangedFor(nameof(StartRandomQuizCommand))]
     public partial bool MistakesOnly { get; set; }
 
+    /// <summary>Whether the user wants a quiz with only the questions they bookmarked. Excludes <see cref="MistakesOnly"/>.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RandomCardTitle))]
+    [NotifyPropertyChangedFor(nameof(RandomCardSubtitle))]
+    [NotifyPropertyChangedFor(nameof(RandomCardDescription))]
+    public partial bool BookmarkedOnly { get; set; }
+
+    /// <summary>Whether the "only bookmarked" switch can be used: bookmarks live on the server.</summary>
+    public bool CanReviewBookmarks => !MistakesNeedConnection;
+
     /// <summary>Questions the user currently has wrong in the exam.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanReviewMistakes))]
@@ -141,9 +157,11 @@ public sealed partial class TopicsViewModel(
 
     public bool HasMistakesHint => MistakesHint.Length > 0;
 
-    public string RandomCardTitle => MistakesOnly ? "Repasar todas las falladas" : QuizTitles.RandomQuiz;
+    public string RandomCardTitle => MistakesOnly ? "Repasar todas las falladas" : BookmarkedOnly ? QuizTitles.Bookmarks : QuizTitles.RandomQuiz;
 
-    public string RandomCardSubtitle => MistakesOnly ? QuizTitles.MistakeTotalText(MistakeTotal) : "Preguntas de todos los temas";
+    public string RandomCardSubtitle => MistakesOnly ? QuizTitles.MistakeTotalText(MistakeTotal)
+        : BookmarkedOnly ? "Tus preguntas marcadas de todos los temas"
+        : "Preguntas de todos los temas";
 
     public string RandomCardDescription => $"{RandomCardTitle}. {RandomCardSubtitle}";
 
@@ -197,7 +215,32 @@ public sealed partial class TopicsViewModel(
 
     partial void OnHasAnyQuestionsChanged(bool value) => OnPropertyChanged(nameof(IsRandomCardAvailable));
 
-    partial void OnMistakesOnlyChanged(bool value) => UpdateTopics();
+    partial void OnMistakesOnlyChanged(bool value)
+    {
+        if (value)
+        {
+            BookmarkedOnly = false;
+        }
+
+        UpdateTopics();
+    }
+
+    partial void OnBookmarkedOnlyChanged(bool value)
+    {
+        if (value)
+        {
+            MistakesOnly = false;
+        }
+    }
+
+    partial void OnMistakesNeedConnectionChanged(bool value)
+    {
+        OnPropertyChanged(nameof(CanReviewBookmarks));
+        if (value)
+        {
+            BookmarkedOnly = false;
+        }
+    }
 
     protected override void OnBusyChanged()
     {
@@ -236,6 +279,14 @@ public sealed partial class TopicsViewModel(
             HasAnyQuestions = _topics.Any(t => t.QuestionCount > 0);
             RebuildTopics();
             _ = DownloadContentAsync(_examId);
+        }
+        catch (ApiException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
+        {
+            // The exam no longer exists: forget it so "Hacer un test" opens the list next time.
+            LogLoadFailed(ex, ex.GetType().FullName);
+            selectedExams.Clear();
+            IsEmpty = false;
+            ErrorMessage = ExamGoneMessage;
         }
         catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
         {
@@ -288,12 +339,8 @@ public sealed partial class TopicsViewModel(
             return;
         }
 
-        // Reviews need the server's history.
-        _mistakesByTopic = [];
-        MistakeTotal = 0;
-        MistakesLoadFailed = false;
-        MistakesNeedConnection = true;
-        MistakesOnly = false;
+        // Bookmarks need the server; mistakes come from the local copy when there is one.
+        await ShowKnownMistakesAsync(cancellationToken);
 
         _topics = [.. content.Topics.Select(t => new TopicResponse(t.Id, t.Number, t.Title, t.Section, t.Questions.Count))];
         IsEmpty = _topics.Count == 0;
@@ -311,15 +358,68 @@ public sealed partial class TopicsViewModel(
             MistakeTotal = summary.Total;
             MistakesLoadFailed = false;
             MistakesNeedConnection = false;
+            await SaveMistakesCopyAsync(summary, cancellationToken);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             LogMistakesFailed(ex, ex.GetType().FullName);
+            if (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
+            {
+                await ShowKnownMistakesAsync(cancellationToken);
+            }
+            else
+            {
+                _mistakesByTopic = [];
+                MistakeTotal = 0;
+                MistakesNeedConnection = false;
+                MistakesLoadFailed = true;
+            }
+        }
+
+        if (MistakeTotal == 0)
+        {
+            MistakesOnly = false;
+        }
+    }
+
+    /// <summary>Keeps the mistakes for offline use. A failure is only logged.</summary>
+    private async Task SaveMistakesCopyAsync(MistakeSummaryResponse summary, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await offlineQuizzes.SaveMistakesAsync(_examId, summary, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogMistakesCopyFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    /// <summary>Shows the mistakes of the local copy; without a copy, the review needs a connection.</summary>
+    private async Task ShowKnownMistakesAsync(CancellationToken cancellationToken)
+    {
+        MistakeSummaryResponse? known = null;
+        try
+        {
+            known = await offlineQuizzes.GetKnownMistakesAsync(_examId, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogMistakesCopyFailed(ex, ex.GetType().FullName);
+        }
+
+        MistakesLoadFailed = false;
+        if (known is null)
+        {
             _mistakesByTopic = [];
             MistakeTotal = 0;
-            var offline = ConnectivityErrors.IsConnectivityError(ex, cancellationToken);
-            MistakesNeedConnection = offline;
-            MistakesLoadFailed = !offline;
+            MistakesNeedConnection = true;
+        }
+        else
+        {
+            _mistakesByTopic = known.Topics.ToDictionary(t => t.TopicId, t => t.Count);
+            MistakeTotal = known.Total;
+            MistakesNeedConnection = false;
         }
 
         if (MistakeTotal == 0)
@@ -354,16 +454,21 @@ public sealed partial class TopicsViewModel(
     {
         ArgumentNullException.ThrowIfNull(topic);
 
-        return topic.IsAvailable ? StartQuizAsync(topic.Id, QuizTitles.ForTopic(topic.Title, MistakesOnly), cancellationToken) : Task.CompletedTask;
+        return topic.IsAvailable ? StartQuizAsync(topic.Id, TitleFor(topic.Title), cancellationToken) : Task.CompletedTask;
     }
+
+    private string TitleFor(string topicTitle) => BookmarkedOnly ? QuizTitles.Bookmarks : QuizTitles.ForTopic(topicTitle, MistakesOnly);
 
     private bool CanStartTopicQuiz(TopicItem? topic) => IsNotBusy && topic is { IsAvailable: true };
 
     [RelayCommand(CanExecute = nameof(CanStartRandomQuiz))]
     private Task StartRandomQuizAsync(CancellationToken cancellationToken) =>
-        StartQuizAsync(null, QuizTitles.ForExam(MistakesOnly), cancellationToken);
+        StartQuizAsync(null, BookmarkedOnly ? QuizTitles.Bookmarks : QuizTitles.ForExam(MistakesOnly), cancellationToken);
 
     private bool CanStartRandomQuiz() => IsNotBusy && IsRandomCardAvailable;
+
+    /// <summary>Bookmarks are built by the server; mistake reviews have an offline version made from the local copy.</summary>
+    private bool NeedsServer => BookmarkedOnly;
 
     private async Task StartQuizAsync(Guid? topicId, string title, CancellationToken cancellationToken)
     {
@@ -371,19 +476,19 @@ public sealed partial class TopicsViewModel(
         ErrorMessage = null;
         try
         {
-            if (!MistakesOnly && OfflineState.IsOffline)
+            if (!NeedsServer && OfflineState.IsOffline)
             {
                 await StartOfflineQuizAsync(topicId, title, cancellationToken);
                 return;
             }
 
-            var quiz = await api.CreateQuizAsync(new CreateQuizRequest(_examId, topicId, SelectedQuestionCount, MistakesOnly), cancellationToken);
+            var quiz = await api.CreateQuizAsync(new CreateQuizRequest(_examId, topicId, SelectedQuestionCount, MistakesOnly, BookmarkedOnly: BookmarkedOnly), cancellationToken);
             OfflineState.ReportSuccess();
             await navigation.GoToAsync(
                 Routes.Quiz,
                 new Dictionary<string, object> { [QueryKeys.QuizId] = quiz.Id, [QueryKeys.QuizTitle] = title });
         }
-        catch (Exception ex) when (!MistakesOnly && ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
+        catch (Exception ex) when (!NeedsServer && ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
         {
             LogCreateFailed(ex, ex.GetType().FullName);
             OfflineState.ReportConnectivityFailure();
@@ -414,12 +519,21 @@ public sealed partial class TopicsViewModel(
             Routes.PracticalCases,
             new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
 
+    /// <summary>Opens the exercises of the exam (mock exams). Always available: the list handles the empty and offline states.</summary>
+    [RelayCommand]
+    private Task StartMockExamAsync() =>
+        navigation.GoToAsync(
+            Routes.MockExams,
+            new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
+
     /// <summary>Creates the quiz from the offline copy and opens it. Failures are shown in <see cref="ViewModelBase.ErrorMessage"/>.</summary>
     private async Task StartOfflineQuizAsync(Guid? topicId, string title, CancellationToken cancellationToken)
     {
         try
         {
-            var quiz = await offlineQuizzes.CreateAsync(_examId, topicId, SelectedQuestionCount, cancellationToken);
+            var quiz = MistakesOnly
+                ? await offlineQuizzes.CreateReviewAsync(_examId, topicId, SelectedQuestionCount, cancellationToken)
+                : await offlineQuizzes.CreateAsync(_examId, topicId, SelectedQuestionCount, cancellationToken);
             await navigation.GoToAsync(
                 Routes.Quiz,
                 new Dictionary<string, object> { [QueryKeys.QuizId] = quiz.Id, [QueryKeys.QuizTitle] = title });
@@ -443,6 +557,9 @@ public sealed partial class TopicsViewModel(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the mistakes ({ExceptionType})")]
     private partial void LogMistakesFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not use the local copy of the mistakes ({ExceptionType})")]
+    private partial void LogMistakesCopyFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not create the quiz ({ExceptionType})")]
     private partial void LogCreateFailed(Exception exception, string? exceptionType);

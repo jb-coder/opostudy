@@ -334,8 +334,11 @@ public sealed class QuizSyncEndpointsTests(ApiFactory factory)
         (await client.PostAsJsonAsync(SyncUri, empty, Ct)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
     }
 
-    [Fact]
-    public async Task SyncQuiz_NewReviewQuiz_ReturnsValidationProblem()
+    [Theory]
+    [InlineData("SpacedReview")]
+    [InlineData("Bookmarks")]
+    [InlineData("MockExam")]
+    public async Task SyncQuiz_NewQuizOfAModeNotCreatedOffline_ReturnsValidationProblem(string mode)
     {
         var content = await ContentSeeder.SeedAsync(factory.Services);
         using var client = factory.CreateClientFor(NewUid());
@@ -343,7 +346,7 @@ public sealed class QuizSyncEndpointsTests(ApiFactory factory)
             Guid.CreateVersion7(),
             content.Exam.Id,
             null,
-            "Review",
+            mode,
             [.. content.ActiveQuestionsOf(content.Topic1).Select(q => q.Id)],
             []);
 
@@ -351,6 +354,66 @@ public sealed class QuizSyncEndpointsTests(ApiFactory factory)
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await response.Content.ReadAsStringAsync(Ct)).ShouldContain("\"mode\"");
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SyncQuiz_NewReviewQuiz_IsCreatedWithOrWithoutTopic(bool withTopic)
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var questions = content.ActiveQuestionsOf(content.Topic1).ToList();
+        var now = DateTimeOffset.UtcNow;
+        var request = NewRequest(
+            Guid.CreateVersion7(),
+            content.Exam.Id,
+            withTopic ? content.Topic1.Id : null,
+            "Review",
+            [.. questions.Select(q => q.Id)],
+            [Wrong(questions[0], now.AddSeconds(-5))]);
+
+        var response = await client.PostAsJsonAsync(SyncUri, request, Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var quiz = await client.GetFromJsonAsync<QuizResponse>(QuizUri(request.Id), Ct);
+        quiz.ShouldNotBeNull();
+        quiz.Mode.ShouldBe("Review");
+        quiz.TopicId.ShouldBe(withTopic ? content.Topic1.Id : null);
+        quiz.IncorrectCount.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task SyncQuiz_ReviewQuiz_ChangesTheMistakes()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var questions = content.ActiveQuestionsOf(content.Topic1).ToList();
+        var now = DateTimeOffset.UtcNow;
+        var first = NewRequest(
+            Guid.CreateVersion7(),
+            content.Exam.Id,
+            content.Topic1.Id,
+            "ByTopic",
+            [.. questions.Select(q => q.Id)],
+            [Wrong(questions[0], now.AddSeconds(-20)), Wrong(questions[1], now.AddSeconds(-19))]);
+        (await client.PostAsJsonAsync(SyncUri, first, Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        var review = NewRequest(
+            Guid.CreateVersion7(),
+            content.Exam.Id,
+            null,
+            "Review",
+            [questions[0].Id],
+            [Correct(questions[0], now.AddSeconds(-5))]);
+
+        (await client.PostAsJsonAsync(SyncUri, review, Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        var mistakes = await client.GetFromJsonAsync<MistakeSummaryResponse>(
+            new Uri($"/api/v1/exams/{content.Exam.Id}/mistakes", UriKind.Relative),
+            Ct);
+        mistakes.ShouldNotBeNull();
+        mistakes.Total.ShouldBe(1);
+        mistakes.Topics.Single().QuestionIds.ShouldBe([questions[1].Id]);
     }
 
     [Fact]

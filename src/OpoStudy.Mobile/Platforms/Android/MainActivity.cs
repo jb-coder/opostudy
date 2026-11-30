@@ -2,6 +2,7 @@ using Android.App;
 using Android.Content.PM;
 using Android.Content.Res;
 using Android.OS;
+using Android.Util;
 
 using AndroidX.Core.View;
 
@@ -9,13 +10,33 @@ using Google.Android.Material.AppBar;
 
 namespace OpoStudy.Mobile;
 
-[Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true, LaunchMode = LaunchMode.SingleTop, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
+// FontScale, Locale and LayoutDirection are handled here instead of recreating the activity: a recreation disposes
+// the window's service scope while the Shell navigation stack keeps views from it, and going back then crashes.
+[Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true, LaunchMode = LaunchMode.SingleTop, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density | ConfigChanges.FontScale | ConfigChanges.Locale | ConfigChanges.LayoutDirection)]
 public class MainActivity : MauiAppCompatActivity
 {
+    private DisplayMetrics _metrics = new();
+    private float _fontScale = 1f;
+
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        SnapshotFontMetrics();
         ApplySystemBars();
+        if (Window?.DecorView?.ViewTreeObserver is { } observer)
+        {
+            observer.GlobalLayout += OnGlobalLayout;
+        }
+    }
+
+    protected override void OnDestroy()
+    {
+        if (Window?.DecorView?.ViewTreeObserver is { IsAlive: true } observer)
+        {
+            observer.GlobalLayout -= OnGlobalLayout;
+        }
+
+        base.OnDestroy();
     }
 
     protected override void OnResume()
@@ -27,7 +48,27 @@ public class MainActivity : MauiAppCompatActivity
     public override void OnConfigurationChanged(Configuration newConfig)
     {
         base.OnConfigurationChanged(newConfig);
+        if (Math.Abs(newConfig.FontScale - _fontScale) > float.Epsilon)
+        {
+            FontScaleRefresher.Refresh(Window?.DecorView, _metrics, _fontScale);
+        }
+
+        SnapshotFontMetrics();
         ApplySystemBars();
+    }
+
+    /// <summary>Keeps the metrics in use so the toolbar title can be converted back to sp after a font scale change.</summary>
+    private void SnapshotFontMetrics()
+    {
+        if (Resources is not { DisplayMetrics: { } current, Configuration: { } configuration })
+        {
+            return;
+        }
+
+        var metrics = new DisplayMetrics();
+        metrics.SetTo(current);
+        _metrics = metrics;
+        _fontScale = configuration.FontScale;
     }
 
     /// <summary>Status bar background = Background token of the current theme; icons contrast with it.</summary>
@@ -56,30 +97,41 @@ public class MainActivity : MauiAppCompatActivity
         // The Shell app bar (and the status bar area it pads) keeps the colour resolved when it was inflated:
         // repaint it so it follows a theme switch while the app is open.
         window.DecorView.SetBackgroundColor(background);
-        if (FindAppBar(window.DecorView) is { } appBar)
-        {
-            appBar.SetBackgroundColor(background);
-        }
+        PaintAppBars(window.DecorView, background);
     }
 
-    private static AppBarLayout? FindAppBar(Android.Views.View? view)
+    // Every pushed Shell page has its own AppBarLayout (hidden pages included), so all of them are repainted.
+    private static void PaintAppBars(Android.Views.View? view, Android.Graphics.Color background)
     {
         if (view is AppBarLayout appBar)
         {
-            return appBar;
+            // Skipping equal colours keeps this cheap and avoids invalidating layout from the layout listener.
+            if ((appBar.Background as Android.Graphics.Drawables.ColorDrawable)?.Color != background)
+            {
+                appBar.SetBackgroundColor(background);
+            }
+
+            return;
         }
 
         if (view is Android.Views.ViewGroup group)
         {
             for (var i = 0; i < group.ChildCount; i++)
             {
-                if (FindAppBar(group.GetChildAt(i)) is { } found)
-                {
-                    return found;
-                }
+                PaintAppBars(group.GetChildAt(i), background);
             }
         }
+    }
 
-        return null;
+    // Pages behind the current one are not notified of a theme change; repaint their app bars when they show again.
+    private void OnGlobalLayout(object? sender, EventArgs e)
+    {
+        if (Window?.DecorView is not { } decorView)
+        {
+            return;
+        }
+
+        var background = new Android.Graphics.Color(AndroidX.Core.Content.ContextCompat.GetColor(this, Resource.Color.appBackground));
+        PaintAppBars(decorView, background);
     }
 }

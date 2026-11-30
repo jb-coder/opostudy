@@ -14,9 +14,17 @@ internal static class DomainErrors
     public const string TopicNotFound = "topic.not_found";
     public const string PracticalCaseNotFound = "practical_case.not_found";
     public const string QuizNotFound = "quiz.not_found";
+    public const string MockExamNotFound = "mock_exam.not_found";
+    public const string ExerciseNotFound = "exercise.not_found";
+    public const string MockExamNotEnoughQuestions = "mock_exam.not_enough_questions";
+    public const string MockExamNotSubmitted = "mock_exam.not_submitted";
     public const string QuizForeignQuestion = "quiz.foreign_question";
     public const string QuizNoQuestionsAvailable = "quiz.no_questions_available";
     public const string QuizNoMistakes = "quiz.no_mistakes";
+    public const string QuizNoDueReviews = "quiz.no_due_reviews";
+    public const string QuizNoBookmarks = "quiz.no_bookmarks";
+    public const string QuestionNotFound = "question.not_found";
+    public const string QuestionAlreadyReported = "question.already_reported";
     public const string QuizConcurrentUpdate = "quiz.concurrent_update";
     public const string QuizInvalidQuestions = "quiz.invalid_questions";
     public const string QuizSyncConflict = "quiz.sync_conflict";
@@ -34,6 +42,12 @@ internal static class DomainErrors
         {
             ["quiz.finished"] = (StatusCodes.Status409Conflict, "El test ya está terminado."),
             ["quiz.already_answered"] = (StatusCodes.Status409Conflict, "Ya has respondido a esta pregunta."),
+            [MockExamNotSubmitted] = (StatusCodes.Status409Conflict, "El simulacro todavía no se ha entregado."),
+            [MockExamNotEnoughQuestions] = (StatusCodes.Status422UnprocessableEntity, "Todavía no hay preguntas suficientes para este simulacro."),
+            ["mock_exam.invalid_pass_score"] = (StatusCodes.Status422UnprocessableEntity, "La nota para aprobar debe estar entre 0 y la nota máxima."),
+            ["mock_exam.answer_requires_submission"] = (StatusCodes.Status422UnprocessableEntity, "En un simulacro las respuestas se envían todas juntas al entregarlo."),
+            ["mock_exam.invalid_question_count"] = (StatusCodes.Status422UnprocessableEntity, "El simulacro no tiene el número de preguntas esperado."),
+            ["quiz.not_mock_exam"] = (StatusCodes.Status422UnprocessableEntity, "Este test no es un simulacro."),
             [QuizConcurrentUpdate] = (StatusCodes.Status409Conflict, "El test se ha modificado desde otra petición. Vuelve a cargarlo."),
             [QuizSyncConflict] = (StatusCodes.Status409Conflict, "El test no coincide con el guardado en el servidor."),
             [ConcurrencyConflict] = (StatusCodes.Status409Conflict, "Los datos se han modificado desde otra petición. Vuelve a intentarlo."),
@@ -49,11 +63,17 @@ internal static class DomainErrors
             ["quiz.foreign_option"] = (StatusCodes.Status422UnprocessableEntity, "La opción elegida no corresponde a la pregunta."),
             [QuizInvalidQuestions] = (StatusCodes.Status422UnprocessableEntity, "Las preguntas del test no son válidas."),
             [QuizNoQuestionsAvailable] = (StatusCodes.Status422UnprocessableEntity, "No hay preguntas disponibles para este test."),
+            [QuizNoDueReviews] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas para repasar hoy."),
             [QuizNoMistakes] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas falladas pendientes de repasar aquí."),
+            [QuizNoBookmarks] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas marcadas aquí."),
+            [QuestionAlreadyReported] = (StatusCodes.Status409Conflict, "Ya reportaste esta pregunta. La revisaremos pronto."),
+            [QuestionNotFound] = (StatusCodes.Status404NotFound, "La pregunta no existe."),
             ["quiz.invalid_question_count"] = (StatusCodes.Status422UnprocessableEntity, "Un test debe tener entre 1 y 100 preguntas."),
             [ExamNotFound] = (StatusCodes.Status404NotFound, "La oposición no existe."),
             [TopicNotFound] = (StatusCodes.Status404NotFound, "El tema no existe."),
             [QuizNotFound] = (StatusCodes.Status404NotFound, "El test no existe."),
+            [MockExamNotFound] = (StatusCodes.Status404NotFound, "El simulacro no existe."),
+            [ExerciseNotFound] = (StatusCodes.Status404NotFound, "El ejercicio no existe."),
             [GradingNotFound] = (StatusCodes.Status404NotFound, "La corrección no existe."),
             [PracticalCaseNotFound] = (StatusCodes.Status404NotFound, "El supuesto práctico no existe."),
         }.ToFrozenDictionary();

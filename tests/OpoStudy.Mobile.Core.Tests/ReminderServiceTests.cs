@@ -83,6 +83,16 @@ public sealed class ReminderServiceTests
     }
 
     [Fact]
+    public void ChangeTime_ArbitraryTimeWithSeconds_SavesWithoutSeconds()
+    {
+        var sut = CreateSut();
+
+        sut.ChangeTime(new TimeOnly(7, 45, 30));
+
+        _store.Settings.Time.ShouldBe(new TimeOnly(7, 45));
+    }
+
+    [Fact]
     public void ChangeTime_Disabled_SavesWithoutScheduling()
     {
         var sut = CreateSut();

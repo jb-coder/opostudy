@@ -1,9 +1,12 @@
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Gradings;
+using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.PracticalCases;
 using OpoStudy.Contracts.Progress;
+using OpoStudy.Contracts.Questions;
 using OpoStudy.Contracts.Quizzes;
+using OpoStudy.Contracts.Reviews;
 using OpoStudy.Contracts.Stats;
 using OpoStudy.Contracts.SystemInfo;
 using OpoStudy.Contracts.Users;
@@ -39,6 +42,18 @@ public interface IOpoStudyApi
     [Get("/api/v1/exams/{examId}/mistakes")]
     Task<MistakeSummaryResponse> GetMistakesAsync(Guid examId, CancellationToken cancellationToken = default);
 
+    [Put("/api/v1/questions/{questionId}/bookmark")]
+    Task BookmarkQuestionAsync(Guid questionId, CancellationToken cancellationToken = default);
+
+    [Delete("/api/v1/questions/{questionId}/bookmark")]
+    Task UnbookmarkQuestionAsync(Guid questionId, CancellationToken cancellationToken = default);
+
+    [Post("/api/v1/questions/{questionId}/reports")]
+    Task ReportQuestionAsync(Guid questionId, [Body] CreateQuestionReportRequest request, CancellationToken cancellationToken = default);
+
+    [Get("/api/v1/reviews/due")]
+    Task<DueReviewSummaryResponse> GetDueReviewsAsync(CancellationToken cancellationToken = default);
+
     [Get("/api/v1/quizzes")]
     Task<IReadOnlyList<QuizSummaryResponse>> GetQuizzesAsync(int skip, int take, CancellationToken cancellationToken = default);
 
@@ -53,6 +68,18 @@ public interface IOpoStudyApi
 
     [Post("/api/v1/quizzes/sync")]
     Task<SyncQuizResponse> SyncQuizAsync([Body] SyncQuizRequest request, CancellationToken cancellationToken = default);
+
+    [Get("/api/v1/exams/{examId}/exercises")]
+    Task<IReadOnlyList<ExamExerciseResponse>> GetExercisesAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    [Post("/api/v1/mock-exams")]
+    Task<MockExamResponse> CreateMockExamAsync([Body] CreateMockExamRequest request, CancellationToken cancellationToken = default);
+
+    [Post("/api/v1/mock-exams/{id}/submission")]
+    Task<SubmitMockExamResponse> SubmitMockExamAsync(Guid id, [Body] SubmitMockExamRequest request, CancellationToken cancellationToken = default);
+
+    [Get("/api/v1/mock-exams/{id}/result")]
+    Task<MockExamResultResponse> GetMockExamResultAsync(Guid id, CancellationToken cancellationToken = default);
 
     [Get("/api/v1/me/streak")]
     Task<StreakResponse> GetStreakAsync(CancellationToken cancellationToken = default);

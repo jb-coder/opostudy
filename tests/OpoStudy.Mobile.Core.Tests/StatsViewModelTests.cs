@@ -9,6 +9,8 @@ using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Stats;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Stats;
 using OpoStudy.Mobile.Core.ViewModels;
@@ -40,7 +42,39 @@ public sealed class StatsViewModelTests
         _api.GetActivityAsync(Arg.Any<DateOnly>(), Arg.Any<DateOnly>(), Arg.Any<CancellationToken>()).Returns(Activity());
     }
 
-    private StatsViewModel CreateSut() => new(_api, _navigation, _time, _offline.State, NullLogger<StatsViewModel>.Instance);
+    private readonly IAuthService _auth = Substitute.For<IAuthService>();
+
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
+    private StatsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _time, _offline.State, NullLogger<StatsViewModel>.Instance);
+
+    [Fact]
+    public async Task OnAppearingAsync_SavedExamInList_SelectsItWithoutSaving()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA, ExamB]);
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns(new SelectedExam(ExamB.Id, ExamB.Name));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.SelectedExam.ShouldNotBeNull().Exam.Id.ShouldBe(ExamB.Id);
+        await _api.Received().GetStatsAsync(ExamB.Id, Arg.Any<CancellationToken>());
+        _selectedExams.DidNotReceiveWithAnyArgs().Save(default!, default, default!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_SavedExamNotInList_SelectsFirst()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA, ExamB]);
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns(new SelectedExam(Guid.NewGuid(), "Gone"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.SelectedExam.ShouldNotBeNull().Exam.Id.ShouldBe(ExamA.Id);
+    }
 
     private static TopicStatsResponse Topic(int number, int answered, int correct, int available = 10) =>
         new(Guid.NewGuid(), number, $"Tema {number}. Título", "Bloque", answered, correct, new DateTimeOffset(2026, 11, 12, 10, 0, 0, TimeSpan.Zero), available);

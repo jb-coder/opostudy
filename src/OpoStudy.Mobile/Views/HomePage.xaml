@@ -7,7 +7,14 @@
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:HomeViewModel"
-    Shell.NavBarIsVisible="False">
+    Title="OpoStudy">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Text="Ajustes"
+            Command="{Binding OpenSettingsCommand}"
+            SemanticProperties.Hint="Abre los ajustes de la app" />
+    </ContentPage.ToolbarItems>
 
     <RefreshView
         Command="{Binding RefreshCommand}"
@@ -15,15 +22,9 @@
         <ScrollView>
             <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceXl}">
 
-                <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                    <Label
-                        Style="{StaticResource DisplayLabel}"
-                        Text="OpoStudy"
-                        SemanticProperties.HeadingLevel="Level1" />
-                    <Label
-                        Style="{StaticResource CaptionLabel}"
-                        Text="Programador/a C1 · Diputación de Málaga" />
-                </VerticalStackLayout>
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="Programador/a C1 · Diputación de Málaga" />
 
                 <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
 
@@ -100,37 +101,6 @@
                             Style="{StaticResource ErrorLabel}"
                             Text="{Binding BuyFreezeErrorMessage}"
                             IsVisible="{Binding HasBuyFreezeError}" />
-                        <Button
-                            Style="{StaticResource SecondaryButton}"
-                            Text="Cambiar objetivo"
-                            Command="{Binding ChangeDailyGoalCommand}" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding IsReminderSupported}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                        <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Recordatorio"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
-                            <Label Text="Avisarme cada día" VerticalOptions="Center" />
-                            <Switch
-                                Grid.Column="1"
-                                IsToggled="{Binding ReminderEnabled}"
-                                IsEnabled="{Binding IsReminderToggleEnabled}"
-                                VerticalOptions="Center"
-                                SemanticProperties.Description="Avisarme cada día" />
-                        </Grid>
-                        <Label Style="{StaticResource CaptionLabel}" Text="{Binding ReminderTimeText}" />
-                        <Label
-                            Style="{StaticResource ErrorLabel}"
-                            Text="{Binding ReminderNotice}"
-                            IsVisible="{Binding HasReminderNotice}" />
-                        <Button
-                            Style="{StaticResource SecondaryButton}"
-                            Text="Cambiar hora"
-                            Command="{Binding ChangeReminderTimeCommand}" />
                     </VerticalStackLayout>
                 </Border>
 
@@ -173,6 +143,25 @@
                             Text="Continuar"
                             Command="{Binding ContinueQuizCommand}"
                             SemanticProperties.Hint="Retoma el último test en la primera pregunta pendiente" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding HasDueReviews}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                        <Label
+                            Style="{StaticResource SubtitleLabel}"
+                            Text="Repaso de hoy"
+                            SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="{Binding DueReviewsText}" />
+                        <Label Style="{StaticResource CaptionLabel}" Text="Las que ya sabías, antes de que se te olviden." />
+                        <Button
+                            Text="Repasar"
+                            Command="{Binding StartDueReviewCommand}"
+                            SemanticProperties.Hint="Crea un test con las preguntas que tocan repasar hoy" />
+                        <Label
+                            Style="{StaticResource ErrorLabel}"
+                            Text="{Binding DueReviewErrorMessage}"
+                            IsVisible="{Binding HasDueReviewError}" />
                     </VerticalStackLayout>
                 </Border>
 
@@ -228,35 +217,6 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource CardBorder}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                        <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Tu cuenta"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <Label Text="{Binding AccountEmail}" />
-                        <Label
-                            Style="{StaticResource CaptionLabel}"
-                            Text="{Binding MemberSinceText}"
-                            IsVisible="{Binding HasMemberSince}" />
-                        <Button
-                            Style="{StaticResource SecondaryButton}"
-                            Text="Cerrar sesión"
-                            Command="{Binding SignOutCommand}" />
-                        <Button
-                            Style="{StaticResource TextButton}"
-                            Text="Borrar cuenta"
-                            TextColor="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}"
-                            Command="{Binding DeleteAccountCommand}"
-                            SemanticProperties.Hint="Borra tu cuenta y todo tu progreso" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Button
-                    Style="{StaticResource SecondaryButton}"
-                    Text="Catálogo de estilos"
-                    Command="{Binding OpenStyleGuideCommand}"
-                    IsVisible="{Binding IsStyleGuideVisible}" />
             </VerticalStackLayout>
         </ScrollView>
     </RefreshView>

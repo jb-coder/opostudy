@@ -15,6 +15,7 @@ using OpoStudy.Contracts.SystemInfo;
 using OpoStudy.Contracts.Users;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
@@ -33,6 +34,8 @@ public sealed class TopicsMistakesViewModelTests
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     private readonly TopicResponse _topic1 = new(Guid.NewGuid(), 1, "Tema 1. A", null, 10);
@@ -42,7 +45,7 @@ public sealed class TopicsMistakesViewModelTests
     private TopicsViewModel CreateSut()
     {
         _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).Returns([_topic1, _topic2]);
-        var sut = new TopicsViewModel(_api, _navigation, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -50,7 +53,7 @@ public sealed class TopicsMistakesViewModelTests
     private void GivenMistakes(int topic1, int topic2) =>
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>()).Returns(new MistakeSummaryResponse(
             topic1 + topic2,
-            [.. new[] { new TopicMistakeCountResponse(_topic1.Id, topic1), new TopicMistakeCountResponse(_topic2.Id, topic2) }.Where(t => t.Count > 0)]));
+            [.. new[] { new TopicMistakeCountResponse(_topic1.Id, topic1, []), new TopicMistakeCountResponse(_topic2.Id, topic2, []) }.Where(t => t.Count > 0)]));
 
     private static async Task<ApiException> ProblemAsync(HttpStatusCode status, string json)
     {
@@ -233,7 +236,7 @@ public sealed class QuizBackAndReviewViewModelTests
     {
         var options = Enumerable.Range(0, 3).Select(i => new QuizOptionResponse(Guid.NewGuid(), i + 1, $"Option {i + 1}")).ToList();
         AnswerFeedback? feedback = answered ? new AnswerFeedback(options[0].Id, true, options[0].Id, "Explanation", "Art. 1 CE") : null;
-        return new QuizQuestionResponse(Guid.NewGuid(), order, $"Statement {order}", options, feedback);
+        return new QuizQuestionResponse(Guid.NewGuid(), order, $"Statement {order}", options, feedback, false);
     }
 
     private void GivenQuiz(string mode, Guid? topicId, params QuizQuestionResponse[] questions) =>
@@ -320,7 +323,7 @@ public sealed class QuizBackAndReviewViewModelTests
     {
         GivenQuiz("Review", null, Question(1, answered: true));
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>())
-            .Returns(new MistakeSummaryResponse(3, [new TopicMistakeCountResponse(Guid.NewGuid(), 2), new TopicMistakeCountResponse(Guid.NewGuid(), 1)]));
+            .Returns(new MistakeSummaryResponse(3, [new TopicMistakeCountResponse(Guid.NewGuid(), 2, []), new TopicMistakeCountResponse(Guid.NewGuid(), 1, [])]));
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();
@@ -336,7 +339,7 @@ public sealed class QuizBackAndReviewViewModelTests
         var topicId = Guid.NewGuid();
         GivenQuiz("Review", topicId, Question(1, answered: true));
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>())
-            .Returns(new MistakeSummaryResponse(4, [new TopicMistakeCountResponse(topicId, 1), new TopicMistakeCountResponse(Guid.NewGuid(), 3)]));
+            .Returns(new MistakeSummaryResponse(4, [new TopicMistakeCountResponse(topicId, 1, []), new TopicMistakeCountResponse(Guid.NewGuid(), 3, [])]));
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();
@@ -351,7 +354,7 @@ public sealed class QuizBackAndReviewViewModelTests
         var topicId = Guid.NewGuid();
         GivenQuiz("Review", topicId, Question(1, answered: true));
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>())
-            .Returns(new MistakeSummaryResponse(2, [new TopicMistakeCountResponse(Guid.NewGuid(), 2)]));
+            .Returns(new MistakeSummaryResponse(2, [new TopicMistakeCountResponse(Guid.NewGuid(), 2, [])]));
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();
@@ -441,7 +444,7 @@ public sealed class HomeUnfinishedQuizViewModelTests
     }
 
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, new AppEnvironment(false), _auth, _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<HomeViewModel>.Instance);
 
     private static QuizSummaryResponse Summary(string mode, string? topicTitle, DateTimeOffset? finishedAt, int correct, int incorrect, int total = 10) =>
         new(Guid.NewGuid(), Guid.NewGuid(), topicTitle is null ? null : Guid.NewGuid(), topicTitle, mode, DateTimeOffset.UtcNow, finishedAt, total, correct, incorrect);

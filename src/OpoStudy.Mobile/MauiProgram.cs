@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using OpoStudy.Mobile.Core;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
@@ -38,6 +39,7 @@ public static class MauiProgram
 
 #if ANDROID
         ProgressBarTrack.Register();
+        ButtonInsets.Register();
 #endif
 
 #if DEBUG
@@ -56,10 +58,13 @@ public static class MauiProgram
         services.AddSingleton(LoadFirebaseOptions());
         services.AddSingleton<ISecureStore, SecureStore>();
         services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<IScreenReaderAnnouncer, ScreenReaderAnnouncer>();
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton(Preferences.Default);
         services.AddSingleton<IPreferencesStore, MauiPreferencesStore>();
         services.AddSingleton<IReminderStore, PreferencesReminderStore>();
+        services.AddSingleton<ISelectedExamStore, PreferencesSelectedExamStore>();
+        services.AddSingleton<IAppInfoProvider, MauiAppInfoProvider>();
         services.AddSingleton<IPracticalCaseDraftStore, PreferencesPracticalCaseDraftStore>();
 #if ANDROID
         services.AddSingleton<IReminderScheduler, Platforms.Android.Reminders.AndroidReminderScheduler>();
@@ -95,6 +100,7 @@ public static class MauiProgram
         services.AddSingleton(new OfflineDatabaseOptions(Path.Combine(FileSystem.AppDataDirectory, "offline.db3")));
         services.AddSingleton<OfflineDatabase>();
         services.AddSingleton<LocalQuizStore>();
+        services.AddSingleton<KnownMistakeStore>();
         services.AddSingleton<IOfflineContentStore, OfflineContentStore>();
         services.AddSingleton<IOfflineQuizService, OfflineQuizService>();
         services.AddSingleton<IQuizSyncService, QuizSyncService>();
@@ -116,6 +122,8 @@ public static class MauiProgram
         services.AddTransient<ForgotPasswordPage>();
         services.AddTransient<HomeViewModel>();
         services.AddTransient<HomePage>();
+        services.AddTransient<SettingsViewModel>();
+        services.AddTransient<SettingsPage>();
         services.AddTransient<ExamsViewModel>();
         services.AddTransient<ExamsPage>();
         services.AddTransient<TopicsViewModel>();
@@ -132,6 +140,10 @@ public static class MauiProgram
         services.AddTransient<GradingsPage>();
         services.AddTransient<StatsViewModel>();
         services.AddTransient<StatsPage>();
+        services.AddTransient<MockExamsViewModel>();
+        services.AddTransient<MockExamsPage>();
+        services.AddTransient<MockExamViewModel>();
+        services.AddTransient<MockExamPage>();
 #if DEBUG
         services.AddTransient<StyleGuidePage>();
 #endif

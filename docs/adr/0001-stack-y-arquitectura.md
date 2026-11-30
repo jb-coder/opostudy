@@ -64,8 +64,22 @@ OpoStudy es una app móvil para repasar oposiciones. Arranca con una sola: Progr
 - **Versionado SemVer sin sufijos de fase**: `vMAJOR.MINOR.PATCH`.
   - Las versiones `0.x` ya indican que el proyecto está en desarrollo y puede cambiar sin aviso, así que no se usa `-alpha` ni `-beta`. En GitHub Releases se marcan como *pre-release*.
   - Cada milestone sube el MINOR (`v0.1.0`, `v0.2.0`…). Los hotfix suben el PATCH (`v0.1.1`).
-  - `v1.0.0` es la primera versión estable, publicable en tienda.
+  - `v1.0.0` es la primera versión estable: el rediseño accesible de la app (WCAG 2.2 AA en todas las pantallas, según `docs/diseno/sistema-diseno.md`).
+  - `v1.1.0` es la publicación en tienda (Google Play).
   - Si hace falta probar un APK antes de cerrar una versión, se etiqueta como candidata: `v0.2.0-rc.1`.
+  - Todos los tags (`vX.Y.Z` y `-rc.N`) se crean sobre la punta de `main`; `release.yml` rechaza cualquier otro commit. La candidata se etiqueta tras fusionar `release/*` en `main` y, si es buena, la versión final va sobre el mismo commit.
+
+### Roadmap
+Milestones de GitHub (título y descripción tal como figuran allí):
+
+| Milestone | Contenido |
+|---|---|
+| `v0.5.0` | Entrenador de examen: simulacro con tiempo y penalización, repaso espaciado, marcar y reportar preguntas, ajustes y endurecer la release |
+| `v0.6.0` | Contenido 2.ª ronda: más preguntas por tema, más supuestos y supuestos tipo test |
+| `v0.7.0` | Despliegue en VPS (Tailscale, Compose, backups, observabilidad) |
+| `v1.0.0` | Rediseño visual de la app MAUI y accesibilidad WCAG 2.2 AA |
+| `v1.1.0` | Producción (opcional): dominio, App Check, anuncios, premium, publicación en Play Store |
+| `v1.2.0` | iOS |
 
 ### Idioma del código
 - **El código se escribe en inglés**:
@@ -112,6 +126,23 @@ OpoStudy es una app móvil para repasar oposiciones. Arranca con una sola: Progr
   | Corrector (proveedor LLM o falso) | `LlmCorrector` (`ILlmCorrector`) |
   | Estadísticas | `Stats` |
   | Porcentaje de aciertos | `Accuracy` |
+  | Simulacro (de examen) | `MockExam` (un `QuizAttempt` con `Mode = MockExam`) |
+  | Ejercicio (de la oposición, formato del simulacro) | `ExamExercise` |
+  | Nota | `Score` |
+  | Nota para aprobar | `PassScore` |
+  | Penalización por fallo (fracción de un acierto) | `PenaltyRatio` |
+  | En blanco | `Blank` |
+  | Entrega (de un simulacro) | `Submission` |
+  | Repaso espaciado | `SpacedReview` |
+  | Pregunta marcada (para repasar después) | `QuestionBookmark` (modo de test `Bookmarks`) |
+  | Reporte (de una pregunta que el usuario cree errónea) | `QuestionReport` |
+  | Motivo del reporte | `QuestionReportReason` |
+  | Estado del reporte | `QuestionReportStatus` |
+  | Programación de repaso (de una pregunta) | `ReviewSchedule` |
+  | Caja (de Leitner) | `Box` |
+  | Fecha de repaso | `DueOn` |
+  | Ajustes | `Settings` |
+  | Oposición elegida (la que se recuerda entre sesiones) | `SelectedExam` |
 
 ### Calidad
 - **Tests**:

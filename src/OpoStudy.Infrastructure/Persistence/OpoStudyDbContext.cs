@@ -13,12 +13,16 @@ public sealed class OpoStudyDbContext(DbContextOptions<OpoStudyDbContext> option
 {
     public DbSet<Exam> Exams => Set<Exam>();
     public DbSet<Topic> Topics => Set<Topic>();
+    public DbSet<ExamExercise> ExamExercises => Set<ExamExercise>();
     public DbSet<Question> Questions => Set<Question>();
     public DbSet<PracticalCase> PracticalCases => Set<PracticalCase>();
     public DbSet<Grading> Gradings => Set<Grading>();
     public DbSet<User> Users => Set<User>();
     public DbSet<QuizAttempt> QuizAttempts => Set<QuizAttempt>();
     public DbSet<DailyActivity> DailyActivities => Set<DailyActivity>();
+    public DbSet<ReviewSchedule> ReviewSchedules => Set<ReviewSchedule>();
+    public DbSet<QuestionBookmark> QuestionBookmarks => Set<QuestionBookmark>();
+    public DbSet<QuestionReport> QuestionReports => Set<QuestionReport>();
 
     /// <summary>
     /// Shared conventions (snake_case tables and columns). Applied when registering the context because Aspire

@@ -1,0 +1,398 @@
+using System.Collections.ObjectModel;
+using System.Globalization;
+
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+using Microsoft.Extensions.Logging;
+
+using OpoStudy.Contracts.Progress;
+using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
+using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.Reminders;
+using OpoStudy.Mobile.Core.Services;
+
+namespace OpoStudy.Mobile.Core.ViewModels;
+
+/// <summary>Settings screen: selected exam, daily goal, reminder, account and app version.</summary>
+public sealed partial class SettingsViewModel(
+    IOpoStudyApi api,
+    INavigationService navigation,
+    IAuthService auth,
+    IDialogService dialogs,
+    ReminderService reminders,
+    ISelectedExamStore selectedExams,
+    IOfflineQuizService offlineQuizzes,
+    IAppInfoProvider appInfo,
+    TimeProvider time,
+    ILogger<SettingsViewModel> logger) : ViewModelBase
+{
+    private const string ReminderDeniedNotice = "Activa las notificaciones de OpoStudy en los ajustes de Android para recibir el recordatorio.";
+
+    /// <summary>Set while the switch is changed from code, so it does not trigger the toggle command.</summary>
+    private bool _isSyncingReminder;
+
+    /// <summary>Set while the reminder time is changed from code, so it does not trigger a save.</summary>
+    private bool _suppressReminderTimeChange;
+
+    /// <summary>Set while the exam picker is changed from code, so it does not save the selection.</summary>
+    private bool _suppressExamChange;
+
+    public ObservableCollection<ExamItem> Exams { get; } = [];
+
+    [ObservableProperty]
+    public partial ExamItem? SelectedExam { get; set; }
+
+    [ObservableProperty]
+    public partial string DailyGoalText { get; set; } = string.Empty;
+
+    /// <summary>Whether the reminder section is shown (only on platforms with a scheduler).</summary>
+    public bool IsReminderSupported => reminders.IsSupported;
+
+    [ObservableProperty]
+    public partial bool ReminderEnabled { get; set; }
+
+    /// <summary>Time of the reminder, as the time picker expects it.</summary>
+    [ObservableProperty]
+    public partial TimeSpan ReminderTime { get; set; } = ReminderSettings.DefaultTime.ToTimeSpan();
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasReminderNotice))]
+    public partial string ReminderNotice { get; set; } = string.Empty;
+
+    public bool HasReminderNotice => ReminderNotice.Length > 0;
+
+    /// <summary>False while the toggle command runs, so the switch cannot be flipped again meanwhile.</summary>
+    [ObservableProperty]
+    public partial bool IsReminderToggleEnabled { get; set; } = true;
+
+    public string? Email => auth.Email;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasMemberSince))]
+    public partial string MemberSinceText { get; set; } = string.Empty;
+
+    public bool HasMemberSince => MemberSinceText.Length > 0;
+
+    private static readonly CultureInfo SpanishCulture = CultureInfo.GetCultureInfo("es-ES");
+
+    public string VersionText => $"Versión {appInfo.Version} ({appInfo.Build})";
+
+    public override async Task OnAppearingAsync()
+    {
+        LoadReminder();
+        OnPropertyChanged(nameof(Email));
+        ErrorMessage = null;
+
+        // Two independent loads: one failing must not hide what the other brought.
+        await Task.WhenAll(LoadExamsAsync(PageToken), LoadDailyGoalAsync(PageToken), LoadMemberSinceAsync(PageToken));
+    }
+
+    protected override void OnBusyChanged()
+    {
+        ChangeDailyGoalCommand.NotifyCanExecuteChanged();
+        SignOutCommand.NotifyCanExecuteChanged();
+        DeleteAccountCommand.NotifyCanExecuteChanged();
+    }
+
+    private async Task LoadExamsAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var exams = await api.GetExamsAsync(cancellationToken);
+            var saved = auth.UserId is { } userId ? selectedExams.Find(userId) : null;
+
+            _suppressExamChange = true;
+            try
+            {
+                Exams.Clear();
+                foreach (var exam in exams)
+                {
+                    Exams.Add(new ExamItem(exam));
+                }
+
+                SelectedExam = Exams.FirstOrDefault(e => saved is not null && e.Exam.Id == saved.ExamId);
+            }
+            finally
+            {
+                _suppressExamChange = false;
+            }
+
+            if (saved is not null && SelectedExam is null)
+            {
+                // The saved exam no longer exists: forget it.
+                selectedExams.Clear();
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogExamsFailed(ex, ex.GetType().FullName);
+            ErrorMessage = ApiErrorMessages.From(ex);
+        }
+    }
+
+    private async Task LoadDailyGoalAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var streak = await api.GetStreakAsync(cancellationToken);
+            DailyGoalText = DailyGoalLabel(streak.DailyGoal);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogStreakFailed(ex, ex.GetType().FullName);
+            ErrorMessage = ApiErrorMessages.From(ex);
+        }
+    }
+
+    /// <summary>Failures are only logged: the line stays hidden and the rest of the screen works.</summary>
+    private async Task LoadMemberSinceAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var me = await api.GetMeAsync(cancellationToken);
+            var since = TimeZoneInfo.ConvertTime(me.CreatedAt, time.LocalTimeZone).ToString("d 'de' MMMM 'de' yyyy", SpanishCulture);
+            MemberSinceText = $"Miembro desde {since}";
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogMemberSinceFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    private static string DailyGoalLabel(int goal) =>
+        string.Create(CultureInfo.InvariantCulture, $"{goal} preguntas al día");
+
+    partial void OnSelectedExamChanged(ExamItem? value)
+    {
+        if (!_suppressExamChange && value is not null && auth.UserId is { } userId)
+        {
+            selectedExams.Save(userId, value.Exam.Id, value.Exam.Name);
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task ChangeDailyGoalAsync(CancellationToken cancellationToken)
+    {
+        var choice = await dialogs.ChooseAsync(
+            "Objetivo diario",
+            "Cancelar",
+            [.. DailyGoalChoices.Values.Select(g => g.ToString(CultureInfo.InvariantCulture))]);
+        if (choice is null || !int.TryParse(choice, CultureInfo.InvariantCulture, out var goal))
+        {
+            return;
+        }
+
+        IsBusy = true;
+        ErrorMessage = null;
+        try
+        {
+            var streak = await api.UpdateDailyGoalAsync(new UpdateDailyGoalRequest(goal), cancellationToken);
+            reminders.UpdateFromStreak(streak);
+            DailyGoalText = DailyGoalLabel(streak.DailyGoal);
+        }
+        catch (Exception ex)
+        {
+            LogGoalChangeFailed(ex, ex.GetType().FullName);
+            ErrorMessage = ApiErrorMessages.From(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private void LoadReminder()
+    {
+        var settings = reminders.Settings;
+        SetReminderEnabled(settings.Enabled);
+        _suppressReminderTimeChange = true;
+        try
+        {
+            ReminderTime = settings.Time.ToTimeSpan();
+        }
+        finally
+        {
+            _suppressReminderTimeChange = false;
+        }
+    }
+
+    partial void OnReminderEnabledChanged(bool value)
+    {
+        if (!_isSyncingReminder)
+        {
+            ToggleReminderCommand.Execute(null);
+        }
+    }
+
+    partial void OnReminderTimeChanged(TimeSpan value)
+    {
+        if (!_suppressReminderTimeChange)
+        {
+            reminders.ChangeTime(TimeOnly.FromTimeSpan(value));
+        }
+    }
+
+    private void SetReminderEnabled(bool value)
+    {
+        _isSyncingReminder = true;
+        try
+        {
+            ReminderEnabled = value;
+        }
+        finally
+        {
+            _isSyncingReminder = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task ToggleReminderAsync()
+    {
+        ReminderNotice = string.Empty;
+        IsReminderToggleEnabled = false;
+        try
+        {
+            if (ReminderEnabled)
+            {
+                if (!await reminders.EnableAsync(reminders.Settings.Time))
+                {
+                    ReminderNotice = ReminderDeniedNotice;
+                }
+            }
+            else
+            {
+                reminders.Disable();
+            }
+        }
+        finally
+        {
+            // The switch always shows the saved state.
+            SetReminderEnabled(reminders.Settings.Enabled);
+            IsReminderToggleEnabled = true;
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task SignOutAsync()
+    {
+        IsBusy = true;
+        ErrorMessage = null;
+        try
+        {
+            try
+            {
+                await auth.SignOutAsync();
+            }
+            finally
+            {
+                // Even if sign-out fails, no reminder may stay scheduled with this account's data.
+                reminders.OnSignedOut();
+                selectedExams.Clear();
+            }
+
+            await navigation.GoToAsync(Routes.Root(Routes.Login));
+        }
+        catch (Exception ex)
+        {
+            LogSignOutFailed(ex, ex.GetType().FullName);
+            ErrorMessage = ApiErrorMessages.From(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task DeleteAccountAsync(CancellationToken cancellationToken)
+    {
+        var confirmed = await dialogs.ConfirmAsync(
+            "¿Borrar tu cuenta?",
+            "Se borrarán tu cuenta y todo tu progreso. No se puede deshacer.",
+            "Borrar",
+            "Cancelar");
+        if (!confirmed)
+        {
+            return;
+        }
+
+        // The uid is read now: after deleting the Firebase account there is no session to read it from.
+        var userId = auth.UserId;
+        IsBusy = true;
+        ErrorMessage = null;
+        try
+        {
+            // API data first, while the ID token is still valid; then the Firebase account.
+            await api.DeleteMeAsync(cancellationToken);
+            await auth.DeleteFirebaseAccountAsync(cancellationToken);
+            await DeleteLocalDataAsync(userId);
+            reminders.OnSignedOut();
+            selectedExams.Clear();
+            await navigation.GoToAsync(Routes.Root(Routes.Login));
+        }
+        catch (FirebaseAuthException ex) when (ex.Code == "CREDENTIAL_TOO_OLD_LOGIN_AGAIN")
+        {
+            await DeleteLocalDataAsync(userId);
+            reminders.OnSignedOut();
+            selectedExams.Clear();
+            // The API data is already gone and the session was closed: go back to login and explain.
+            await navigation.GoToAsync(Routes.Root(Routes.Login));
+            await dialogs.AlertAsync("Borrar cuenta", AuthErrorMessages.From(ex.Code));
+        }
+        catch (Exception ex)
+        {
+            LogDeleteFailed(ex, ex.GetType().FullName);
+            ErrorMessage = ApiErrorMessages.From(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    /// <summary>Deletes the offline queue of the deleted account. A failure is only logged: the account is already gone.</summary>
+    private async Task DeleteLocalDataAsync(string? userId)
+    {
+        if (userId is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await offlineQuizzes.DeleteUserDataAsync(userId);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogLocalDataFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    [RelayCommand]
+    private Task OpenStyleGuideAsync() => navigation.GoToAsync(Routes.StyleGuide);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the exams ({ExceptionType})")]
+    private partial void LogExamsFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the profile ({ExceptionType})")]
+    private partial void LogMemberSinceFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the daily goal ({ExceptionType})")]
+    private partial void LogStreakFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not change the daily goal ({ExceptionType})")]
+    private partial void LogGoalChangeFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not sign out ({ExceptionType})")]
+    private partial void LogSignOutFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not delete the account ({ExceptionType})")]
+    private partial void LogDeleteFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not delete the local data ({ExceptionType})")]
+    private partial void LogLocalDataFailed(Exception exception, string? exceptionType);
+}

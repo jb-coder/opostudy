@@ -6,6 +6,28 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-30
+
+Más formas de estudiar: simulacro de examen, repaso espaciado, preguntas marcadas, repaso de falladas sin conexión y pantalla de ajustes, con el sistema de diseño revisado para accesibilidad.
+
+### Añadido
+
+- Simulacro de examen con temporizador, penalización por error y nota (#91).
+- Repaso espaciado con cajas de Leitner y tarjeta «Repaso de hoy» en el inicio (#92).
+- Marcar preguntas, test solo con las marcadas y reportar una pregunta con motivo y comentario (#93).
+- Pantalla de ajustes: recordatorio a cualquier hora, objetivo diario, cuenta y versión; la app recuerda la oposición elegida (#94).
+- Repaso de falladas sin conexión con copia local en el dispositivo (#95).
+
+### Corregido
+
+- La app ya no se cierra al volver atrás tras cambiar la escala de letra (#105).
+- La barra de estado sigue al tema también en las pantallas apiladas (#112).
+
+### Mantenimiento
+
+- Sistema de diseño accesible (WCAG 2.2 AA), botones de 48 dp y checklist visual (#103).
+- Workflow de release endurecido: el tag debe apuntar a la punta de `main`, actions fijadas por SHA y gitleaks verificado con un SHA256 fijado (#21).
+- Dependencias actualizadas: paquetes de Microsoft, Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4 y Scalar.AspNetCore 3.2.1 (#87-#89).
 ## [0.4.0] - 2026-11-25
 
 Temario completo y estadísticas: los 40 temas tienen preguntas (410 en total) y la app muestra el progreso por tema, la actividad y la evolución de los supuestos.
@@ -100,7 +122,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/jb-coder/opostudy/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jb-coder/opostudy/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jb-coder/opostudy/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jb-coder/opostudy/compare/v0.1.0...v0.2.0

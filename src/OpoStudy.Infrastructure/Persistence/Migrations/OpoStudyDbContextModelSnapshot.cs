@@ -67,6 +67,59 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("exams", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Exams.ExamExercise", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("duration_minutes");
+
+                    b.Property<Guid>("ExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("exam_id");
+
+                    b.Property<decimal>("MaxScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("max_score");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("integer")
+                        .HasColumnName("number");
+
+                    b.Property<decimal>("PenaltyRatio")
+                        .HasPrecision(3, 2)
+                        .HasColumnType("numeric(3,2)")
+                        .HasColumnName("penalty_ratio");
+
+                    b.Property<int>("QuestionCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("question_count");
+
+                    b.PrimitiveCollection<string[]>("Sections")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("sections");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("title");
+
+                    b.HasKey("Id")
+                        .HasName("pk_exam_exercises");
+
+                    b.HasIndex("ExamId", "Number")
+                        .IsUnique()
+                        .HasDatabaseName("ix_exam_exercises_exam_id_number");
+
+                    b.ToTable("exam_exercises", (string)null);
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Exams.Topic", b =>
                 {
                     b.Property<Guid>("Id")
@@ -444,6 +497,81 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("questions", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionBookmark", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.HasKey("UserId", "QuestionId")
+                        .HasName("pk_question_bookmarks");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_question_bookmarks_question_id");
+
+                    b.ToTable("question_bookmarks", (string)null);
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionReport", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("comment");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("reason");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_question_reports");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_question_reports_question_id");
+
+                    b.HasIndex("Status", "CreatedAt")
+                        .HasDatabaseName("ix_question_reports_status_created_at");
+
+                    b.HasIndex("UserId", "QuestionId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_question_reports_one_open_per_user")
+                        .HasFilter("status = 'Open'");
+
+                    b.ToTable("question_reports", (string)null);
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Quizzes.QuizAnswer", b =>
                 {
                     b.Property<Guid>("QuizAttemptId")
@@ -514,6 +642,11 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("revision");
 
+                    b.Property<decimal?>("Score")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("score");
+
                     b.Property<DateTimeOffset>("StartedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("started_at");
@@ -532,6 +665,42 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
 
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "MockExam", "OpoStudy.Domain.Quizzes.QuizAttempt.MockExam#MockExamRules", b1 =>
+                        {
+                            b1.Property<TimeSpan>("Duration")
+                                .HasColumnType("interval")
+                                .HasColumnName("mock_exam_duration");
+
+                            b1.Property<int>("ExerciseNumber")
+                                .HasColumnType("integer")
+                                .HasColumnName("mock_exam_exercise_number");
+
+                            b1.Property<decimal>("MaxScore")
+                                .HasPrecision(5, 2)
+                                .HasColumnType("numeric(5,2)")
+                                .HasColumnName("mock_exam_max_score");
+
+                            b1.Property<decimal>("PassScore")
+                                .HasPrecision(5, 2)
+                                .HasColumnType("numeric(5,2)")
+                                .HasColumnName("mock_exam_pass_score");
+
+                            b1.Property<decimal>("PenaltyRatio")
+                                .HasPrecision(3, 2)
+                                .HasColumnType("numeric(3,2)")
+                                .HasColumnName("mock_exam_penalty_ratio");
+
+                            b1.Property<int>("QuestionCount")
+                                .HasColumnType("integer")
+                                .HasColumnName("mock_exam_question_count");
+
+                            b1.Property<string>("Title")
+                                .IsRequired()
+                                .HasMaxLength(300)
+                                .HasColumnType("character varying(300)")
+                                .HasColumnName("mock_exam_title");
+                        });
+
                     b.HasKey("Id")
                         .HasName("pk_quiz_attempts");
 
@@ -545,6 +714,46 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_quiz_attempts_user_id_started_at");
 
                     b.ToTable("quiz_attempts", (string)null);
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Quizzes.ReviewSchedule", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<int>("Box")
+                        .HasColumnType("integer")
+                        .HasColumnName("box");
+
+                    b.Property<DateOnly>("DueOn")
+                        .HasColumnType("date")
+                        .HasColumnName("due_on");
+
+                    b.Property<DateTimeOffset>("LastAnsweredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_answered_at");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("UserId", "QuestionId")
+                        .HasName("pk_review_schedules");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_review_schedules_question_id");
+
+                    b.HasIndex("UserId", "DueOn")
+                        .HasDatabaseName("ix_review_schedules_user_id_due_on");
+
+                    b.ToTable("review_schedules", (string)null);
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Users.DailyActivity", b =>
@@ -687,6 +896,16 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("users", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Exams.ExamExercise", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Exams.Exam", null)
+                        .WithMany()
+                        .HasForeignKey("ExamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_exam_exercises_exams_exam_id");
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Exams.Topic", b =>
                 {
                     b.HasOne("OpoStudy.Domain.Exams.Exam", null)
@@ -822,6 +1041,40 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_questions_topics_topic_id");
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionBookmark", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Questions.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_bookmarks_questions_question_id");
+
+                    b.HasOne("OpoStudy.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_bookmarks_users_user_id");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionReport", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Questions.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_reports_questions_question_id");
+
+                    b.HasOne("OpoStudy.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_reports_users_user_id");
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Quizzes.QuizAnswer", b =>
                 {
                     b.HasOne("OpoStudy.Domain.Questions.Question", null)
@@ -866,6 +1119,23 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_quiz_attempts_users_user_id");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Quizzes.ReviewSchedule", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Questions.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_review_schedules_questions_question_id");
+
+                    b.HasOne("OpoStudy.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_review_schedules_users_user_id");
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Users.DailyActivity", b =>

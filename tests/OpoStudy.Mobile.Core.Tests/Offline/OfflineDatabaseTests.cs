@@ -9,15 +9,39 @@ namespace OpoStudy.Mobile.Core.Tests.Offline;
 public sealed class OfflineDatabaseTests
 {
     [Fact]
-    public async Task OpenAsync_NewFile_CreatesSchemaV1()
+    public async Task OpenAsync_NewFile_CreatesSchemaV2()
     {
         using var temp = new TempDatabase();
 
         await using var connection = await temp.Database.OpenAsync(TestContext.Current.CancellationToken);
 
-        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(1L);
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(2L);
         var tables = await ColumnAsync(connection, "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name");
-        tables.ShouldBe(["local_quizzes", "offline_content", "pending_answers"]);
+        tables.ShouldBe(["known_mistake_snapshots", "known_mistakes", "local_quizzes", "offline_content", "pending_answers"]);
+    }
+
+    [Fact]
+    public async Task OpenAsync_VersionOneFile_UpgradesToV2KeepingItsData()
+    {
+        using var temp = new TempDatabase();
+        await using (var old = new SqliteConnection($"Data Source={temp.Path}"))
+        {
+            await old.OpenAsync(TestContext.Current.CancellationToken);
+            await ExecuteAsync(old, "CREATE TABLE offline_content (exam_id TEXT PRIMARY KEY, version TEXT NOT NULL, downloaded_at TEXT NOT NULL, payload TEXT NOT NULL)");
+            await ExecuteAsync(old, "CREATE TABLE local_quizzes (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, exam_id TEXT NOT NULL, topic_id TEXT NULL, mode TEXT NOT NULL, title TEXT NOT NULL, started_at TEXT NOT NULL, question_ids TEXT NOT NULL, finished INTEGER NOT NULL DEFAULT 0)");
+            await ExecuteAsync(old, "CREATE TABLE pending_answers (quiz_id TEXT NOT NULL REFERENCES local_quizzes(id) ON DELETE CASCADE, question_id TEXT NOT NULL, option_id TEXT NOT NULL, answered_at TEXT NOT NULL, is_correct INTEGER NOT NULL, synced INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (quiz_id, question_id))");
+            await ExecuteAsync(old, "INSERT INTO offline_content VALUES ('e', 'v', 'now', '{}')");
+            await ExecuteAsync(old, "INSERT INTO local_quizzes VALUES ('q', 'u', 'e', NULL, 'Random', 't', 'now', '[]', 0)");
+            await ExecuteAsync(old, "PRAGMA user_version = 1");
+        }
+
+        SqliteConnection.ClearAllPools();
+        await using var connection = await temp.Database.OpenAsync(TestContext.Current.CancellationToken);
+
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(2L);
+        (await ScalarAsync(connection, "SELECT COUNT(*) FROM offline_content")).ShouldBe(1L);
+        (await ScalarAsync(connection, "SELECT COUNT(*) FROM local_quizzes")).ShouldBe(1L);
+        (await ScalarAsync(connection, "SELECT COUNT(*) FROM known_mistakes")).ShouldBe(0L);
     }
 
     [Fact]
@@ -44,7 +68,7 @@ public sealed class OfflineDatabaseTests
         using var reopened = new OfflineDatabase(new OfflineDatabaseOptions(temp.Path));
         await using var connection = await reopened.OpenAsync(TestContext.Current.CancellationToken);
 
-        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(1L);
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(2L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM offline_content")).ShouldBe(1L);
     }
 

@@ -60,6 +60,36 @@
                             IsVisible="{Binding HasMistakesHint}" />
                     </VerticalStackLayout>
 
+                    <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
+                        <Label Text="Solo preguntas marcadas" VerticalOptions="Center" />
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding BookmarkedOnly}"
+                            IsEnabled="{Binding CanReviewBookmarks}"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="Solo preguntas marcadas" />
+                    </Grid>
+
+                    <Border
+                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                        SemanticProperties.Description="Simulacro de examen. Con tiempo y penalización, como el examen real">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding StartMockExamCommand}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
+                                <Label Style="{StaticResource SubtitleLabel}" Text="Simulacro de examen" />
+                                <Label Style="{StaticResource CaptionLabel}" Text="Con tiempo y penalización, como el examen real" />
+                            </VerticalStackLayout>
+                            <Label
+                                Grid.Column="1"
+                                Style="{StaticResource SubtitleLabel}"
+                                Text="›"
+                                VerticalOptions="Center"
+                                SemanticProperties.Description="Abrir" />
+                        </Grid>
+                    </Border>
+
                     <Border
                         MinimumHeightRequest="{StaticResource MinTouchTarget}"
                         SemanticProperties.Description="{Binding RandomCardDescription}">
