@@ -155,13 +155,13 @@ public sealed class PracticalCaseTestFormatViewModelTests
         await sut.OnAppearingAsync();
 
         var items = sut.Groups.SelectMany(g => g).ToList();
-        items.Single(i => i.IsTest).Details.ShouldBe("Tipo test · 10 preguntas · 30 min");
+        items.Single(i => i.IsTest).Details.ShouldBe("Tipo test · 10 preguntas · ~30 min");
         items.Single(i => !i.IsTest).Details.ShouldContain("apartados");
     }
 
     [Fact]
     public void TestCaseDetails_OneQuestion_UsesTheSingular() =>
-        PracticalCaseTexts.TestCaseDetails(1, 20).ShouldBe("Tipo test · 1 pregunta · 20 min");
+        PracticalCaseTexts.TestCaseDetails(1, 20).ShouldBe("Tipo test · 1 pregunta · ~20 min");
 
     // ---- Quiz ----
 
