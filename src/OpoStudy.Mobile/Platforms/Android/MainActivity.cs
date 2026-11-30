@@ -23,6 +23,20 @@ public class MainActivity : MauiAppCompatActivity
         base.OnCreate(savedInstanceState);
         SnapshotFontMetrics();
         ApplySystemBars();
+        if (Window?.DecorView?.ViewTreeObserver is { } observer)
+        {
+            observer.GlobalLayout += OnGlobalLayout;
+        }
+    }
+
+    protected override void OnDestroy()
+    {
+        if (Window?.DecorView?.ViewTreeObserver is { IsAlive: true } observer)
+        {
+            observer.GlobalLayout -= OnGlobalLayout;
+        }
+
+        base.OnDestroy();
     }
 
     protected override void OnResume()
@@ -83,30 +97,41 @@ public class MainActivity : MauiAppCompatActivity
         // The Shell app bar (and the status bar area it pads) keeps the colour resolved when it was inflated:
         // repaint it so it follows a theme switch while the app is open.
         window.DecorView.SetBackgroundColor(background);
-        if (FindAppBar(window.DecorView) is { } appBar)
-        {
-            appBar.SetBackgroundColor(background);
-        }
+        PaintAppBars(window.DecorView, background);
     }
 
-    private static AppBarLayout? FindAppBar(Android.Views.View? view)
+    // Every pushed Shell page has its own AppBarLayout (hidden pages included), so all of them are repainted.
+    private static void PaintAppBars(Android.Views.View? view, Android.Graphics.Color background)
     {
         if (view is AppBarLayout appBar)
         {
-            return appBar;
+            // Skipping equal colours keeps this cheap and avoids invalidating layout from the layout listener.
+            if ((appBar.Background as Android.Graphics.Drawables.ColorDrawable)?.Color != background)
+            {
+                appBar.SetBackgroundColor(background);
+            }
+
+            return;
         }
 
         if (view is Android.Views.ViewGroup group)
         {
             for (var i = 0; i < group.ChildCount; i++)
             {
-                if (FindAppBar(group.GetChildAt(i)) is { } found)
-                {
-                    return found;
-                }
+                PaintAppBars(group.GetChildAt(i), background);
             }
         }
+    }
 
-        return null;
+    // Pages behind the current one are not notified of a theme change; repaint their app bars when they show again.
+    private void OnGlobalLayout(object? sender, EventArgs e)
+    {
+        if (Window?.DecorView is not { } decorView)
+        {
+            return;
+        }
+
+        var background = new Android.Graphics.Color(AndroidX.Core.Content.ContextCompat.GetColor(this, Resource.Color.appBackground));
+        PaintAppBars(decorView, background);
     }
 }
