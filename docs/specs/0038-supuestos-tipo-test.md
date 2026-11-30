@@ -2,7 +2,7 @@
 
 - **Issue:** #99
 - **Milestone:** v0.6.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Amplía las specs 0016 (supuestos: dominio y contenido), 0017 (supuestos reales), 0018 (correcciones) y 0020 (app de supuestos). Términos del glosario del ADR 0001: `PracticalCaseFormat`, supuesto tipo test, test de un supuesto.
 
@@ -150,17 +150,17 @@ public sealed record QuizSummaryResponse(/* …actuales… */, string? Practical
 - No hay secretos ni datos personales nuevos. El enunciado ya es público (`GET /practical-cases/{id}`).
 
 ## Criterios de aceptación
-- [ ] El esquema JSON valida el supuesto nuevo y los 6 existentes. Un fichero con `parts` y `questions` a la vez, o sin ninguno de los dos, no valida.
-- [ ] `RepositoryContentTests` falla con fichero, ruta JSON y motivo si: una pregunta de supuesto tiene la key con un prefijo distinto o fuera de orden, hay menos de 5 preguntas, o una key se repite entre un tema y un supuesto.
-- [ ] Importar dos veces no cambia filas. Si se quita una pregunta del supuesto, se desactiva; si se quita el supuesto, se desactivan él y sus preguntas; si vuelven, se reactivan.
-- [ ] Cambiar el formato de un supuesto, o mover una pregunta entre un tema y un supuesto, aborta la importación sin cambios parciales.
-- [ ] `POST /practical-cases/{id}/quizzes` crea un test con todas las preguntas activas en orden de `Key`. Responder da corrección inmediata, XP y objetivo diario.
-- [ ] Las preguntas de supuesto no aparecen en tests por tema ni aleatorios, simulacros, repaso de falladas, repaso espaciado, marcadas, estadísticas por tema, recuentos de preguntas por tema ni en `/offline-content`. Responderlas no crea `review_schedules`.
-- [ ] Los errores devuelven ProblemDetails con `code`: anónimo → 401; supuesto inexistente o inactivo → 404; supuesto de desarrollo en `/quizzes` → 422 `practical_case.not_test`; supuesto tipo test en `/gradings` → 422 `practical_case.not_gradable`; marcar una pregunta de supuesto → 404.
-- [ ] Reportar una pregunta de supuesto funciona.
-- [ ] La app lista el supuesto tipo test, crea el test, muestra el enunciado plegable (desplegado al empezar y plegado tras la primera respuesta) y oculta «Marcar». Sin conexión, muestra el error sin pasarse a modo offline. Se comprueba en el emulador con tema claro y oscuro y con la fuente al 200 %.
-- [ ] El historial y «Test a medias» muestran el título del supuesto y permiten retomarlo.
-- [ ] El glosario del ADR está actualizado: ya está escrito y se commitea en la rama.
+- [x] El esquema JSON valida el supuesto nuevo y los 6 existentes. Un fichero con `parts` y `questions` a la vez, o sin ninguno de los dos, no valida.
+- [x] `RepositoryContentTests` falla con fichero, ruta JSON y motivo si: una pregunta de supuesto tiene la key con un prefijo distinto o fuera de orden, hay menos de 5 preguntas, o una key se repite entre un tema y un supuesto.
+- [x] Importar dos veces no cambia filas. Si se quita una pregunta del supuesto, se desactiva; si se quita el supuesto, se desactivan él y sus preguntas; si vuelven, se reactivan.
+- [x] Cambiar el formato de un supuesto, o mover una pregunta entre un tema y un supuesto, aborta la importación sin cambios parciales.
+- [x] `POST /practical-cases/{id}/quizzes` crea un test con todas las preguntas activas en orden de `Key`. Responder da corrección inmediata, XP y objetivo diario.
+- [x] Las preguntas de supuesto no aparecen en tests por tema ni aleatorios, simulacros, repaso de falladas, repaso espaciado, marcadas, estadísticas por tema, recuentos de preguntas por tema ni en `/offline-content`. Responderlas no crea `review_schedules`.
+- [x] Los errores devuelven ProblemDetails con `code`: anónimo → 401; supuesto inexistente o inactivo → 404; supuesto de desarrollo en `/quizzes` → 422 `practical_case.not_test`; supuesto tipo test en `/gradings` → 422 `practical_case.not_gradable`; marcar una pregunta de supuesto → 404.
+- [x] Reportar una pregunta de supuesto funciona.
+- [x] La app lista el supuesto tipo test, crea el test, muestra el enunciado plegable (desplegado al empezar y plegado tras la primera respuesta) y oculta «Marcar». Sin conexión, muestra el error sin pasarse a modo offline. Se comprueba en el emulador con tema claro y oscuro y con la fuente al 200 %.
+- [x] El historial y «Test a medias» muestran el título del supuesto y permiten retomarlo.
+- [x] El glosario del ADR está actualizado: ya está escrito y se commitea en la rama.
 
 ## Plan de tests
 - **Dominio:** `CreateTest`; cambiar de formato con `Update` o `UpdateTest` → `format_changed`, sin tocar nada; `Question.CreateForPracticalCase`; `owner_kind_changed` en los dos sentidos; `QuizAttempt.CreateForPracticalCase`; `Create` con `PracticalCase` → `invalid_mode`; `Answer` en modo `PracticalCase` termina el test.
