@@ -2,7 +2,7 @@
 
 - **Issue:** #91
 - **Milestone:** v0.5.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Simular los ejercicios tipo test de la oposición tal como se examinan: un número fijo de preguntas de su bloque, tiempo límite, preguntas que se pueden dejar en blanco o cambiar hasta entregar, y una nota en la que cada fallo resta. Así se entrena el ritmo y la decisión de arriesgar o dejar en blanco, que es donde se decide la nota. El formato (preguntas, minutos, puntos, penalización y bloques) sale de los datos de la oposición, no del código.
@@ -155,14 +155,14 @@ Usa la skill `maui-ui` (vistas, sistema de diseño y capturas en claro y oscuro)
 - Ningún secreto nuevo. Rate limiting heredado del grupo `/api/v1`.
 
 ## Criterios de aceptación
-- [ ] `exam.json` de Programador C1 define los dos ejercicios; el importador los carga, valida secciones inexistentes y números repetidos, y es idempotente.
-- [ ] Se puede hacer un simulacro de cada ejercicio con su número de preguntas, solo de su bloque, y su tiempo.
-- [ ] La nota aplica la penalización, las preguntas en blanco no puntúan ni restan, y la nota mínima es 0 (tests de `MockExamScoring` con los ejemplos de esta spec).
-- [ ] La nota para aprobar es la mitad del máximo por defecto, el usuario la puede cambiar antes de empezar y la app la recuerda por ejercicio; el resultado dice "Apto" o "No apto".
-- [ ] Al acabar el tiempo se bloquean las respuestas, se entrega solo y se muestra el resultado; el temporizador se entiende con lector de pantalla y el aviso de poco tiempo no depende solo del color.
-- [ ] Crear un simulacro no revela respuestas; responder pregunta a pregunta un simulacro → 422; entregar dos veces → 409; el simulacro de otro usuario → 404.
-- [ ] Las preguntas falladas del simulacro aparecen en el repaso y las respuestas suman XP y objetivo diario; las en blanco no.
-- [ ] Revisión visual con capturas en claro y oscuro (ejercicios, pregunta con temporizador, aviso de poco tiempo, resultado). Build sin warnings (backend y `net10.0-android`).
+- [x] `exam.json` de Programador C1 define los dos ejercicios; el importador los carga, valida secciones inexistentes y números repetidos, y es idempotente.
+- [x] Se puede hacer un simulacro de cada ejercicio con su número de preguntas, solo de su bloque, y su tiempo.
+- [x] La nota aplica la penalización, las preguntas en blanco no puntúan ni restan, y la nota mínima es 0 (tests de `MockExamScoring` con los ejemplos de esta spec).
+- [x] La nota para aprobar es la mitad del máximo por defecto, el usuario la puede cambiar antes de empezar y la app la recuerda por ejercicio; el resultado dice "Apto" o "No apto".
+- [x] Al acabar el tiempo se bloquean las respuestas, se entrega solo y se muestra el resultado; el temporizador se entiende con lector de pantalla y el aviso de poco tiempo no depende solo del color.
+- [x] Crear un simulacro no revela respuestas; responder pregunta a pregunta un simulacro → 422; entregar dos veces → 409; el simulacro de otro usuario → 404.
+- [x] Las preguntas falladas del simulacro aparecen en el repaso y las respuestas suman XP y objetivo diario; las en blanco no.
+- [x] Revisión visual con capturas en claro y oscuro (ejercicios, pregunta con temporizador, aviso de poco tiempo, resultado). Build sin warnings (backend y `net10.0-android`).
 
 ## Plan de tests
 - **Unitarios Domain** (`tests/OpoStudy.Domain.Tests`): `MockExamScoring` (ejemplo 12,73; netas negativas → 0; todo en blanco → 0; todo bien → máximo; redondeo de punto medio); `ExamExercise` (rangos inválidos, `DefaultPassScore`, `ToRules` con nota > máximo); `QuizAttempt.CreateMockExam` (número de preguntas distinto → error; `Create` con `MockExam` → error); `Submit` (registra solo las seleccionadas, `BlankCount`, `Score`, `Passed`, `FinishedAt`; pregunta u opción ajena → error sin registrar nada; doble entrega → `quiz.finished`; no simulacro → `quiz.not_mock_exam`; `IsSubmittedLate` dentro y fuera del margen); `Answer` en simulacro → error.
