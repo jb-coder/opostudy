@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Auth;
@@ -6,12 +7,13 @@ using OpoStudy.Mobile.Core.ViewModels;
 namespace OpoStudy.Mobile.Core.Offline;
 
 /// <param name="random">Source of the random question choice; tests pass a seeded one.</param>
-public sealed class OfflineQuizService(
+public sealed partial class OfflineQuizService(
     LocalQuizStore store,
     KnownMistakeStore mistakes,
     IOfflineContentStore content,
     IAuthService auth,
     TimeProvider time,
+    ILogger<OfflineQuizService> logger,
     Random? random = null) : IOfflineQuizService
 {
     private const string RandomMode = "Random";
@@ -192,7 +194,15 @@ public sealed class OfflineQuizService(
             quiz.QuestionIds.Count,
             cancellationToken);
 
-        await RecordAnswerAsync(quiz.ExamId, questionId, feedback.IsCorrect, cancellationToken);
+        // The answer is already saved: a failure updating the known mistakes must not turn it into an error.
+        try
+        {
+            await RecordAnswerAsync(quiz.ExamId, questionId, feedback.IsCorrect, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogRecordAnswerFailed(ex, ex.GetType().FullName);
+        }
 
         var answers = await store.GetAnswersAsync(quizId, cancellationToken);
         var correct = answers.Count(a => a.IsCorrect);
@@ -219,4 +229,7 @@ public sealed class OfflineQuizService(
 
     private string RequireUser() =>
         auth.UserId ?? throw new InvalidOperationException("There is no signed-in user.");
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not update the known mistakes ({ExceptionType})")]
+    private partial void LogRecordAnswerFailed(Exception exception, string? exceptionType);
 }

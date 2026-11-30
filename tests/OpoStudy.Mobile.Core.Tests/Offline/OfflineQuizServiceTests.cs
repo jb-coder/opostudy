@@ -44,7 +44,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _content, _auth, _time, random ?? new Random(1));
+    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
 
     private static MistakeSummaryResponse Mistakes(params (int Topic, int Question)[] mistakes)
     {
@@ -168,6 +168,26 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var known = await sut.GetKnownMistakesAsync(ExamId, Ct);
         known.ShouldNotBeNull();
         known.Topics.ShouldHaveSingleItem().QuestionIds.ShouldBe([other.QuestionId]);
+    }
+
+    [Fact]
+    public async Task AnswerAsync_KnownMistakesFail_StillSavesTheAnswer()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1)), Ct);
+        var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
+        await using (var connection = await _temp.Database.OpenAsync(Ct))
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "DROP TABLE known_mistakes";
+            await command.ExecuteNonQueryAsync(Ct);
+        }
+
+        var result = await sut.AnswerAsync(quiz.Id, OfflineTestData.QuestionId(1, 1), OfflineTestData.CorrectOptionId(1, 1), Ct);
+
+        result.Feedback.IsCorrect.ShouldBeTrue();
+        result.AnsweredCount.ShouldBe(1);
+        (await sut.PendingAnswerCountAsync(Ct)).ShouldBe(1);
     }
 
     [Fact]
