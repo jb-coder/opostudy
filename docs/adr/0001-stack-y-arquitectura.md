@@ -67,6 +67,7 @@ OpoStudy es una app móvil para repasar oposiciones. Arranca con una sola: Progr
   - `v1.0.0` es la primera versión estable: el rediseño accesible de la app (WCAG 2.2 AA en todas las pantallas, según `docs/diseno/sistema-diseno.md`).
   - `v1.1.0` es la publicación en tienda (Google Play).
   - Si hace falta probar un APK antes de cerrar una versión, se etiqueta como candidata: `v0.2.0-rc.1`.
+  - Todos los tags (`vX.Y.Z` y `-rc.N`) se crean sobre la punta de `main`; `release.yml` rechaza cualquier otro commit. La candidata se etiqueta tras fusionar `release/*` en `main` y, si es buena, la versión final va sobre el mismo commit.
 
 ### Roadmap
 Milestones de GitHub (título y descripción tal como figuran allí):
