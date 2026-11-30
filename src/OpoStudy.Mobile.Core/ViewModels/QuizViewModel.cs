@@ -138,10 +138,34 @@ public sealed partial class QuizViewModel(
     {
         RaiseOfflineChanged();
         OnPropertyChanged(nameof(ShowQuestionActions));
+        OnPropertyChanged(nameof(CanBookmark));
+        OnPropertyChanged(nameof(ShowReportOnly));
     }
 
     /// <summary>Bookmarking and reporting need the server: they are hidden while the quiz is corrected locally.</summary>
     public bool ShowQuestionActions => !IsOffline;
+
+    /// <summary>
+    /// Whether the current question can be bookmarked. The questions of a practical case cannot:
+    /// without the common statement they do not make sense on their own.
+    /// </summary>
+    public bool CanBookmark => !IsOffline && !IsPracticalCase;
+
+    /// <summary>The question actions when the bookmark button is hidden (only "Reportar").</summary>
+    public bool ShowReportOnly => ShowQuestionActions && !CanBookmark;
+
+    /// <summary>Whether this is the test of a practical case (it has a common statement and works only online).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanBookmark))]
+    [NotifyPropertyChangedFor(nameof(ShowReportOnly))]
+    public partial bool IsPracticalCase { get; set; }
+
+    /// <summary>
+    /// Collapsible common statement of a practical case; <c>null</c> in any other quiz.
+    /// Expanded while nothing is answered and collapsed once the first answer is given; the user can toggle it any time.
+    /// </summary>
+    [ObservableProperty]
+    public partial GradingBlock? CaseStatement { get; set; }
 
     /// <summary>Whether the current question is bookmarked.</summary>
     [ObservableProperty]
@@ -380,13 +404,18 @@ public sealed partial class QuizViewModel(
             UpdateProgress();
             reminders.UpdateFromProgress(response.DailyProgress);
             GoalNotice = LevelCard.Notice(response.DailyProgress, response.Xp);
-            await RecordMistakeAnswerAsync(question.QuestionId, response.Feedback.IsCorrect, cancellationToken);
+            CollapseStatementAfterFirstAnswer();
+            if (!IsPracticalCase)
+            {
+                await RecordMistakeAnswerAsync(question.QuestionId, response.Feedback.IsCorrect, cancellationToken);
+            }
         }
         catch (ApiException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
         {
             await ResyncAsync(question.QuestionId, cancellationToken);
         }
-        catch (Exception ex) when (!IsOffline && ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
+        // The test of a practical case is never adopted locally: it needs the server, so the error is shown and the answer can be retried.
+        catch (Exception ex) when (!IsOffline && !IsPracticalCase && ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
         {
             // The connection dropped in the middle of the quiz: from here on it is corrected locally.
             LogAnswerFailed(ex, ex.GetType().FullName);
@@ -724,13 +753,43 @@ public sealed partial class QuizViewModel(
 
     private void ApplyQuiz(QuizResponse quiz)
     {
+        var firstLoad = _quiz is null;
         _quiz = quiz;
+        IsPracticalCase = quiz.PracticalCase is not null;
+        if (quiz.PracticalCase is { } practicalCase)
+        {
+            if (QuizTitle.Length == 0)
+            {
+                QuizTitle = practicalCase.Title;
+            }
+
+            // Only the first load decides whether it starts expanded; a reload after a conflict keeps what the user chose.
+            if (firstLoad || CaseStatement is null)
+            {
+                var anyAnswered = quiz.Questions.Any(q => q.Feedback is not null);
+                CaseStatement = new GradingBlock("Enunciado del supuesto", practicalCase.Statement) { IsExpanded = !anyAnswered };
+            }
+        }
+        else
+        {
+            CaseStatement = null;
+        }
+
         _questions = [.. quiz.Questions.OrderBy(q => q.Order).Select(q => new QuestionState(q))];
         _correctCount = quiz.CorrectCount;
         _incorrectCount = quiz.IncorrectCount;
         _examId = quiz.ExamId;
         _topicId = quiz.TopicId;
         _isReview = quiz.Mode == QuizTitles.ReviewMode;
+    }
+
+    /// <summary>The statement of a practical case folds away when the first answer is given, to leave room for the questions.</summary>
+    private void CollapseStatementAfterFirstAnswer()
+    {
+        if (CaseStatement is not null && _questions.Count(q => q.Feedback is not null) == 1)
+        {
+            CaseStatement.IsExpanded = false;
+        }
     }
 
     private void ShowFirstPending()

@@ -13,6 +13,7 @@ public static class QuizTitles
     public const string MockExamMode = "MockExam";
     public const string SpacedReviewMode = "SpacedReview";
     public const string BookmarksMode = "Bookmarks";
+    public const string PracticalCaseMode = "PracticalCase";
     public const string Bookmarks = "Preguntas marcadas";
     public const string MockExam = "Simulacro";
 
@@ -41,6 +42,11 @@ public static class QuizTitles
         if (quiz.Mode == BookmarksMode)
         {
             return Bookmarks;
+        }
+
+        if (quiz.Mode == PracticalCaseMode && quiz.PracticalCaseTitle is { } caseTitle)
+        {
+            return caseTitle;
         }
 
         var review = quiz.Mode == ReviewMode;

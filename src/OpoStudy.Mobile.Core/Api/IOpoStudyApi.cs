@@ -102,6 +102,9 @@ public interface IOpoStudyApi
     [Get("/api/v1/practical-cases/{id}")]
     Task<PracticalCaseResponse> GetPracticalCaseAsync(Guid id, CancellationToken cancellationToken = default);
 
+    [Post("/api/v1/practical-cases/{id}/quizzes")]
+    Task<QuizResponse> CreatePracticalCaseQuizAsync(Guid id, CancellationToken cancellationToken = default);
+
     [Post("/api/v1/practical-cases/{id}/gradings")]
     Task<GradingResponse> SubmitGradingAsync(Guid id, [Body] SubmitGradingRequest request, CancellationToken cancellationToken = default);
 

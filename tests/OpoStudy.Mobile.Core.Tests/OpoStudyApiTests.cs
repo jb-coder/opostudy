@@ -39,6 +39,23 @@ public sealed class OpoStudyApiTests
     }
 
     [Fact]
+    public async Task CreatePracticalCaseQuizAsync_PostsToTheCaseAndDeserializesTheStatement()
+    {
+        var caseId = Guid.NewGuid();
+        var quizId = Guid.NewGuid();
+        using var handler = new StubHandler(
+            $$$"""{"id":"{{{quizId}}}","examId":"{{{Guid.NewGuid()}}}","topicId":null,"mode":"PracticalCase","startedAt":"2026-11-30T10:00:00+00:00","finishedAt":null,"correctCount":0,"incorrectCount":0,"questions":[],"practicalCase":{"id":"{{{caseId}}}","title":"Padron","statement":"Tablas"}}""");
+        using var client = new HttpClient(handler) { BaseAddress = new Uri("http://localhost:5054") };
+        var api = RestService.ForGenerated<IOpoStudyApi>(client, ApiJsonContext.Default);
+
+        var response = await api.CreatePracticalCaseQuizAsync(caseId, TestContext.Current.CancellationToken);
+
+        handler.LastRequestUri.ShouldBe(new Uri($"http://localhost:5054/api/v1/practical-cases/{caseId}/quizzes"));
+        response.Mode.ShouldBe("PracticalCase");
+        response.PracticalCase.ShouldNotBeNull().Statement.ShouldBe("Tablas");
+    }
+
+    [Fact]
     public async Task GetStatsAsync_ExamId_IsSentAsQueryAndDeserializes()
     {
         var examId = Guid.NewGuid();

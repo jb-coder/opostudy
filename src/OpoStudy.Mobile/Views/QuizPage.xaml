@@ -28,6 +28,31 @@
                     SemanticProperties.Description="{Binding GoalNotice}" />
             </Border>
 
+            <!-- Common statement of a practical case: expanded until the first answer, then collapsed -->
+            <Border IsVisible="{Binding IsPracticalCase}">
+                <VerticalStackLayout BindingContext="{Binding CaseStatement}" Spacing="{StaticResource SpaceXs}">
+                    <HorizontalStackLayout
+                        x:DataType="vm:GradingBlock"
+                        Spacing="{StaticResource SpaceS}"
+                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                        SemanticProperties.Description="{Binding StateText}"
+                        SemanticProperties.Hint="Toca dos veces para desplegar o plegar">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label Text="{Binding Indicator}" VerticalOptions="Center" />
+                        <Label
+                            Style="{StaticResource SubtitleLabel}"
+                            Text="{Binding Title}"
+                            VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <controls:SelectableLabel
+                        x:DataType="vm:GradingBlock"
+                        Text="{Binding Content}"
+                        IsVisible="{Binding IsExpanded}" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Question view -->
             <VerticalStackLayout Spacing="{StaticResource SpaceL}" IsVisible="{Binding IsQuestionVisible}">
                 <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
@@ -46,7 +71,7 @@
                 <Grid
                     ColumnDefinitions="*,*"
                     ColumnSpacing="{StaticResource SpaceM}"
-                    IsVisible="{Binding ShowQuestionActions}">
+                    IsVisible="{Binding CanBookmark}">
                     <Button
                         Style="{StaticResource SecondaryButton}"
                         Text="{Binding BookmarkText}"
@@ -59,6 +84,14 @@
                         Command="{Binding ReportCommand}"
                         SemanticProperties.Description="Reportar un error en la pregunta" />
                 </Grid>
+
+                <!-- The questions of a practical case cannot be bookmarked -->
+                <Button
+                    Style="{StaticResource SecondaryButton}"
+                    Text="Reportar"
+                    Command="{Binding ReportCommand}"
+                    IsVisible="{Binding ShowReportOnly}"
+                    SemanticProperties.Description="Reportar un error en la pregunta" />
 
                 <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding Options}">
                     <BindableLayout.ItemTemplate>
