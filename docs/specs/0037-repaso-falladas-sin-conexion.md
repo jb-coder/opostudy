@@ -2,7 +2,7 @@
 
 - **Issue:** #95
 - **Milestone:** v0.5.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Sin conexión, el usuario puede ver cuántas falladas tiene y repasarlas, igual que en línea. La app guarda una copia de las falladas cada vez que las carga con conexión y la actualiza con lo que responde. Los repasos hechos sin conexión se sincronizan como el resto de tests offline. Es lo que la spec 0014 dejó fuera.
@@ -104,15 +104,15 @@ No hay cambios de XAML: el interruptor, las cuentas y la tarjeta «Repasar todas
 - No hacen falta secretos.
 
 ## Criterios de aceptación
-- [ ] `GET …/mistakes` devuelve los `QuestionIds` de cada tema, con `Count` igual a su número.
-- [ ] `POST /quizzes/sync` crea un test `Review` sin tema y con tema, y sigue rechazando `MockExam`, `SpacedReview` y `Bookmarks` con 400.
-- [ ] Sin conexión, la pantalla de temas muestra el total y la cuenta por tema de las falladas conocidas, y el interruptor «Solo preguntas falladas» funciona si antes se cargaron en línea. Sin esa carga previa se ve «El repaso de falladas necesita conexión.».
-- [ ] Sin conexión se puede hacer un repaso de falladas por tema y de toda la oposición. Al acertar una fallada baja el contador y al fallar otra pregunta sube, sin conexión.
-- [ ] Al terminar un repaso sin conexión se ve «Quedan N falladas» con la cuenta local.
-- [ ] Al recuperar la conexión, el repaso se sincroniza como el resto de tests offline y el contador en línea coincide con el local.
-- [ ] Si se carga una copia del servidor antes de sincronizar, no se pierden las respuestas offline pendientes en el contador.
-- [ ] Borrar la cuenta borra la copia de falladas; cerrar sesión no.
-- [ ] Revisión visual de la pantalla de temas sin conexión con el interruptor activo y de un repaso sin conexión, en claro y oscuro, con auditoría de accesibilidad. Build sin warnings (backend y `net10.0-android`).
+- [x] `GET …/mistakes` devuelve los `QuestionIds` de cada tema, con `Count` igual a su número.
+- [x] `POST /quizzes/sync` crea un test `Review` sin tema y con tema, y sigue rechazando `MockExam`, `SpacedReview` y `Bookmarks` con 400.
+- [x] Sin conexión, la pantalla de temas muestra el total y la cuenta por tema de las falladas conocidas, y el interruptor «Solo preguntas falladas» funciona si antes se cargaron en línea. Sin esa carga previa se ve «El repaso de falladas necesita conexión.».
+- [x] Sin conexión se puede hacer un repaso de falladas por tema y de toda la oposición. Al acertar una fallada baja el contador y al fallar otra pregunta sube, sin conexión.
+- [x] Al terminar un repaso sin conexión se ve «Quedan N falladas» con la cuenta local.
+- [x] Al recuperar la conexión, el repaso se sincroniza como el resto de tests offline y el contador en línea coincide con el local.
+- [x] Si se carga una copia del servidor antes de sincronizar, no se pierden las respuestas offline pendientes en el contador.
+- [x] Borrar la cuenta borra la copia de falladas; cerrar sesión no.
+- [x] Revisión visual de la pantalla de temas sin conexión con el interruptor activo y de un repaso sin conexión, en claro y oscuro, con auditoría de accesibilidad. Build sin warnings (backend y `net10.0-android`).
 
 ## Plan de tests
 - Unitarios (Mobile.Core, SQLite en fichero temporal como los de `LocalQuizStore`, `FakeTimeProvider` y `Random` con semilla):
