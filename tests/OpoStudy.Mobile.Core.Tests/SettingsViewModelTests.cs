@@ -1,0 +1,478 @@
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Time.Testing;
+
+using NSubstitute;
+using NSubstitute.ExceptionExtensions;
+
+using OpoStudy.Contracts.Exams;
+using OpoStudy.Contracts.Progress;
+using OpoStudy.Contracts.Users;
+using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
+using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Reminders;
+using OpoStudy.Mobile.Core.Services;
+using OpoStudy.Mobile.Core.ViewModels;
+
+using Shouldly;
+
+namespace OpoStudy.Mobile.Core.Tests;
+
+public sealed class SettingsViewModelTests
+{
+    private static readonly ExamResponse ExamA = new(Guid.NewGuid(), "a", "Programador C1", "Diputación", "C1");
+
+    private static readonly ExamResponse ExamB = new(Guid.NewGuid(), "b", "Auxiliar C2", "Diputación", "C2");
+
+    private static readonly string[] ExpectedGoalChoices = ["10", "20", "30", "50"];
+
+    private readonly IOpoStudyApi _api = Substitute.For<IOpoStudyApi>();
+
+    private readonly INavigationService _navigation = Substitute.For<INavigationService>();
+
+    private readonly IAuthService _auth = Substitute.For<IAuthService>();
+
+    private readonly IDialogService _dialogs = Substitute.For<IDialogService>();
+
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
+    private readonly IAppInfoProvider _appInfo = Substitute.For<IAppInfoProvider>();
+
+    private readonly OfflineDoubles _offline = new();
+
+    private readonly FakeReminderStore _reminderStore = new();
+
+    private readonly IReminderScheduler _scheduler = ReminderTestSupport.SupportedScheduler();
+
+    private readonly FakeTimeProvider _time = new();
+
+    public SettingsViewModelTests()
+    {
+        _auth.UserId.Returns("u1");
+        _auth.Email.Returns("a@b.com");
+        _appInfo.Version.Returns("1.2.3");
+        _appInfo.Build.Returns("45");
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA, ExamB]);
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(StreakWith(10));
+        _api.GetMeAsync(Arg.Any<CancellationToken>())
+            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 10, 0, 0, TimeSpan.Zero), null, 10, "Europe/Madrid"));
+    }
+
+    private static StreakResponse StreakWith(int goal) =>
+        new(goal, new DateOnly(2026, 11, 20), 7, false, 5, 12, [], 1, 2, 200, 0);
+
+    private SettingsViewModel CreateSut() =>
+        new(
+            _api,
+            _navigation,
+            _auth,
+            _dialogs,
+            new ReminderService(_reminderStore, _scheduler, _time),
+            _selectedExams,
+            _offline.Quizzes,
+            _appInfo,
+            _time,
+            NullLogger<SettingsViewModel>.Instance);
+
+    [Fact]
+    public async Task OnAppearingAsync_SavedExamInList_MarksItWithoutSaving()
+    {
+        _selectedExams.Find("u1").Returns(new SelectedExam(ExamB.Id, ExamB.Name));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.Exams.Count.ShouldBe(2);
+        sut.SelectedExam.ShouldNotBeNull().Exam.Id.ShouldBe(ExamB.Id);
+        _selectedExams.DidNotReceiveWithAnyArgs().Save(default!, default, default!);
+        sut.DailyGoalText.ShouldBe("10 preguntas al día");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_SavedExamNoLongerExists_ForgetsIt()
+    {
+        _selectedExams.Find("u1").Returns(new SelectedExam(Guid.NewGuid(), "Gone"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.SelectedExam.ShouldBeNull();
+        _selectedExams.Received(1).Clear();
+    }
+
+    [Fact]
+    public async Task SelectedExam_ChosenByUser_SavesIt()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.SelectedExam = sut.Exams[1];
+
+        _selectedExams.Received(1).Save("u1", ExamB.Id, ExamB.Name);
+    }
+
+    [Fact]
+    public async Task ChangeDailyGoalCommand_ChoiceMade_UpdatesGoalWithTheApi()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("20");
+        _api.UpdateDailyGoalAsync(Arg.Is<UpdateDailyGoalRequest>(r => r.DailyGoal == 20), Arg.Any<CancellationToken>())
+            .Returns(StreakWith(20));
+        var sut = CreateSut();
+
+        await sut.ChangeDailyGoalCommand.ExecuteAsync(null);
+
+        sut.DailyGoalText.ShouldBe("20 preguntas al día");
+        await _dialogs.Received(1).ChooseAsync(
+            Arg.Any<string>(),
+            Arg.Any<string>(),
+            Arg.Is<IReadOnlyList<string>>(o => o.SequenceEqual(ExpectedGoalChoices)));
+    }
+
+    [Fact]
+    public async Task ChangeDailyGoalCommand_Dismissed_DoesNotCallApi()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns((string?)null);
+        var sut = CreateSut();
+
+        await sut.ChangeDailyGoalCommand.ExecuteAsync(null);
+
+        await _api.DidNotReceive().UpdateDailyGoalAsync(Arg.Any<UpdateDailyGoalRequest>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task ChangeDailyGoalCommand_ApiFails_ShowsError()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("30");
+        _api.UpdateDailyGoalAsync(Arg.Any<UpdateDailyGoalRequest>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.ChangeDailyGoalCommand.ExecuteAsync(null);
+
+        sut.HasError.ShouldBeTrue();
+        sut.IsBusy.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ReminderSaved_ShowsSettings()
+    {
+        _reminderStore.Settings = new ReminderSettings(true, new TimeOnly(21, 15));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.IsReminderSupported.ShouldBeTrue();
+        sut.ReminderEnabled.ShouldBeTrue();
+        sut.ReminderTime.ShouldBe(new TimeSpan(21, 15, 0));
+        await _scheduler.DidNotReceive().RequestPermissionAsync();
+    }
+
+    [Fact]
+    public async Task ReminderTime_FreeTimeChosen_ReachesTheService()
+    {
+        _reminderStore.Settings = new ReminderSettings(true, ReminderSettings.DefaultTime);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.ReminderTime = new TimeSpan(7, 45, 0);
+
+        _reminderStore.Settings.Time.ShouldBe(new TimeOnly(7, 45));
+        _scheduler.Received().Schedule(Arg.Any<DateTimeOffset>());
+    }
+
+    [Fact]
+    public async Task ReminderTime_ReminderDisabled_OnlySavesTheTime()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.ReminderTime = new TimeSpan(7, 45, 0);
+
+        _reminderStore.Settings.ShouldBe(new ReminderSettings(false, new TimeOnly(7, 45)));
+        _scheduler.DidNotReceive().Schedule(Arg.Any<DateTimeOffset>());
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ReminderTimeLoaded_DoesNotSaveIt()
+    {
+        _reminderStore.Settings = new ReminderSettings(true, new TimeOnly(21, 0));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _scheduler.DidNotReceive().Schedule(Arg.Any<DateTimeOffset>());
+    }
+
+    [Fact]
+    public async Task ReminderEnabled_SwitchedOnWithPermission_EnablesAndSchedules()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.ReminderEnabled = true;
+
+        _reminderStore.Settings.Enabled.ShouldBeTrue();
+        _scheduler.Received().Schedule(Arg.Any<DateTimeOffset>());
+        sut.HasReminderNotice.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task ReminderEnabled_SwitchedOnWithPermissionDenied_TurnsBackOffAndExplains()
+    {
+        _scheduler.RequestPermissionAsync().Returns(false);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.ReminderEnabled = true;
+
+        sut.ReminderEnabled.ShouldBeFalse();
+        _reminderStore.Settings.Enabled.ShouldBeFalse();
+        sut.ReminderNotice.ShouldBe("Activa las notificaciones de OpoStudy en los ajustes de Android para recibir el recordatorio.");
+        sut.HasReminderNotice.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task ReminderEnabled_SwitchedOff_DisablesAndCancels()
+    {
+        _reminderStore.Settings = new ReminderSettings(true, ReminderSettings.DefaultTime);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.ReminderEnabled = false;
+
+        _reminderStore.Settings.Enabled.ShouldBeFalse();
+        _scheduler.Received().Cancel();
+    }
+
+    [Fact]
+    public async Task ToggleReminderCommand_PermissionPending_DisablesSwitchUntilDone()
+    {
+        var permission = new TaskCompletionSource<bool>();
+        _scheduler.RequestPermissionAsync().Returns(permission.Task);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.ReminderEnabled = true;
+
+        sut.IsReminderToggleEnabled.ShouldBeFalse();
+        permission.SetResult(true);
+        await sut.ToggleReminderCommand.ExecutionTask.ShouldNotBeNull();
+        sut.IsReminderToggleEnabled.ShouldBeTrue();
+        sut.ReminderEnabled.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Offline_ShowsLocalDataAndError()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _reminderStore.Settings = new ReminderSettings(true, new TimeOnly(19, 30));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasError.ShouldBeTrue();
+        sut.Exams.ShouldBeEmpty();
+        sut.Email.ShouldBe("a@b.com");
+        sut.ReminderTime.ShouldBe(new TimeSpan(19, 30, 0));
+        sut.VersionText.ShouldBe("Versión 1.2.3 (45)");
+    }
+
+    [Fact]
+    public void VersionText_AppInfo_ShowsVersionAndBuild() =>
+        CreateSut().VersionText.ShouldBe("Versión 1.2.3 (45)");
+
+    [Fact]
+    public async Task OpenStyleGuideCommand_Executed_NavigatesToStyleGuide()
+    {
+        await CreateSut().OpenStyleGuideCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync(Routes.StyleGuide);
+    }
+
+    [Fact]
+    public async Task SignOutCommand_Executed_CancelsReminderClearsSnapshotAndForgetsExam()
+    {
+        _reminderStore.Snapshot = new ReminderSnapshot(new DateOnly(2026, 11, 20), 3, 10, false, 2);
+        var sut = CreateSut();
+
+        await sut.SignOutCommand.ExecuteAsync(null);
+
+        _scheduler.Received(1).Cancel();
+        _reminderStore.Snapshot.ShouldBeNull();
+        _selectedExams.Received(1).Clear();
+    }
+
+    [Fact]
+    public async Task SignOutCommand_SignOutFails_StillCancelsReminderAndForgetsExam()
+    {
+        _auth.SignOutAsync().ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.SignOutCommand.ExecuteAsync(null);
+
+        _scheduler.Received(1).Cancel();
+        _reminderStore.Snapshot.ShouldBeNull();
+        _selectedExams.Received(1).Clear();
+    }
+
+    [Fact]
+    public async Task SignOutCommand_WhileBusy_CannotExecute()
+    {
+        var gate = new TaskCompletionSource();
+        _auth.SignOutAsync().Returns(gate.Task);
+        var sut = CreateSut();
+
+        var running = sut.SignOutCommand.ExecuteAsync(null);
+
+        sut.SignOutCommand.CanExecute(null).ShouldBeFalse();
+
+        gate.SetResult();
+        await running;
+
+        sut.SignOutCommand.CanExecute(null).ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task SignOutCommand_NavigationFails_ShowsErrorAndResetsBusy()
+    {
+        _navigation.GoToAsync(Arg.Any<string>(), Arg.Any<IReadOnlyDictionary<string, object>?>())
+            .ThrowsAsync(new InvalidOperationException());
+        var sut = CreateSut();
+
+        await sut.SignOutCommand.ExecuteAsync(null);
+
+        sut.HasError.ShouldBeTrue();
+        sut.IsBusy.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task SignOutCommand_Executed_SignsOutAndNavigatesToLogin()
+    {
+        await CreateSut().SignOutCommand.ExecuteAsync(null);
+
+        await _auth.Received(1).SignOutAsync();
+        await _navigation.Received(1).GoToAsync("//login");
+    }
+
+    [Fact]
+    public async Task DeleteAccountCommand_Cancelled_CallsNothing()
+    {
+        _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(false);
+
+        await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
+
+        await _api.DidNotReceiveWithAnyArgs().DeleteMeAsync(TestContext.Current.CancellationToken);
+        await _auth.DidNotReceiveWithAnyArgs().DeleteFirebaseAccountAsync(TestContext.Current.CancellationToken);
+        await _navigation.DidNotReceiveWithAnyArgs().GoToAsync(default!);
+        _selectedExams.DidNotReceive().Clear();
+    }
+
+    [Fact]
+    public async Task DeleteAccountCommand_Confirmed_DeletesApiThenFirebaseThenNavigatesAndForgetsExam()
+    {
+        _dialogs.ConfirmAsync("¿Borrar tu cuenta?", "Se borrarán tu cuenta y todo tu progreso. No se puede deshacer.", "Borrar", "Cancelar").Returns(true);
+
+        await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
+
+        Received.InOrder(() =>
+        {
+            _api.DeleteMeAsync(Arg.Any<CancellationToken>());
+            _auth.DeleteFirebaseAccountAsync(Arg.Any<CancellationToken>());
+            _navigation.GoToAsync("//login");
+        });
+        _selectedExams.Received(1).Clear();
+    }
+
+    [Fact]
+    public async Task DeleteAccountCommand_ApiFails_DoesNotTouchFirebase()
+    {
+        _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
+        _api.DeleteMeAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.DeleteAccountCommand.ExecuteAsync(null);
+
+        await _auth.DidNotReceiveWithAnyArgs().DeleteFirebaseAccountAsync(TestContext.Current.CancellationToken);
+        sut.ErrorMessage.ShouldBe(ApiErrorMessages.Unreachable);
+        sut.IsBusy.ShouldBeFalse();
+        _selectedExams.DidNotReceive().Clear();
+    }
+
+    [Fact]
+    public async Task DeleteAccountCommand_CredentialTooOld_NavigatesToLoginAlertsAndForgetsExam()
+    {
+        _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
+        _auth.DeleteFirebaseAccountAsync(Arg.Any<CancellationToken>())
+            .ThrowsAsync(new FirebaseAuthException("CREDENTIAL_TOO_OLD_LOGIN_AGAIN"));
+
+        await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync("//login");
+        await _dialogs.Received(1).AlertAsync(Arg.Any<string>(), AuthErrorMessages.CredentialTooOld);
+        _selectedExams.Received(1).Clear();
+    }
+
+    [Fact]
+    public async Task DeleteAccountCommand_Success_DeletesTheLocalDataOfTheUserReadBeforehand()
+    {
+        _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
+        _auth.UserId.Returns("uid-1");
+        _auth.DeleteFirebaseAccountAsync(Arg.Any<CancellationToken>()).Returns(_ =>
+        {
+            _auth.UserId.Returns((string?)null);
+            return Task.CompletedTask;
+        });
+
+        await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
+
+        await _offline.Quizzes.Received(1).DeleteUserDataAsync("uid-1", Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task DeleteAccountCommand_ApiFailsAfterConfirming_KeepsTheLocalData()
+    {
+        _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
+        _api.DeleteMeAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+
+        await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
+
+        await _offline.Quizzes.DidNotReceiveWithAnyArgs().DeleteUserDataAsync(default!, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ProfileLoaded_ShowsMemberSince()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.MemberSinceText.ShouldBe("Miembro desde 5 de marzo de 2026");
+        sut.HasMemberSince.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_CreatedNearMidnightUtc_UsesLocalDate()
+    {
+        _time.SetLocalTimeZone(TimeZoneInfo.CreateCustomTimeZone("test", TimeSpan.FromHours(2), "test", "test"));
+        _api.GetMeAsync(Arg.Any<CancellationToken>())
+            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 23, 30, 0, TimeSpan.Zero), null, 10, "Europe/Madrid"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.MemberSinceText.ShouldBe("Miembro desde 6 de marzo de 2026");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ProfileFails_HidesMemberSinceWithoutError()
+    {
+        _api.GetMeAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasMemberSince.ShouldBeFalse();
+        sut.HasError.ShouldBeFalse();
+    }
+}

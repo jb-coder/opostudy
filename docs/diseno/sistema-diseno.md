@@ -120,7 +120,7 @@ Escala de 4 (`Spacing.xaml`):
 
 ## Estilos
 
-Implícitos (se aplican solos): `ContentPage` (fondo), `Shell`, `Label` (Body + `OnSurface`), `Button` (principal), `Border` (tarjeta), `Entry` (campo de texto: fondo `Surface`, texto `OnSurface`, marcador `OnSurfaceVariant`, alto mínimo 48), `ProgressBar` (progreso en `Primary`; la pista `Outline` se aplica en Android con `Platforms/Android/ProgressBarTrack.cs`, porque MAUI no tiene propiedad para ella), `Picker` (selector: mismos colores y alto que `Entry`, título `OnSurfaceVariant`), `ActivityIndicator`, `RefreshView`, `CollectionView`.
+Implícitos (se aplican solos): `ContentPage` (fondo), `Shell`, `Label` (Body + `OnSurface`), `Button` (principal), `Border` (tarjeta), `Entry` (campo de texto: fondo `Surface`, texto `OnSurface`, marcador `OnSurfaceVariant`, alto mínimo 48), `ProgressBar` (progreso en `Primary`; la pista `Outline` se aplica en Android con `Platforms/Android/ProgressBarTrack.cs`, porque MAUI no tiene propiedad para ella), `Picker` (selector: mismos colores y alto que `Entry`, título `OnSurfaceVariant`), `TimePicker` (selector de hora: mismos colores y alto que `Entry`), `ActivityIndicator`, `RefreshView`, `CollectionView`.
 
 Con clave:
 

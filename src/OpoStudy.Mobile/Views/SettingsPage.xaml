@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:ViewModelPage
+    x:Class="OpoStudy.Mobile.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="vm:SettingsViewModel"
+    Title="Ajustes">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceXl}">
+
+            <Label
+                Style="{StaticResource ErrorLabel}"
+                Text="{Binding ErrorMessage}"
+                IsVisible="{Binding HasError}" />
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                    <Label
+                        Style="{StaticResource SubtitleLabel}"
+                        Text="Estudio"
+                        SemanticProperties.HeadingLevel="Level2" />
+                    <Label Style="{StaticResource CaptionLabel}" Text="Oposición" />
+                    <Picker
+                        Title="Elige una oposición"
+                        ItemsSource="{Binding Exams}"
+                        ItemDisplayBinding="{Binding Name, x:DataType=vm:ExamItem}"
+                        SelectedItem="{Binding SelectedExam}"
+                        SemanticProperties.Description="Oposición" />
+                    <Label Style="{StaticResource CaptionLabel}" Text="Objetivo diario" />
+                    <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
+                        <Label
+                            Text="{Binding DailyGoalText}"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="{Binding DailyGoalText, StringFormat='Objetivo diario: {0}'}" />
+                        <Button
+                            Grid.Column="1"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Cambiar"
+                            Command="{Binding ChangeDailyGoalCommand}"
+                            SemanticProperties.Hint="Cambia el objetivo diario de preguntas" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" IsVisible="{Binding IsReminderSupported}">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                    <Label
+                        Style="{StaticResource SubtitleLabel}"
+                        Text="Recordatorio"
+                        SemanticProperties.HeadingLevel="Level2" />
+                    <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
+                        <Label Text="Avisarme cada día" VerticalOptions="Center" />
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding ReminderEnabled}"
+                            IsEnabled="{Binding IsReminderToggleEnabled}"
+                            MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                            MinimumWidthRequest="{StaticResource MinTouchTarget}"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="Avisarme cada día" />
+                    </Grid>
+                    <Label Style="{StaticResource CaptionLabel}" Text="Hora del aviso" />
+                    <TimePicker
+                        Time="{Binding ReminderTime}"
+                        Format="HH:mm"
+                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                        SemanticProperties.Description="Hora del recordatorio" />
+                    <Label
+                        Style="{StaticResource CaptionLabel}"
+                        Text="Te avisaremos a esa hora si no has cumplido el objetivo" />
+                    <Label
+                        Style="{StaticResource ErrorLabel}"
+                        Text="{Binding ReminderNotice}"
+                        IsVisible="{Binding HasReminderNotice}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                    <Label
+                        Style="{StaticResource SubtitleLabel}"
+                        Text="Cuenta"
+                        SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="{Binding Email}" />
+                    <Label
+                        Style="{StaticResource CaptionLabel}"
+                        Text="{Binding MemberSinceText}"
+                        IsVisible="{Binding HasMemberSince}" />
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Cerrar sesión"
+                        Command="{Binding SignOutCommand}" />
+                    <Button
+                        Style="{StaticResource TextButton}"
+                        Text="Borrar cuenta"
+                        TextColor="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}"
+                        Command="{Binding DeleteAccountCommand}"
+                        SemanticProperties.Hint="Borra tu cuenta y todo tu progreso" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Debug builds only: made visible from the code-behind. -->
+            <Border
+                x:Name="DevelopmentSection"
+                Style="{StaticResource CardBorder}"
+                IsVisible="False">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                    <Label
+                        Style="{StaticResource SubtitleLabel}"
+                        Text="Desarrollo"
+                        SemanticProperties.HeadingLevel="Level2" />
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Catálogo de estilos"
+                        Command="{Binding OpenStyleGuideCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Style="{StaticResource CaptionLabel}"
+                Text="{Binding VersionText}"
+                HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</views:ViewModelPage>

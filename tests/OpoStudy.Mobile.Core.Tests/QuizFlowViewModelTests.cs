@@ -10,6 +10,8 @@ using NSubstitute.ExceptionExtensions;
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
@@ -29,7 +31,11 @@ public sealed class ExamsViewModelTests
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
-    private ExamsViewModel CreateSut() => new(_api, _navigation, _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
+    private readonly IAuthService _auth = Substitute.For<IAuthService>();
+
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
+    private ExamsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
 
     [Fact]
     public async Task OnAppearingAsync_ApiReturnsExams_LoadsList()
@@ -44,6 +50,30 @@ public sealed class ExamsViewModelTests
         sut.Exams[0].Subtitle.ShouldBe("Diputación de Málaga · Grupo C1");
         sut.IsEmpty.ShouldBeFalse();
         sut.HasError.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task SelectExamCommand_SignedIn_SavesTheExamAndNavigates()
+    {
+        var exam = new ExamResponse(Guid.NewGuid(), "c1", "Programador C1", "Diputación de Málaga", "C1");
+        _auth.UserId.Returns("u1");
+
+        await CreateSut().SelectExamCommand.ExecuteAsync(exam);
+
+        _selectedExams.Received(1).Save("u1", exam.Id, exam.Name);
+        await _navigation.Received(1).GoToAsync(Routes.Topics, Arg.Any<IReadOnlyDictionary<string, object>>());
+    }
+
+    [Fact]
+    public async Task SelectExamCommand_WithoutUserId_NavigatesWithoutSaving()
+    {
+        var exam = new ExamResponse(Guid.NewGuid(), "c1", "Programador C1", "Diputación de Málaga", "C1");
+        _auth.UserId.Returns((string?)null);
+
+        await CreateSut().SelectExamCommand.ExecuteAsync(exam);
+
+        _selectedExams.DidNotReceiveWithAnyArgs().Save(default!, default, default!);
+        await _navigation.Received(1).GoToAsync(Routes.Topics, Arg.Any<IReadOnlyDictionary<string, object>>());
     }
 
     [Fact]

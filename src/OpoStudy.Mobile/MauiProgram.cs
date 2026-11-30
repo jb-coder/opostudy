@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using OpoStudy.Mobile.Core;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
@@ -62,6 +63,8 @@ public static class MauiProgram
         services.AddSingleton(Preferences.Default);
         services.AddSingleton<IPreferencesStore, MauiPreferencesStore>();
         services.AddSingleton<IReminderStore, PreferencesReminderStore>();
+        services.AddSingleton<ISelectedExamStore, PreferencesSelectedExamStore>();
+        services.AddSingleton<IAppInfoProvider, MauiAppInfoProvider>();
         services.AddSingleton<IPracticalCaseDraftStore, PreferencesPracticalCaseDraftStore>();
 #if ANDROID
         services.AddSingleton<IReminderScheduler, Platforms.Android.Reminders.AndroidReminderScheduler>();
@@ -118,6 +121,8 @@ public static class MauiProgram
         services.AddTransient<ForgotPasswordPage>();
         services.AddTransient<HomeViewModel>();
         services.AddTransient<HomePage>();
+        services.AddTransient<SettingsViewModel>();
+        services.AddTransient<SettingsPage>();
         services.AddTransient<ExamsViewModel>();
         services.AddTransient<ExamsPage>();
         services.AddTransient<TopicsViewModel>();

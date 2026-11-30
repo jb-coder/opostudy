@@ -7,6 +7,8 @@ using Microsoft.Extensions.Logging;
 
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 
@@ -24,6 +26,8 @@ public sealed record ExamItem(ExamResponse Exam)
 public sealed partial class ExamsViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
+    IAuthService auth,
+    ISelectedExamStore selectedExams,
     IOfflineContentStore offlineContent,
     OfflineState offlineState,
     ILogger<ExamsViewModel> logger) : OfflineAwareViewModel(offlineState)
@@ -114,6 +118,11 @@ public sealed partial class ExamsViewModel(
     private Task SelectExamAsync(ExamResponse exam)
     {
         ArgumentNullException.ThrowIfNull(exam);
+
+        if (auth.UserId is { } userId)
+        {
+            selectedExams.Save(userId, exam.Id, exam.Name);
+        }
 
         return navigation.GoToAsync(
             Routes.Topics,
