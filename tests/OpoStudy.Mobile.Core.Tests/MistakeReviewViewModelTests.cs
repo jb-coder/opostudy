@@ -34,6 +34,8 @@ public sealed class TopicsMistakesViewModelTests
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     private readonly TopicResponse _topic1 = new(Guid.NewGuid(), 1, "Tema 1. A", null, 10);
@@ -43,7 +45,7 @@ public sealed class TopicsMistakesViewModelTests
     private TopicsViewModel CreateSut()
     {
         _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).Returns([_topic1, _topic2]);
-        var sut = new TopicsViewModel(_api, _navigation, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }

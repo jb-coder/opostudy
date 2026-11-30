@@ -130,6 +130,20 @@ public sealed class SettingsViewModelTests
     }
 
     [Fact]
+    public async Task ChangeDailyGoalCommand_ChoiceMade_UpdatesTheReminderSnapshotWithTheReturnedStreak()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("30");
+        _api.UpdateDailyGoalAsync(Arg.Any<UpdateDailyGoalRequest>(), Arg.Any<CancellationToken>()).Returns(StreakWith(30));
+        var sut = CreateSut();
+
+        await sut.ChangeDailyGoalCommand.ExecuteAsync(null);
+
+        var snapshot = _reminderStore.Snapshot.ShouldNotBeNull();
+        snapshot.DailyGoal.ShouldBe(30);
+        snapshot.AnsweredToday.ShouldBe(7);
+    }
+
+    [Fact]
     public async Task ChangeDailyGoalCommand_Dismissed_DoesNotCallApi()
     {
         _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns((string?)null);

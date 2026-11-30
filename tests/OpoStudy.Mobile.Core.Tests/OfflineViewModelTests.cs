@@ -100,6 +100,8 @@ public sealed class TopicsOfflineViewModelTests
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     private readonly OfflineTopicResponse _topic = new(Guid.NewGuid(), 1, "Tema 1. Constitución", null, [Question(), Question()]);
@@ -109,7 +111,7 @@ public sealed class TopicsOfflineViewModelTests
 
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
