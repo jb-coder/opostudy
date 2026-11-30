@@ -10,7 +10,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 /// </summary>
 public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposable
 {
-    private const int CurrentVersion = 1;
+    private const int CurrentVersion = 2;
 
     // pending_answers.synced = 1 marks answers the server already has (adopted from an online quiz, or sent already);
     // they are kept only to know what was answered and are never sent again.
@@ -38,6 +38,20 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
             is_correct INTEGER NOT NULL,
             synced INTEGER NOT NULL DEFAULT 0,
             PRIMARY KEY (quiz_id, question_id));
+        """;
+
+    private const string SchemaV2 = """
+        CREATE TABLE IF NOT EXISTS known_mistake_snapshots (
+            user_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            fetched_at TEXT NOT NULL,
+            PRIMARY KEY (user_id, exam_id));
+        CREATE TABLE IF NOT EXISTS known_mistakes (
+            user_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            question_id TEXT NOT NULL,
+            topic_id TEXT NOT NULL,
+            PRIMARY KEY (user_id, exam_id, question_id));
         """;
 
     private readonly string _connectionString = new SqliteConnectionStringBuilder
@@ -91,7 +105,12 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
             if (version < CurrentVersion)
             {
                 await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken);
-                await ExecuteAsync(connection, SchemaV1, cancellationToken, transaction);
+                if (version < 1)
+                {
+                    await ExecuteAsync(connection, SchemaV1, cancellationToken, transaction);
+                }
+
+                await ExecuteAsync(connection, SchemaV2, cancellationToken, transaction);
                 await ExecuteAsync(connection, $"PRAGMA user_version = {CurrentVersion};", cancellationToken, transaction);
                 await transaction.CommitAsync(cancellationToken);
             }

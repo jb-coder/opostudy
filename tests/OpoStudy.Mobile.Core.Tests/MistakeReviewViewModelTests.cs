@@ -53,7 +53,7 @@ public sealed class TopicsMistakesViewModelTests
     private void GivenMistakes(int topic1, int topic2) =>
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>()).Returns(new MistakeSummaryResponse(
             topic1 + topic2,
-            [.. new[] { new TopicMistakeCountResponse(_topic1.Id, topic1), new TopicMistakeCountResponse(_topic2.Id, topic2) }.Where(t => t.Count > 0)]));
+            [.. new[] { new TopicMistakeCountResponse(_topic1.Id, topic1, []), new TopicMistakeCountResponse(_topic2.Id, topic2, []) }.Where(t => t.Count > 0)]));
 
     private static async Task<ApiException> ProblemAsync(HttpStatusCode status, string json)
     {
@@ -323,7 +323,7 @@ public sealed class QuizBackAndReviewViewModelTests
     {
         GivenQuiz("Review", null, Question(1, answered: true));
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>())
-            .Returns(new MistakeSummaryResponse(3, [new TopicMistakeCountResponse(Guid.NewGuid(), 2), new TopicMistakeCountResponse(Guid.NewGuid(), 1)]));
+            .Returns(new MistakeSummaryResponse(3, [new TopicMistakeCountResponse(Guid.NewGuid(), 2, []), new TopicMistakeCountResponse(Guid.NewGuid(), 1, [])]));
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();
@@ -339,7 +339,7 @@ public sealed class QuizBackAndReviewViewModelTests
         var topicId = Guid.NewGuid();
         GivenQuiz("Review", topicId, Question(1, answered: true));
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>())
-            .Returns(new MistakeSummaryResponse(4, [new TopicMistakeCountResponse(topicId, 1), new TopicMistakeCountResponse(Guid.NewGuid(), 3)]));
+            .Returns(new MistakeSummaryResponse(4, [new TopicMistakeCountResponse(topicId, 1, []), new TopicMistakeCountResponse(Guid.NewGuid(), 3, [])]));
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();
@@ -354,7 +354,7 @@ public sealed class QuizBackAndReviewViewModelTests
         var topicId = Guid.NewGuid();
         GivenQuiz("Review", topicId, Question(1, answered: true));
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>())
-            .Returns(new MistakeSummaryResponse(2, [new TopicMistakeCountResponse(Guid.NewGuid(), 2)]));
+            .Returns(new MistakeSummaryResponse(2, [new TopicMistakeCountResponse(Guid.NewGuid(), 2, [])]));
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();

@@ -8,6 +8,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 /// <param name="random">Source of the random question choice; tests pass a seeded one.</param>
 public sealed class OfflineQuizService(
     LocalQuizStore store,
+    KnownMistakeStore mistakes,
     IOfflineContentStore content,
     IAuthService auth,
     TimeProvider time,
@@ -15,6 +16,7 @@ public sealed class OfflineQuizService(
 {
     private const string RandomMode = "Random";
     private const string ByTopicMode = "ByTopic";
+    private const string ReviewMode = QuizTitles.ReviewMode;
 
     private readonly Random _random = random ?? Random.Shared;
 
@@ -48,6 +50,81 @@ public sealed class OfflineQuizService(
         await store.InsertAsync(quiz, [], cancellationToken);
         return OfflineQuizBuilder.Build(quiz, [], offline)
             ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
+    }
+
+    public async Task<QuizResponse> CreateReviewAsync(Guid examId, Guid? topicId, int questionCount, CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(questionCount);
+        var userId = RequireUser();
+        var offline = await content.GetAsync(examId, cancellationToken)
+            ?? throw new OfflineQuizException(OfflineQuizException.NoContentDownloaded);
+        var known = await mistakes.GetAsync(userId, examId, cancellationToken)
+            ?? throw new OfflineQuizException(OfflineQuizException.MistakesNeedConnection);
+
+        var topics = topicId is { } id ? offline.Topics.Where(t => t.Id == id) : offline.Topics;
+        var pool = topics.SelectMany(t => t.Questions).Where(q => known.TopicByQuestion.ContainsKey(q.Id)).Select(q => q.Id).ToArray();
+        if (pool.Length == 0)
+        {
+            throw new OfflineQuizException(OfflineQuizException.NoQuestionsAvailable);
+        }
+
+        _random.Shuffle(pool);
+        var title = topicId is null ? QuizTitles.ReviewAll : QuizTitles.ForTopic(topics.First().Title, mistakesOnly: true);
+        var quiz = new LocalQuiz(
+            Guid.CreateVersion7(),
+            userId,
+            examId,
+            topicId,
+            ReviewMode,
+            title,
+            time.GetUtcNow(),
+            [.. pool.Take(questionCount)],
+            Finished: false);
+        await store.InsertAsync(quiz, [], cancellationToken);
+        return OfflineQuizBuilder.Build(quiz, [], offline)
+            ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
+    }
+
+    public async Task SaveMistakesAsync(Guid examId, MistakeSummaryResponse summary, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(summary);
+
+        var userId = RequireUser();
+        var offline = await content.GetAsync(examId, cancellationToken);
+        var topicByQuestion = offline?.Topics
+            .SelectMany(t => t.Questions.Select(q => (QuestionId: q.Id, TopicId: t.Id)))
+            .GroupBy(x => x.QuestionId)
+            .ToDictionary(g => g.Key, g => g.First().TopicId);
+        await mistakes.ReplaceAsync(userId, examId, summary, time.GetUtcNow(), topicByQuestion, cancellationToken);
+    }
+
+    public async Task<MistakeSummaryResponse?> GetKnownMistakesAsync(Guid examId, CancellationToken cancellationToken = default)
+    {
+        var userId = RequireUser();
+        if (await mistakes.GetAsync(userId, examId, cancellationToken) is not { } known
+            || await content.GetAsync(examId, cancellationToken) is not { } offline)
+        {
+            return null;
+        }
+
+        var topics = offline.Topics
+            .OrderBy(t => t.Number)
+            .Select(t =>
+            {
+                IReadOnlyList<Guid> ids = [.. t.Questions.Select(q => q.Id).Where(known.TopicByQuestion.ContainsKey).Order()];
+                return new TopicMistakeCountResponse(t.Id, ids.Count, ids);
+            })
+            .Where(t => t.Count > 0)
+            .ToList();
+        return new MistakeSummaryResponse(topics.Sum(t => t.Count), topics);
+    }
+
+    public async Task RecordAnswerAsync(Guid examId, Guid questionId, bool isCorrect, CancellationToken cancellationToken = default)
+    {
+        var userId = RequireUser();
+        var offline = await content.GetAsync(examId, cancellationToken);
+        Guid? topicId = offline?.Topics.FirstOrDefault(t => t.Questions.Any(q => q.Id == questionId))?.Id;
+        await mistakes.ApplyAnswerAsync(userId, examId, questionId, topicId, isCorrect, cancellationToken);
     }
 
     public async Task AdoptAsync(QuizResponse quiz, string title, CancellationToken cancellationToken = default)
@@ -115,6 +192,8 @@ public sealed class OfflineQuizService(
             quiz.QuestionIds.Count,
             cancellationToken);
 
+        await RecordAnswerAsync(quiz.ExamId, questionId, feedback.IsCorrect, cancellationToken);
+
         var answers = await store.GetAnswersAsync(quizId, cancellationToken);
         var correct = answers.Count(a => a.IsCorrect);
         return new OfflineAnswerResult(feedback, finished, correct, answers.Count - correct, answers.Count, quiz.QuestionIds.Count);
@@ -129,7 +208,13 @@ public sealed class OfflineQuizService(
     public Task DeleteUserDataAsync(string userId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
-        return store.DeleteUserDataAsync(userId, cancellationToken);
+        return DeleteAllAsync(userId, cancellationToken);
+    }
+
+    private async Task DeleteAllAsync(string userId, CancellationToken cancellationToken)
+    {
+        await store.DeleteUserDataAsync(userId, cancellationToken);
+        await mistakes.DeleteUserDataAsync(userId, cancellationToken);
     }
 
     private string RequireUser() =>

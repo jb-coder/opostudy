@@ -8,6 +8,8 @@ public sealed class OfflineQuizException : Exception
 
     public const string NoContentDownloaded = "Sin conexión y sin contenido descargado. Abre una oposición con conexión para poder estudiar sin ella.";
 
+    public const string MistakesNeedConnection = "El repaso de falladas necesita conexión.";
+
     public OfflineQuizException(string message)
         : base(message)
     {

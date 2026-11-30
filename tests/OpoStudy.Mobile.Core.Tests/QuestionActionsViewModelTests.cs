@@ -312,7 +312,7 @@ public sealed class TopicsBookmarksViewModelTests
         _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).Returns([_topic]);
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>()).Returns(new MistakeSummaryResponse(
             mistakes,
-            mistakes > 0 ? [new TopicMistakeCountResponse(_topic.Id, mistakes)] : []));
+            mistakes > 0 ? [new TopicMistakeCountResponse(_topic.Id, mistakes, [])] : []));
         var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         await sut.OnAppearingAsync();

@@ -380,6 +380,7 @@ public sealed partial class QuizViewModel(
             UpdateProgress();
             reminders.UpdateFromProgress(response.DailyProgress);
             GoalNotice = LevelCard.Notice(response.DailyProgress, response.Xp);
+            await RecordMistakeAnswerAsync(question.QuestionId, response.Feedback.IsCorrect, cancellationToken);
         }
         catch (ApiException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
         {
@@ -409,6 +410,19 @@ public sealed partial class QuizViewModel(
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    /// <summary>Updates the local copy of the mistakes with an online answer. A failure is only logged.</summary>
+    private async Task RecordMistakeAnswerAsync(Guid questionId, bool isCorrect, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await offlineQuizzes.RecordAnswerAsync(_examId, questionId, isCorrect, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogMistakesCopyFailed(ex, ex.GetType().FullName);
         }
     }
 
@@ -615,24 +629,50 @@ public sealed partial class QuizViewModel(
     {
         MistakesLeftText = string.Empty;
         AnotherQuizText = AnotherQuizTitle;
-        if (!_isReview || IsOffline)
+        if (!_isReview)
         {
             return;
         }
 
-        try
+        MistakeSummaryResponse? summary = null;
+        if (!IsOffline)
         {
-            var summary = await api.GetMistakesAsync(_examId, cancellationToken);
-            var left = _topicId is { } topicId
-                ? summary.Topics.FirstOrDefault(t => t.TopicId == topicId)?.Count ?? 0
-                : summary.Total;
-            MistakesLeftText = QuizTitles.MistakesLeftText(left);
-            AnotherQuizText = left > 0 ? "Seguir repasando" : AnotherQuizTitle;
+            try
+            {
+                summary = await api.GetMistakesAsync(_examId, cancellationToken);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                LogMistakesFailed(ex, ex.GetType().FullName);
+                if (!ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
+                {
+                    return;
+                }
+            }
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+
+        if (summary is null)
         {
-            LogMistakesFailed(ex, ex.GetType().FullName);
+            try
+            {
+                summary = await offlineQuizzes.GetKnownMistakesAsync(_examId, cancellationToken);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                LogMistakesCopyFailed(ex, ex.GetType().FullName);
+            }
+
+            if (summary is null)
+            {
+                return;
+            }
         }
+
+        var left = _topicId is { } topicId
+            ? summary.Topics.FirstOrDefault(t => t.TopicId == topicId)?.Count ?? 0
+            : summary.Total;
+        MistakesLeftText = QuizTitles.MistakesLeftText(left);
+        AnotherQuizText = left > 0 ? "Seguir repasando" : AnotherQuizTitle;
     }
 
     [RelayCommand(CanExecute = nameof(IsNotBusy))]
@@ -828,6 +868,9 @@ public sealed partial class QuizViewModel(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not submit the answer ({ExceptionType})")]
     private partial void LogAnswerFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not use the local copy of the mistakes ({ExceptionType})")]
+    private partial void LogMistakesCopyFailed(Exception exception, string? exceptionType);
 
     private sealed class QuestionState(QuizQuestionResponse source)
     {

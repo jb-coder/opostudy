@@ -339,12 +339,8 @@ public sealed partial class TopicsViewModel(
             return;
         }
 
-        // Reviews need the server's history.
-        _mistakesByTopic = [];
-        MistakeTotal = 0;
-        MistakesLoadFailed = false;
-        MistakesNeedConnection = true;
-        MistakesOnly = false;
+        // Bookmarks need the server; mistakes come from the local copy when there is one.
+        await ShowKnownMistakesAsync(cancellationToken);
 
         _topics = [.. content.Topics.Select(t => new TopicResponse(t.Id, t.Number, t.Title, t.Section, t.Questions.Count))];
         IsEmpty = _topics.Count == 0;
@@ -362,15 +358,68 @@ public sealed partial class TopicsViewModel(
             MistakeTotal = summary.Total;
             MistakesLoadFailed = false;
             MistakesNeedConnection = false;
+            await SaveMistakesCopyAsync(summary, cancellationToken);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             LogMistakesFailed(ex, ex.GetType().FullName);
+            if (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
+            {
+                await ShowKnownMistakesAsync(cancellationToken);
+            }
+            else
+            {
+                _mistakesByTopic = [];
+                MistakeTotal = 0;
+                MistakesNeedConnection = false;
+                MistakesLoadFailed = true;
+            }
+        }
+
+        if (MistakeTotal == 0)
+        {
+            MistakesOnly = false;
+        }
+    }
+
+    /// <summary>Keeps the mistakes for offline use. A failure is only logged.</summary>
+    private async Task SaveMistakesCopyAsync(MistakeSummaryResponse summary, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await offlineQuizzes.SaveMistakesAsync(_examId, summary, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogMistakesCopyFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    /// <summary>Shows the mistakes of the local copy; without a copy, the review needs a connection.</summary>
+    private async Task ShowKnownMistakesAsync(CancellationToken cancellationToken)
+    {
+        MistakeSummaryResponse? known = null;
+        try
+        {
+            known = await offlineQuizzes.GetKnownMistakesAsync(_examId, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogMistakesCopyFailed(ex, ex.GetType().FullName);
+        }
+
+        MistakesLoadFailed = false;
+        if (known is null)
+        {
             _mistakesByTopic = [];
             MistakeTotal = 0;
-            var offline = ConnectivityErrors.IsConnectivityError(ex, cancellationToken);
-            MistakesNeedConnection = offline;
-            MistakesLoadFailed = !offline;
+            MistakesNeedConnection = true;
+        }
+        else
+        {
+            _mistakesByTopic = known.Topics.ToDictionary(t => t.TopicId, t => t.Count);
+            MistakeTotal = known.Total;
+            MistakesNeedConnection = false;
         }
 
         if (MistakeTotal == 0)
@@ -418,8 +467,8 @@ public sealed partial class TopicsViewModel(
 
     private bool CanStartRandomQuiz() => IsNotBusy && IsRandomCardAvailable;
 
-    /// <summary>Reviews (mistakes, bookmarks) are built by the server, so they never use the offline copy.</summary>
-    private bool NeedsServer => MistakesOnly || BookmarkedOnly;
+    /// <summary>Bookmarks are built by the server; mistake reviews have an offline version made from the local copy.</summary>
+    private bool NeedsServer => BookmarkedOnly;
 
     private async Task StartQuizAsync(Guid? topicId, string title, CancellationToken cancellationToken)
     {
@@ -482,7 +531,9 @@ public sealed partial class TopicsViewModel(
     {
         try
         {
-            var quiz = await offlineQuizzes.CreateAsync(_examId, topicId, SelectedQuestionCount, cancellationToken);
+            var quiz = MistakesOnly
+                ? await offlineQuizzes.CreateReviewAsync(_examId, topicId, SelectedQuestionCount, cancellationToken)
+                : await offlineQuizzes.CreateAsync(_examId, topicId, SelectedQuestionCount, cancellationToken);
             await navigation.GoToAsync(
                 Routes.Quiz,
                 new Dictionary<string, object> { [QueryKeys.QuizId] = quiz.Id, [QueryKeys.QuizTitle] = title });
@@ -506,6 +557,9 @@ public sealed partial class TopicsViewModel(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the mistakes ({ExceptionType})")]
     private partial void LogMistakesFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not use the local copy of the mistakes ({ExceptionType})")]
+    private partial void LogMistakesCopyFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not create the quiz ({ExceptionType})")]
     private partial void LogCreateFailed(Exception exception, string? exceptionType);

@@ -167,14 +167,21 @@ internal static class ExamsEndpoints
 
         var user = await currentUser.GetOrCreateAsync(cancellationToken);
 
-        var counts = await MistakeQueries.PendingMistakes(db, user.Id)
-            .Join(db.Topics.Where(t => t.ExamId == examId), m => m.TopicId, t => t.Id, (m, t) => new { t.Id, t.Number })
-            .GroupBy(x => new { x.Id, x.Number })
-            .Select(g => new { g.Key.Id, g.Key.Number, Count = g.Count() })
-            .OrderBy(x => x.Number)
+        var rows = await MistakeQueries.PendingMistakes(db, user.Id)
+            .Join(db.Topics.Where(t => t.ExamId == examId), m => m.TopicId, t => t.Id, (m, t) => new { t.Id, t.Number, m.QuestionId })
             .ToListAsync(cancellationToken);
 
-        IReadOnlyList<TopicMistakeCountResponse> topics = [.. counts.Select(c => new TopicMistakeCountResponse(c.Id, c.Count))];
+        IReadOnlyList<TopicMistakeCountResponse> topics =
+        [
+            .. rows
+                .GroupBy(x => (x.Id, x.Number))
+                .OrderBy(g => g.Key.Number)
+                .Select(g =>
+                {
+                    IReadOnlyList<Guid> ids = [.. g.Select(x => x.QuestionId).Order()];
+                    return new TopicMistakeCountResponse(g.Key.Id, ids.Count, ids);
+                }),
+        ];
         return TypedResults.Ok(new MistakeSummaryResponse(topics.Sum(t => t.Count), topics));
     }
 }

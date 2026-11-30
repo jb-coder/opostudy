@@ -394,12 +394,13 @@ internal static class QuizzesEndpoints
         else
         {
             if (!Enum.TryParse<QuizMode>(request.Mode, ignoreCase: true, out var mode)
-                || mode is not (QuizMode.ByTopic or QuizMode.Random)
-                || (mode == QuizMode.ByTopic) != (request.TopicId is not null))
+                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review)
+                || (mode == QuizMode.ByTopic && request.TopicId is null)
+                || (mode == QuizMode.Random && request.TopicId is not null))
             {
                 return TypedResults.ValidationProblem(new Dictionary<string, string[]>
                 {
-                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema o aleatorios."],
+                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios o repasos de falladas."],
                 });
             }
 
