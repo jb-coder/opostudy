@@ -10,8 +10,11 @@ using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+
+using Refit;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
@@ -61,6 +64,7 @@ public sealed partial class TopicItem(TopicResponse topic) : ObservableObject
 public sealed partial class TopicsViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
+    ISelectedExamStore selectedExams,
     IOfflineContentStore offlineContent,
     IOfflineQuizService offlineQuizzes,
     OfflineState offlineState,
@@ -69,6 +73,8 @@ public sealed partial class TopicsViewModel(
     private const string MistakesNeedConnectionMessage = "El repaso de falladas necesita conexión.";
 
     private const string MissingExamMessage = "No se ha podido abrir la oposición. Vuelve atrás e inténtalo de nuevo.";
+
+    private const string ExamGoneMessage = "Esta oposición ya no está disponible. Elige otra en Ajustes o en la lista de oposiciones.";
 
     private const string NoMistakesCode = "quiz.no_mistakes";
 
@@ -273,6 +279,14 @@ public sealed partial class TopicsViewModel(
             HasAnyQuestions = _topics.Any(t => t.QuestionCount > 0);
             RebuildTopics();
             _ = DownloadContentAsync(_examId);
+        }
+        catch (ApiException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
+        {
+            // The exam no longer exists: forget it so "Hacer un test" opens the list next time.
+            LogLoadFailed(ex, ex.GetType().FullName);
+            selectedExams.Clear();
+            IsEmpty = false;
+            ErrorMessage = ExamGoneMessage;
         }
         catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
         {

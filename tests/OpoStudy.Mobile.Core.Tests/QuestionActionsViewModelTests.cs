@@ -11,6 +11,7 @@ using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Questions;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
@@ -300,6 +301,8 @@ public sealed class TopicsBookmarksViewModelTests
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     private readonly TopicResponse _topic = new(Guid.NewGuid(), 1, "Tema 1. A", null, 10);
@@ -310,7 +313,7 @@ public sealed class TopicsBookmarksViewModelTests
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>()).Returns(new MistakeSummaryResponse(
             mistakes,
             mistakes > 0 ? [new TopicMistakeCountResponse(_topic.Id, mistakes)] : []));
-        var sut = new TopicsViewModel(_api, _navigation, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         await sut.OnAppearingAsync();
         return sut;

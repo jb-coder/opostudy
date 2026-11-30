@@ -2,7 +2,7 @@
 
 - **Issue:** #93
 - **Milestone:** v0.5.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Durante un test, el usuario puede marcar una pregunta para repasarla después y hacer un test solo con las marcadas. También puede reportar una pregunta que cree errónea (respuesta incorrecta, ley derogada…), con un motivo, para que quede registrada y se revise el contenido. Es el circuito de calidad que se aplazó en las specs 0009 y 0012.
@@ -116,12 +116,12 @@ Skill `maui-ui` (claro y oscuro, capturas en el emulador).
 - Borrar la cuenta borra marcadas y reportes (cascade). Sin secretos nuevos.
 
 ## Criterios de aceptación
-- [ ] `PUT`/`DELETE /questions/{id}/bookmark` marcan y desmarcan de forma idempotente; marcar una pregunta inexistente o inactiva → 404.
-- [ ] Las preguntas del test llevan `IsBookmarked` correcto para el usuario y no dependen de otros usuarios.
-- [ ] `POST /quizzes` con `BookmarkedOnly` crea un test `Bookmarks` solo con marcadas activas de la oposición o tema, sin superar `QuestionCount`; sin marcadas → 422 `quiz.no_bookmarks`; combinado con otro repaso → 400.
-- [ ] `POST /questions/{id}/reports` registra el reporte abierto con motivo y comentario; motivo inválido, comentario largo u «Otro» sin comentario → 400; segundo reporte abierto → 409 `question.already_reported`.
-- [ ] Borrar la cuenta borra marcadas y reportes; `Model_HasNoPendingChangesToMigrate` en verde.
-- [ ] En la app se marca, desmarca y reporta desde el test, y «Solo marcadas» abre un test con ellas (verificado en el emulador, claro y oscuro). Build sin warnings (backend y `net10.0-android`).
+- [x] `PUT`/`DELETE /questions/{id}/bookmark` marcan y desmarcan de forma idempotente; marcar una pregunta inexistente o inactiva → 404.
+- [x] Las preguntas del test llevan `IsBookmarked` correcto para el usuario y no dependen de otros usuarios.
+- [x] `POST /quizzes` con `BookmarkedOnly` crea un test `Bookmarks` solo con marcadas activas de la oposición o tema, sin superar `QuestionCount`; sin marcadas → 422 `quiz.no_bookmarks`; combinado con otro repaso → 400.
+- [x] `POST /questions/{id}/reports` registra el reporte abierto con motivo y comentario; motivo inválido, comentario largo u «Otro» sin comentario → 400; segundo reporte abierto → 409 `question.already_reported`.
+- [x] Borrar la cuenta borra marcadas y reportes; `Model_HasNoPendingChangesToMigrate` en verde.
+- [x] En la app se marca, desmarca y reporta desde el test, y «Solo marcadas» abre un test con ellas (verificado en el emulador, claro y oscuro). Build sin warnings (backend y `net10.0-android`).
 
 ## Plan de tests
 - **Unitarios Domain:** `QuestionReport.Create`: recorta y anula comentario vacío, > 500 lanza, `Other` sin comentario lanza, estado `Open`; `QuestionBookmark.Create` con ids vacíos lanza; `QuizAttempt.Create` con `Bookmarks` con y sin tema.

@@ -2,7 +2,7 @@
 
 - **Issue:** #92
 - **Milestone:** v0.5.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Consolidar también lo que ya se sabe: cada pregunta respondida tiene una próxima fecha de repaso que se aleja con cada acierto y vuelve a mañana con un fallo (cajas de Leitner). El inicio dice cuántas preguntas tocan hoy y permite repasarlas en un test. Convive con el repaso de falladas de la spec 0012, que no cambia.
@@ -104,8 +104,8 @@ Skill `maui-ui` (claro y oscuro, capturas en el emulador).
 - [x] Actualizan la programación las respuestas de todos los modos, las sincronizadas sin conexión y las de simulacros (en blanco no).
 - [x] `GET /reviews/due` cuenta solo las pendientes hoy (zona horaria del usuario) de preguntas activas, por oposición, y no depende de otros usuarios.
 - [x] `POST /quizzes` con `DueOnly` crea un test `SpacedReview` solo con pendientes, más atrasadas primero y sin superar `QuestionCount`; sin pendientes → 422 `quiz.no_due_reviews`; con `MistakesOnly` a la vez → 400.
-- [ ] La migración crea la programación de lo ya respondido y `Model_HasNoPendingChangesToMigrate` sigue en verde.
-- [ ] El inicio muestra cuántas preguntas tocan hoy y «Repasar» abre el test (verificado en el emulador, claro y oscuro). Build sin warnings (backend y `net10.0-android`).
+- [x] La migración crea la programación de lo ya respondido y `Model_HasNoPendingChangesToMigrate` sigue en verde.
+- [x] El inicio muestra cuántas preguntas tocan hoy y «Repasar» abre el test (verificado en el emulador, claro y oscuro). Build sin warnings (backend y `net10.0-android`).
 
 ## Plan de tests
 - **Unitarios Domain:** `ReviewSchedule.Start` (acierto/fallo); `Register`: acierto pendiente sube caja y fecha, tope en 6 (64 días), fallo → caja 0 y mañana, acierto antes de fecha sin cambios, respuesta antigua sin cambios; `IntervalDays`; `QuizAttempt.Create` con `SpacedReview` con y sin tema.

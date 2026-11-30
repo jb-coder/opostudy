@@ -10,6 +10,8 @@ using NSubstitute.ExceptionExtensions;
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
@@ -29,7 +31,11 @@ public sealed class ExamsViewModelTests
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
-    private ExamsViewModel CreateSut() => new(_api, _navigation, _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
+    private readonly IAuthService _auth = Substitute.For<IAuthService>();
+
+    private ExamsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
 
     [Fact]
     public async Task OnAppearingAsync_ApiReturnsExams_LoadsList()
@@ -44,6 +50,30 @@ public sealed class ExamsViewModelTests
         sut.Exams[0].Subtitle.ShouldBe("Diputación de Málaga · Grupo C1");
         sut.IsEmpty.ShouldBeFalse();
         sut.HasError.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task SelectExamCommand_SignedIn_SavesTheExamAndNavigates()
+    {
+        var exam = new ExamResponse(Guid.NewGuid(), "c1", "Programador C1", "Diputación de Málaga", "C1");
+        _auth.UserId.Returns("u1");
+
+        await CreateSut().SelectExamCommand.ExecuteAsync(exam);
+
+        _selectedExams.Received(1).Save("u1", exam.Id, exam.Name);
+        await _navigation.Received(1).GoToAsync(Routes.Topics, Arg.Any<IReadOnlyDictionary<string, object>>());
+    }
+
+    [Fact]
+    public async Task SelectExamCommand_WithoutUserId_NavigatesWithoutSaving()
+    {
+        var exam = new ExamResponse(Guid.NewGuid(), "c1", "Programador C1", "Diputación de Málaga", "C1");
+        _auth.UserId.Returns((string?)null);
+
+        await CreateSut().SelectExamCommand.ExecuteAsync(exam);
+
+        _selectedExams.DidNotReceiveWithAnyArgs().Save(default!, default, default!);
+        await _navigation.Received(1).GoToAsync(Routes.Topics, Arg.Any<IReadOnlyDictionary<string, object>>());
     }
 
     [Fact]
@@ -122,11 +152,13 @@ public sealed class TopicsViewModelTests
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -136,6 +168,49 @@ public sealed class TopicsViewModelTests
 
     private static TopicResponse Topic(int number, int questions, string? section = null) =>
         new(Guid.NewGuid(), number, $"Title {number}", section, questions);
+
+    private static async Task<ApiException> ApiErrorAsync(HttpStatusCode status)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "http://localhost/api/v1/exams/x/topics");
+        using var response = new HttpResponseMessage(status);
+        return await ApiException.Create(request, HttpMethod.Get, response, new RefitSettings());
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ExamNotFound_ForgetsTheSelectedExamAndExplains()
+    {
+        _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).ThrowsAsync(await ApiErrorAsync(HttpStatusCode.NotFound));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _selectedExams.Received(1).Clear();
+        sut.ErrorMessage.ShouldBe("Esta oposición ya no está disponible. Elige otra en Ajustes o en la lista de oposiciones.");
+        await _navigation.DidNotReceiveWithAnyArgs().GoToAsync(default!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ServerError_KeepsTheSelectedExam()
+    {
+        _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).ThrowsAsync(await ApiErrorAsync(HttpStatusCode.InternalServerError));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _selectedExams.DidNotReceive().Clear();
+        sut.HasError.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoConnection_KeepsTheSelectedExam()
+    {
+        _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _selectedExams.DidNotReceive().Clear();
+    }
 
     [Fact]
     public async Task OnAppearingAsync_QueryApplied_LoadsTopicsOfExam()
@@ -291,7 +366,7 @@ public sealed class TopicsViewModelTests
     [Fact]
     public async Task OnAppearingAsync_MissingExamId_SetsErrorWithoutCallingApi()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
 
         await sut.OnAppearingAsync();
 

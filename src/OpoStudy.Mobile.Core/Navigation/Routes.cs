@@ -9,6 +9,7 @@ public static class Routes
     public const string ForgotPassword = "forgot-password";
     public const string Home = "home";
     public const string StyleGuide = "styleguide";
+    public const string Settings = "settings";
     public const string Exams = "exams";
     public const string Topics = "topics";
     public const string Quiz = "quiz";

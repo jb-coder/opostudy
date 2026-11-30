@@ -46,8 +46,10 @@ public sealed class ReminderService(IReminderStore store, IReminderScheduler sch
         scheduler.Cancel();
     }
 
+    /// <summary>Any time is valid; it is saved without seconds.</summary>
     public void ChangeTime(TimeOnly at)
     {
+        at = new TimeOnly(at.Hour, at.Minute);
         var settings = store.GetSettings() with { Time = at };
         store.SaveSettings(settings);
         if (settings.Enabled)

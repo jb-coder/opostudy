@@ -140,6 +140,8 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Programación de repaso (de una pregunta) | `ReviewSchedule` |
   | Caja (de Leitner) | `Box` |
   | Fecha de repaso | `DueOn` |
+  | Ajustes | `Settings` |
+  | Oposición elegida (la que se recuerda entre sesiones) | `SelectedExam` |
 
 ### Calidad
 - **Tests**:

@@ -12,6 +12,7 @@ using OpoStudy.Contracts.SystemInfo;
 using OpoStudy.Contracts.Users;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
@@ -29,7 +30,7 @@ public sealed class ExamsOfflineViewModelTests
     private readonly OfflineDoubles _offline = new();
 
     private ExamsViewModel CreateSut() =>
-        new(_api, Substitute.For<INavigationService>(), _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
+        new(_api, Substitute.For<INavigationService>(), Substitute.For<IAuthService>(), Substitute.For<ISelectedExamStore>(), _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
 
     private static ExamResponse Exam() => new(Guid.NewGuid(), "c1", "Programador C1", "Diputación de Málaga", "C1");
 
@@ -99,6 +100,8 @@ public sealed class TopicsOfflineViewModelTests
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
+    private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     private readonly OfflineTopicResponse _topic = new(Guid.NewGuid(), 1, "Tema 1. Constitución", null, [Question(), Question()]);
@@ -108,7 +111,7 @@ public sealed class TopicsOfflineViewModelTests
 
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -474,7 +477,7 @@ public sealed class HomeOfflineViewModelTests
     private static StreakResponse Streak() => new(10, new DateOnly(2026, 11, 20), 0, false, 0, 0, [], 0, 2, 200, 0);
 
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, new AppEnvironment(false), _auth, _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<HomeViewModel>.Instance);
 
     private static QuizSummaryResponse ServerQuiz(DateTimeOffset startedAt) =>
         new(Guid.NewGuid(), Guid.NewGuid(), null, null, "Random", startedAt, null, 10, 3, 1);
@@ -682,34 +685,6 @@ public sealed class HomeOfflineViewModelTests
         await sut.RefreshCommand.ExecuteAsync(null);
 
         bannerWhileSyncing.ShouldBe("Sincronizando 3 respuestas…");
-    }
-
-    [Fact]
-    public async Task DeleteAccountCommand_Success_DeletesTheLocalDataOfTheUserReadBeforehand()
-    {
-        _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
-        _auth.UserId.Returns("uid-1");
-        _auth.DeleteFirebaseAccountAsync(Arg.Any<CancellationToken>()).Returns(_ =>
-        {
-            _auth.UserId.Returns((string?)null);
-            return Task.CompletedTask;
-        });
-
-        await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
-
-        await _offline.Quizzes.Received(1).DeleteUserDataAsync("uid-1", Arg.Any<CancellationToken>());
-    }
-
-    [Fact]
-    public async Task DeleteAccountCommand_ApiFails_KeepsTheLocalData()
-    {
-        _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
-        _auth.UserId.Returns("uid-1");
-        _api.DeleteMeAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
-
-        await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
-
-        await _offline.Quizzes.DidNotReceiveWithAnyArgs().DeleteUserDataAsync(default!, TestContext.Current.CancellationToken);
     }
 }
 
