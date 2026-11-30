@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../schema/practical-case.schema.json",
+  "key": "malaga-programador-c1/practical-cases/0007",
+  "title": "Consultas sobre el padrón municipal",
+  "section": "Bloque II-A. Materias específicas",
+  "statement": "Un ayuntamiento de la provincia guarda en PostgreSQL una parte de su padrón de habitantes: los distritos, los vecinos empadronados y los certificados que se les expiden. Un vecino puede no tener distrito asignado ni año de nacimiento registrado.\n\nEstas son las tablas y su contenido completo:\n\nCREATE TABLE district (\n  id int PRIMARY KEY,\n  name text NOT NULL\n);\n\nCREATE TABLE resident (\n  id int PRIMARY KEY,\n  full_name text NOT NULL,\n  birth_year int,\n  district_id int REFERENCES district (id)\n);\n\nCREATE TABLE certificate (\n  id int PRIMARY KEY,\n  resident_id int NOT NULL REFERENCES resident (id),\n  issued_on date NOT NULL,\n  kind text NOT NULL\n);\n\nINSERT INTO district VALUES\n  (1, 'Centro'),\n  (2, 'Norte'),\n  (3, 'Sur');\n\nINSERT INTO resident VALUES\n  (1, 'Ana Ruiz', 1980, 1),\n  (2, 'Luis Gil', 1995, 1),\n  (3, 'Eva Mora', NULL, 2),\n  (4, 'Juan Sanz', 2001, NULL),\n  (5, 'Rosa León', 1972, 1),\n  (6, 'Pablo Díaz', 1988, 2);\n\nINSERT INTO certificate VALUES\n  (1, 1, '2026-03-02', 'empadronamiento'),\n  (2, 1, '2026-05-10', 'convivencia'),\n  (3, 2, '2026-05-11', 'empadronamiento'),\n  (4, 3, '2026-06-01', 'empadronamiento'),\n  (5, 5, '2026-06-15', 'convivencia'),\n  (6, 1, '2026-07-20', 'empadronamiento');\n\nCada pregunta es independiente: todas parten de estos datos, sin cambios.",
+  "estimatedMinutes": 30,
+  "questions": [
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/01",
+      "statement": "¿Qué devuelve esta consulta?\n\nSELECT d.name, COUNT(*) AS total\nFROM district d\nLEFT JOIN resident r ON r.district_id = d.id\nGROUP BY d.name\nORDER BY d.name;",
+      "options": [
+        {
+          "text": "Centro 3, Norte 2 y Sur 0",
+          "isCorrect": false
+        },
+        {
+          "text": "Centro 3 y Norte 2",
+          "isCorrect": false
+        },
+        {
+          "text": "Centro 3, Norte 2 y Sur 1",
+          "isCorrect": true
+        },
+        {
+          "text": "Centro 3, Norte 2 y Sur NULL",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El LEFT JOIN conserva todos los distritos: a Sur, que no tiene vecinos, le añade una fila con nulos en las columnas de resident («the joined table always has at least one row for each row in T1»). COUNT(*) cuenta filas, sin mirar si tienen nulos, así que el grupo Sur cuenta 1. Para obtener 0 habría que contar una columna de resident, p. ej. COUNT(r.id), porque count(expresión) solo cuenta los valores no nulos. Sur aparece en el resultado porque el LEFT JOIN no lo descarta.",
+      "legalReference": "PostgreSQL 19, §7.2.1.1 (LEFT OUTER JOIN) y §9.22 (count)"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/02",
+      "statement": "¿Cuántas filas devuelve esta consulta?\n\nSELECT r.full_name, c.kind\nFROM resident r\nLEFT JOIN certificate c ON c.resident_id = r.id\nWHERE c.kind = 'convivencia';",
+      "options": [
+        {
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "text": "8",
+          "isCorrect": false
+        },
+        {
+          "text": "4",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La condición del WHERE se aplica después del join: «a restriction placed in the ON clause is processed before the join, while a restriction placed in the WHERE clause is processed after the join». El LEFT JOIN genera 8 filas (Ana tiene 3 certificados; Juan y Pablo, ninguno, y salen con nulos), pero el WHERE solo deja las 2 de tipo convivencia (Ana Ruiz y Rosa León). En las filas con nulos, c.kind = 'convivencia' no es verdadero, así que también se descartan. Si la condición estuviera en el ON, saldrían los 6 vecinos.",
+      "legalReference": "PostgreSQL 19, §7.2.1.1"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/03",
+      "statement": "¿Qué devuelve esta consulta?\n\nSELECT resident_id, COUNT(*) AS total\nFROM certificate\nWHERE kind = 'empadronamiento'\nGROUP BY resident_id\nHAVING COUNT(*) >= 2;",
+      "options": [
+        {
+          "text": "Una fila: residente 1 con total 3",
+          "isCorrect": false
+        },
+        {
+          "text": "Una fila: residente 1 con total 2",
+          "isCorrect": true
+        },
+        {
+          "text": "Tres filas: residentes 1, 2 y 3",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuatro filas: residentes 1, 2, 3 y 5",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El WHERE filtra las filas antes de agrupar y el HAVING filtra los grupos ya formados. Quedan los certificados de empadronamiento 1, 3, 4 y 6, que forman los grupos 1 (2 certificados), 2 (1) y 3 (1). Solo el residente 1 cumple COUNT(*) >= 2, con total 2: su certificado de convivencia no cuenta porque el WHERE lo ha descartado. Sin el HAVING saldrían los residentes 1, 2 y 3.",
+      "legalReference": "PostgreSQL 19, §7.2.3"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/04",
+      "statement": "¿Qué valores devuelve esta consulta?\n\nSELECT COUNT(*), SUM(birth_year)\nFROM resident\nWHERE district_id = 3;",
+      "options": [
+        {
+          "text": "0 y 0",
+          "isCorrect": false
+        },
+        {
+          "text": "1 y NULL",
+          "isCorrect": false
+        },
+        {
+          "text": "NULL y NULL",
+          "isCorrect": false
+        },
+        {
+          "text": "0 y NULL",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Ningún vecino tiene district_id = 3, así que el WHERE no deja ninguna fila. COUNT(*) cuenta filas y devuelve 0, pero el resto de funciones de agregado devuelven nulo sin filas: «except for count, these functions return a null value when no rows are selected. In particular, sum of no rows returns null, not zero as one might expect». Para obtener 0 en la suma habría que usar COALESCE(SUM(birth_year), 0).",
+      "legalReference": "PostgreSQL 19, §9.22"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/05",
+      "statement": "¿Qué devuelve esta consulta?\n\nSELECT full_name\nFROM resident\nORDER BY birth_year DESC\nLIMIT 2;",
+      "options": [
+        {
+          "text": "Juan Sanz y Luis Gil",
+          "isCorrect": false
+        },
+        {
+          "text": "Eva Mora y Juan Sanz",
+          "isCorrect": true
+        },
+        {
+          "text": "Rosa León y Ana Ruiz",
+          "isCorrect": false
+        },
+        {
+          "text": "Eva Mora y Rosa León",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En PostgreSQL los nulos se ordenan como si fueran mayores que cualquier valor: «NULLS FIRST is the default for DESC order, and NULLS LAST otherwise». En orden descendente sale primero Eva Mora (año nulo) y después el año más alto, 2001 (Juan Sanz). Juan Sanz y Luis Gil serían el resultado con NULLS LAST; Rosa León y Ana Ruiz, el del orden ascendente.",
+      "legalReference": "PostgreSQL 19, §7.5"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/06",
+      "statement": "¿Qué devuelve esta consulta?\n\nSELECT concat(full_name, ' (', birth_year, ')')\nFROM resident\nWHERE id = 3;",
+      "options": [
+        {
+          "text": "El texto «Eva Mora ()»",
+          "isCorrect": true
+        },
+        {
+          "text": "El valor NULL",
+          "isCorrect": false
+        },
+        {
+          "text": "El texto «Eva Mora»",
+          "isCorrect": false
+        },
+        {
+          "text": "El texto «Eva Mora (NULL)»",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "concat «concatenates the text representations of all the arguments. NULL arguments are ignored». El año de Eva Mora es nulo, así que se omite, pero los textos ' (' y ')' sí se concatenan, y queda «Eva Mora ()». Al ignorarse, el nulo ni se escribe como la palabra NULL ni hace nulo el resultado.",
+      "legalReference": "PostgreSQL 19, §9.4 (concat)"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/07",
+      "statement": "¿Cuántas filas devuelve esta consulta?\n\nSELECT full_name\nFROM resident\nWHERE birth_year > (SELECT AVG(birth_year) FROM resident);",
+      "options": [
+        {
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "text": "3",
+          "isCorrect": true
+        },
+        {
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La subconsulta escalar devuelve un solo valor: la media de los años no nulos, (1980 + 1995 + 2001 + 1972 + 1988) / 5 = 1987,2. El nulo de Eva Mora no entra en la media ni hace nula la subconsulta. Superan 1987,2 Luis Gil (1995), Juan Sanz (2001) y Pablo Díaz (1988): 3 filas. Para Eva Mora la comparación es nula y no cumple el WHERE. Si el nulo contara como 0, la media sería 1656 y saldrían 5 filas.",
+      "legalReference": "PostgreSQL 19, §4.2.11 y §9.22 (avg)"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/08",
+      "statement": "¿Qué valor devuelve esta consulta?\n\nSELECT COUNT(DISTINCT resident_id)\nFROM certificate\nWHERE issued_on BETWEEN '2026-03-02' AND '2026-05-11';",
+      "options": [
+        {
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "text": "4",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "BETWEEN incluye los dos extremos («inclusive of the range endpoints»), así que entran los certificados 1 (2026-03-02, vecino 1), 2 (2026-05-10, vecino 1) y 3 (2026-05-11, vecino 2). Con DISTINCT, el vecino 1 cuenta una sola vez, y el resultado es 2. Sin DISTINCT serían 3, y si BETWEEN excluyera los extremos solo entraría el certificado 2, con resultado 1.",
+      "legalReference": "PostgreSQL 19, §9.2 (BETWEEN) y §4.2.7"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/09",
+      "statement": "¿Qué devuelve esta consulta?\n\nSELECT r.full_name\nFROM resident r\nWHERE NOT EXISTS (\n  SELECT 1 FROM certificate c\n  WHERE c.resident_id = r.id\n)\nORDER BY r.full_name;",
+      "options": [
+        {
+          "text": "Eva Mora y Juan Sanz",
+          "isCorrect": false
+        },
+        {
+          "text": "Luis Gil y Pablo Díaz",
+          "isCorrect": false
+        },
+        {
+          "text": "Pablo Díaz y Rosa León",
+          "isCorrect": false
+        },
+        {
+          "text": "Juan Sanz y Pablo Díaz",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "EXISTS es verdadero si la subconsulta devuelve al menos una fila («if the subquery returns no rows, the result of EXISTS is \"false\"»). Para cada vecino se buscan sus certificados, y NOT EXISTS deja los que no tienen ninguno. Tienen certificado los vecinos 1, 2, 3 y 5, así que quedan Juan Sanz (4) y Pablo Díaz (6). Que a Eva Mora le falte el año o a Juan Sanz el distrito no influye: la subconsulta solo compara resident_id con id.",
+      "legalReference": "PostgreSQL 19, §9.25.1"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0007/10",
+      "statement": "La consulta busca los vecinos cuyo último certificado es de empadronamiento. ¿Qué resident_id devuelve?\n\nSELECT resident_id\nFROM (\n  SELECT resident_id, kind,\n         ROW_NUMBER() OVER (PARTITION BY resident_id ORDER BY issued_on DESC) AS rn\n  FROM certificate\n) AS t\nWHERE rn = 1 AND kind = 'empadronamiento'\nORDER BY resident_id;",
+      "options": [
+        {
+          "text": "1, 2 y 3",
+          "isCorrect": true
+        },
+        {
+          "text": "2 y 3",
+          "isCorrect": false
+        },
+        {
+          "text": "1, 2, 3 y 5",
+          "isCorrect": false
+        },
+        {
+          "text": "1, 1, 2 y 3",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "row_number «returns the number of the current row within its partition, counting from 1». PARTITION BY resident_id numera por separado los certificados de cada vecino, del más reciente al más antiguo, y rn = 1 se queda con el último de cada uno. Los últimos son: vecino 1, empadronamiento (2026-07-20); vecino 2, empadronamiento; vecino 3, empadronamiento; vecino 5, convivencia. Con el filtro de kind quedan 1, 2 y 3. Sin rn = 1, el vecino 1 saldría dos veces, y sin el filtro de kind también saldría el 5.",
+      "legalReference": "PostgreSQL 19, §9.23 (row_number) y §3.5"
+    }
+  ]
+}
