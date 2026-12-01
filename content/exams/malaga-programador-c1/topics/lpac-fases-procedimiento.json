@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 102.1 dice que habrá ejecución subsidiaria «cuando se trate de actos que por no ser personalísimos puedan ser realizados por sujeto distinto del obligado», y la Administración los realizará por sí o a través de las personas que determine, a costa del obligado (art. 102.2). Los actos personalísimos en que no cabe la compulsión directa corresponden a la multa coercitiva (art. 103.1.a), las obligaciones personalísimas de no hacer o soportar a la compulsión sobre las personas (art. 104.1) y el pago de cantidad líquida al apremio sobre el patrimonio (art. 101.1).",
       "legalReference": "Ley 39/2015, art. 102.1"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0011",
+      "statement": "Según el artículo 53.1.c) de la Ley 39/2015, cuando excepcionalmente deban presentar un documento original, los interesados en un procedimiento administrativo tienen derecho a:",
+      "options": [
+        {
+          "text": "Sustituirlo por una declaración responsable sobre su contenido",
+          "isCorrect": false
+        },
+        {
+          "text": "Obtener de la Administración una copia autenticada de lo entregado",
+          "isCorrect": true
+        },
+        {
+          "text": "Exigir que la Administración custodie el original entregado",
+          "isCorrect": false
+        },
+        {
+          "text": "Aportar en su lugar una copia simple, sin necesidad de ningún cotejo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 53.1.c) reconoce el derecho «A no presentar documentos originales salvo que, de manera excepcional, la normativa reguladora aplicable establezca lo contrario» y añade: «En caso de que, excepcionalmente, deban presentar un documento original, tendrán derecho a obtener una copia autenticada de éste.» La declaración responsable (art. 69.1) no sustituye al documento que la norma exige, una copia simple no es el original que se pide, y el apartado no reconoce un derecho a que la Administración custodie el documento.",
+      "legalReference": "Ley 39/2015, art. 53.1.c)"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0012",
+      "statement": "Según el artículo 61.2 de la Ley 39/2015, la petición razonada de iniciación de un procedimiento, formulada por un órgano administrativo que no tiene competencia para iniciarlo:",
+      "options": [
+        {
+          "text": "Vincula al órgano competente, que debe acordar la iniciación y comunicarla al órgano que la formuló",
+          "isCorrect": false
+        },
+        {
+          "text": "Atribuye al órgano que la formula la condición de interesado y la facultad de instruir el procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Sustituye al acuerdo de iniciación, que se entiende dictado en el momento de recibirse la petición",
+          "isCorrect": false
+        },
+        {
+          "text": "No vincula al órgano competente, que debe comunicar al órgano que la formuló los motivos si no inicia",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 61.2 dispone: «La petición no vincula al órgano competente para iniciar el procedimiento, si bien deberá comunicar al órgano que la hubiera formulado los motivos por los que, en su caso, no procede la iniciación.» La iniciación sigue correspondiendo al órgano competente mediante su acuerdo (art. 58), y el art. 61.1 solo define la petición como una propuesta de iniciación: no atribuye al órgano que la formula ni la condición de interesado ni la instrucción.",
+      "legalReference": "Ley 39/2015, art. 61.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0013",
+      "statement": "Según el artículo 63.1 de la Ley 39/2015, los procedimientos de naturaleza sancionadora se iniciarán:",
+      "options": [
+        {
+          "text": "Siempre de oficio, por acuerdo del órgano competente para iniciar el procedimiento",
+          "isCorrect": true
+        },
+        {
+          "text": "De oficio o, en su defecto, a solicitud del perjudicado por la infracción administrativa",
+          "isCorrect": false
+        },
+        {
+          "text": "De oficio o a solicitud de cualquier persona con un interés legítimo",
+          "isCorrect": false
+        },
+        {
+          "text": "A solicitud del interesado, salvo cuando exista orden superior o petición razonada",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 63.1 establece: «Los procedimientos de naturaleza sancionadora se iniciarán siempre de oficio por acuerdo del órgano competente». No cabe, por tanto, iniciarlos a solicitud del perjudicado, de quien tenga un interés legítimo ni de ningún otro interesado.",
+      "legalReference": "Ley 39/2015, art. 63.1"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0014",
+      "statement": "Según el artículo 68.4 de la Ley 39/2015, si alguno de los sujetos obligados a relacionarse electrónicamente a los que se refieren los apartados 2 y 3 del artículo 14 presenta su solicitud presencialmente y la Administración le requiere para que la presente por vía electrónica, se considerará como fecha de presentación de la solicitud:",
+      "options": [
+        {
+          "text": "La fecha en que se presentó la solicitud de manera presencial",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha en que se notificó el requerimiento al interesado",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha en que haya sido realizada la subsanación requerida",
+          "isCorrect": true
+        },
+        {
+          "text": "La fecha en que se dictó el acuerdo de admisión a trámite",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 68.4 ordena requerir al interesado para que subsane su solicitud mediante la presentación electrónica y precisa: «A estos efectos, se considerará como fecha de presentación de la solicitud aquella en la que haya sido realizada la subsanación.» Ni la fecha de la presentación presencial ni la del requerimiento son la fecha de presentación, y el artículo no prevé ningún acuerdo de admisión a trámite.",
+      "legalReference": "Ley 39/2015, art. 68.4"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0015",
+      "statement": "Según el artículo 69.3 de la Ley 39/2015, las declaraciones responsables y las comunicaciones permiten el reconocimiento o ejercicio de un derecho, o bien el inicio de una actividad, desde:",
+      "options": [
+        {
+          "text": "El día siguiente al de su presentación en el registro",
+          "isCorrect": false
+        },
+        {
+          "text": "El día de su presentación, sin esperar a ninguna resolución",
+          "isCorrect": true
+        },
+        {
+          "text": "El día en que la Administración comprueba la documentación",
+          "isCorrect": false
+        },
+        {
+          "text": "El día en que vence el plazo de resolución del procedimiento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 69.3 dice que las declaraciones responsables y las comunicaciones permitirán el reconocimiento o ejercicio de un derecho o el inicio de una actividad «desde el día de su presentación, sin perjuicio de las facultades de comprobación, control e inspección que tengan atribuidas las Administraciones Públicas». No hace falta, por tanto, esperar a la comprobación ni a un plazo de resolución.",
+      "legalReference": "Ley 39/2015, art. 69.3"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0016",
+      "statement": "Según el artículo 71.2 de la Ley 39/2015, en el despacho de los expedientes se guardará el orden riguroso de incoación en asuntos de homogénea naturaleza, salvo que:",
+      "options": [
+        {
+          "text": "El instructor del procedimiento disponga otro orden sin necesidad de motivarlo",
+          "isCorrect": false
+        },
+        {
+          "text": "El interesado solicite por escrito la tramitación preferente de su propio asunto",
+          "isCorrect": false
+        },
+        {
+          "text": "El órgano superior jerárquico lo ordene verbalmente, sin dejar constancia de ello",
+          "isCorrect": false
+        },
+        {
+          "text": "El titular de la unidad administrativa dé orden motivada, con constancia de ella",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 71.2 exige guardar el orden riguroso de incoación «salvo que por el titular de la unidad administrativa se dé orden motivada en contrario, de la que quede constancia». La excepción exige, pues, motivación y constancia, y la decide el titular de la unidad, no el instructor ni el interesado. El incumplimiento da lugar a responsabilidad disciplinaria.",
+      "legalReference": "Ley 39/2015, art. 71.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0017",
+      "statement": "Según el artículo 77.4 de la Ley 39/2015, en los procedimientos de carácter sancionador, los hechos declarados probados por resoluciones judiciales penales firmes:",
+      "options": [
+        {
+          "text": "Vinculan a las Administraciones Públicas en los procedimientos sancionadores que substancien",
+          "isCorrect": true
+        },
+        {
+          "text": "Se valoran libremente por la Administración, que puede declarar probados otros hechos distintos",
+          "isCorrect": false
+        },
+        {
+          "text": "Requieren la confirmación del instructor en un período extraordinario de prueba posterior",
+          "isCorrect": false
+        },
+        {
+          "text": "Valen como principio de prueba, que debe completarse con un informe preceptivo del servicio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 77.4 dispone: «En los procedimientos de carácter sancionador, los hechos declarados probados por resoluciones judiciales penales firmes vincularán a las Administraciones Públicas respecto de los procedimientos sancionadores que substancien.» No son, pues, un elemento de juicio de libre valoración ni requieren confirmación o complemento.",
+      "legalReference": "Ley 39/2015, art. 77.4"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0018",
+      "statement": "Según el artículo 80.3 de la Ley 39/2015, si no se emite en el plazo señalado un informe preceptivo, el órgano que tramita el procedimiento podrá:",
+      "options": [
+        {
+          "text": "Proseguir las actuaciones sin necesidad de suspender el plazo para resolver",
+          "isCorrect": false
+        },
+        {
+          "text": "Declarar la caducidad del procedimiento por la inactividad del órgano informante",
+          "isCorrect": false
+        },
+        {
+          "text": "Suspender el transcurso del plazo máximo legal para resolver el procedimiento",
+          "isCorrect": true
+        },
+        {
+          "text": "Considerar emitido el informe en sentido favorable a la resolución propuesta",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 80.3 señala que, de no emitirse el informe en plazo, «se podrán proseguir las actuaciones salvo cuando se trate de un informe preceptivo, en cuyo caso se podrá suspender el transcurso del plazo máximo legal para resolver el procedimiento» en los términos del art. 22.1.d). La Ley no prevé la caducidad ni la presunción de un informe favorable.",
+      "legalReference": "Ley 39/2015, art. 80.3"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0019",
+      "statement": "Según el artículo 82.4 de la Ley 39/2015, se podrá prescindir del trámite de audiencia cuando:",
+      "options": [
+        {
+          "text": "El interesado haya presentado alegaciones y documentos durante la instrucción del procedimiento administrativo",
+          "isCorrect": false
+        },
+        {
+          "text": "No figuren ni se tengan en cuenta otros hechos, alegaciones o pruebas que los aducidos por el interesado",
+          "isCorrect": true
+        },
+        {
+          "text": "El instructor considere suficientes para resolver las pruebas ya practicadas en el procedimiento administrativo",
+          "isCorrect": false
+        },
+        {
+          "text": "Se hubiera concedido un trámite de información pública antes de redactar la propuesta de resolución",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 82.4 establece: «Se podrá prescindir del trámite de audiencia cuando no figuren en el procedimiento ni sean tenidos en cuenta en la resolución otros hechos ni otras alegaciones y pruebas que las aducidas por el interesado.» Haber alegado antes (art. 76.1, anterior a la audiencia) o la valoración del instructor no bastan.",
+      "legalReference": "Ley 39/2015, art. 82.4"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0020",
+      "statement": "Según el artículo 86.2 de la Ley 39/2015, ¿cuál de los siguientes elementos forma parte del contenido mínimo que deben establecer los acuerdos, pactos, convenios o contratos de terminación convencional?",
+      "options": [
+        {
+          "text": "La cuantía económica del instrumento suscrito",
+          "isCorrect": false
+        },
+        {
+          "text": "El órgano que vigile el instrumento suscrito",
+          "isCorrect": false
+        },
+        {
+          "text": "El régimen de recursos del instrumento suscrito",
+          "isCorrect": false
+        },
+        {
+          "text": "El plazo de vigencia del instrumento suscrito",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 86.2 dice que los instrumentos de terminación convencional «deberán establecer como contenido mínimo la identificación de las partes intervinientes, el ámbito personal, funcional y territorial, y el plazo de vigencia». La cuantía, el órgano de vigilancia y el régimen de recursos no figuran en esa enumeración.",
+      "legalReference": "Ley 39/2015, art. 86.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0021",
+      "statement": "Según el artículo 88.2 de la Ley 39/2015, en los procedimientos tramitados a solicitud del interesado, la resolución será congruente con las peticiones formuladas por este y en NINGÚN caso podrá:",
+      "options": [
+        {
+          "text": "Agravar la situación inicial en que se encontraba el propio interesado",
+          "isCorrect": true
+        },
+        {
+          "text": "Estimar parcialmente las peticiones formuladas por el interesado",
+          "isCorrect": false
+        },
+        {
+          "text": "Declarar la inadmisión de solicitudes manifiestamente carentes de fundamento",
+          "isCorrect": false
+        },
+        {
+          "text": "Incorporar informes o dictámenes como motivación de la decisión adoptada",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 88.2 señala que la resolución «será congruente con las peticiones formuladas por éste, sin que en ningún caso pueda agravar su situación inicial y sin perjuicio de la potestad de la Administración de incoar de oficio un nuevo procedimiento, si procede». La inadmisión de solicitudes carentes de fundamento está prevista en el art. 88.5 y la aceptación de informes como motivación, en el art. 88.6.",
+      "legalReference": "Ley 39/2015, art. 88.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0022",
+      "statement": "Según el artículo 94.2 de la Ley 39/2015, si el escrito de iniciación se hubiera formulado por dos o más interesados, el desistimiento o la renuncia:",
+      "options": [
+        {
+          "text": "Afectará a todos los firmantes, hubiesen o no desistido",
+          "isCorrect": false
+        },
+        {
+          "text": "Requerirá la conformidad de la mayoría de los firmantes",
+          "isCorrect": false
+        },
+        {
+          "text": "Afectará únicamente a quienes lo hubiesen formulado, no a los demás",
+          "isCorrect": true
+        },
+        {
+          "text": "Pondrá fin al procedimiento si lo formula el primer firmante del escrito",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 94.2 dispone que, si el escrito de iniciación se hubiera formulado por dos o más interesados, «el desistimiento o la renuncia sólo afectará a aquellos que la hubiesen formulado». No requiere conformidad de los demás ni extiende sus efectos a ellos.",
+      "legalReference": "Ley 39/2015, art. 94.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0023",
+      "statement": "Según el artículo 96.2 de la Ley 39/2015, cuando la Administración acuerde de oficio la tramitación simplificada de un procedimiento de responsabilidad patrimonial y alguno de los interesados manifiesta su oposición expresa, la Administración deberá:",
+      "options": [
+        {
+          "text": "Archivar el procedimiento y notificarlo a los interesados",
+          "isCorrect": false
+        },
+        {
+          "text": "Seguir la tramitación ordinaria, con todos sus trámites",
+          "isCorrect": true
+        },
+        {
+          "text": "Resolver igualmente por el procedimiento simplificado",
+          "isCorrect": false
+        },
+        {
+          "text": "Suspender el procedimiento hasta que se resuelva la oposición",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 96.2 dispone: «Si alguno de ellos manifestara su oposición expresa, la Administración deberá seguir la tramitación ordinaria.» La excepción del art. 96.5 (sancionador por infracción leve, sin que quepa la oposición expresa) no afecta a este caso.",
+      "legalReference": "Ley 39/2015, art. 96.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0024",
+      "statement": "Según el artículo 99 de la Ley 39/2015, las Administraciones Públicas podrán proceder a la ejecución forzosa de los actos administrativos, previo:",
+      "options": [
+        {
+          "text": "Informe preceptivo del servicio jurídico correspondiente",
+          "isCorrect": false
+        },
+        {
+          "text": "Dictamen del órgano consultivo correspondiente",
+          "isCorrect": false
+        },
+        {
+          "text": "Apercibimiento al destinatario del acto administrativo",
+          "isCorrect": true
+        },
+        {
+          "text": "Anuncio previo en el diario oficial correspondiente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 99 dice que las Administraciones «podrán proceder, previo apercibimiento, a la ejecución forzosa de los actos administrativos», salvo suspensión de la ejecución o cuando la Constitución o la Ley exijan la intervención de un órgano judicial. No se exige informe, dictamen ni anuncio.",
+      "legalReference": "Ley 39/2015, art. 99"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-fases-procedimiento/0025",
+      "statement": "Según el artículo 103.2 de la Ley 39/2015, respecto de las sanciones que puedan imponerse con tal carácter, la multa coercitiva es:",
+      "options": [
+        {
+          "text": "Independiente de ellas y compatible con su imposición simultánea",
+          "isCorrect": true
+        },
+        {
+          "text": "Sustitutiva de ellas, de modo que no puede imponerse junto a ellas",
+          "isCorrect": false
+        },
+        {
+          "text": "Accesoria de ellas, y su cuantía se fija en proporción a la sanción",
+          "isCorrect": false
+        },
+        {
+          "text": "Incompatible con ellas, salvo que una ley autorice acumularlas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 103.2 establece: «La multa coercitiva es independiente de las sanciones que puedan imponerse con tal carácter y compatible con ellas.» Se impone, según el art. 103.1, cuando así lo autoricen las Leyes y en la forma y cuantía que éstas determinen, no en proporción a la sanción.",
+      "legalReference": "Ley 39/2015, art. 103.2"
     }
   ]
 }
