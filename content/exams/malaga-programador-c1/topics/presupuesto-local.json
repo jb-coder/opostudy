@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 223.2 señala que las entidades locales rendirán al Tribunal de Cuentas, «antes del día 15 de octubre de cada año, la cuenta general» del ejercicio económico anterior. Las demás fechas corresponden a otros trámites de la cuenta general del artículo 212: el 15 de mayo para rendir los estados y cuentas, el 1 de junio para someterla a informe de la Comisión Especial de Cuentas y el 1 de octubre como límite para su aprobación por el Pleno.",
       "legalReference": "TRLRHL, art. 223.2"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0011",
+      "statement": "Según el artículo 169.2 del TRLRHL, la aprobación definitiva del presupuesto general habrá de realizarse, como límite máximo, antes del día:",
+      "options": [
+        {
+          "text": "1 de noviembre del año anterior al del ejercicio en que deba aplicarse",
+          "isCorrect": false
+        },
+        {
+          "text": "31 de octubre del año anterior al del ejercicio en que deba aplicarse",
+          "isCorrect": false
+        },
+        {
+          "text": "31 de diciembre del año anterior al del ejercicio en que deba aplicarse",
+          "isCorrect": true
+        },
+        {
+          "text": "1 de diciembre del año anterior al del ejercicio en que deba aplicarse",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 169.2 dispone que «la aprobación definitiva del presupuesto general por el Pleno de la corporación habrá de realizarse antes del día 31 de diciembre del año anterior al del ejercicio en que deba aplicarse». Las demás fechas no figuran en ese apartado como límite de la aprobación definitiva.",
+      "legalReference": "TRLRHL, art. 169.2"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0012",
+      "statement": "Según el artículo 170.2 del TRLRHL, contra el presupuesto únicamente podrán entablarse reclamaciones:",
+      "options": [
+        {
+          "text": "Por omitir el crédito necesario para el cumplimiento de obligaciones exigibles a la entidad local",
+          "isCorrect": true
+        },
+        {
+          "text": "Por no ajustarse la distribución de los créditos a las prioridades del programa de gobierno",
+          "isCorrect": false
+        },
+        {
+          "text": "Por oponerse a las directrices de gasto señaladas por la comunidad autónoma para el ejercicio",
+          "isCorrect": false
+        },
+        {
+          "text": "Por discrepar de la cuantía de las subvenciones nominativas previstas en las bases de ejecución",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 170.2 establece que «únicamente podrán entablarse reclamaciones contra el presupuesto» por tres causas, una de ellas la prevista en su letra b): «por omitir el crédito necesario para el cumplimiento de obligaciones exigibles a la entidad local, en virtud de precepto legal o de cualquier otro título legítimo». Las otras dos son no haberse ajustado la elaboración y aprobación a los trámites de la ley (letra a) y ser de manifiesta insuficiencia los ingresos respecto a los gastos presupuestados, o estos respecto a las necesidades previstas (letra c). Las discrepancias con el programa de gobierno, con las directrices de otra Administración o con la cuantía de las subvenciones no son causa de reclamación.",
+      "legalReference": "TRLRHL, art. 170.2.b)"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0013",
+      "statement": "Según el artículo 171.2 del TRLRHL, el Tribunal de Cuentas deberá informar previamente a la resolución del recurso contencioso-administrativo cuando la impugnación afecte o se refiera a:",
+      "options": [
+        {
+          "text": "La clasificación de los gastos por programas",
+          "isCorrect": false
+        },
+        {
+          "text": "La estructura de los estados de ingresos",
+          "isCorrect": false
+        },
+        {
+          "text": "El régimen de las transferencias entre áreas de gasto",
+          "isCorrect": false
+        },
+        {
+          "text": "La nivelación presupuestaria de la entidad",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 171.2 dispone que «el Tribunal de Cuentas deberá informar previamente a la resolución del recurso cuando la impugnación afecte o se refiera a la nivelación presupuestaria». La clasificación por programas, la estructura de los ingresos y el régimen de las transferencias no figuran en el artículo como supuestos que exijan ese informe previo.",
+      "legalReference": "TRLRHL, art. 171.2"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0014",
+      "statement": "Según el artículo 168.5 del TRLRHL, el acuerdo con el que el Pleno aprueba los presupuestos de la entidad local, de sus organismos autónomos y de sus sociedades:",
+      "options": [
+        {
+          "text": "Se adoptará por separado para los organismos autónomos y las sociedades",
+          "isCorrect": false
+        },
+        {
+          "text": "Será único y habrá de detallar los presupuestos que integran el presupuesto general",
+          "isCorrect": true
+        },
+        {
+          "text": "Podrá limitarse a la entidad local, aprobándose después los de sus organismos autónomos",
+          "isCorrect": false
+        },
+        {
+          "text": "Se referirá solo al estado de gastos, aprobándose el de ingresos en un acuerdo posterior",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 168.5 establece que «el acuerdo de aprobación, que será único, habrá de detallar los presupuestos que integran el presupuesto general, no pudiendo aprobarse ninguno de ellos separadamente». Por eso fallan las opciones que permiten aprobar por separado los presupuestos de los organismos autónomos o de las sociedades, el de la entidad sola o los estados de gastos e ingresos en acuerdos distintos.",
+      "legalReference": "TRLRHL, art. 168.5"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0015",
+      "statement": "Según el artículo 174.3 del TRLRHL, en un gasto plurianual de inversión cuyo crédito en el año en que se comprometió es de 300.000 euros, el gasto máximo que, con carácter general, puede imputarse al cuarto ejercicio futuro autorizado es de:",
+      "options": [
+        {
+          "text": "105.000 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "120.000 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "150.000 euros",
+          "isCorrect": true
+        },
+        {
+          "text": "195.000 euros",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 174.3 dispone que el gasto imputado a cada ejercicio futuro «no podrá exceder de la cantidad que resulte de aplicar al crédito correspondiente del año en que la operación se comprometió los siguientes porcentajes: en el ejercicio inmediato siguiente, el 70 por ciento; en el segundo ejercicio, el 60 por ciento, y en el tercero y cuarto, el 50 por ciento». Para 300.000 euros, el cuarto ejercicio admite el 50 por ciento: 150.000 euros. Los demás importes equivalen a porcentajes que el artículo no prevé (35, 40 y 65 por ciento). El Pleno solo puede elevar los porcentajes en casos excepcionales (art. 174.5).",
+      "legalReference": "TRLRHL, art. 174.3"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0016",
+      "statement": "Según el artículo 177.5 del TRLRHL, para una entidad cuyos recursos por operaciones corrientes del presupuesto son 12.000.000 de euros, el importe total anual máximo de las operaciones de crédito que, cumpliendo el resto de condiciones, pueden considerarse recursos disponibles para financiar gastos corrientes necesarios y urgentes es de:",
+      "options": [
+        {
+          "text": "600.000 euros",
+          "isCorrect": true
+        },
+        {
+          "text": "840.000 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "1.200.000 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "1.800.000 euros",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 177.5 exige, entre otras condiciones, «que su importe total anual no supere el cinco por ciento de los recursos por operaciones corrientes del presupuesto de la entidad». El 5 por ciento de 12.000.000 euros es 600.000 euros. Los otros importes equivalen al 7, 10 y 15 por ciento, porcentajes que el artículo no prevé para ese límite.",
+      "legalReference": "TRLRHL, art. 177.5"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0017",
+      "statement": "Según el artículo 177.6 del TRLRHL, los acuerdos de habilitación o suplemento de créditos en casos de calamidades públicas o de naturaleza análoga de excepcional interés general son inmediatamente ejecutivos, y las reclamaciones contra ellos deberán sustanciarse dentro del plazo máximo de:",
+      "options": [
+        {
+          "text": "Cinco días siguientes a su presentación",
+          "isCorrect": false
+        },
+        {
+          "text": "Doce días siguientes a su presentación",
+          "isCorrect": false
+        },
+        {
+          "text": "Tres días siguientes a su presentación",
+          "isCorrect": false
+        },
+        {
+          "text": "Ocho días siguientes a su presentación",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 177.6 señala que estos acuerdos «serán inmediatamente ejecutivos, sin perjuicio de las reclamaciones que contra ellos se promovieran, las cuales deberán sustanciarse dentro de los ocho días siguientes a la presentación, entendiéndose desestimadas de no notificarse su resolución al recurrente dentro de dicho plazo». El resto de plazos no figuran en el apartado.",
+      "legalReference": "TRLRHL, art. 177.6"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0018",
+      "statement": "Según el artículo 34 del Real Decreto 500/1990, una de las modificaciones que podrán realizarse en los presupuestos de gastos de la entidad y de sus organismos autónomos es:",
+      "options": [
+        {
+          "text": "La reasignación de ingresos entre organismos autónomos",
+          "isCorrect": false
+        },
+        {
+          "text": "La incorporación de remanentes de crédito",
+          "isCorrect": true
+        },
+        {
+          "text": "La rectificación de saldos de ejercicios cerrados",
+          "isCorrect": false
+        },
+        {
+          "text": "La cancelación de derechos pendientes de cobro",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 34 enumera las modificaciones de crédito que podrán realizarse en los presupuestos de gastos de la entidad y de sus organismos autónomos: créditos extraordinarios, suplementos de créditos, ampliaciones de crédito, transferencias de crédito, generación de créditos por ingresos, «incorporación de remanentes de crédito» y bajas por anulación. La reasignación de ingresos entre organismos, la rectificación de saldos de ejercicios cerrados y la cancelación de derechos pendientes de cobro no figuran en esa lista.",
+      "legalReference": "RD 500/1990, art. 34"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0019",
+      "statement": "Según el artículo 186.3 del TRLRHL, el Pleno, a propuesta del presidente, podrá crear una unidad central de tesorería que ejerza las funciones de la ordenación de pagos en las entidades locales de más de:",
+      "options": [
+        {
+          "text": "150.000 habitantes de derecho",
+          "isCorrect": false
+        },
+        {
+          "text": "300.000 habitantes de derecho",
+          "isCorrect": false
+        },
+        {
+          "text": "500.000 habitantes de derecho",
+          "isCorrect": true
+        },
+        {
+          "text": "1.000.000 de habitantes de derecho",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 186.3 dispone que «el Pleno de las entidades locales de más de 500.000 habitantes de derecho, a propuesta del presidente, podrá asimismo crear una unidad central de tesorería que, bajo la superior autoridad de éste, ejerza las funciones de la ordenación de pagos». No es el umbral de la unidad de ordenación de pagos del apartado 2, que el Pleno puede crear sin límite de población. El resto de cifras no figuran en el artículo.",
+      "legalReference": "TRLRHL, art. 186.3"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0020",
+      "statement": "Según el artículo 66.1 del Real Decreto 500/1990, el acto administrativo de la ordenación del pago se materializará en relaciones de órdenes de pago que recogerán, como mínimo y para cada obligación incluida, la identificación del acreedor, la aplicación presupuestaria y los importes:",
+      "options": [
+        {
+          "text": "Bruto y líquido",
+          "isCorrect": true
+        },
+        {
+          "text": "Principal y de demora",
+          "isCorrect": false
+        },
+        {
+          "text": "Autorizado y comprometido",
+          "isCorrect": false
+        },
+        {
+          "text": "Inicial y definitivo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 66.1 dispone que las relaciones de órdenes de pago «recogerán, como mínimo y para cada una de las obligaciones en ellas incluidas, sus importes bruto y líquido, la identificación del acreedor y la aplicación o aplicaciones presupuestarias a que deban imputarse las operaciones». Los pares principal y demora, autorizado y comprometido, o inicial y definitivo no figuran entre esos contenidos mínimos.",
+      "legalReference": "RD 500/1990, art. 66.1"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0021",
+      "statement": "Según el artículo 193.1 del TRLRHL, en caso de liquidación del presupuesto con remanente de tesorería negativo, el Pleno de la corporación o el órgano competente del organismo autónomo deberán proceder, en la primera sesión que celebren, a:",
+      "options": [
+        {
+          "text": "La anulación de derechos pendientes de cobro por cuantía igual al déficit producido",
+          "isCorrect": false
+        },
+        {
+          "text": "La aprobación de un presupuesto extraordinario por cuantía igual al déficit producido",
+          "isCorrect": false
+        },
+        {
+          "text": "La reducción de los gastos del nuevo presupuesto por cuantía igual al déficit producido",
+          "isCorrect": true
+        },
+        {
+          "text": "La no disponibilidad de créditos por cuantía igual al déficit producido",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 193.1 dispone que el Pleno o el órgano competente del organismo autónomo «deberán proceder, en la primera sesión que celebren, a la reducción de gastos del nuevo presupuesto por cuantía igual al déficit producido». Solo si esa reducción no es posible, el apartado 2 permite acudir a una operación de crédito y, si no se adopta ninguna medida, el apartado 3 exige aprobar el presupuesto siguiente con superávit inicial. Las demás opciones no figuran en el artículo.",
+      "legalReference": "TRLRHL, art. 193.1"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0022",
+      "statement": "Según el artículo 212.2 del TRLRHL, la cuenta general es sometida a informe de la Comisión Especial de Cuentas de la entidad local, que estará constituida por miembros de:",
+      "options": [
+        {
+          "text": "Los distintos órganos de gobierno y de control interno de la entidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Los grupos políticos que integren el equipo de gobierno de la corporación",
+          "isCorrect": false
+        },
+        {
+          "text": "Los distintos servicios gestores del presupuesto y de la Intervención",
+          "isCorrect": false
+        },
+        {
+          "text": "Los distintos grupos políticos integrantes de la corporación",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 212.2 establece que la cuenta general se someterá al «informe de la Comisión Especial de Cuentas de la entidad local, que estará constituida por miembros de los distintos grupos políticos integrantes de la corporación». No la integran los órganos de gobierno y de control, ni los servicios gestores, ni solo los grupos que forman el equipo de gobierno.",
+      "legalReference": "TRLRHL, art. 212.2"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0023",
+      "statement": "Según el artículo 217.1 del TRLRHL, cuando el órgano a que afecte el reparo no esté de acuerdo con este, corresponderá al presidente de la entidad local resolver la discrepancia, siendo su resolución ejecutiva, y esta facultad:",
+      "options": [
+        {
+          "text": "Podrá delegarse en un miembro de la corporación mediante decreto",
+          "isCorrect": false
+        },
+        {
+          "text": "Será delegable en la Junta de Gobierno Local mediante acuerdo expreso",
+          "isCorrect": false
+        },
+        {
+          "text": "No será delegable en ningún caso, ni siquiera en un miembro de la corporación",
+          "isCorrect": true
+        },
+        {
+          "text": "Podrá delegarse en el órgano interventor mediante decreto del presidente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 217.1 dispone que «corresponderá al presidente de la entidad local resolver la discrepancia, siendo su resolución ejecutiva. Esta facultad no será delegable en ningún caso». El apartado 2 añade que corresponde al Pleno la resolución cuando los reparos se basen en insuficiencia o inadecuación de crédito o se refieran a obligaciones o gastos cuya aprobación sea de su competencia. Ninguna otra delegación está prevista.",
+      "legalReference": "TRLRHL, art. 217.1"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0024",
+      "statement": "Según el artículo 20.3 del Real Decreto 424/2017, los órganos gestores deberán solicitar al órgano interventor su asistencia a la comprobación material de la inversión, cuando su importe sea igual o superior a 50.000 euros, con una antelación a la fecha prevista para la recepción de:",
+      "options": [
+        {
+          "text": "Tres días",
+          "isCorrect": false
+        },
+        {
+          "text": "Veinte días",
+          "isCorrect": true
+        },
+        {
+          "text": "Treinta días",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuarenta días",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 20.3 dispone que los órganos gestores deberán solicitar la asistencia del órgano interventor, o de quien delegue, cuando el importe sea «igual o superior a 50.000,00 euros, con exclusión del Impuesto sobre el Valor Añadido», y «con una antelación de veinte días a la fecha prevista para la recepción de la inversión de que se trate». Las bases de ejecución pueden fijar un importe inferior, pero no cambian la antelación.",
+      "legalReference": "RD 424/2017, art. 20.3"
+    },
+    {
+      "key": "malaga-programador-c1/presupuesto-local/0025",
+      "statement": "Según el artículo 219.1 del TRLRHL, no estarán sometidos a intervención previa los gastos menores de determinado importe que, de acuerdo con la normativa vigente, se hagan efectivos a través del sistema de anticipos de caja fija, en concreto los menores de:",
+      "options": [
+        {
+          "text": "1.803,04 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "3.000,00 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "6.010,12 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "3.005,06 euros",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 219.1 exceptúa de la intervención previa, entre otros, «otros gastos menores de 3.005,06 euros que, de acuerdo con la normativa vigente, se hagan efectivos a través del sistema de anticipos de caja fija». Las demás cantidades no figuran en el artículo.",
+      "legalReference": "TRLRHL, art. 219.1"
     }
   ]
 }
