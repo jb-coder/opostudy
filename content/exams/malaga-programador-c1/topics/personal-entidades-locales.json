@@ -215,7 +215,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 15 recoge como derechos individuales ejercidos colectivamente la libertad sindical, la negociación colectiva, «el ejercicio de la huelga, con la garantía del mantenimiento de los servicios esenciales de la comunidad», el planteamiento de conflictos colectivos y el de reunión. La inamovilidad, la formación continua y las vacaciones, descansos, permisos y licencias son derechos de carácter individual del artículo 14.",
+      "explanation": "El artículo 15 recoge como derechos individuales ejercidos colectivamente la libertad sindical, la negociación colectiva, el derecho «Al ejercicio de la huelga, con la garantía del mantenimiento de los servicios esenciales de la comunidad», el planteamiento de conflictos colectivos y el de reunión. La inamovilidad, la formación continua y las vacaciones, descansos, permisos y licencias son derechos de carácter individual del artículo 14.",
       "legalReference": "TREBEP, art. 15"
     },
     {
@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 54.3 establece que «obedecerán las instrucciones y órdenes profesionales de los superiores, salvo que constituyan una infracción manifiesta del ordenamiento jurídico, en cuyo caso las pondrán inmediatamente en conocimiento de los órganos de inspección procedentes». El artículo no prevé como excepción a la obediencia ni la forma verbal de la orden, ni su exceso de jornada, ni su procedencia de un superior de otra unidad.",
       "legalReference": "TREBEP, art. 54.3"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0011",
+      "statement": "Según el artículo 10.1.d) del TREBEP, son funcionarios interinos los nombrados, entre otras circunstancias, por el exceso o acumulación de tareas, por un plazo máximo de:",
+      "options": [
+        {
+          "text": "Diez meses, dentro de un periodo de veinte meses",
+          "isCorrect": false
+        },
+        {
+          "text": "Ocho meses, dentro de un periodo de quince meses",
+          "isCorrect": false
+        },
+        {
+          "text": "Nueve meses, dentro de un periodo de dieciocho meses",
+          "isCorrect": true
+        },
+        {
+          "text": "Once meses, dentro de un periodo de veinticuatro meses",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 10.1.d) permite el nombramiento de funcionarios interinos por «exceso o acumulación de tareas por plazo máximo de nueve meses, dentro de un periodo de dieciocho meses». Las demás opciones combinan plazos que no figuran en ese apartado.",
+      "legalReference": "TREBEP, art. 10.1.d)"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0012",
+      "statement": "Según el artículo 92.3 de la Ley 7/1985, corresponde exclusivamente a los funcionarios de carrera al servicio de la Administración local el desempeño de las funciones que impliquen:",
+      "options": [
+        {
+          "text": "La participación directa o indirecta en el ejercicio de las potestades públicas o en la salvaguardia de los intereses generales",
+          "isCorrect": true
+        },
+        {
+          "text": "La colaboración en tareas de apoyo y trámite o en la gestión ordinaria de los servicios públicos de la Corporación",
+          "isCorrect": false
+        },
+        {
+          "text": "La confianza o el asesoramiento especial a los órganos de gobierno y a los miembros electos de la Corporación",
+          "isCorrect": false
+        },
+        {
+          "text": "La ejecución de programas de carácter temporal vinculados a proyectos concretos de la propia Corporación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 92.3 reserva a los funcionarios de carrera «el ejercicio de las funciones que impliquen la participación directa o indirecta en el ejercicio de las potestades públicas o en la salvaguardia de los intereses generales». Los puestos de confianza o asesoramiento especial los desempeña el personal eventual (artículo 89 de la misma Ley) y los programas de carácter temporal no figuran entre las funciones reservadas a los funcionarios de carrera.",
+      "legalReference": "Ley 7/1985, art. 92.3"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0013",
+      "statement": "Según el artículo 92 bis.1.a) de la Ley 7/1985, la función pública necesaria de Secretaría comprende:",
+      "options": [
+        {
+          "text": "La fe pública y la representación judicial de la Corporación",
+          "isCorrect": false
+        },
+        {
+          "text": "La fe pública y la dirección superior del personal de la Corporación",
+          "isCorrect": false
+        },
+        {
+          "text": "La fe pública y la contabilidad de los actos con repercusión económica",
+          "isCorrect": false
+        },
+        {
+          "text": "La fe pública y el asesoramiento legal preceptivo",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 92 bis.1.a) define la función de Secretaría como «comprensiva de la fe pública y el asesoramiento legal preceptivo». La contabilidad forma parte de la función de la letra b) (control y fiscalización interna de la gestión económico-financiera y presupuestaria, contabilidad, tesorería y recaudación), y ni la representación judicial ni la dirección del personal se mencionan en el artículo.",
+      "legalReference": "Ley 7/1985, art. 92 bis.1.a)"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0014",
+      "statement": "Según el artículo 13 del TREBEP, cuando el personal directivo reúna la condición de personal laboral estará sometido a:",
+      "options": [
+        {
+          "text": "El régimen estatutario de los funcionarios de carrera",
+          "isCorrect": false
+        },
+        {
+          "text": "La relación laboral de carácter especial de alta dirección",
+          "isCorrect": true
+        },
+        {
+          "text": "La relación laboral común del convenio aplicable",
+          "isCorrect": false
+        },
+        {
+          "text": "La relación laboral temporal por obra o servicio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 13.4 dispone que, cuando el personal directivo reúna la condición de personal laboral, «estará sometido a la relación laboral de carácter especial de alta dirección». Además, la determinación de sus condiciones de empleo no tiene la consideración de materia objeto de negociación colectiva, por lo que no se rige por el convenio de la entidad.",
+      "legalReference": "TREBEP, art. 13.4"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0015",
+      "statement": "Según el artículo 62.2 del TREBEP, no podrán ser funcionarios, y quedarán sin efecto las actuaciones relativas a ellos, quienes no acrediten, una vez superado el proceso selectivo, que:",
+      "options": [
+        {
+          "text": "Han obtenido plaza por el sistema de acceso indicado en su solicitud",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuentan con la conformidad del órgano de selección para su nombramiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Han superado el periodo de prácticas fijado en las bases",
+          "isCorrect": false
+        },
+        {
+          "text": "Reúnen los requisitos y condiciones exigidos en la convocatoria",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 62.2 establece que no podrán ser funcionarios y quedarán sin efecto las actuaciones relativas a «quienes no acrediten, una vez superado el proceso selectivo, que reúnen los requisitos y condiciones exigidos en la convocatoria». El artículo no exige la conformidad del órgano de selección ni vincula esa acreditación al sistema de acceso de la solicitud o a un periodo de prácticas.",
+      "legalReference": "TREBEP, art. 62.2"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0016",
+      "statement": "Según el artículo 63 del TREBEP, es causa de pérdida de la condición de funcionario de carrera:",
+      "options": [
+        {
+          "text": "La sanción disciplinaria de separación del servicio que tuviere carácter firme",
+          "isCorrect": true
+        },
+        {
+          "text": "La sanción disciplinaria de suspensión de funciones que tuviere carácter firme",
+          "isCorrect": false
+        },
+        {
+          "text": "La pena principal o accesoria de multa que tuviere carácter firme",
+          "isCorrect": false
+        },
+        {
+          "text": "El pase a la situación de servicio en otras Administraciones Públicas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 63 enumera, entre las causas de pérdida, la «sanción disciplinaria de separación del servicio que tuviere carácter firme». La suspensión firme de funciones es una situación administrativa (artículo 90), no una causa de pérdida de la condición; solo la inhabilitación absoluta o especial para cargo público, y no la multa, figura entre las penas del artículo 63; y el servicio en otras Administraciones Públicas es una situación administrativa (artículo 85.1.c).",
+      "legalReference": "TREBEP, art. 63.d)"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0017",
+      "statement": "Según el artículo 60.3 del TREBEP, la pertenencia a los órganos de selección será siempre:",
+      "options": [
+        {
+          "text": "En representación de la unidad administrativa que haya propuesto a cada miembro",
+          "isCorrect": false
+        },
+        {
+          "text": "Por turno rotatorio, con carácter obligatorio para los funcionarios de la Corporación",
+          "isCorrect": false
+        },
+        {
+          "text": "A título individual, no pudiendo ostentarse en representación o por cuenta de nadie",
+          "isCorrect": true
+        },
+        {
+          "text": "A título colectivo, en nombre de la organización que designe a cada miembro",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 60.3 dispone que «La pertenencia a los órganos de selección será siempre a título individual, no pudiendo ostentarse ésta en representación o por cuenta de nadie». El artículo 60.1 añade que son colegiados, pero ninguna regla impone un turno rotatorio obligatorio ni una designación en nombre de una organización o unidad.",
+      "legalReference": "TREBEP, art. 60.3"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0018",
+      "statement": "Según el artículo 91.2 de la Ley 7/1985, la selección de todo el personal, sea funcionario o laboral, debe realizarse de acuerdo con:",
+      "options": [
+        {
+          "text": "La plantilla aprobada con el Presupuesto, mediante convocatoria pública",
+          "isCorrect": false
+        },
+        {
+          "text": "La oferta de empleo público, mediante convocatoria pública",
+          "isCorrect": true
+        },
+        {
+          "text": "La relación de puestos de trabajo vigente, mediante convocatoria pública",
+          "isCorrect": false
+        },
+        {
+          "text": "El registro de personal, mediante convocatoria pública",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 91.2 establece que «La selección de todo el personal, sea funcionario o laboral, debe realizarse de acuerdo con la oferta de empleo público, mediante convocatoria pública». La plantilla (artículo 90.1), la relación de puestos de trabajo (artículo 90.2) y el registro de personal (artículo 90.3) son instrumentos de ordenación del personal que regula el artículo 90, no la base de la selección.",
+      "legalReference": "Ley 7/1985, art. 91.2"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0019",
+      "statement": "Según el artículo 87.1 del TREBEP, los funcionarios de carrera serán declarados en situación de servicios especiales cuando desempeñen:",
+      "options": [
+        {
+          "text": "Cargos electivos retribuidos y de dedicación exclusiva en las entidades locales",
+          "isCorrect": true
+        },
+        {
+          "text": "Cargos electivos retribuidos y de dedicación parcial en las entidades locales",
+          "isCorrect": false
+        },
+        {
+          "text": "Cargos electivos no retribuidos, aun con dedicación exclusiva, en las entidades locales",
+          "isCorrect": false
+        },
+        {
+          "text": "Puestos de jefatura de servicio en entidades locales distintas de la de origen",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 87.1.f) prevé los servicios especiales «Cuando se desempeñen cargos electivos retribuidos y de dedicación exclusiva en las Asambleas de las ciudades de Ceuta y Melilla y en las entidades locales». Los cargos con dedicación parcial o sin retribución no cumplen ambos requisitos, y la jefatura de servicio en otra entidad local no figura entre los supuestos del artículo.",
+      "legalReference": "TREBEP, art. 87.1.f)"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0020",
+      "statement": "Según el artículo 88.3 del TREBEP, los funcionarios de carrera en situación de servicio en otras Administraciones Públicas por haber obtenido puesto mediante los sistemas de provisión se rigen por la legislación de la Administración:",
+      "options": [
+        {
+          "text": "De origen, de la que conservan su cuerpo o escala",
+          "isCorrect": false
+        },
+        {
+          "text": "Que haya convocado el procedimiento de provisión",
+          "isCorrect": false
+        },
+        {
+          "text": "Que determine el convenio de Conferencia Sectorial aplicable",
+          "isCorrect": false
+        },
+        {
+          "text": "En la que estén destinados de forma efectiva",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 88.3 dispone que se rigen «por la legislación de la Administración en la que estén destinados de forma efectiva y conservan su condición de funcionario de la Administración de origen». La conservación de la condición de funcionario de origen no significa que se apliquen su legislación, y los convenios de Conferencia Sectorial se mencionan en el artículo 88.4 solo para el reconocimiento profesional en el reingreso.",
+      "legalReference": "TREBEP, art. 88.3"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0021",
+      "statement": "Según el artículo 90.3 del TREBEP, el funcionario declarado en situación de suspensión de funciones, durante el tiempo de cumplimiento de la pena o sanción, no podrá prestar servicios en:",
+      "options": [
+        {
+          "text": "La Administración Pública de origen ni en los organismos dependientes de ella, pero sí en otras Administraciones Públicas distintas",
+          "isCorrect": false
+        },
+        {
+          "text": "Ninguna Administración Pública ni en los organismos públicos, agencias o entidades de derecho público dependientes o vinculadas a ellas",
+          "isCorrect": true
+        },
+        {
+          "text": "Los organismos públicos, agencias o entidades de derecho público vinculadas, pero sí en las Administraciones Públicas territoriales",
+          "isCorrect": false
+        },
+        {
+          "text": "Ninguna entidad del sector público, salvo en puestos reservados a personal laboral de entidades de derecho público",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 90.3 establece que el funcionario suspenso «no podrá prestar servicios en ninguna Administración Pública ni en los organismos públicos, agencias, o entidades de derecho público dependientes o vinculadas a ellas durante el tiempo de cumplimiento de la pena o sanción». La prohibición no se limita a la Administración de origen ni a los organismos dependientes, y el artículo no prevé excepción alguna para puestos de personal laboral.",
+      "legalReference": "TREBEP, art. 90.3"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0022",
+      "statement": "Según el artículo 50.1 del TREBEP, los funcionarios públicos tendrán derecho a disfrutar, durante cada año natural, de unas vacaciones retribuidas de:",
+      "options": [
+        {
+          "text": "Veinte días hábiles",
+          "isCorrect": false
+        },
+        {
+          "text": "Veinticinco días hábiles",
+          "isCorrect": false
+        },
+        {
+          "text": "Veintidós días hábiles",
+          "isCorrect": true
+        },
+        {
+          "text": "Treinta días hábiles",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 50.1 reconoce «unas vacaciones retribuidas de veintidós días hábiles, o de los días que correspondan proporcionalmente si el tiempo de servicio durante el año fue menor», sin considerar días hábiles los sábados. Las otras duraciones no son las que fija el artículo.",
+      "legalReference": "TREBEP, art. 50.1"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0023",
+      "statement": "Según el artículo 47.2 del TREBEP, las Administraciones Públicas adoptarán medidas de flexibilización horaria para conciliar la vida familiar y laboral de los empleados públicos que tengan a su cargo hijos e hijas menores de:",
+      "options": [
+        {
+          "text": "Doce años",
+          "isCorrect": true
+        },
+        {
+          "text": "Siete años",
+          "isCorrect": false
+        },
+        {
+          "text": "Nueve años",
+          "isCorrect": false
+        },
+        {
+          "text": "Dieciocho años",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 47.2 obliga a adoptar medidas de flexibilización horaria para los empleados públicos «que tengan a su cargo a hijos e hijas menores de doce años», y también para quienes tengan necesidades de cuidado respecto de hijos e hijas mayores de doce años y de otros familiares o convivientes que no puedan valerse por sí mismos. Los demás límites de edad no figuran en el artículo.",
+      "legalReference": "TREBEP, art. 47.2"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0024",
+      "statement": "Según el artículo 53.12 del TREBEP, los empleados públicos guardarán secreto de las materias clasificadas u otras cuya difusión esté:",
+      "options": [
+        {
+          "text": "Restringida por sus superiores",
+          "isCorrect": false
+        },
+        {
+          "text": "Limitada por la Corporación",
+          "isCorrect": false
+        },
+        {
+          "text": "Reservada por el interesado",
+          "isCorrect": false
+        },
+        {
+          "text": "Prohibida legalmente",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 53.12 dispone que los empleados públicos «Guardarán secreto de las materias clasificadas u otras cuya difusión esté prohibida legalmente, y mantendrán la debida discreción sobre aquellos asuntos que conozcan por razón de su cargo». La prohibición ha de venir de la ley, no de instrucciones de los superiores, de la Corporación o del interesado.",
+      "legalReference": "TREBEP, art. 53.12"
+    },
+    {
+      "key": "malaga-programador-c1/personal-entidades-locales/0025",
+      "statement": "Según el artículo 54.6 del TREBEP, los empleados públicos rechazarán cualquier regalo, favor o servicio en condiciones ventajosas que vaya más allá de:",
+      "options": [
+        {
+          "text": "Los usos fijados por cada Administración en su código interno",
+          "isCorrect": false
+        },
+        {
+          "text": "Los usos habituales, sociales y de cortesía",
+          "isCorrect": true
+        },
+        {
+          "text": "El valor simbólico autorizado por el superior jerárquico",
+          "isCorrect": false
+        },
+        {
+          "text": "Los topes fijados por la Corporación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 54.6 establece que «Se rechazará cualquier regalo, favor o servicio en condiciones ventajosas que vaya más allá de los usos habituales, sociales y de cortesía, sin perjuicio de lo establecido en el Código Penal». El artículo no remite a códigos internos, a autorizaciones del superior ni a topes fijados por la Corporación.",
+      "legalReference": "TREBEP, art. 54.6"
     }
   ]
 }
