@@ -33,8 +33,9 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
             {
-                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                fonts.AddFont("AtkinsonHyperlegibleNext-Regular.ttf", "AppRegular");
+                fonts.AddFont("AtkinsonHyperlegibleNext-Bold.ttf", "AppBold");
+                fonts.AddFont("MaterialSymbolsRounded.ttf", "Icons");
             });
 
 #if ANDROID
