@@ -142,7 +142,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/jb-coder/opostudy/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jb-coder/opostudy/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jb-coder/opostudy/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jb-coder/opostudy/compare/v0.2.0...v0.3.0
