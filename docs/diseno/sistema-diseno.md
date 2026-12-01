@@ -15,15 +15,19 @@ Cada token es un par claro/oscuro definido en `Colors.xaml` como `<Token>Light` 
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `Primary` | `#1E5AA8` | `#9CC2FF` | Botones principales, enlaces, foco |
-| `OnPrimary` | `#FFFFFF` | `#0B2545` | Texto sobre `Primary` |
-| `Background` | `#F7F8FA` | `#121417` | Fondo de página |
-| `Surface` | `#FFFFFF` | `#1D2026` | Tarjetas, `Border` |
-| `OnSurface` | `#1B1D21` | `#E6E8EC` | Texto principal |
-| `OnSurfaceVariant` | `#4A505A` | `#B4BAC4` | Texto secundario |
-| `Outline` | `#C4C9D1` | `#3C424C` | Bordes y separadores (decorativos) |
-| `Success` | `#1B7A3A` | `#7FD69B` | Respuesta correcta |
-| `Error` | `#B3261E` | `#F2B8B5` | Respuesta incorrecta, errores |
+| `Primary` | `#2447C9` | `#A8BBFF` | Acción principal, enlaces, foco, progreso |
+| `OnPrimary` | `#FFFFFF` | `#0E1F66` | Texto e icono sobre `Primary` |
+| `PrimaryContainer` | `#E3E8FF` | `#22306B` | Tarjeta destacada, chip, fondo de icono de `ListRow`, pestaña activa |
+| `OnPrimaryContainer` | `#0E1F66` | `#DDE3FF` | Texto e icono sobre `PrimaryContainer` |
+| `Background` | `#F5F6FA` | `#0E1014` | Fondo de página |
+| `Surface` | `#FFFFFF` | `#191C23` | Tarjetas, barra de pestañas |
+| `OnSurface` | `#151922` | `#E6E8EE` | Texto principal |
+| `OnSurfaceVariant` | `#4A5163` | `#AEB4C2` | Texto secundario, iconos inactivos |
+| `Outline` | `#D5DAE4` | `#343946` | Bordes y separadores (decorativo) |
+| `Success` | `#17793F` | `#7DD89D` | Correcto, objetivo cumplido |
+| `SuccessContainer` | `#E4F4EA` | `#15301F` | Fondo de la opción correcta |
+| `Error` | `#BA3127` | `#FFB3AC` | Incorrecto, errores |
+| `ErrorContainer` | `#FCE8E6` | `#3A1C1A` | Fondo de la opción incorrecta |
 | `Warning` | `#8A5300` | `#FFC870` | Avisos |
 
 ### Contraste (WCAG 2.2 AA)
@@ -34,32 +38,41 @@ Ratios calculados con `dotnet run tools/a11y/ContrastCheck.cs` (fórmula de lumi
 
 | Par (primer plano sobre fondo) | Mínimo | Claro | Oscuro | Resultado |
 |---|---|---|---|---|
-| `OnPrimary` sobre `Primary` | 4,5:1 | 6,81:1 | 8,48:1 | OK |
-| `OnSurface` sobre `Background` | 4,5:1 | 15,88:1 | 15,04:1 | OK |
-| `OnSurface` sobre `Surface` | 4,5:1 | 16,88:1 | 13,30:1 | OK |
-| `OnSurfaceVariant` sobre `Background` | 4,5:1 | 7,64:1 | 9,46:1 | OK |
-| `OnSurfaceVariant` sobre `Surface` | 4,5:1 | 8,12:1 | 8,36:1 | OK |
-| `Primary` sobre `Background` | 4,5:1 | 6,41:1 | 10,17:1 | OK |
-| `Primary` sobre `Surface` | 4,5:1 | 6,81:1 | 8,99:1 | OK |
-| `Success` sobre `Background` | 4,5:1 | 5,08:1 | 10,54:1 | OK |
-| `Success` sobre `Surface` | 4,5:1 | 5,40:1 | 9,32:1 | OK |
-| `Error` sobre `Background` | 4,5:1 | 6,15:1 | 10,81:1 | OK |
-| `Error` sobre `Surface` | 4,5:1 | 6,54:1 | 9,56:1 | OK |
-| `Warning` sobre `Background` | 4,5:1 | 5,96:1 | 12,08:1 | OK |
-| `Warning` sobre `Surface` | 4,5:1 | 6,33:1 | 10,68:1 | OK |
+| `OnPrimary` sobre `Primary` | 4,5:1 | 7,45:1 | 7,98:1 | OK |
+| `OnSurface` sobre `Background` | 4,5:1 | 16,29:1 | 15,54:1 | OK |
+| `OnSurface` sobre `Surface` | 4,5:1 | 17,59:1 | 13,92:1 | OK |
+| `OnSurfaceVariant` sobre `Background` | 4,5:1 | 7,34:1 | 9,16:1 | OK |
+| `OnSurfaceVariant` sobre `Surface` | 4,5:1 | 7,93:1 | 8,21:1 | OK |
+| `Primary` sobre `Background` | 4,5:1 | 6,90:1 | 10,17:1 | OK |
+| `Primary` sobre `Surface` | 4,5:1 | 7,45:1 | 9,11:1 | OK |
+| `Success` sobre `Background` | 4,5:1 | 5,06:1 | 11,04:1 | OK |
+| `Success` sobre `Surface` | 4,5:1 | 5,46:1 | 9,89:1 | OK |
+| `Error` sobre `Background` | 4,5:1 | 5,47:1 | 11,15:1 | OK |
+| `Error` sobre `Surface` | 4,5:1 | 5,90:1 | 9,98:1 | OK |
+| `Warning` sobre `Background` | 4,5:1 | 5,86:1 | 12,47:1 | OK |
+| `Warning` sobre `Surface` | 4,5:1 | 6,33:1 | 11,16:1 | OK |
+| `OnPrimaryContainer` sobre `PrimaryContainer` | 4,5:1 | 12,27:1 | 9,69:1 | OK |
+| `Primary` sobre `PrimaryContainer` | 4,5:1 | 6,12:1 | 6,59:1 | OK |
+| `OnSurface` sobre `SuccessContainer` | 4,5:1 | 15,43:1 | 11,63:1 | OK |
+| `OnSurface` sobre `ErrorContainer` | 4,5:1 | 14,93:1 | 12,60:1 | OK |
+| `Success` sobre `SuccessContainer` | 4,5:1 | 4,79:1 | 8,26:1 | OK |
+| `Error` sobre `ErrorContainer` | 4,5:1 | 5,01:1 | 9,03:1 | OK |
 
 **Elementos gráficos y bordes de componentes (3:1)**, criterio 1.4.11:
 
 | Par (primer plano sobre fondo) | Mínimo | Claro | Oscuro | Resultado |
 |---|---|---|---|---|
-| `Primary` sobre `Background` | 3:1 | 6,41:1 | 10,17:1 | OK |
-| `Primary` sobre `Surface` | 3:1 | 6,81:1 | 8,99:1 | OK |
-| `Success` sobre `Background` | 3:1 | 5,08:1 | 10,54:1 | OK |
-| `Success` sobre `Surface` | 3:1 | 5,40:1 | 9,32:1 | OK |
-| `Error` sobre `Background` | 3:1 | 6,15:1 | 10,81:1 | OK |
-| `Error` sobre `Surface` | 3:1 | 6,54:1 | 9,56:1 | OK |
-| `Warning` sobre `Background` | 3:1 | 5,96:1 | 12,08:1 | OK |
-| `Warning` sobre `Surface` | 3:1 | 6,33:1 | 10,68:1 | OK |
+| `Primary` sobre `Background` | 3:1 | 6,90:1 | 10,17:1 | OK |
+| `Primary` sobre `Surface` | 3:1 | 7,45:1 | 9,11:1 | OK |
+| `Success` sobre `Background` | 3:1 | 5,06:1 | 11,04:1 | OK |
+| `Success` sobre `Surface` | 3:1 | 5,46:1 | 9,89:1 | OK |
+| `Error` sobre `Background` | 3:1 | 5,47:1 | 11,15:1 | OK |
+| `Error` sobre `Surface` | 3:1 | 5,90:1 | 9,98:1 | OK |
+| `Warning` sobre `Background` | 3:1 | 5,86:1 | 12,47:1 | OK |
+| `Warning` sobre `Surface` | 3:1 | 6,33:1 | 11,16:1 | OK |
+| `Primary` sobre `PrimaryContainer` | 3:1 | 6,12:1 | 6,59:1 | OK |
+| `Success` sobre `SuccessContainer` | 3:1 | 4,79:1 | 8,26:1 | OK |
+| `Error` sobre `ErrorContainer` | 3:1 | 5,01:1 | 9,03:1 | OK |
 
 Usos de `Outline` fuera de las tarjetas, clasificados:
 
@@ -70,26 +83,76 @@ Usos de `Outline` fuera de las tarjetas, clasificados:
 | `ProgressBarTrack.cs`: pista de `ProgressBar` | Decorativo: el valor siempre va en texto junto a la barra y en `SemanticProperties.Description` |
 | `StatsPage.xaml`: `BoxView` de la gráfica de notas | Decorativo: el porcentaje está en texto sobre la barra y en `SemanticProperties.Description`; la barra de relleno usa `Primary` (3:1) |
 | `StyleGuidePage.xaml`: muestra del color en el catálogo | Decorativo (solo muestra el token) |
+| `ProgressRing`: pista del anillo (`Surface` sobre `PrimaryContainer`) | Decorativo: el valor siempre va en texto dentro del anillo y en `SemanticProperties.Description`; el relleno usa `Primary` (3:1 sobre `PrimaryContainer`) |
 
-Ninguno transmite información únicamente con `Outline`, así que no hay que cambiar ningún uso. `Outline` sigue siendo decorativo: no lo uses como único indicador de un componente interactivo (para eso, `Primary`, que supera 3:1).
+Ninguno transmite información únicamente con `Outline` (≈1,4:1 sobre `Surface` en claro), así que no hay que cambiar ningún uso. `Outline` es **solo decorativo**: nunca el único indicador de un control interactivo. Los controles con borde usan un trazo de 3:1 o más (`Primary`, `OnSurfaceVariant`, `Success` o `Error`), o se reconocen por otra marca que pase 3:1, como el chevron de `ListRow`.
 
 Notas:
-- Los controles que necesitan borde visible, como `SecondaryButton`, usan `Primary`.
+- Los controles que necesitan borde visible, como `SecondaryButton`, usan `Primary`; las opciones de respuesta, `OnSurfaceVariant`.
+- Los pares con `*Container` solo valen para el texto y el trazo de su propio contenedor.
 - Para recalcular a mano: luminancia relativa `L = 0,2126 R + 0,7152 G + 0,0722 B` (con canales sRGB linealizados: `c <= 0,04045 ? c/12,92 : ((c+0,055)/1,055)^2,4`) y ratio `(L1 + 0,05) / (L2 + 0,05)`, con `L1` la mayor.
 
 ## Tipografía
 
-Fuente OpenSans (Regular y Semibold). El escalado de fuente del sistema está activo: no desactives `FontAutoScalingEnabled`.
+Fuente Atkinson Hyperlegible Next (Regular y Bold), alias `AppRegular` y `AppBold`; licencia OFL (ver `src/OpoStudy.Mobile/Resources/Fonts/LICENSES.md`). El escalado de fuente del sistema está activo: no desactives `FontAutoScalingEnabled`.
 
 | Estilo | Tamaño | Peso | Color | Uso |
 |---|---|---|---|---|
-| `DisplayLabel` | 28 | Semibold | `OnSurface` | Título de la app / pantalla principal |
-| `TitleLabel` | 22 | Semibold | `OnSurface` | Títulos de sección |
-| `SubtitleLabel` | 18 | Semibold | `OnSurface` | Títulos de tarjeta |
+| `DisplayLabel` | 28 | Bold | `OnSurface` | Título de la app / pantalla principal |
+| `TitleLabel` | 22 | Bold | `OnSurface` | Títulos de sección |
+| `SubtitleLabel` | 18 | Bold | `OnSurface` | Títulos de tarjeta |
 | `BodyLabel` (implícito en `Label`) | 16 | Regular | `OnSurface` | Texto general |
-| `CaptionLabel` | 13 | Regular | `OnSurfaceVariant` | Notas, texto secundario |
+| `CaptionLabel` | 14 | Regular | `OnSurfaceVariant` | Notas, texto secundario |
 
-Los tamaños son recursos `x:Double` (`FontSizeDisplay`, `FontSizeTitle`, `FontSizeSubtitle`, `FontSizeBody`, `FontSizeCaption`).
+Los botones con texto van en Bold. Los tamaños son recursos `x:Double` (`FontSizeDisplay`, `FontSizeTitle`, `FontSizeSubtitle`, `FontSizeBody`, `FontSizeCaption`) y, para iconos, `FontSizeIcon` (24) y `FontSizeIconSmall` (18, dentro de un chip).
+
+## Iconos
+
+Fuente Material Symbols Rounded (licencia Apache 2.0, alias `Icons`), reducida a una instancia estática con solo los glifos que se usan (unos 5 KB, límite 100 KB). En XAML: `{x:Static res:Icons.Home}` con `xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"`. Constantes en `src/OpoStudy.Mobile/Resources/Icons.cs`; un icono significa siempre lo mismo.
+
+| Constante | Icono Material | Codepoint | Significado |
+|---|---|---|---|
+| `Home` | `home` | `U+E9B2` | Pestaña Inicio |
+| `Progress` | `bar_chart` | `U+E26B` | Pestaña Progreso |
+| `Settings` | `settings` | `U+E8B8` | Pestaña Ajustes |
+| `Quiz` | `menu_book` | `U+EA19` | Test por tema |
+| `MockExam` | `timer` | `U+E425` | Simulacro |
+| `Review` | `autorenew` | `U+E863` | Repaso espaciado |
+| `PracticalCase` | `description` | `U+E873` | Supuestos prácticos |
+| `Streak` | `local_fire_department` | `U+EF55` | Racha (sustituye a 🔥) |
+| `Freeze` | `shield` | `U+E9E0` | Protector de racha (sustituye a 🛡️) |
+| `Correct` | `check` | `U+E668` | Correcto o cumplido (sustituye a ✓) |
+| `Wrong` | `close` | `U+E5CD` | Incorrecto (sustituye a ✗) |
+| `Close` | `close` | `U+E5CD` | Salir o cerrar (siempre con `SemanticProperties.Description`) |
+| `Bookmark` | `bookmark` | `U+E8E7` | Pregunta marcada |
+| `Explanation` | `lightbulb` | `U+E90F` | Explicación |
+| `Next` | `arrow_forward` | `U+E5C8` | Continuar o siguiente |
+| `Chevron` | `chevron_right` | `U+E5CC` | Fila navegable |
+| `Back` | `arrow_back` | `U+E5C4` | Volver |
+| `Level` | `emoji_events` | `U+EA23` | Nivel y experiencia |
+| `Offline` | `wifi_off` | `U+E648` | Sin conexión |
+| `Warning` | `warning` | `U+F083` | Aviso |
+
+`Wrong` y `Close` comparten glifo (`close`), por eso `icons.txt` tiene una sola línea para ambos.
+
+Estilos:
+- `IconLabel` (`SuccessIconLabel`, `ErrorIconLabel`): `Label` con la fuente `Icons` a 24 dp. Oculto al lector por defecto (`AutomationProperties.IsInAccessibleTree="False"`): si el icono es lo único que dice algo, hay que poner `SemanticProperties.Description` y `IsInAccessibleTree="True"`.
+- `IconButton`: botón de icono de 48×48 dp mínimo, sin fondo, `OnSurfaceVariant`. Exige `SemanticProperties.Description`.
+
+### Cómo añadir un icono y regenerar la fuente
+
+1. Descarga `MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf` y su `.codepoints` de `google/material-design-icons` (carpeta `variablefont/`) a una carpeta temporal fuera del repo (`$SCRATCH`).
+2. Busca el icono en el `.codepoints` (formato `nombre codepoint`) y añade una línea a `tools/fonts/icons.txt` con el formato `U+XXXX  # nombre`. Nunca escribas un codepoint de memoria.
+3. Añade la constante a `Icons.cs` (`"\uXXXX"`) y la fila a la tabla de arriba.
+4. Regenera la fuente (en Windows, `python -X utf8`):
+
+```bash
+pip install fonttools
+python -X utf8 -m fontTools varLib.instancer "$SCRATCH/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf" FILL=0 GRAD=0 opsz=24 wght=400 -o "$SCRATCH/rounded.ttf"
+python -X utf8 -m fontTools.subset "$SCRATCH/rounded.ttf" --unicodes-file=tools/fonts/icons.txt --layout-features='' --output-file=src/OpoStudy.Mobile/Resources/Fonts/MaterialSymbolsRounded.ttf
+```
+
+5. Comprueba que pesa menos de 100 KB y que su `cmap` tiene exactamente los codepoints de `icons.txt` (más `.notdef`).
 
 ## Espaciado
 
@@ -106,7 +169,16 @@ Escala de 4 (`Spacing.xaml`):
 | `PagePadding` (`Thickness`) | 16 |
 | `CardPadding` (`Thickness`) | 16 |
 | `CornerRadius` | 12 |
+| `CornerRadiusLarge` | 20 (tarjeta destacada) |
+| `CornerRadiusPill` | 999 (chips; indicador de la pestaña activa) |
+| `CornerRadiusLargeShape`, `CornerRadiusPillShape` (`CornerRadius`) | Los mismos radios para `RoundRectangle`, que no acepta un `x:Double` |
 | `MinTouchTarget` | 48 |
+| `ListRowMinHeight` | 64 |
+| `IconContainerSize` | 40 (fondo del icono de `ListRow`; el objetivo táctil es la fila entera) |
+| `ListRowPadding`, `ChipPadding` (`Thickness`) | 12 y 12,4 |
+| `ProgressRingSize`, `ProgressRingThickness` | 96 y 10 |
+| `AnswerOptionStroke`, `AnswerOptionStateStroke` | 1 (opción neutra) y 2 (correcta o incorrecta) |
+| `IconCatalogCellWidth` | 88 (celda del catálogo de iconos de `StyleGuidePage`) |
 | `DimmedOpacity` | 0,6 (elementos atenuados o no disponibles; nunca como único indicador de estado) |
 | `AnswerEditorMinHeight` | 160 (alto mínimo del editor de respuestas de los supuestos) |
 | `ListHeaderPadding`, `ListFooterPadding` (`Thickness`) | 0,0,0,12 y 0,12,0,0 (separación de la cabecera y del pie de una lista con `CollectionView`) |
@@ -132,12 +204,38 @@ Con clave:
 | `CardBorder` | Tarjeta (`Surface` + trazo `Outline`, base del `Border` implícito) |
 | `DayDotBorder` | Punto de día (círculo de 32 dp): contorno si no se cumplió, relleno con `Success` si sí |
 | `CalendarCell`, `CalendarWeekdayCell` | `Grid` de una celda del calendario mensual (`FlexLayout.Basis` de un séptimo del ancho; 48 dp de alto en `CalendarCell`) |
-| `CalendarDayBorder` | Día del calendario: borde redondeado de 8 dp, sin relleno; los triggers pintan el estado (objetivo cumplido, actividad, hoy), siempre junto a una marca de texto (✓, •, 🛡️) |
+| `CalendarDayBorder` | Día del calendario: borde redondeado de 8 dp, sin relleno; los triggers pintan el estado (objetivo cumplido, actividad, hoy), siempre junto a una marca de texto (✓, •, 🛡️; pendiente de pasar a `Icons` en la sub-issue de Progreso) |
 | `ErrorLabel`, `SuccessLabel`, `WarningLabel` | Mensajes de estado (`WarningLabel` también para avisos de límite, borrador o conexión: siempre acompañado de texto) |
 | `AnswerEditorStyle` | `Editor` multilínea de respuesta (supuestos): fondo `Surface`, texto `OnSurface`, alto mínimo `AnswerEditorMinHeight` (160 dp, ~6 líneas); se envuelve en un `Border` y crece con `AutoSize="TextChanges"` |
 | `DisplayLabel`, `TitleLabel`, `SubtitleLabel`, `BodyLabel`, `CaptionLabel` | Tipografía |
+| `IconLabel`, `SuccessIconLabel`, `ErrorIconLabel` | Icono de la fuente `Icons` (ver «Iconos») |
+| `IconButton` | Botón de icono de 48×48 dp, sin fondo, con `SemanticProperties.Description` obligatoria |
+| `HeroCard`, `HeroLabel` | Tarjeta destacada (`PrimaryContainer`, `CornerRadiusLarge`, sin trazo) y su texto (`OnPrimaryContainer`) |
+| `Chip`, `ChipIcon`, `ChipLabel` | Chip en píldora sobre `PrimaryContainer`, con icono y texto en Bold |
+| `AnswerOptionBorder`, `AnswerOptionCorrect`, `AnswerOptionWrong` | Opción de respuesta: neutra (trazo de 1 dp en `OnSurfaceVariant`), correcta (`SuccessContainer`, trazo de 2 dp en `Success`) e incorrecta (`ErrorContainer`, trazo de 2 dp en `Error`). Cada estado lleva icono (`Correct` / `Wrong`) y etiqueta de texto («Correcta» / «Tu respuesta», con `AnswerCorrectLabel` / `AnswerWrongLabel`) |
 
-En modo `Debug`, la pantalla de inicio tiene un botón "Catálogo de estilos" (ruta `styleguide`) para revisar todo en claro y oscuro (`adb shell cmd uimode night yes|no`).
+En modo `Debug`, Ajustes tiene un botón "Catálogo de estilos" (ruta `styleguide`) para revisar todo en claro y oscuro (`adb shell cmd uimode night yes|no`).
+
+## Componentes
+
+Controles en `src/OpoStudy.Mobile/Views/Controls/` (namespace `OpoStudy.Mobile.Views.Controls`); su lógica pura de texto está en `OpoStudy.Mobile.Core.Controls`, con tests.
+
+- **`ProgressRing`**: anillo de progreso de 96 dp (`GraphicsView` con `IDrawable`). Propiedades: `Progress` (0 a 1, se recorta), `TrackColor` (por defecto `Surface`), `ProgressColor` (`Primary`), `Thickness` y `Label` (nombre de lo que mide). Muestra el porcentaje centrado y expone `SemanticProperties.Description` («Label: 40 %»). La pista es decorativa. Anima el cambio en 200 ms solo si `Motion.AnimationsEnabled`.
+- **`ListRow`**: fila navegable. Propiedades: `Icon`, `Title`, `Detail`, `Command` y `CommandParameter`. Icono sobre `PrimaryContainer`, título en Bold, detalle en `CaptionLabel` y chevron en `OnSurfaceVariant`; `Surface` con trazo `Outline`. La fila entera es el objetivo táctil (alto mínimo 64) y el lector oye un solo elemento, «Title. Detail».
+- **`HeroCard`, `Chip`, `IconButton`, opciones de respuesta**: estilos de `Styles.xaml` (ver la tabla de estilos).
+
+`StyleGuidePage` (Ajustes, solo en Debug) muestra todos los tokens y componentes.
+
+## Forma
+
+Esquinas de 12 dp en tarjetas y botones, 20 dp en la tarjeta destacada y píldora (999) en chips. Los trazos son de 1 dp; las opciones correcta e incorrecta usan 2 dp.
+
+## Movimiento
+
+`Motion` (`src/OpoStudy.Mobile/Motion.cs`):
+- `AnimationsEnabled`: en Android, `ValueAnimator.AreAnimatorsEnabled()` (API 26 o superior; antes, `true`); en el resto, `true`.
+- `FadeInAsync(VisualElement)`: fundido de 150 ms, o instantáneo con las animaciones desactivadas.
+- Usos permitidos: fundido del contenido al pasar de cargando a éxito y avance de `ProgressRing` y `ProgressBar` (200 ms). Nada más: ni celebraciones ni movimiento decorativo. Toda la información también está en texto (2.3.3).
 
 ## Accesibilidad
 
@@ -150,7 +248,7 @@ Objetivo: WCAG 2.2 AA en todas las pantallas. Cada requisito indica cómo se cum
 | Zona táctil ≥ 48x48 dp | 2.5.8 (24 px; el proyecto exige 48 dp, como Android) | `MinTouchTarget` en estilos; iconos dentro de un contenedor de 48 dp | `AuditUiDump.cs` |
 | Texto ampliable al 200 % sin cortes ni solapes | 1.4.4 | `FontAutoScalingEnabled` activo; sin alturas fijas en contenedores de texto; `LineBreakMode="WordWrap"`; pantallas dentro de un `ScrollView` | `adb shell settings put system font_scale 2.0` y captura |
 | Movimiento reducido | 2.3.3 | Si se añade una animación, no se reproduce cuando Android tiene las animaciones desactivadas (`ValueAnimator.AreAnimatorsEnabled()` en Android); la información nunca depende de la animación | Activar "Quitar animaciones" y repetir el flujo |
-| El estado nunca se comunica solo con color | 1.4.1 | Texto o marca (✓, ✗, •) junto al color | Captura en escala de grises (`adb shell settings put secure accessibility_display_daltonizer_enabled 1` y `accessibility_display_daltonizer 0`) |
+| El estado nunca se comunica solo con color | 1.4.1 | Texto o marca (icono `Correct`, `Wrong`, •) junto al color | Captura en escala de grises (`adb shell settings put secure accessibility_display_daltonizer_enabled 1` y `accessibility_display_daltonizer 0`) |
 | Controles con nombre accesible | 4.1.2 | Texto visible o `SemanticProperties.Description`; en controles con texto, el nombre empieza por ese texto | `AuditUiDump.cs` y TalkBack |
 | Encabezados | 1.3.1 | `SemanticProperties.HeadingLevel`: `Level1` en el título de página y `Level2` en las secciones | TalkBack, navegación por encabezados |
 | Avisos dinámicos | 4.1.3 | Los resultados y errores que aparecen sin cambiar de pantalla (corrección de una respuesta, error al enviar, tiempo agotado) se anuncian con `IScreenReaderAnnouncer` | TalkBack |
@@ -176,7 +274,7 @@ Se repasa en cada pantalla nueva o modificada; el PR la incluye marcada.
 - **Espaciado:** solo tokens de `Spacing.xaml`, sin números sueltos; `SpaceM` dentro de tarjetas, `SpaceL` entre tarjetas.
 - **Tipografía:** solo los estilos de la tabla; sin `FontSize` sueltos; como máximo tres tamaños por pantalla.
 - **Color:** solo tokens; sin hex en las vistas; el color de estado siempre acompañado de texto o marca.
-- **Iconografía:** iconos o emojis siempre con una etiqueta visible o `SemanticProperties.Description`; un mismo icono significa siempre lo mismo (✓ correcto o cumplido, ✗ incorrecto, 🛡️ protector, 🔥 racha); los decorativos, ocultos al lector (`AutomationProperties.IsInAccessibleTree="False"`).
+- **Iconografía:** iconos solo de la fuente `Icons`, sin emojis; siempre con una etiqueta visible o `SemanticProperties.Description`; un mismo icono significa siempre lo mismo (`Correct` correcto o cumplido, `Wrong` incorrecto, `Freeze` protector, `Streak` racha); los decorativos, ocultos al lector (`AutomationProperties.IsInAccessibleTree="False"`, que ya hace `IconLabel`).
 - **Movimiento:** sin animaciones decorativas; si hay transición, menos de 300 ms y respetando "Quitar animaciones".
 - **Estados:** cada pantalla con datos define cargando, vacío, error y éxito.
 - **Estados vacíos:** el texto dice qué falta y qué hacer, y hay un botón a la acción (por ejemplo, "Aún no has hecho ningún test" + "Empezar un test"); nunca una lista en blanco.

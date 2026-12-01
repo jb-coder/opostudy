@@ -213,7 +213,7 @@
                                                     <Label Text="{Binding DayText}" HorizontalOptions="Center">
                                                         <Label.Triggers>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsToday}" Value="True">
-                                                                <Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                                                <Setter Property="FontFamily" Value="AppBold" />
                                                             </DataTrigger>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsGoalMet}" Value="True">
                                                                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />

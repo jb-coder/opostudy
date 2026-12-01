@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:HomeViewModel"
@@ -72,7 +73,9 @@
                                                 </DataTrigger>
                                             </Border.Triggers>
                                             <Label
-                                                Text="🛡️"
+                                                Style="{StaticResource IconLabel}"
+                                                FontSize="{StaticResource FontSizeIconSmall}"
+                                                Text="{x:Static res:Icons.Freeze}"
                                                 IsVisible="{Binding IsProtected}"
                                                 HorizontalOptions="Center"
                                                 VerticalOptions="Center" />

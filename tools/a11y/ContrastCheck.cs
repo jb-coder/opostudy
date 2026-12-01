@@ -43,6 +43,12 @@ catch (System.Xml.XmlException ex)
     ("Error", "Surface", 4.5, "Text"),
     ("Warning", "Background", 4.5, "Text"),
     ("Warning", "Surface", 4.5, "Text"),
+    ("OnPrimaryContainer", "PrimaryContainer", 4.5, "Text"),
+    ("Primary", "PrimaryContainer", 4.5, "Text"),
+    ("OnSurface", "SuccessContainer", 4.5, "Text"),
+    ("OnSurface", "ErrorContainer", 4.5, "Text"),
+    ("Success", "SuccessContainer", 4.5, "Text"),
+    ("Error", "ErrorContainer", 4.5, "Text"),
     ("Primary", "Background", 3.0, "Graphic"),
     ("Primary", "Surface", 3.0, "Graphic"),
     ("Success", "Background", 3.0, "Graphic"),
@@ -51,6 +57,9 @@ catch (System.Xml.XmlException ex)
     ("Error", "Surface", 3.0, "Graphic"),
     ("Warning", "Background", 3.0, "Graphic"),
     ("Warning", "Surface", 3.0, "Graphic"),
+    ("Primary", "PrimaryContainer", 3.0, "Graphic"),
+    ("Success", "SuccessContainer", 3.0, "Graphic"),
+    ("Error", "ErrorContainer", 3.0, "Graphic"),
 ];
 
 var failed = false;

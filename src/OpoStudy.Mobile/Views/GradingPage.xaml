@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:texts="clr-namespace:OpoStudy.Mobile.Core.PracticalCases;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:GradingViewModel"
@@ -27,15 +28,15 @@
 
                     <!-- The state is in the text, never only in the icon or the colour. -->
                     <Label
-                        Style="{StaticResource SuccessLabel}"
-                        Text="✓"
-                        FontSize="{StaticResource FontSizeDisplay}"
+                        Style="{StaticResource SuccessIconLabel}"
+                        Text="{x:Static res:Icons.Correct}"
+                        AutomationProperties.IsInAccessibleTree="True"
                         IsVisible="{Binding IsCompleted}"
                         SemanticProperties.Description="Corrección completada" />
                     <Label
-                        Style="{StaticResource ErrorLabel}"
-                        Text="✕"
-                        FontSize="{StaticResource FontSizeDisplay}"
+                        Style="{StaticResource ErrorIconLabel}"
+                        Text="{x:Static res:Icons.Wrong}"
+                        AutomationProperties.IsInAccessibleTree="True"
                         IsVisible="{Binding IsFailed}"
                         SemanticProperties.Description="Corrección fallida" />
 
@@ -53,7 +54,7 @@
                         IsVisible="{Binding HasXp}" />
                     <!-- The goal is announced with icon and text, never only with colour. -->
                     <HorizontalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding MetDailyGoal}">
-                        <Label Style="{StaticResource SuccessLabel}" Text="✓" />
+                        <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
                         <Label Style="{StaticResource SuccessLabel}" Text="{x:Static texts:PracticalCaseTexts.GoalMet}" />
                     </HorizontalStackLayout>
                     <Label Text="{Binding FeedbackText}" IsVisible="{Binding HasFeedback}" />
