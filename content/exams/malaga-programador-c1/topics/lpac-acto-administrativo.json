@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 45.1.b) establece que «la convocatoria del procedimiento deberá indicar el medio donde se efectuarán las sucesivas publicaciones, careciendo de validez las que se lleven a cabo en lugares distintos». No se impone el BOE en todo caso ni se admite cualquier medio a elección del órgano.",
       "legalReference": "Ley 39/2015, art. 45.1.b)"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0011",
+      "statement": "Según el artículo 34.2 de la Ley 39/2015, el contenido de los actos administrativos se ajustará a lo dispuesto por el ordenamiento jurídico y será:",
+      "options": [
+        {
+          "text": "Preciso y proporcionado a los intereses de los destinatarios del acto",
+          "isCorrect": false
+        },
+        {
+          "text": "Determinado y adecuado a los fines propios de cada uno de ellos",
+          "isCorrect": true
+        },
+        {
+          "text": "Razonado y suficiente para permitir su ejecución inmediata",
+          "isCorrect": false
+        },
+        {
+          "text": "Expreso y conforme a la voluntad del órgano que los dicta",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 34.2 dispone que «el contenido de los actos se ajustará a lo dispuesto por el ordenamiento jurídico y será determinado y adecuado a los fines de aquéllos». Las demás características (precisión y proporcionalidad, razonamiento y suficiencia para la ejecución, o expresión y conformidad con la voluntad del órgano) no figuran en ese apartado; el artículo 34.1 se refiere a que los actos se produzcan por el órgano competente ajustándose a los requisitos y al procedimiento establecido.",
+      "legalReference": "Ley 39/2015, art. 34.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0012",
+      "statement": "Según el artículo 39.2 de la Ley 39/2015, la eficacia de un acto administrativo quedará demorada cuando así lo exija su contenido o cuando:",
+      "options": [
+        {
+          "text": "Lo solicite el interesado por causa justificada antes de su notificación",
+          "isCorrect": false
+        },
+        {
+          "text": "Lo acuerde el órgano que lo dictó por razones de oportunidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Se interponga contra él un recurso administrativo en plazo",
+          "isCorrect": false
+        },
+        {
+          "text": "Esté supeditada a su notificación, publicación o aprobación superior",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 39.2 dispone que «La eficacia quedará demorada cuando así lo exija el contenido del acto o esté supeditada a su notificación, publicación o aprobación superior». La solicitud del interesado, la decisión del órgano por razones de oportunidad o la interposición de un recurso no figuran entre esas causas.",
+      "legalReference": "Ley 39/2015, art. 39.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0013",
+      "statement": "Según el artículo 35.2 de la Ley 39/2015, la motivación de los actos que pongan fin a los procedimientos selectivos y de concurrencia competitiva se realizará de conformidad con:",
+      "options": [
+        {
+          "text": "Lo que dispongan las normas que regulen las convocatorias respectivas",
+          "isCorrect": true
+        },
+        {
+          "text": "Lo que determine el tribunal o la comisión de selección en cada caso",
+          "isCorrect": false
+        },
+        {
+          "text": "Lo que establezca el órgano superior jerárquico del que los dicte",
+          "isCorrect": false
+        },
+        {
+          "text": "Lo que fije el reglamento general aprobado para todos los procedimientos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 35.2 establece que la motivación de esos actos «se realizará de conformidad con lo que dispongan las normas que regulen sus convocatorias, debiendo, en todo caso, quedar acreditados en el procedimiento los fundamentos de la resolución que se adopte». No remite al criterio del tribunal, del órgano superior ni a un reglamento general.",
+      "legalReference": "Ley 39/2015, art. 35.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0014",
+      "statement": "Según el artículo 36.2 de la Ley 39/2015, cuando los órganos administrativos ejerzan su competencia de forma verbal, la constancia escrita del acto, cuando sea necesaria, se efectuará y firmará por:",
+      "options": [
+        {
+          "text": "El titular del órgano que haya ejercido verbalmente la competencia",
+          "isCorrect": false
+        },
+        {
+          "text": "El secretario del órgano superior jerárquico del que dicta el acto",
+          "isCorrect": false
+        },
+        {
+          "text": "El titular del órgano inferior o funcionario que la reciba oralmente",
+          "isCorrect": true
+        },
+        {
+          "text": "El interesado que la solicite, con la conformidad del órgano competente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 36.2 dispone que la constancia escrita del acto, cuando sea necesaria, «se efectuará y firmará por el titular del órgano inferior o funcionario que la reciba oralmente, expresando en la comunicación del mismo la autoridad de la que procede». No la firman el propio titular de la competencia, un secretario del órgano superior ni el interesado.",
+      "legalReference": "Ley 39/2015, art. 36.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0015",
+      "statement": "Según el artículo 37.2 de la Ley 39/2015, las resoluciones administrativas que vulneren lo establecido en una disposición reglamentaria son:",
+      "options": [
+        {
+          "text": "Anulables, y producen efectos mientras no se declare su invalidez",
+          "isCorrect": false
+        },
+        {
+          "text": "Nulas, como las que incurran en alguna de las causas del artículo 47",
+          "isCorrect": true
+        },
+        {
+          "text": "Válidas, salvo que el interesado las impugne en el plazo legalmente previsto",
+          "isCorrect": false
+        },
+        {
+          "text": "Irregulares, pero con plena eficacia hasta que el órgano las convalide",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 37.2 establece que «son nulas las resoluciones administrativas que vulneren lo establecido en una disposición reglamentaria, así como aquellas que incurran en alguna de las causas recogidas en el artículo 47». La regla general del artículo 48.1 (anulabilidad por cualquier infracción del ordenamiento jurídico) no se aplica a este supuesto concreto, que el artículo 37.2 sanciona con la nulidad.",
+      "legalReference": "Ley 39/2015, art. 37.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0016",
+      "statement": "Según el artículo 39.5 de la Ley 39/2015, cuando una Administración tenga que dictar un acto que necesariamente tenga por base otro dictado por una Administración distinta y entienda que este es ilegal, podrá requerir a esta para que lo anule o revise y, de rechazar el requerimiento, interponer recurso contencioso-administrativo. ¿Qué ocurre mientras tanto?",
+      "options": [
+        {
+          "text": "Se archivará y deberá iniciarse otro cuando recaiga sentencia firme",
+          "isCorrect": false
+        },
+        {
+          "text": "Caducará si vence el plazo máximo sin que se dicte sentencia",
+          "isCorrect": false
+        },
+        {
+          "text": "Seguirá y la resolución se dictará con carácter provisional",
+          "isCorrect": false
+        },
+        {
+          "text": "Quedará suspendido el procedimiento para dictar la resolución",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 39.5 dispone que, en estos casos, «quedará suspendido el procedimiento para dictar resolución». La Ley no prevé su archivo, su caducidad ni que se resuelva provisionalmente mientras tanto.",
+      "legalReference": "Ley 39/2015, art. 39.5"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0017",
+      "statement": "Según el artículo 47.1 de la Ley 39/2015, ¿cuál de los siguientes actos es nulo de pleno derecho?",
+      "options": [
+        {
+          "text": "Los dictados por un órgano manifiestamente incompetente por razón de la materia",
+          "isCorrect": true
+        },
+        {
+          "text": "Los dictados por órgano incompetente por razón de la jerarquía administrativa",
+          "isCorrect": false
+        },
+        {
+          "text": "Los dictados con un defecto de forma irrelevante para su fin y sin indefensión",
+          "isCorrect": false
+        },
+        {
+          "text": "Los dictados con desviación de poder en el ejercicio de potestades discrecionales",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 47.1.b) declara nulos «los dictados por órgano manifiestamente incompetente por razón de la materia o del territorio». La incompetencia por razón de la jerarquía no determina la nulidad: el artículo 52.3 contempla la «incompetencia no determinante de nulidad», que puede convalidarse por el superior jerárquico. El defecto de forma solo determina anulabilidad cuando el acto carezca de los requisitos formales indispensables o genere indefensión (art. 48.2), y la desviación de poder es causa de anulabilidad (art. 48.1).",
+      "legalReference": "Ley 39/2015, art. 47.1.b)"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0018",
+      "statement": "Según el artículo 48.3 de la Ley 39/2015, la realización de actuaciones administrativas fuera del tiempo establecido para ellas solo implicará la anulabilidad del acto cuando:",
+      "options": [
+        {
+          "text": "El interesado haya formulado alegaciones sobre el retraso en la tramitación",
+          "isCorrect": false
+        },
+        {
+          "text": "La Administración haya incumplido el plazo sin comunicar la causa del retraso",
+          "isCorrect": false
+        },
+        {
+          "text": "Así lo imponga la naturaleza del término o plazo fijado para la actuación",
+          "isCorrect": true
+        },
+        {
+          "text": "El órgano competente no haya convalidado el acto en el plazo previsto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 48.3 señala que «la realización de actuaciones administrativas fuera del tiempo establecido para ellas sólo implicará la anulabilidad del acto cuando así lo imponga la naturaleza del término o plazo». Ni las alegaciones del interesado, ni la falta de comunicación de la causa del retraso, ni la falta de convalidación son requisitos que prevea ese apartado.",
+      "legalReference": "Ley 39/2015, art. 48.3"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0019",
+      "statement": "Según el artículo 40.3 de la Ley 39/2015, las notificaciones que, conteniendo el texto íntegro del acto, omitan alguno de los demás requisitos previstos en el apartado anterior surtirán efecto a partir de:",
+      "options": [
+        {
+          "text": "La fecha en que se dictó el acto, al contener ya su texto íntegro, con independencia de su conocimiento por el interesado afectado",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha de una segunda notificación que subsane los requisitos omitidos en la primera notificación",
+          "isCorrect": false
+        },
+        {
+          "text": "El día siguiente al vencimiento del plazo para interponer el recurso que proceda contra el acto",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha en que el interesado realice actuaciones que supongan conocer el contenido y alcance del acto, o interponga recurso",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 40.3 establece que esas notificaciones «surtirán efecto a partir de la fecha en que el interesado realice actuaciones que supongan el conocimiento del contenido y alcance de la resolución o acto objeto de la notificación, o interponga cualquier recurso que proceda». No dependen de la fecha en que se dictó el acto, de una segunda notificación ni del vencimiento del plazo de recurso.",
+      "legalReference": "Ley 39/2015, art. 40.3"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0020",
+      "statement": "Según el artículo 41.4 de la Ley 39/2015, en los procedimientos iniciados de oficio, a los solos efectos de su iniciación, las Administraciones Públicas podrán recabar los datos sobre el domicilio del interesado recogidos en el Padrón Municipal mediante consulta a:",
+      "options": [
+        {
+          "text": "Las bases de datos del Documento Nacional de Identidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Las bases de datos del Instituto Nacional de Estadística",
+          "isCorrect": true
+        },
+        {
+          "text": "Las bases de datos de la Agencia Estatal de Administración Tributaria",
+          "isCorrect": false
+        },
+        {
+          "text": "Las bases de datos de la Tesorería General de la Seguridad Social",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 41.4 permite recabar, «mediante consulta a las bases de datos del Instituto Nacional de Estadística, los datos sobre el domicilio del interesado recogidos en el Padrón Municipal», que remiten las Entidades Locales según la Ley 7/1985. El artículo no menciona las bases de datos del DNI, de la Agencia Tributaria ni de la Seguridad Social.",
+      "legalReference": "Ley 39/2015, art. 41.4"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0021",
+      "statement": "Según el artículo 42.3 de la Ley 39/2015, cuando un interesado al que se le notifica en papel accede al contenido de la notificación en la sede electrónica:",
+      "options": [
+        {
+          "text": "Se le ofrecerá la posibilidad de recibir el resto por medios electrónicos",
+          "isCorrect": true
+        },
+        {
+          "text": "Quedará obligado a recibir el resto de notificaciones por medios electrónicos",
+          "isCorrect": false
+        },
+        {
+          "text": "Se dará por rechazada la notificación en papel que esté pendiente de entrega",
+          "isCorrect": false
+        },
+        {
+          "text": "Se le dejarán de enviar en papel las notificaciones, salvo que las pida",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 42.3 dispone que, en ese caso, «se le ofrecerá la posibilidad de que el resto de notificaciones se puedan realizar a través de medios electrónicos». Es una opción para el interesado: el acceso no le obliga a relacionarse electrónicamente ni cambia por sí solo el medio de las notificaciones, y tampoco supone el rechazo de la notificación en papel.",
+      "legalReference": "Ley 39/2015, art. 42.3"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0022",
+      "statement": "Según el artículo 51 de la Ley 39/2015, el órgano que declare la nulidad o anule las actuaciones dispondrá siempre la conservación de aquellos actos y trámites:",
+      "options": [
+        {
+          "text": "Que favorezcan al interesado, aunque deriven de la infracción cometida",
+          "isCorrect": false
+        },
+        {
+          "text": "Que se dictaron antes de la infracción, cualquiera que sea su contenido",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuyo contenido se hubiera mantenido igual de no haber infracción",
+          "isCorrect": true
+        },
+        {
+          "text": "Que dictaron órganos distintos del que cometió la infracción",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 51 ordena conservar «aquellos actos y trámites cuyo contenido se hubiera mantenido igual de no haberse cometido la infracción». El criterio no es que favorezcan al interesado, que sean anteriores a la infracción ni que los dictara otro órgano, sino que la infracción no haya influido en su contenido.",
+      "legalReference": "Ley 39/2015, art. 51"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0023",
+      "statement": "Según el artículo 43.1 de la Ley 39/2015, a los efectos de las notificaciones por medios electrónicos, se entiende por comparecencia en la sede electrónica:",
+      "options": [
+        {
+          "text": "La recepción del aviso en el dispositivo electrónico o en la dirección de correo electrónico del interesado",
+          "isCorrect": false
+        },
+        {
+          "text": "La puesta a disposición de la notificación en la sede electrónica de la Administración actuante",
+          "isCorrect": false
+        },
+        {
+          "text": "La presentación de una solicitud por el interesado en la sede electrónica, con certificado electrónico",
+          "isCorrect": false
+        },
+        {
+          "text": "El acceso por el interesado o su representante, debidamente identificado, al contenido de la notificación",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 43.1 define la comparecencia en la sede electrónica como «el acceso por el interesado o su representante debidamente identificado al contenido de la notificación». La puesta a disposición y el aviso son actuaciones de la Administración que no equivalen al acceso del interesado.",
+      "legalReference": "Ley 39/2015, art. 43.1"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0024",
+      "statement": "Según el artículo 45.4 de la Ley 39/2015, sin perjuicio de lo dispuesto en el artículo 44, la publicación de actos y comunicaciones que por disposición legal o reglamentaria deba practicarse en tablón de anuncios o edictos se entenderá cumplida por su publicación en:",
+      "options": [
+        {
+          "text": "La sede electrónica de la Administración de la que proceda el acto publicado",
+          "isCorrect": false
+        },
+        {
+          "text": "La dirección electrónica habilitada única de cada uno de los interesados afectados",
+          "isCorrect": false
+        },
+        {
+          "text": "El diario oficial que corresponda a la Administración de la que proceda el acto",
+          "isCorrect": true
+        },
+        {
+          "text": "El medio de difusión que elija el órgano competente entre los disponibles en cada caso",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 45.4 dispone que esa publicación «se entenderá cumplida por su publicación en el Diario oficial correspondiente», y el artículo 45.3 precisa que se realizará en el diario oficial «según cual sea la Administración de la que proceda el acto a notificar». No basta la sede electrónica ni la dirección electrónica habilitada única, ni cualquier medio a elección del órgano.",
+      "legalReference": "Ley 39/2015, art. 45.4"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-acto-administrativo/0025",
+      "statement": "Según el artículo 46 de la Ley 39/2015, si el órgano competente apreciase que la notificación por medio de anuncios o la publicación de un acto lesiona derechos o intereses legítimos, se limitará a publicar:",
+      "options": [
+        {
+          "text": "Una somera indicación del contenido del acto y del lugar de comparecencia de los interesados",
+          "isCorrect": true
+        },
+        {
+          "text": "El texto íntegro del acto con omisión de los datos personales de todos los interesados afectados",
+          "isCorrect": false
+        },
+        {
+          "text": "Una relación de los interesados afectados y del órgano que dictó el acto administrativo",
+          "isCorrect": false
+        },
+        {
+          "text": "Un extracto de la parte dispositiva del acto y de los recursos que procedan contra él",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 46 establece que, en ese caso, el órgano se limitará a publicar «una somera indicación del contenido del acto y del lugar donde los interesados podrán comparecer, en el plazo que se establezca, para conocimiento del contenido íntegro del mencionado acto y constancia de tal conocimiento». No se publica el texto íntegro ni un extracto de la parte dispositiva.",
+      "legalReference": "Ley 39/2015, art. 46"
     }
   ]
 }
