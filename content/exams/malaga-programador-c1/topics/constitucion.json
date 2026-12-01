@@ -481,6 +481,126 @@
       ],
       "explanation": "El artículo 169 prohíbe iniciar la reforma constitucional «en tiempo de guerra o de vigencia de alguno de los estados previstos en el artículo 116», es decir, los estados de alarma, de excepción y de sitio. Ni la disolución de las Cortes, ni la proximidad de elecciones, ni la existencia de una Regencia figuran como impedimentos en ese artículo.",
       "legalReference": "CE, art. 169"
+    },
+    {
+      "key": "malaga-programador-c1/constitucion/0021",
+      "statement": "Según el artículo 4.2 de la Constitución, las banderas y enseñas propias que los Estatutos reconozcan a las Comunidades Autónomas se utilizarán:",
+      "options": [
+        {
+          "text": "En lugar de la bandera de España, en sus edificios públicos y en sus actos oficiales",
+          "isCorrect": false
+        },
+        {
+          "text": "Junto a la bandera de España, en sus edificios públicos y en sus actos oficiales",
+          "isCorrect": true
+        },
+        {
+          "text": "Junto a la bandera de España, en los edificios públicos de titularidad estatal",
+          "isCorrect": false
+        },
+        {
+          "text": "Junto a la bandera de España, en los actos oficiales que presida el Rey",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 4.2 dispone que los Estatutos podrán reconocer banderas y enseñas propias de las Comunidades Autónomas y que «Estas se utilizarán junto a la bandera de España en sus edificios públicos y en sus actos oficiales». No sustituyen a la bandera de España, y el artículo se refiere a los edificios y actos de la propia Comunidad, no a los edificios estatales ni a los actos que presida el Rey.",
+      "legalReference": "CE, art. 4.2"
+    },
+    {
+      "key": "malaga-programador-c1/constitucion/0022",
+      "statement": "Según el artículo 8.2 de la Constitución, las bases de la organización militar se regularán mediante:",
+      "options": [
+        {
+          "text": "Una ley ordinaria de las Cortes Generales",
+          "isCorrect": false
+        },
+        {
+          "text": "Un real decreto del Consejo de Ministros",
+          "isCorrect": false
+        },
+        {
+          "text": "Una ley orgánica de las Cortes Generales",
+          "isCorrect": true
+        },
+        {
+          "text": "Un decreto legislativo del Gobierno",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 8.2 establece que «Una ley orgánica regulará las bases de la organización militar conforme a los principios de la presente Constitución». No basta una ley ordinaria ni una norma del Gobierno, como un real decreto o un decreto legislativo.",
+      "legalReference": "CE, art. 8.2"
+    },
+    {
+      "key": "malaga-programador-c1/constitucion/0023",
+      "statement": "¿Qué título de la Constitución regula los municipios, las provincias y las Comunidades Autónomas, así como su autonomía para la gestión de sus intereses?",
+      "options": [
+        {
+          "text": "Título IV, Del Gobierno y de la Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Título VI, Del Poder Judicial",
+          "isCorrect": false
+        },
+        {
+          "text": "Título V, De las relaciones entre el Gobierno y las Cortes Generales",
+          "isCorrect": false
+        },
+        {
+          "text": "Título VIII, De la Organización Territorial del Estado",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El Título VIII, «De la Organización Territorial del Estado», se abre con el artículo 137: «El Estado se organiza territorialmente en municipios, en provincias y en las Comunidades Autónomas que se constituyan. Todas estas entidades gozan de autonomía para la gestión de sus respectivos intereses». Los Títulos IV, V y VI regulan, respectivamente, el Gobierno y la Administración, las relaciones entre el Gobierno y las Cortes Generales y el Poder Judicial.",
+      "legalReference": "CE, Título VIII (art. 137)"
+    },
+    {
+      "key": "malaga-programador-c1/constitucion/0024",
+      "statement": "Según el artículo 166 de la Constitución, la iniciativa de reforma constitucional se ejerce en los términos de los apartados 1 y 2 del artículo 87. ¿Quién puede ejercerla conforme a ellos?",
+      "options": [
+        {
+          "text": "Las Asambleas de las Comunidades Autónomas, mediante solicitud al Gobierno",
+          "isCorrect": true
+        },
+        {
+          "text": "Los ciudadanos, mediante una iniciativa popular de 500.000 firmas",
+          "isCorrect": false
+        },
+        {
+          "text": "El Rey, mediante propuesta del Presidente del Gobierno autorizada por el Congreso",
+          "isCorrect": false
+        },
+        {
+          "text": "Las Diputaciones interesadas, junto con dos tercios de los municipios",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 166 dice que «La iniciativa de reforma constitucional se ejercerá en los términos previstos en los apartados 1 y 2 del artículo 87». El artículo 87.2 permite a las Asambleas de las Comunidades Autónomas «solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley». La iniciativa popular de 500.000 firmas está en el apartado 3 del artículo 87, que el artículo 166 no incluye. La propuesta del Presidente del Gobierno autorizada por el Congreso es la forma de convocar el referéndum consultivo (art. 92.2), y las Diputaciones con dos tercios de los municipios tienen la iniciativa del proceso autonómico (art. 143.2), no la de reforma.",
+      "legalReference": "CE, arts. 166 y 87.1 y 87.2"
+    },
+    {
+      "key": "malaga-programador-c1/constitucion/0025",
+      "statement": "Según el artículo 167.2 de la Constitución, si no se logra la aprobación de la reforma por el procedimiento del apartado 1, el Congreso, por mayoría de dos tercios, podrá aprobarla siempre que el texto haya obtenido el voto favorable de:",
+      "options": [
+        {
+          "text": "La mayoría simple del Senado",
+          "isCorrect": false
+        },
+        {
+          "text": "La mayoría absoluta del Senado",
+          "isCorrect": true
+        },
+        {
+          "text": "La mayoría de dos tercios del Senado",
+          "isCorrect": false
+        },
+        {
+          "text": "La mayoría absoluta de la Comisión paritaria",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 167.2 exige que «el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado» para que el Congreso, «por mayoría de dos tercios», pueda aprobar la reforma. No basta la mayoría simple ni se requieren dos tercios en el Senado, y la exigencia no recae sobre la Comisión de composición paritaria, que solo presenta un texto.",
+      "legalReference": "CE, art. 167.2"
     }
   ]
 }
