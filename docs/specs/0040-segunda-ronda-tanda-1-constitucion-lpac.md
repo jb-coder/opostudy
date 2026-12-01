@@ -173,7 +173,7 @@ Se puede mover 1 pregunta entre apartados de un mismo tema, sin salirse de su á
 | 3 | Efectos: eficacia demorada, actos de otras Administraciones | Art. 39.2, 39.4 y 39.5 | 1 |
 | 3 | Nulidad y anulabilidad: causas de nulidad, anulabilidad y defecto de forma, límites, conversión, conservación y convalidación | Arts. 47-52 | 2 |
 | 3 | Notificación: contenido, notificación defectuosa, plazo máximo y datos personales | Art. 40.1, 40.3-40.5 | 2 |
-| 3 | Práctica de la notificación (medio, aviso, rechazo, comparecencia en sede) | Arts. 41.4-41.6, 42.3, 43.1, 43.3 y 43.4 | 3 |
+| 3 | Práctica de la notificación (medio, aviso, rechazo, comparecencia en sede) | Arts. 41.4, 42.3 y 43.1 | 3 |
 | 3 | Publicación y anuncios | Arts. 44 (salvo el BOE), 45.1.a), 45.2-45.4 y 46 | 2 |
 | 4 | Derechos del interesado e iniciación en general (información previa, acumulación, medidas provisionales) | Arts. 53, 54, 55, 56 (salvo 56.2) y 57 | 1 |
 | 4 | Iniciación de oficio (orden superior, petición razonada, denuncia, sancionador, responsabilidad patrimonial) | Arts. 58-65 (salvo 62.5) | 2 |
