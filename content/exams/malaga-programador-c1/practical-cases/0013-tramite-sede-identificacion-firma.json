@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schema/practical-case.schema.json",
+  "key": "malaga-programador-c1/practical-cases/0013",
+  "title": "Trámite en sede electrónica: identificación, firma y actuación automatizada",
+  "section": "Bloque II-C. Materias específicas",
+  "statement": "El Ayuntamiento de Villasierra, municipio de la provincia de Málaga con 12.000 habitantes, incorpora a su sede electrónica dos novedades sobre la plataforma de administración electrónica que le presta la Diputación de Málaga: el procedimiento de «Ayuda municipal para el transporte escolar», que se inicia a solicitud de la persona interesada y que tramita el Negociado de Educación, y la expedición de un certificado de empadronamiento que la sede genera y entrega de forma inmediata, sin que ningún empleado público intervenga en cada emisión.\n\nPara solicitar la ayuda, el vecino cumplimenta un formulario que incluye una declaración responsable de no tener deudas con la Hacienda local. El Ayuntamiento quiere ofrecer la solicitud mediante certificado electrónico y mediante Cl@ve. Eres el programador responsable de la puesta en producción y debes resolver las dudas jurídico-técnicas del equipo.\n\nSe te pide resolver los apartados siguientes. Cita la norma y el artículo cuando proceda.",
+  "estimatedMinutes": 75,
+  "parts": [
+    {
+      "statement": "Identificación y firma de los interesados. a) Para cada una de estas actuaciones de un vecino en la sede, indica si le basta con identificarse o si debe firmar: consultar el estado de su solicitud y descargar el certificado de empadronamiento; presentar la solicitud de ayuda con la declaración responsable. b) ¿Qué sistemas de identificación y de firma debe admitir la sede y qué debe garantizar si admite además otros distintos de los basados en certificado? c) Explica cómo encaja Cl@ve entre esos sistemas, qué se necesita para firmar con Cl@ve y qué distinguen los niveles de seguridad de los medios de identificación electrónica del Reglamento eIDAS.",
+      "modelAnswer": "1) Identificarse o firmar. Con carácter general, para realizar cualquier actuación del procedimiento es suficiente con que el interesado acredite previamente su identidad con alguno de los medios de identificación previstos en la Ley (Ley 39/2015, art. 11.1). Por tanto, para consultar el estado de su solicitud y descargar el certificado de empadronamiento basta con identificarse. Las Administraciones solo pueden exigir el uso obligatorio de firma para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos (art. 11.2). Por eso el vecino debe firmar la solicitud de ayuda (art. 11.2.a)) y la declaración responsable que la acompaña (art. 11.2.b)).\n\n2) Sistemas basados en certificado. Para identificarse, la sede debe admitir los sistemas basados en certificados electrónicos cualificados de firma electrónica o de sello electrónico, expedidos por prestadores incluidos en la «Lista de confianza de prestadores de servicios de certificación» (Ley 39/2015, art. 9.2.a) y b)). Para firmar, los sistemas de firma electrónica cualificada y avanzada basados en certificados cualificados de firma y los de sello electrónico cualificado y avanzado basados en certificados cualificados de sello (art. 10.2.a) y b)).\n\n3) Otros sistemas. Cualquier otro sistema que la Administración considere válido, siempre que cuente con un registro previo como usuario que permita garantizar su identidad y previa comunicación al órgano estatal competente en materia de administración digital, acompañada de una declaración responsable de que se cumplen los requisitos de la normativa (art. 9.2.c) para identificarse y art. 10.2.c) para firmar).\n\n4) Garantía. Aunque la sede admita sistemas de la letra c), debe garantizar que la utilización de uno de los sistemas basados en certificado cualificado (letras a) y b)) sea posible para todo procedimiento (art. 9.2, último párrafo) y, para la firma, en todos sus trámites (art. 10.2, último párrafo).\n\n5) Cl@ve. Cl@ve es un sistema de identificación, autenticación y firma electrónica basado en claves concertadas, que exige el registro previo del usuario; la forma de registro utilizada es uno de los factores que clasifican el nivel de garantía de identidad y autenticidad (Orden PRE/1838/2014, apartado tercero.1). Es un sistema de clave concertada de los que el Real Decreto 203/2021 vincula con el art. 9.2.c) de la Ley 39/2015 (art. 28.1), de modo que la sede lo ofrece además de los certificados y no en su lugar.\n\n6) Firmar con Cl@ve. Para firmar con los certificados electrónicos centralizados de Cl@ve, el usuario debe haberse registrado en nivel avanzado, haber activado Cl@ve permanente y utilizar en la identificación una verificación adicional mediante un código de un solo uso y validez limitada que se envía a su teléfono móvil (Resolución de 14-12-2015, prescripciones técnicas de Cl@ve, apartado IV.3).\n\n7) Niveles eIDAS. Un sistema de identificación electrónica notificado especifica los niveles de seguridad bajo, sustancial y alto para sus medios de identificación (Reglamento (UE) 910/2014 (eIDAS), art. 8.1). Se distinguen por el grado de confianza que establecen en la identidad declarada: limitado en el nivel bajo, sustancial en el sustancial y superior al sustancial en el alto (art. 8.2).",
+      "criteria": [
+        {
+          "description": "Indica que para consultar el estado de la solicitud y descargar el certificado basta con identificarse, sin firmar",
+          "points": 1
+        },
+        {
+          "description": "Indica que la solicitud de ayuda y la declaración responsable que la acompaña exigen firma",
+          "points": 1
+        },
+        {
+          "description": "Indica que se admiten los sistemas basados en certificados electrónicos cualificados de firma y de sello electrónico, tanto para identificarse como para firmar",
+          "points": 1
+        },
+        {
+          "description": "Indica que cualquier otro sistema válido para la Administración exige registro previo del usuario y comunicación previa al órgano estatal competente, con declaración responsable de que cumple la normativa",
+          "points": 1
+        },
+        {
+          "description": "Indica que, aunque se admitan otros sistemas, debe seguir siendo posible usar un sistema basado en certificado cualificado en todo procedimiento",
+          "points": 1
+        },
+        {
+          "description": "Indica que Cl@ve es un sistema de claves concertadas que se encuadra entre los otros sistemas admitidos (letra c) y exige registro previo del usuario",
+          "points": 1
+        },
+        {
+          "description": "Indica al menos dos de los tres requisitos para firmar con certificado centralizado de Cl@ve: registro en nivel avanzado, Cl@ve permanente activada y código de un solo uso",
+          "points": 2
+        },
+        {
+          "description": "Indica que eIDAS distingue tres niveles de seguridad (bajo, sustancial y alto) según el grado de confianza en la identidad",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "statement": "Actuación administrativa automatizada. Explica si la emisión del certificado de empadronamiento es una actuación administrativa automatizada; qué debe establecerse antes de ponerla en marcha; qué debe hacerse público en la sede sobre esa actuación y sobre los medios con los que se firma; con qué sistemas puede el Ayuntamiento firmar el certificado emitido; y cómo comprueba un tercero (por ejemplo, otra Administración o una empresa que recibe el documento) que es auténtico y que no se ha modificado.",
+      "modelAnswer": "1) Concepto. La emisión del certificado es una actuación administrativa automatizada: cualquier acto o actuación realizada íntegramente a través de medios electrónicos por una Administración Pública en el marco de un procedimiento administrativo y en la que no ha intervenido de forma directa un empleado público (Ley 40/2015, art. 41.1).\n\n2) Órganos competentes. Debe establecerse previamente el órgano u órganos competentes para la definición de las especificaciones, programación, mantenimiento, supervisión y control de calidad y, en su caso, auditoría del sistema de información y de su código fuente (Ley 40/2015, art. 41.2).\n\n3) Responsable a efectos de impugnación. También debe indicarse el órgano que ha de considerarse responsable a efectos de impugnación (Ley 40/2015, art. 41.2).\n\n4) Entidad local. La resolución que autoriza la actuación automatizada, prevista para el ámbito estatal (Real Decreto 203/2021, art. 13.2), no es la regla de un ayuntamiento: en las entidades locales se estará a lo dispuesto en la disposición adicional octava del Real Decreto 128/2018 (Real Decreto 203/2021, art. 13.3). Según esta, a efectos del ejercicio en soporte electrónico de las funciones reservadas a los funcionarios de Administración Local con habilitación de carácter nacional, los puestos a ellos reservados tienen la consideración de órganos (Real Decreto 128/2018, disposición adicional octava).\n\n5) Publicación en la sede. La sede debe incluir la relación actualizada de las actuaciones administrativas automatizadas vinculadas a los servicios, procedimientos y trámites disponibles, y cada una se acompaña de la descripción de su diseño y funcionamiento, los mecanismos de rendición de cuentas y transparencia y los datos utilizados en su configuración y aprendizaje (Real Decreto 203/2021, art. 11.1.i)).\n\n6) Sistemas de firma. El Ayuntamiento puede determinar los supuestos de utilización de dos sistemas: el sello electrónico de la Administración Pública, órgano, organismo o entidad, basado en certificado electrónico cualificado, y el código seguro de verificación (CSV) vinculado a la Administración u órgano, que permite en todo caso comprobar la integridad del documento mediante el acceso a la sede electrónica (Ley 40/2015, art. 42.a) y b); Real Decreto 203/2021, art. 20.1).\n\n7) Relación de sellos. Si se firma con sello electrónico, la relación de sellos utilizados, con las características de los certificados y los prestadores que los expiden, debe ser pública y accesible por medios electrónicos, y la Administración adopta las medidas adecuadas para facilitar su verificación (Ley 40/2015, art. 40.1; Real Decreto 203/2021, art. 19.2).\n\n8) Comprobación por un tercero. Si el certificado lleva CSV, el tercero introduce el código en la sede y comprueba la integridad del documento mediante un procedimiento de verificación directo y gratuito (Real Decreto 203/2021, art. 21.1). Para ello la sede ofrece un servicio de comprobación de la autenticidad e integridad de los documentos emitidos para los que se ha generado un CSV (art. 11.2.f)); si se firma con sello, ofrece un sistema de verificación de los sellos electrónicos (art. 11.2.e)).",
+      "criteria": [
+        {
+          "description": "Define la actuación automatizada como la realizada íntegramente por medios electrónicos, sin intervención directa de un empleado público, y la aplica al certificado",
+          "points": 1
+        },
+        {
+          "description": "Indica que debe establecerse previamente el órgano u órganos competentes para especificaciones, programación, mantenimiento, supervisión y control de calidad o auditoría del sistema y su código fuente",
+          "points": 1
+        },
+        {
+          "description": "Indica que debe indicarse el órgano responsable a efectos de impugnación",
+          "points": 1
+        },
+        {
+          "description": "Indica que en las entidades locales se aplica la disposición adicional octava del Real Decreto 128/2018 y no la resolución prevista para el ámbito estatal",
+          "points": 1
+        },
+        {
+          "description": "Indica que la sede publica la relación de actuaciones automatizadas con la descripción de su diseño y funcionamiento",
+          "points": 1
+        },
+        {
+          "description": "Indica que los sistemas de firma de la actuación automatizada son el sello electrónico de órgano basado en certificado cualificado y el código seguro de verificación",
+          "points": 1
+        },
+        {
+          "description": "Indica que la relación de sellos electrónicos utilizados es pública y accesible por medios electrónicos",
+          "points": 1
+        },
+        {
+          "description": "Indica que un tercero comprueba la autenticidad e integridad del certificado con CSV accediendo a la sede, mediante verificación directa y gratuita",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "statement": "Integración y sede. a) Describe cómo darías de alta el trámite y el certificado en el Sistema de Información Administrativa (SIA): qué tipo de tramitación es cada uno, qué código se obtiene y qué datos del procedimiento se informan. b) Explica cómo se codifica en el Directorio Común (DIR3) la unidad tramitadora de la ayuda (el Negociado de Educación) y qué relación guarda esto con el Esquema Nacional de Interoperabilidad. c) Indica qué contenidos de la sede electrónica se relacionan con el trámite y con los códigos de los órganos.",
+      "modelAnswer": "1) Inventario y SIA. Cada Administración mantiene actualizado su inventario de procedimientos administrativos y servicios prestados, clasificados y estructurados, y debe conectarlo electrónicamente con el Sistema de Información Administrativa (SIA) (Real Decreto 4/2010 (ENI), art. 9.1.a)).\n\n2) Tipo de tramitación. La ayuda se da de alta como procedimiento: conjunto ordenado de trámites y actuaciones realizados para dictar un acto administrativo (externo, porque lo inicia el vecino). El certificado automatizado se da de alta como servicio: actuación administrativa que se agota en sí misma, entre cuyos ejemplos la Guía cita la expedición de certificaciones automatizadas (PAe, SIA, «Guía de contenidos» (diciembre de 2020), §3).\n\n3) Código SIA. El SIA asigna a cada tramitación un código, que se crea como clave secuencial y es el identificador del procedimiento o servicio; se recomienda consignarlo en la sede electrónica cuando el trámite esté disponible en ella (PAe, SIA, «Guía de contenidos» (diciembre de 2020), §4, atributo 1.1 y su nota).\n\n4) Datos del procedimiento. Entre otros, se informan la forma de iniciación (por el interesado), el plazo de resolución, los efectos del silencio, la normativa aplicable y el nivel de tramitación electrónica (PAe, SIA, «Guía de contenidos» (diciembre de 2020), §4, grupos 3 y 4).\n\n5) DIR3 y ENI. Cada Administración mantiene el inventario de sus órganos administrativos y oficinas orientadas al público y sus relaciones, que se conecta electrónicamente con el Directorio Común de Unidades Orgánicas y Oficinas (DIR3), el cual proporciona una codificación unívoca (Real Decreto 4/2010 (ENI), art. 9.1.b)). La unidad tramitadora se da de alta como unidad orgánica, con su relación con el Ayuntamiento, y el SIA toma de DIR3 los valores de departamento y centro directivo del trámite (PAe, SIA, «Guía de contenidos» (diciembre de 2020), §4, grupo 1).\n\n6) Código DIR3. El código de una unidad orgánica es un literal alfanumérico de 9 posiciones cuya primera letra identifica la Administración; en la Administración Local es la letra L. Le sigue el código de 2 dígitos del tipo de entidad geográfica (01, Municipio) y el resto lo asigna la fuente de provisión de las entidades locales (PAe, DIR3, «Modelo de Codificación y Manual de Atributos de Información» v3.16, §3 y §3.3).\n\n7) Códigos en la solicitud y en la sede. La solicitud debe indicar el órgano, centro o unidad administrativa a la que se dirige y su correspondiente código de identificación (Ley 39/2015, art. 66.1.f)). El Ayuntamiento debe mantener y actualizar en la sede un listado con los códigos de identificación vigentes de sus órganos, centros o unidades administrativas (Real Decreto 203/2021, art. 11.3; Ley 39/2015, art. 66.1).\n\n8) Contenido de la sede. Entre los contenidos mínimos están la relación actualizada de los servicios, procedimientos y trámites disponibles (Real Decreto 203/2021, art. 11.1.h)), el acceso a ellos con indicación de los plazos máximos de duración de los procedimientos (art. 11.2.a)) y la relación de sistemas de identificación y firma electrónica admitidos o utilizados en la sede (art. 11.1.d)).",
+      "criteria": [
+        {
+          "description": "Indica que el inventario de procedimientos y servicios se conecta electrónicamente con el SIA",
+          "points": 1
+        },
+        {
+          "description": "Clasifica la ayuda como procedimiento y el certificado automatizado como servicio",
+          "points": 1
+        },
+        {
+          "description": "Indica que el SIA asigna un código secuencial a cada tramitación y que conviene consignarlo en la sede",
+          "points": 1
+        },
+        {
+          "description": "Cita al menos tres datos que se informan del procedimiento en el SIA: forma de iniciación, plazo de resolución, efectos del silencio, normativa o nivel de tramitación electrónica",
+          "points": 1
+        },
+        {
+          "description": "Indica que la unidad tramitadora se codifica en DIR3 conectando el inventario de órganos y oficinas con el Directorio Común, que da una codificación unívoca (ENI)",
+          "points": 1
+        },
+        {
+          "description": "Indica que el código DIR3 de la unidad es alfanumérico de 9 posiciones y empieza por la letra L por ser Administración Local",
+          "points": 1
+        },
+        {
+          "description": "Indica que la solicitud lleva el código del órgano al que se dirige y que la sede mantiene un listado de los códigos de identificación vigentes",
+          "points": 1
+        },
+        {
+          "description": "Cita al menos dos contenidos de la sede ligados al trámite: relación de procedimientos y servicios, plazos máximos de duración o sistemas de identificación y firma admitidos",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}
