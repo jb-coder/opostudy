@@ -539,7 +539,7 @@
           "isCorrect": false
         },
         {
-          "text": "La puesta a disposición de la notificación en la sede electrónica de la Administración actuante",
+          "text": "La consulta por el interesado, en la sede electrónica, del estado de tramitación del procedimiento",
           "isCorrect": false
         },
         {
@@ -551,7 +551,7 @@
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 43.1 define la comparecencia en la sede electrónica como «el acceso por el interesado o su representante debidamente identificado al contenido de la notificación». La puesta a disposición y el aviso son actuaciones de la Administración que no equivalen al acceso del interesado.",
+      "explanation": "El artículo 43.1 define la comparecencia en la sede electrónica como «el acceso por el interesado o su representante debidamente identificado al contenido de la notificación». El aviso es una actuación de la Administración que no equivale al acceso del interesado, y la consulta del estado de tramitación es otro derecho del interesado (art. 53.1.a)), no el acceso al contenido de la notificación.",
       "legalReference": "Ley 39/2015, art. 43.1"
     },
     {
