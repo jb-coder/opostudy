@@ -10,24 +10,24 @@ public static class Icons
     /// <summary>Alias of the font registered in <c>MauiProgram</c>.</summary>
     public const string FontFamily = "Icons";
 
-    public const string Home = "";           // home
-    public const string Progress = "";       // bar_chart
-    public const string Settings = "";       // settings
-    public const string Quiz = "";           // menu_book
-    public const string MockExam = "";       // timer
-    public const string Review = "";         // autorenew
-    public const string PracticalCase = "";  // description
-    public const string Streak = "";         // local_fire_department
-    public const string Freeze = "";         // shield
-    public const string Correct = "";        // check
-    public const string Wrong = "";          // close
-    public const string Close = "";          // close
-    public const string Bookmark = "";       // bookmark
-    public const string Explanation = "";    // lightbulb
-    public const string Next = "";           // arrow_forward
-    public const string Chevron = "";        // chevron_right
-    public const string Back = "";           // arrow_back
-    public const string Level = "";          // emoji_events
-    public const string Offline = "";        // wifi_off
-    public const string Warning = "";        // warning
+    public const string Home = "\uE9B2";           // home
+    public const string Progress = "\uE26B";       // bar_chart
+    public const string Settings = "\uE8B8";       // settings
+    public const string Quiz = "\uEA19";           // menu_book
+    public const string MockExam = "\uE425";       // timer
+    public const string Review = "\uE863";         // autorenew
+    public const string PracticalCase = "\uE873";  // description
+    public const string Streak = "\uEF55";         // local_fire_department
+    public const string Freeze = "\uE9E0";         // shield
+    public const string Correct = "\uE668";        // check
+    public const string Wrong = "\uE5CD";          // close
+    public const string Close = "\uE5CD";          // close
+    public const string Bookmark = "\uE8E7";       // bookmark
+    public const string Explanation = "\uE90F";    // lightbulb
+    public const string Next = "\uE5C8";           // arrow_forward
+    public const string Chevron = "\uE5CC";        // chevron_right
+    public const string Back = "\uE5C4";           // arrow_back
+    public const string Level = "\uEA23";          // emoji_events
+    public const string Offline = "\uE648";        // wifi_off
+    public const string Warning = "\uF083";        // warning
 }

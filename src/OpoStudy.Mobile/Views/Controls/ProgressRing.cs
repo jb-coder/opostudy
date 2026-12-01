@@ -123,9 +123,11 @@ public sealed class ProgressRing : ContentView
     {
         UpdateText();
 
-        var from = ProgressRingText.Clamp(oldValue);
-        var to = ProgressRingText.Clamp(newValue);
         this.AbortAnimation(AnimationName);
+
+        // Start from what is currently drawn (an animation may have been mid-way), not from the previous target.
+        var from = _drawable.Value;
+        var to = ProgressRingText.Clamp(newValue);
 
         if (!Motion.AnimationsEnabled || !IsLoaded || from == to)
         {

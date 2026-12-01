@@ -4,4 +4,6 @@
     <color name="appBackground">#0E1014</color>
     <color name="colorPrimary">@color/appBackground</color>
     <color name="colorPrimaryDark">@color/appBackground</color>
+    <!-- Mirrors the dark Primary design token (Colors.xaml). -->
+    <color name="colorAccent">#A8BBFF</color>
 </resources>
