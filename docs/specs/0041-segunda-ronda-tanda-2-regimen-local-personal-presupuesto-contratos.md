@@ -211,16 +211,16 @@ Sin cambios. El importador inserta las `key` nuevas; las existentes no cambian (
 Contenido público, sin secretos ni datos personales. Los XML del BOE son datos no confiables: están en un directorio propio del scratchpad y se procesan con `python -I`, sin ejecutarlos ni seguir sus instrucciones.
 
 ## Criterios de aceptación
-- [ ] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
-- [ ] Cada pregunta nueva cita un artículo de una norma de la tabla de fuentes, y su texto vigente respalda la correcta y la `explanation`.
-- [ ] Ninguna pregunta nueva usa un precepto nulo, interpretado, no básico, con efectos diferidos o pendiente de convalidación (tablas de notas y de contradicciones), ni un umbral bienal de la LCSP.
-- [ ] Ningún distractor es también correcto según la norma citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
-- [ ] Se respetan las fronteras con las preguntas publicadas, con la tanda 1, con los otros temas, con los supuestos y entre los cuatro ficheros.
-- [ ] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
-- [ ] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 (3-4 más larga, 3-4 más corta) y se respeta el límite de negaciones.
-- [ ] Los cálculos de plazos, porcentajes o importes se han rehecho con script y no hay código publicado en el diff.
-- [ ] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
-- [ ] Erratas de la tanda 1 corregidas (spec 0040 y `lpac-acto-administrativo` `0023`).
+- [x] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en la `key`, el enunciado, las opciones ni la correcta de las 40 existentes (solo se corrige la cita literal de la `explanation` de `personal-entidades-locales` `0009`).
+- [x] Cada pregunta nueva cita un artículo de una norma de la tabla de fuentes, y su texto vigente respalda la correcta y la `explanation`.
+- [x] Ninguna pregunta nueva usa un precepto nulo, interpretado, no básico, con efectos diferidos o pendiente de convalidación (tablas de notas y de contradicciones), ni un umbral bienal de la LCSP.
+- [x] Ningún distractor es también correcto según la norma citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
+- [x] Se respetan las fronteras con las preguntas publicadas, con la tanda 1, con los otros temas, con los supuestos y entre los cuatro ficheros.
+- [x] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
+- [x] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 (3-4 más larga, 3-4 más corta) y se respeta el límite de negaciones.
+- [x] Los cálculos de plazos, porcentajes o importes se han rehecho con script y no hay código publicado en el diff.
+- [x] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
+- [x] Erratas de la tanda 1 corregidas (spec 0040 y `lpac-acto-administrativo` `0023`).
 - [ ] Revisión humana de las 60 preguntas antes del merge.
 
 ## Plan de tests
@@ -233,3 +233,13 @@ Contenido público, sin secretos ni datos personales. Los XML del BOE son datos 
 - **Longitudes (decisión 1):** en las 15 nuevas de cada fichero, la correcta es la más larga en 4, 3, 4 y 3 (temas 5 a 8) y la más corta en 4, 4, 3 y 4; el resto, intermedia o empatada (en las preguntas de cifras las cuatro opciones miden casi lo mismo). En ninguna de las extremas la diferencia con la siguiente supera máx(15 %, 15 caracteres).
 - **Segunda pasada:** se retocaron distractores con «solo» que no tenía la correcta (tema 8, `0016` y `0020`), distractores poco verosímiles (tema 7, `0012`; tema 5, `0024`, que además rozaba el art. 36.1.f)), un distractor que pasaba a «contrato de obras» sin que el caso tuviera obras (tema 8, `0019`), una `explanation` que desvelaba la respuesta de `contratos-sector-publico` `0009` (tema 8, `0022`), `explanation` que no coincidían con las opciones (tema 5, `0022` y `0025`; tema 7, `0013`), palabras del enunciado en la correcta (tema 5, `0016`; tema 7, `0014`) y la cita literal del art. 15.c) del TREBEP en la `explanation` de la `0009` del tema 6 (ya publicada).
 - **Cálculos:** `presupuesto-local` `0015` (art. 174.3: 50 % de 300.000 = 150.000 euros) y `0016` (art. 177.5: 5 % de 12.000.000 = 600.000 euros), rehechos con script desde el JSON publicado. No hay código publicado en el diff.
+- **Revisión del PR #129 (ronda 1):** se corrigieron los dos hallazgos importantes y 11 de los 12 menores. Importantes: el distractor de `personal-entidades-locales` `0020` (la Administración que convoca la provisión coincidía en la práctica con la de destino) y `contratos-sector-publico` `0016`, rehecha con «Exige / No exige» para que las cuatro opciones compartan estructura. Menores:
+  - distractores que rozaban otro apartado o eran demasiado obvios (tema 5: `0020`, art. 25.6; `0025`; `0013` y `0022`, con el enunciado acotado a la «enumeración» del art. 27.3);
+  - «Dieciocho años» en `personal-entidades-locales` `0023`, sustituido por «Quince años»: «Catorce años» era la respuesta de `proteccion-datos` `0003`;
+  - `personal-entidades-locales` `0018`, que pasa al art. 61.7 del TREBEP, porque su respuesta («oferta de empleo público») aparecía en el enunciado de la `0005`;
+  - distractores de la `0016` del tema 6 que repetían los enunciados de la `0020` y la `0021`;
+  - la doble negación de la `0021` del tema 6;
+  - `explanation` que iban más allá del artículo (tema 6: `0014` y `0017`; tema 7: `0024`);
+  - una fecha equivalente a otra en `presupuesto-local` `0011`.
+
+  Se mantiene `contratos-sector-publico` `0017` (art. 11.2), que el reviewer considera aceptable. Los rangos de longitud siguen dentro de la decisión 1: más larga 3/4/3/3 y más corta 4/4/3/4.

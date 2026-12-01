@@ -364,22 +364,22 @@
     },
     {
       "key": "malaga-programador-c1/contratos-sector-publico/0016",
-      "statement": "Según el artículo 10 de la Ley 9/2017, quedan excluidos del ámbito de la Ley los contratos de préstamo y las operaciones de tesorería:",
+      "statement": "Según el artículo 10 de la Ley 9/2017, la exclusión del ámbito de la Ley de los contratos de préstamo y las operaciones de tesorería:",
       "options": [
         {
-          "text": "Siempre que estén relacionados con la emisión, compra o venta de valores u otros productos financieros",
+          "text": "Exige que estén relacionados con la emisión, compra, venta o transferencia de valores",
           "isCorrect": false
         },
         {
-          "text": "Siempre que se concierten con entidades financieras pertenecientes al sector público estatal o autonómico",
+          "text": "Exige que se concierten con entidades financieras del sector público",
           "isCorrect": false
         },
         {
-          "text": "Estén o no relacionados con la emisión, compra, venta o transferencia de valores o de otros instrumentos financieros",
+          "text": "No exige que estén relacionados con la emisión, compra, venta o transferencia de valores",
           "isCorrect": true
         },
         {
-          "text": "Siempre que se destinen a financiar inversiones y no a atender gastos corrientes de la entidad contratante",
+          "text": "Exige que se destinen a financiar inversiones y no a atender gastos corrientes",
           "isCorrect": false
         }
       ],

@@ -335,7 +335,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 13.4 dispone que, cuando el personal directivo reúna la condición de personal laboral, «estará sometido a la relación laboral de carácter especial de alta dirección». Además, la determinación de sus condiciones de empleo no tiene la consideración de materia objeto de negociación colectiva, por lo que no se rige por el convenio de la entidad.",
+      "explanation": "El artículo 13.4 dispone que, cuando el personal directivo reúna la condición de personal laboral, «estará sometido a la relación laboral de carácter especial de alta dirección». El artículo no lo somete al régimen estatutario de los funcionarios, a la relación laboral común ni a una relación temporal.",
       "legalReference": "TREBEP, art. 13.4"
     },
     {
@@ -371,7 +371,7 @@
           "isCorrect": true
         },
         {
-          "text": "La sanción disciplinaria de suspensión de funciones que tuviere carácter firme",
+          "text": "La sanción disciplinaria de traslado forzoso que tuviere carácter firme",
           "isCorrect": false
         },
         {
@@ -379,11 +379,11 @@
           "isCorrect": false
         },
         {
-          "text": "El pase a la situación de servicio en otras Administraciones Públicas",
+          "text": "La jubilación parcial del funcionario de carrera",
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 63 enumera, entre las causas de pérdida, la «sanción disciplinaria de separación del servicio que tuviere carácter firme». La suspensión firme de funciones es una situación administrativa (artículo 90), no una causa de pérdida de la condición; solo la inhabilitación absoluta o especial para cargo público, y no la multa, figura entre las penas del artículo 63; y el servicio en otras Administraciones Públicas es una situación administrativa (artículo 85.1.c).",
+      "explanation": "El artículo 63 enumera, entre las causas de pérdida de la condición de funcionario de carrera, «La sanción disciplinaria de separación del servicio que tuviere carácter firme» (letra d). El traslado forzoso es otra sanción del artículo 96.1.d) que no conlleva esa pérdida; de las penas, solo la de «inhabilitación absoluta o especial para cargo público» firme es causa de pérdida (letra e), no la multa; y la letra c) se refiere a la «jubilación total», no a la parcial.",
       "legalReference": "TREBEP, art. 63.d)"
     },
     {
@@ -407,32 +407,32 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 60.3 dispone que «La pertenencia a los órganos de selección será siempre a título individual, no pudiendo ostentarse ésta en representación o por cuenta de nadie». El artículo 60.1 añade que son colegiados, pero ninguna regla impone un turno rotatorio obligatorio ni una designación en nombre de una organización o unidad.",
+      "explanation": "El artículo 60.3 dispone que «La pertenencia a los órganos de selección será siempre a título individual, no pudiendo ostentarse ésta en representación o por cuenta de nadie». El artículo 60.1 añade que son colegiados; el artículo 60 no prevé un turno rotatorio obligatorio ni una designación en nombre de una organización o unidad.",
       "legalReference": "TREBEP, art. 60.3"
     },
     {
       "key": "malaga-programador-c1/personal-entidades-locales/0018",
-      "statement": "Según el artículo 91.2 de la Ley 7/1985, la selección de todo el personal, sea funcionario o laboral, debe realizarse de acuerdo con:",
+      "statement": "Según el artículo 61.7 del TREBEP, los sistemas selectivos de personal laboral fijo serán los de:",
       "options": [
         {
-          "text": "La plantilla aprobada con el Presupuesto, mediante convocatoria pública",
+          "text": "Oposición y concurso-oposición, con concurso excepcional en virtud de ley",
           "isCorrect": false
         },
         {
-          "text": "La oferta de empleo público, mediante convocatoria pública",
+          "text": "Oposición, concurso-oposición o concurso de valoración de méritos",
           "isCorrect": true
         },
         {
-          "text": "La relación de puestos de trabajo vigente, mediante convocatoria pública",
+          "text": "Concurso de méritos o libre designación entre funcionarios",
           "isCorrect": false
         },
         {
-          "text": "El registro de personal, mediante convocatoria pública",
+          "text": "Oposición, concurso-oposición o libre designación con convocatoria pública",
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 91.2 establece que «La selección de todo el personal, sea funcionario o laboral, debe realizarse de acuerdo con la oferta de empleo público, mediante convocatoria pública». La plantilla (artículo 90.1), la relación de puestos de trabajo (artículo 90.2) y el registro de personal (artículo 90.3) son instrumentos de ordenación del personal que regula el artículo 90, no la base de la selección.",
-      "legalReference": "Ley 7/1985, art. 91.2"
+      "explanation": "El artículo 61.7 dispone que «Los sistemas selectivos de personal laboral fijo serán los de oposición, concurso-oposición, con las características establecidas en el apartado anterior, o concurso de valoración de méritos». El concurso con carácter excepcional y en virtud de ley es la regla del artículo 61.6 para los funcionarios de carrera, y la libre designación no figura entre los sistemas selectivos del artículo 61.",
+      "legalReference": "TREBEP, art. 61.7"
     },
     {
       "key": "malaga-programador-c1/personal-entidades-locales/0019",
@@ -467,7 +467,7 @@
           "isCorrect": false
         },
         {
-          "text": "Que haya convocado el procedimiento de provisión",
+          "text": "Que ejerza la tutela sobre la entidad de destino",
           "isCorrect": false
         },
         {
@@ -479,31 +479,31 @@
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 88.3 dispone que se rigen «por la legislación de la Administración en la que estén destinados de forma efectiva y conservan su condición de funcionario de la Administración de origen». La conservación de la condición de funcionario de origen no significa que se apliquen su legislación, y los convenios de Conferencia Sectorial se mencionan en el artículo 88.4 solo para el reconocimiento profesional en el reingreso.",
+      "explanation": "El artículo 88.3 dispone que se rigen «por la legislación de la Administración en la que estén destinados de forma efectiva y conservan su condición de funcionario de la Administración de origen». La conservación de la condición de funcionario de origen no significa que se apliquen su legislación, y los convenios de Conferencia Sectorial se mencionan en el artículo 88.4 solo para el reconocimiento profesional en el reingreso. El artículo tampoco remite a la legislación de una Administración que ejerza tutela sobre la de destino.",
       "legalReference": "TREBEP, art. 88.3"
     },
     {
       "key": "malaga-programador-c1/personal-entidades-locales/0021",
-      "statement": "Según el artículo 90.3 del TREBEP, el funcionario declarado en situación de suspensión de funciones, durante el tiempo de cumplimiento de la pena o sanción, no podrá prestar servicios en:",
+      "statement": "Según el artículo 90.3 del TREBEP, durante el tiempo de cumplimiento de la pena o sanción, la prohibición de prestar servicios que afecta al funcionario declarado en suspensión de funciones alcanza a:",
       "options": [
         {
-          "text": "La Administración Pública de origen ni en los organismos dependientes de ella, pero sí en otras Administraciones Públicas distintas",
+          "text": "La Administración Pública de origen y sus organismos dependientes, aunque no a las demás Administraciones",
           "isCorrect": false
         },
         {
-          "text": "Ninguna Administración Pública ni en los organismos públicos, agencias o entidades de derecho público dependientes o vinculadas a ellas",
+          "text": "Todas las Administraciones Públicas y los organismos públicos, agencias o entidades de derecho público dependientes o vinculadas a ellas",
           "isCorrect": true
         },
         {
-          "text": "Los organismos públicos, agencias o entidades de derecho público vinculadas, pero sí en las Administraciones Públicas territoriales",
+          "text": "Los organismos públicos, agencias o entidades de derecho público vinculadas, aunque no a las Administraciones territoriales",
           "isCorrect": false
         },
         {
-          "text": "Ninguna entidad del sector público, salvo en puestos reservados a personal laboral de entidades de derecho público",
+          "text": "Todas las entidades del sector público, con excepción de los puestos de personal laboral en entidades de derecho público",
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 90.3 establece que el funcionario suspenso «no podrá prestar servicios en ninguna Administración Pública ni en los organismos públicos, agencias, o entidades de derecho público dependientes o vinculadas a ellas durante el tiempo de cumplimiento de la pena o sanción». La prohibición no se limita a la Administración de origen ni a los organismos dependientes, y el artículo no prevé excepción alguna para puestos de personal laboral.",
+      "explanation": "El artículo 90.3 establece que el funcionario declarado en suspensión de funciones «no podrá prestar servicios en ninguna Administración Pública ni en los organismos públicos, agencias, o entidades de derecho público dependientes o vinculadas a ellas durante el tiempo de cumplimiento de la pena o sanción». La prohibición no se limita a la Administración de origen ni a los organismos vinculados, y el artículo no prevé excepción alguna para puestos de personal laboral.",
       "legalReference": "TREBEP, art. 90.3"
     },
     {
@@ -547,7 +547,7 @@
           "isCorrect": false
         },
         {
-          "text": "Dieciocho años",
+          "text": "Quince años",
           "isCorrect": false
         }
       ],

@@ -295,15 +295,15 @@
       "statement": "Según el artículo 3.2 de la Ley 7/1985, gozan de la condición de Entidades Locales, además de las territoriales:",
       "options": [
         {
-          "text": "Los Organismos autónomos locales",
+          "text": "Los Organismos autónomos",
           "isCorrect": false
         },
         {
-          "text": "Las Sociedades mercantiles locales",
+          "text": "Las Sociedades mercantiles",
           "isCorrect": false
         },
         {
-          "text": "Las Entidades públicas empresariales locales",
+          "text": "Las Entidades públicas empresariales",
           "isCorrect": false
         },
         {
@@ -311,7 +311,7 @@
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 3.2 señala que «Gozan, asimismo, de la condición de Entidades Locales» las Comarcas u otras entidades que agrupen varios Municipios (letra a), «Las Áreas Metropolitanas» (letra b) y las Mancomunidades de Municipios (letra c). Los organismos autónomos, las sociedades mercantiles y las entidades públicas empresariales locales no figuran en esa enumeración.",
+      "explanation": "El artículo 3.2 señala que «Gozan, asimismo, de la condición de Entidades Locales» las Comarcas u otras entidades que agrupen varios Municipios (letra a), «Las Áreas Metropolitanas» (letra b) y las Mancomunidades de Municipios (letra c). Los organismos autónomos, las sociedades mercantiles y las entidades públicas empresariales no figuran en esa enumeración.",
       "legalReference": "Ley 7/1985, art. 3.2.b)"
     },
     {
@@ -471,7 +471,7 @@
           "isCorrect": false
         },
         {
-          "text": "Un dictamen que valore la capacidad de gestión de cada una de las Entidades Locales afectadas",
+          "text": "Un plan de integración del personal que asumirá los servicios en las Entidades Locales afectadas",
           "isCorrect": false
         },
         {
@@ -479,7 +479,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 25.4 establece que la Ley a que se refiere el apartado anterior «deberá ir acompañada de una memoria económica que refleje el impacto sobre los recursos financieros de las Administraciones Públicas afectadas y el cumplimiento de los principios de estabilidad, sostenibilidad financiera y eficiencia del servicio o la actividad». No exige un informe jurídico, un dictamen sobre la capacidad de gestión ni un estudio de costes efectivos.",
+      "explanation": "El artículo 25.4 establece que la Ley a que se refiere el apartado anterior «deberá ir acompañada de una memoria económica que refleje el impacto sobre los recursos financieros de las Administraciones Públicas afectadas y el cumplimiento de los principios de estabilidad, sostenibilidad financiera y eficiencia del servicio o la actividad». No exige un informe jurídico, un plan de integración del personal ni un estudio de costes efectivos.",
       "legalReference": "Ley 7/1985, art. 25.4"
     },
     {
@@ -508,14 +508,14 @@
     },
     {
       "key": "malaga-programador-c1/regimen-local/0022",
-      "statement": "Según el artículo 27.3 de la Ley 7/1985, entre las competencias que la Administración del Estado y las de las Comunidades Autónomas podrán delegar en los Municipios, siguiendo criterios homogéneos, figura:",
+      "statement": "Según el artículo 27.3 de la Ley 7/1985, figura expresamente en la enumeración de competencias que la Administración del Estado y las de las Comunidades Autónomas podrán delegar en los Municipios:",
       "options": [
         {
-          "text": "La gestión de los centros penitenciarios situados en el término municipal",
+          "text": "La gestión de las oficinas de empleo de la Comunidad Autónoma situadas en el municipio",
           "isCorrect": false
         },
         {
-          "text": "La expedición de los documentos de identidad de todos los vecinos",
+          "text": "La inspección de las condiciones de seguridad y salud en las empresas del municipio",
           "isCorrect": false
         },
         {
@@ -523,11 +523,11 @@
           "isCorrect": true
         },
         {
-          "text": "La concesión de las prestaciones contributivas de la Seguridad Social",
+          "text": "La expedición de las licencias de caza y pesca continental en el término municipal",
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 27.3 enumera, «entre otras», las competencias delegables; la letra n) es la «Gestión de oficinas unificadas de información y tramitación administrativa». La gestión de centros penitenciarios, la expedición de documentos de identidad y la concesión de prestaciones contributivas de la Seguridad Social no figuran en esa enumeración.",
+      "explanation": "El artículo 27.3 enumera, «entre otras», las competencias delegables; la letra n) es la «Gestión de oficinas unificadas de información y tramitación administrativa». La gestión de oficinas de empleo, la inspección de la seguridad y salud en las empresas y la expedición de licencias de caza y pesca no figuran en esa enumeración.",
       "legalReference": "Ley 7/1985, art. 27.3.n)"
     },
     {
@@ -583,7 +583,7 @@
       "statement": "Según el artículo 36.2.b) de la Ley 7/1985, las subvenciones y ayudas que las Diputaciones otorguen con cargo a sus recursos propios para la realización y el mantenimiento de obras y servicios municipales se instrumentarán a través de:",
       "options": [
         {
-          "text": "Convenios singulares u otros instrumentos contractuales",
+          "text": "Encomiendas de gestión u otros instrumentos de colaboración",
           "isCorrect": false
         },
         {
@@ -599,7 +599,7 @@
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 36.2.b) dispone que las Diputaciones «podrán otorgar subvenciones y ayudas con cargo a sus recursos propios para la realización y el mantenimiento de obras y servicios municipales, que se instrumentarán a través de planes especiales u otros instrumentos específicos». Convenios singulares, ordenanzas y resoluciones del Presidente no son los instrumentos que cita el precepto.",
+      "explanation": "El artículo 36.2.b) dispone que las Diputaciones «podrán otorgar subvenciones y ayudas con cargo a sus recursos propios para la realización y el mantenimiento de obras y servicios municipales, que se instrumentarán a través de planes especiales u otros instrumentos específicos». Las encomiendas de gestión, las ordenanzas y las resoluciones del Presidente no son los instrumentos que cita el precepto.",
       "legalReference": "Ley 7/1985, art. 36.2.b)"
     }
   ]

@@ -247,7 +247,7 @@
       "statement": "Según el artículo 169.2 del TRLRHL, la aprobación definitiva del presupuesto general habrá de realizarse, como límite máximo, antes del día:",
       "options": [
         {
-          "text": "1 de noviembre del año anterior al del ejercicio en que deba aplicarse",
+          "text": "15 de noviembre del año anterior al del ejercicio en que deba aplicarse",
           "isCorrect": false
         },
         {
@@ -575,7 +575,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 20.3 dispone que los órganos gestores deberán solicitar la asistencia del órgano interventor, o de quien delegue, cuando el importe sea «igual o superior a 50.000,00 euros, con exclusión del Impuesto sobre el Valor Añadido», y «con una antelación de veinte días a la fecha prevista para la recepción de la inversión de que se trate». Las bases de ejecución pueden fijar un importe inferior, pero no cambian la antelación.",
+      "explanation": "El artículo 20.3 dispone que los órganos gestores deberán solicitar la asistencia del órgano interventor, o de quien delegue, cuando el importe sea «igual o superior a 50.000,00 euros, con exclusión del Impuesto sobre el Valor Añadido», y «con una antelación de veinte días a la fecha prevista para la recepción de la inversión de que se trate». Las bases de ejecución pueden fijar un importe inferior; el artículo no prevé otra antelación.",
       "legalReference": "RD 424/2017, art. 20.3"
     },
     {
