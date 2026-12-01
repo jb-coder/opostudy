@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 25.1.a) atribuye carácter administrativo a los contratos de obra, concesión de obra, concesión de servicios, suministro y servicios celebrados por una Administración Pública, pero tendrán carácter privado, entre otros, los contratos de servicios «cuyo objeto sea la suscripción a revistas, publicaciones periódicas y bases de datos» (número 2.º). El resto de servicios indicados conservan la regla general y son, por tanto, contratos administrativos.",
       "legalReference": "Ley 9/2017, art. 25.1.a)"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0011",
+      "statement": "Según el artículo 1.1 de la Ley 9/2017, la Ley regula la contratación del sector público para asegurar una eficiente utilización de los fondos mediante la exigencia de la definición previa de las necesidades a satisfacer, la salvaguarda de la libre competencia y la selección de:",
+      "options": [
+        {
+          "text": "La oferta de menor precio",
+          "isCorrect": false
+        },
+        {
+          "text": "La oferta con mayor valoración técnica",
+          "isCorrect": false
+        },
+        {
+          "text": "La oferta económicamente más ventajosa",
+          "isCorrect": true
+        },
+        {
+          "text": "La oferta del licitador de mayor solvencia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 1.1 señala que la Ley asegura una eficiente utilización de los fondos «mediante la exigencia de la definición previa de las necesidades a satisfacer, la salvaguarda de la libre competencia y la selección de la oferta económicamente más ventajosa». El menor precio, la mayor valoración técnica y la solvencia del licitador no son el criterio de selección que enuncia este apartado.",
+      "legalReference": "Ley 9/2017, art. 1.1"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0012",
+      "statement": "Según el artículo 2.1 de la Ley 9/2017, son contratos del sector público, y están sometidos a la Ley, los contratos que celebren las entidades enumeradas en el artículo 3 que sean:",
+      "options": [
+        {
+          "text": "Onerosos, cualquiera que sea su naturaleza jurídica",
+          "isCorrect": true
+        },
+        {
+          "text": "Gratuitos, cualquiera que sea su naturaleza jurídica",
+          "isCorrect": false
+        },
+        {
+          "text": "Formalizados por escrito, cualquiera que sea su naturaleza jurídica",
+          "isCorrect": false
+        },
+        {
+          "text": "Plurianuales, cualquiera que sea su naturaleza jurídica",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 2.1 dispone: «Son contratos del sector público y, en consecuencia, están sometidos a la presente Ley en la forma y términos previstos en la misma, los contratos onerosos, cualquiera que sea su naturaleza jurídica, que celebren las entidades enumeradas en el artículo 3». Añade que «se entenderá que un contrato tiene carácter oneroso en los casos en que el contratista obtenga algún tipo de beneficio económico, ya sea de forma directa o indirecta». La Ley no exige que el contrato sea escrito ni plurianual, y los gratuitos no son contratos onerosos.",
+      "legalReference": "Ley 9/2017, art. 2.1"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0013",
+      "statement": "Según el artículo 3.4 de la Ley 9/2017, los partidos políticos, las organizaciones sindicales y las organizaciones empresariales que cumplan los requisitos para ser poder adjudicador deben aprobar unas instrucciones internas en materia de contratación, que han de ser informadas antes de su aprobación por:",
+      "options": [
+        {
+          "text": "El órgano al que corresponda su control económico-financiero",
+          "isCorrect": false
+        },
+        {
+          "text": "El órgano al que corresponda su tutela administrativa",
+          "isCorrect": false
+        },
+        {
+          "text": "El órgano al que corresponda su dirección ejecutiva",
+          "isCorrect": false
+        },
+        {
+          "text": "El órgano al que corresponda su asesoramiento jurídico",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 3.4 establece que las instrucciones internas «deberán ser informadas antes de su aprobación por el órgano al que corresponda su asesoramiento jurídico» y que «deberán publicarse en sus respectivas páginas web». El precepto no atribuye ese informe al órgano de control económico-financiero, ni a un órgano de tutela, ni a la dirección ejecutiva.",
+      "legalReference": "Ley 9/2017, art. 3.4"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0014",
+      "statement": "Según el artículo 3.3.d) de la Ley 9/2017, son poderes adjudicadores las demás entidades con personalidad jurídica propia creadas específicamente para satisfacer necesidades de interés general que NO tengan carácter:",
+      "options": [
+        {
+          "text": "Social o asistencial",
+          "isCorrect": false
+        },
+        {
+          "text": "Industrial o mercantil",
+          "isCorrect": true
+        },
+        {
+          "text": "Administrativo o político",
+          "isCorrect": false
+        },
+        {
+          "text": "Educativo o cultural",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 3.3.d) incluye entre los poderes adjudicadores a «todas las demás entidades con personalidad jurídica propia distintas de las expresadas en las letras anteriores que hayan sido creadas específicamente para satisfacer necesidades de interés general que no tengan carácter industrial o mercantil», siempre que uno o varios poderes adjudicadores financien mayoritariamente su actividad, controlen su gestión o nombren a más de la mitad de los miembros de su órgano de administración, dirección o vigilancia. El apartado no excluye las entidades de carácter social, político o cultural.",
+      "legalReference": "Ley 9/2017, art. 3.3.d)"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0015",
+      "statement": "Según el artículo 8 de la Ley 9/2017, quedan excluidos de la Ley los contratos de investigación y desarrollo, excepto aquellos que, además de estar incluidos en determinados códigos CPV, cumplan dos condiciones. Una de ellas es que:",
+      "options": [
+        {
+          "text": "Los beneficios pertenezcan exclusivamente al poder adjudicador para su utilización en el ejercicio de su propia actividad",
+          "isCorrect": true
+        },
+        {
+          "text": "Los beneficios se repartan entre el poder adjudicador y el contratista en la proporción que se pacte en el contrato",
+          "isCorrect": false
+        },
+        {
+          "text": "El servicio prestado sea remunerado de forma parcial por el poder adjudicador y el resto por el contratista",
+          "isCorrect": false
+        },
+        {
+          "text": "Los resultados de la investigación se difundan públicamente sin limitación alguna desde su obtención",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 8 excluye los contratos de investigación y desarrollo, salvo los que, además de estar incluidos en los códigos CPV que enumera, «cumplan las dos condiciones siguientes: a) Que los beneficios pertenezcan exclusivamente al poder adjudicador para su utilización en el ejercicio de su propia actividad. b) Que el servicio prestado sea remunerado íntegramente por el poder adjudicador». Por tanto, ni el reparto de beneficios, ni la remuneración parcial, ni la difusión pública de los resultados son condiciones del precepto.",
+      "legalReference": "Ley 9/2017, art. 8"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0016",
+      "statement": "Según el artículo 10 de la Ley 9/2017, la exclusión del ámbito de la Ley de los contratos de préstamo y las operaciones de tesorería:",
+      "options": [
+        {
+          "text": "Exige que estén relacionados con la emisión, compra, venta o transferencia de valores",
+          "isCorrect": false
+        },
+        {
+          "text": "Exige que se concierten con entidades financieras del sector público",
+          "isCorrect": false
+        },
+        {
+          "text": "No exige que estén relacionados con la emisión, compra, venta o transferencia de valores",
+          "isCorrect": true
+        },
+        {
+          "text": "Exige que se destinen a financiar inversiones y no a atender gastos corrientes",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 10 excluye «los contratos de préstamo y operaciones de tesorería, estén o no relacionados con la emisión, venta, compra o transferencia de valores o de otros instrumentos financieros». La exclusión no depende, por tanto, de que exista esa relación, de que el prestamista sea una entidad pública ni del destino de los fondos.",
+      "legalReference": "Ley 9/2017, art. 10"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0017",
+      "statement": "Según el artículo 11.2 de la Ley 9/2017, quedan excluidas de la Ley las relaciones jurídicas consistentes en la prestación de un servicio público cuya utilización por los usuarios requiera el abono de:",
+      "options": [
+        {
+          "text": "Un precio privado pactado caso por caso con cada usuario",
+          "isCorrect": false
+        },
+        {
+          "text": "Una cuota de socio fijada por la entidad prestadora",
+          "isCorrect": false
+        },
+        {
+          "text": "Un canon de explotación abonado a la Administración titular",
+          "isCorrect": false
+        },
+        {
+          "text": "Una tarifa, tasa o precio público de aplicación general",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 11.2 excluye «las relaciones jurídicas consistentes en la prestación de un servicio público cuya utilización por los usuarios requiera el abono de una tarifa, tasa o precio público de aplicación general». La exclusión exige que la contraprestación del usuario tenga carácter general y público; un precio privado pactado con cada usuario, una cuota de socio o un canon abonado a la Administración no responden a ese supuesto.",
+      "legalReference": "Ley 9/2017, art. 11.2"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0018",
+      "statement": "Según el artículo 13.3 de la Ley 9/2017, los contratos de obras se referirán a una obra completa, entendiendo por esta la susceptible de ser entregada:",
+      "options": [
+        {
+          "text": "Al uso exclusivo de la entidad contratante",
+          "isCorrect": false
+        },
+        {
+          "text": "Al uso general o al servicio correspondiente",
+          "isCorrect": true
+        },
+        {
+          "text": "Al tráfico mercantil de la zona donde se ejecute",
+          "isCorrect": false
+        },
+        {
+          "text": "Al uso público una vez transcurrido el plazo de garantía",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 13.3 establece que «los contratos de obras se referirán a una obra completa, entendiendo por esta la susceptible de ser entregada al uso general o al servicio correspondiente, sin perjuicio de las ampliaciones de que posteriormente pueda ser objeto y comprenderá todos y cada uno de los elementos que sean precisos para la utilización de la obra». El precepto no la vincula al uso exclusivo de la entidad contratante, al tráfico mercantil ni al transcurso del plazo de garantía.",
+      "legalReference": "Ley 9/2017, art. 13.3"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0019",
+      "statement": "Un ayuntamiento encomienda a título oneroso a una empresa la gestión de la escuela infantil municipal, que es de su competencia. La contrapartida de la empresa consiste en el derecho a explotarla acompañado del de percibir un precio, y la empresa asume el riesgo operacional. Según el artículo 15 de la Ley 9/2017, el contrato se califica como de:",
+      "options": [
+        {
+          "text": "Concesión de servicios",
+          "isCorrect": true
+        },
+        {
+          "text": "Concesión de obras",
+          "isCorrect": false
+        },
+        {
+          "text": "Mixto de obras y servicios",
+          "isCorrect": false
+        },
+        {
+          "text": "Suministro",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 15.1 define el contrato de concesión de servicios como aquel «en cuya virtud uno o varios poderes adjudicadores encomiendan a título oneroso a una o varias personas, naturales o jurídicas, la gestión de un servicio cuya prestación sea de su titularidad o competencia, y cuya contrapartida venga constituida bien por el derecho a explotar los servicios objeto del contrato o bien por dicho derecho acompañado del de percibir un precio», y el apartado 2 añade que «el derecho de explotación de los servicios implicará la transferencia al concesionario del riesgo operacional». No se trata de una concesión de obras (art. 14), cuyo objeto incluye la realización de obras, ni de un contrato mixto, porque el enunciado no incluye obras, ni de un suministro de bienes muebles (art. 16).",
+      "legalReference": "Ley 9/2017, art. 15.1 y 15.2"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0020",
+      "statement": "Según el artículo 14.3 de la Ley 9/2017, si las obras accesorias o vinculadas a la principal en un contrato de concesión de obras pueden ser objeto de aprovechamiento económico, los rendimientos corresponderán:",
+      "options": [
+        {
+          "text": "A la Administración concedente, que los destinará a reducir la contraprestación del concesionario",
+          "isCorrect": false
+        },
+        {
+          "text": "A un tercero designado por el órgano de contratación mediante una licitación independiente",
+          "isCorrect": false
+        },
+        {
+          "text": "Al concesionario, conjuntamente con la explotación de la obra principal, en la forma determinada por los pliegos",
+          "isCorrect": true
+        },
+        {
+          "text": "Al concesionario, a partir de la reversión de la obra principal a la Administración concedente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 14.3 prevé que el concesionario esté obligado a proyectar, ejecutar, conservar, reponer y reparar las obras accesorias o vinculadas, y añade: «En el supuesto de que las obras vinculadas o accesorias puedan ser objeto de explotación o aprovechamiento económico, estos corresponderán al concesionario conjuntamente con la explotación de la obra principal, en la forma determinada por los pliegos respectivos». No corresponden a la Administración ni a un tercero, ni se difieren a la reversión.",
+      "legalReference": "Ley 9/2017, art. 14.3"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0021",
+      "statement": "Según el artículo 16.3.a) de la Ley 9/2017, se consideran en todo caso contratos de suministro aquellos en los que el empresario se obligue a entregar una pluralidad de bienes de forma sucesiva y por precio unitario, sin que la cuantía total se defina con exactitud al celebrar el contrato, por estar subordinadas las entregas a:",
+      "options": [
+        {
+          "text": "Las dotaciones presupuestarias de cada ejercicio",
+          "isCorrect": false
+        },
+        {
+          "text": "Los plazos de producción del empresario",
+          "isCorrect": false
+        },
+        {
+          "text": "Las instrucciones del responsable del contrato",
+          "isCorrect": false
+        },
+        {
+          "text": "Las necesidades del adquirente",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 16.3.a) considera en todo caso contratos de suministro «aquellos en los que el empresario se obligue a entregar una pluralidad de bienes de forma sucesiva y por precio unitario sin que la cuantía total se defina con exactitud al tiempo de celebrar el contrato, por estar subordinadas las entregas a las necesidades del adquirente». El precepto no vincula las entregas a las dotaciones presupuestarias, a los plazos de producción ni a las instrucciones del responsable del contrato.",
+      "legalReference": "Ley 9/2017, art. 16.3.a)"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0022",
+      "statement": "Un contrato contempla prestaciones de contratos regulados en la Ley 9/2017 y prestaciones de otros contratos distintos de los regulados en ella. Si las prestaciones son separables y se decide celebrar un único contrato, según el artículo 18.2.b) de la Ley 9/2017, para determinar las normas aplicables a su adjudicación:",
+      "options": [
+        {
+          "text": "Se aplicará la norma del contrato no regulado en ella",
+          "isCorrect": false
+        },
+        {
+          "text": "Se aplicará lo dispuesto en esta Ley",
+          "isCorrect": true
+        },
+        {
+          "text": "Se aplicará el derecho privado por defecto",
+          "isCorrect": false
+        },
+        {
+          "text": "Se aplicarán las normas del contrato de mayor valor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 18.2 dispone que, cuando el contrato mixto contemple prestaciones de contratos regulados en la Ley con prestaciones de otros contratos distintos, «si las prestaciones son separables y se decide celebrar un único contrato, se aplicará lo dispuesto en esta Ley» (letra b). El criterio del mayor valor estimado es el que el artículo 18.1.a) prevé para ciertos contratos mixtos de servicios y suministros, no para este supuesto.",
+      "legalReference": "Ley 9/2017, art. 18.2.b)"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0023",
+      "statement": "Según el artículo 22.1.c) de la Ley 9/2017, están sujetos a regulación armonizada los contratos de servicios que tengan por objeto servicios sociales y otros servicios específicos enumerados en el anexo IV cuando su valor estimado sea igual o superior a:",
+      "options": [
+        {
+          "text": "450.000 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "750.000 euros",
+          "isCorrect": true
+        },
+        {
+          "text": "950.000 euros",
+          "isCorrect": false
+        },
+        {
+          "text": "1.150.000 euros",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 22.1.c) sujeta a regulación armonizada los contratos de servicios de valor estimado igual o superior a «750.000 euros, cuando se trate de contratos que tengan por objeto los servicios sociales y otros servicios específicos enumerados en el anexo IV». Los otros importes no figuran en este apartado.",
+      "legalReference": "Ley 9/2017, art. 22.1.c)"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0024",
+      "statement": "Según el artículo 25.2 de la Ley 9/2017, a los contratos administrativos especiales de la letra b) del apartado 1 les serán de aplicación, en primer término:",
+      "options": [
+        {
+          "text": "Las normas específicas de cada contrato",
+          "isCorrect": true
+        },
+        {
+          "text": "Las restantes normas de derecho administrativo",
+          "isCorrect": false
+        },
+        {
+          "text": "Las normas de derecho privado que correspondan",
+          "isCorrect": false
+        },
+        {
+          "text": "Esta Ley y sus disposiciones de desarrollo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 25.2 establece que los contratos administrativos se regirán por la Ley y sus disposiciones de desarrollo y, supletoriamente, por las restantes normas de derecho administrativo y, en su defecto, por las de derecho privado, pero añade: «No obstante, a los contratos administrativos especiales a que se refiere la letra b) del apartado anterior les serán de aplicación, en primer término, sus normas específicas».",
+      "legalReference": "Ley 9/2017, art. 25.2"
+    },
+    {
+      "key": "malaga-programador-c1/contratos-sector-publico/0025",
+      "statement": "Según el artículo 27.2.c) de la Ley 9/2017, el orden jurisdiccional civil es competente para conocer de las cuestiones litigiosas relativas a:",
+      "options": [
+        {
+          "text": "La preparación y adjudicación de los contratos privados de las Administraciones Públicas",
+          "isCorrect": false
+        },
+        {
+          "text": "Los recursos interpuestos contra las resoluciones de los órganos administrativos de resolución de recursos",
+          "isCorrect": false
+        },
+        {
+          "text": "La modificación de los contratos administrativos por incumplimiento de los límites legales",
+          "isCorrect": false
+        },
+        {
+          "text": "La financiación privada del contrato de concesión de obra pública o de concesión de servicios",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 27.2.c) atribuye al orden civil «el conocimiento de las cuestiones litigiosas relativas a la financiación privada del contrato de concesión de obra pública o de concesión de servicios, salvo en lo relativo a las actuaciones en ejercicio de las obligaciones y potestades administrativas que, con arreglo a lo dispuesto en esta Ley, se atribuyen a la Administración concedente». En cambio, la preparación y adjudicación de los contratos privados de las Administraciones Públicas, los recursos contra las resoluciones de los órganos de resolución de recursos y las cuestiones sobre la modificación de los contratos administrativos corresponden al orden contencioso-administrativo (art. 27.1.a), b) y e)).",
+      "legalReference": "Ley 9/2017, art. 27.2.c)"
     }
   ]
 }

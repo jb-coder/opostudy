@@ -56,6 +56,27 @@ internal sealed class TempContent : IDisposable
         return json.ToJsonString();
     }
 
+    /// <summary>A valid test practical case with <paramref name="questionCount"/> questions keyed <c>{key}/01</c>, <c>{key}/02</c>…</summary>
+    public static string PracticalTestCaseJson(string key, int questionCount = 5, string? section = null, Func<int, string>? questionKey = null)
+    {
+        var questions = Enumerable.Range(1, questionCount)
+            .Select(i => JsonNode.Parse(QuestionJson(questionKey?.Invoke(i) ?? $"{key}/{i:00}", statement: "¿Pregunta " + i + "?"))!);
+        var json = new JsonObject
+        {
+            ["key"] = key,
+            ["title"] = "Supuesto tipo test",
+            ["statement"] = "Enunciado común del supuesto",
+            ["estimatedMinutes"] = 30,
+            ["questions"] = new JsonArray([.. questions]),
+        };
+        if (section is not null)
+        {
+            json["section"] = section;
+        }
+
+        return json.ToJsonString();
+    }
+
     public void Dispose() => Directory.Delete(Root, recursive: true);
 
     public static string ExamJson(string slug, params (string Slug, int Number)[] topics) =>

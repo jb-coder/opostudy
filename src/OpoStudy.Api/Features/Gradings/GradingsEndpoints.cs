@@ -73,6 +73,11 @@ internal static class GradingsEndpoints
             return DomainErrors.Problem(DomainErrors.PracticalCaseNotFound);
         }
 
+        if (practicalCase.Format == PracticalCaseFormat.Test)
+        {
+            return DomainErrors.Problem(DomainErrors.PracticalCaseNotGradable);
+        }
+
         var userId = user.Id;
         if (await db.Gradings.AnyAsync(
                 g => g.UserId == userId && (g.Status == GradingStatus.Pending || g.Status == GradingStatus.Processing),

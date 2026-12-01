@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../schema/practical-case.schema.json",
+  "key": "malaga-programador-c1/practical-cases/0009",
+  "title": "Accesibilidad del portal y de la sede del Ayuntamiento",
+  "section": "Bloque II-A. Materias específicas",
+  "statement": "El Ayuntamiento de Villasierra, municipio de la provincia de Málaga con 12.000 habitantes, renueva su portal web y su sede electrónica y quiere publicar además una aplicación para dispositivos móviles con la que los vecinos consulten sus trámites. La Diputación de Málaga le presta asistencia técnica y tú, como programador del Servicio de Administración Electrónica, debes resolver las dudas de accesibilidad y normalización del equipo municipal.\n\nSe te pide resolver los apartados siguientes. Cita la norma y el artículo o el criterio cuando proceda.",
+  "estimatedMinutes": 75,
+  "parts": [
+    {
+      "statement": "Informe breve (máximo 20 líneas) dirigido a la Alcaldía sobre las obligaciones que impone al Ayuntamiento el Real Decreto 1112/2018, de 7 de septiembre, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público, para el portal, la sede y la aplicación. Indica a quién y a qué se aplica, en qué procesos debe tenerse presente la accesibilidad, qué ocurre si se cumplen las normas armonizadas, qué debe contener y dónde debe publicarse la declaración de accesibilidad, cómo deben poder comunicarse las personas usuarias con el Ayuntamiento, qué unidad debe designar y cuándo debe revisar la accesibilidad.",
+      "modelAnswer": "Informe.\n\n1) Ámbito. El real decreto se aplica a las entidades que integran la Administración Local, por tanto al Ayuntamiento (Real Decreto 1112/2018, art. 2.1.c), y a sus sitios web y a sus aplicaciones para dispositivos móviles (art. 3.1). El contenido accesible incluye los formularios y la cumplimentación de los procesos de identificación, autenticación, firma y pago (art. 3.2), de modo que alcanza a la sede electrónica.\n\n2) Requisitos y presunción de conformidad. El portal, la sede y la aplicación deben ser accesibles para sus personas usuarias, teniendo en cuenta las normas del artículo 6 (art. 5.1), y la accesibilidad se tendrá presente de forma integral en el proceso de diseño, gestión, mantenimiento y actualización de contenidos (art. 5.2). Se presume que el contenido que cumpla las normas armonizadas, o partes de ellas, cuyas referencias se hayan publicado en el «Diario Oficial de la Unión Europea» es conforme a los requisitos del artículo 5 que cubran esas normas (art. 6.1).\n\n3) Declaración de accesibilidad. Debe contener, como mínimo: una explicación de las partes del contenido que no son accesibles y las razones, con las alternativas accesibles que se ofrezcan; un enlace y la descripción del mecanismo de comunicación; y un enlace al procedimiento de reclamación (art. 15.2). En el portal se publica de modo que se acceda a ella desde todas las páginas mediante un enlace denominado «Accesibilidad» (art. 15.1).\n\n4) Comunicaciones y quejas. El Ayuntamiento debe ofrecer un mecanismo de comunicación para sugerencias y quejas y para informar de incumplimientos (art. 10.1). Las comunicaciones sobre requisitos de accesibilidad se presentan por medios electrónicos, con una dirección de correo electrónico específica o un formulario, y se habilita al menos un canal complementario: un teléfono o una oficina física de atención (art. 11).\n\n5) Unidad responsable. En las entidades locales se designa, conforme a sus características organizativas, la Unidad responsable de accesibilidad de su ámbito (art. 16.1).\n\n6) Revisiones. Se revisa el cumplimiento de los requisitos en la fase de diseño y antes de la puesta en funcionamiento del sitio web o de la aplicación (art. 17.1) y, una vez en funcionamiento, de forma periódica (art. 17.2).",
+      "criteria": [
+        {
+          "description": "Indica que el real decreto se aplica a las entidades que integran la Administración Local y a sus sitios web y aplicaciones para dispositivos móviles",
+          "points": 1
+        },
+        {
+          "description": "Indica que la accesibilidad se tiene presente de forma integral en el proceso de diseño, gestión, mantenimiento y actualización de contenidos",
+          "points": 1
+        },
+        {
+          "description": "Indica que se presume conforme a los requisitos de accesibilidad el contenido que cumpla las normas armonizadas cuyas referencias se hayan publicado en el Diario Oficial de la Unión Europea",
+          "points": 2
+        },
+        {
+          "description": "Indica que la declaración de accesibilidad explica las partes no accesibles y sus razones (con alternativas accesibles), enlaza y describe el mecanismo de comunicación y enlaza el procedimiento de reclamación",
+          "points": 2
+        },
+        {
+          "description": "Indica que, en el sitio web, la declaración es accesible desde todas las páginas mediante un enlace denominado «Accesibilidad»",
+          "points": 1
+        },
+        {
+          "description": "Indica que las comunicaciones sobre accesibilidad se reciben por medios electrónicos (correo específico o formulario) y que se habilita además al menos un canal complementario (teléfono u oficina física)",
+          "points": 1
+        },
+        {
+          "description": "Indica que el Ayuntamiento debe designar la Unidad responsable de accesibilidad de su ámbito conforme a sus características organizativas",
+          "points": 1
+        },
+        {
+          "description": "Indica que la accesibilidad debe revisarse en la fase de diseño y antes de la puesta en funcionamiento, y periódicamente una vez en funcionamiento",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "statement": "Revisión de un formulario. El equipo ha preparado la página de solicitud de una ayuda al transporte escolar. La imagen /img/escudo-villasierra.png es el escudo del Ayuntamiento, que lleva escrito su nombre, y /bases-transporte.pdf es un documento PDF con las bases. El código tiene cinco incumplimientos de las WCAG 2.2, cada uno de un criterio de conformidad distinto.\n\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Solicitud de ayuda al transporte escolar</title>\n</head>\n<body>\n  <header>\n    <img src=\"/img/escudo-villasierra.png\">\n  </header>\n  <main>\n    <h1>Solicitud de ayuda al transporte escolar</h1>\n    <form action=\"/solicitudes/transporte\" method=\"post\">\n      <p>\n        <label for=\"nombre\">Nombre y apellidos</label>\n        <input type=\"text\" id=\"nombre\" name=\"nombre\">\n      </p>\n      <p>\n        <label for=\"email\">Correo electrónico</label>\n        <input type=\"email\" id=\"email\" name=\"email\">\n      </p>\n      <p>\n        <label for=\"nif\">NIF o NIE</label>\n        <input type=\"text\" id=\"nif\" name=\"nif\" pattern=\"[0-9XYZ][0-9]{7}[A-Z]\">\n      </p>\n      <p><button type=\"submit\">Enviar solicitud</button></p>\n    </form>\n    <p>Consulte las bases de la convocatoria <a href=\"/bases-transporte.pdf\">aquí</a>.</p>\n  </main>\n</body>\n</html>\n\nPara cada incumplimiento, indica el criterio de conformidad (número y nombre) con su nivel (A, AA o AAA) y escribe el código HTML corregido.",
+      "modelAnswer": "1) Idioma de la página, criterio 3.1.1 Language of Page (nivel A): el elemento html no declara el idioma por defecto de la página, y los lectores de pantalla no pueden elegir la voz adecuada. Corrección: <html lang=\"es\">.\n\n2) Contenido no textual, criterio 1.1.1 Non-text Content (nivel A): la imagen del escudo no tiene alternativa textual. Corrección: añadir un atributo alt que dé el nombre del Ayuntamiento, alt=\"Ayuntamiento de Villasierra\".\n\n3) Finalidad de las entradas, criterio 1.3.5 Identify Input Purpose (nivel AA): los campos de nombre y de correo electrónico recogen información de la persona usuaria y su finalidad no se puede determinar por programa. Corrección: autocomplete=\"name\" en el nombre y autocomplete=\"email\" en el correo.\n\n4) Etiquetas o instrucciones, criterio 3.3.2 Labels or Instructions (nivel A): el campo del NIF o NIE solo acepta un formato concreto (el atributo pattern) y no se informa de él. Corrección: una instrucción visible, asociada al campo con aria-describedby, que indique el formato.\n\n5) Propósito de los enlaces, criterio 2.4.4 Link Purpose (In Context) (nivel A): el texto «aquí» no indica a dónde lleva el enlace, y el contexto de la frase no basta. Corrección: usar el texto del enlace «bases de la convocatoria».\n\nCódigo corregido:\n\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Solicitud de ayuda al transporte escolar</title>\n</head>\n<body>\n  <header>\n    <img src=\"/img/escudo-villasierra.png\" alt=\"Ayuntamiento de Villasierra\">\n  </header>\n  <main>\n    <h1>Solicitud de ayuda al transporte escolar</h1>\n    <form action=\"/solicitudes/transporte\" method=\"post\">\n      <p>\n        <label for=\"nombre\">Nombre y apellidos</label>\n        <input type=\"text\" id=\"nombre\" name=\"nombre\" autocomplete=\"name\">\n      </p>\n      <p>\n        <label for=\"email\">Correo electrónico</label>\n        <input type=\"email\" id=\"email\" name=\"email\" autocomplete=\"email\">\n      </p>\n      <p>\n        <label for=\"nif\">NIF o NIE</label>\n        <input type=\"text\" id=\"nif\" name=\"nif\" pattern=\"[0-9XYZ][0-9]{7}[A-Z]\" aria-describedby=\"nif-ayuda\">\n        <span id=\"nif-ayuda\">Formato: 8 cifras y una letra mayúscula (12345678Z), o NIE con X, Y o Z, 7 cifras y una letra mayúscula (X1234567L).</span>\n      </p>\n      <p><button type=\"submit\">Enviar solicitud</button></p>\n    </form>\n    <p>Consulte las <a href=\"/bases-transporte.pdf\">bases de la convocatoria</a>.</p>\n  </main>\n</body>\n</html>",
+      "criteria": [
+        {
+          "description": "Identifica la falta del idioma de la página como incumplimiento del criterio 3.1.1 (nivel A) y añade lang=\"es\" al elemento html",
+          "points": 2
+        },
+        {
+          "description": "Identifica la imagen sin alternativa textual como incumplimiento del criterio 1.1.1 (nivel A) y añade un atributo alt con el nombre del Ayuntamiento",
+          "points": 2
+        },
+        {
+          "description": "Identifica los campos de nombre y correo sin finalidad programática como incumplimiento del criterio 1.3.5 (nivel AA) y añade autocomplete=\"name\" y autocomplete=\"email\"",
+          "points": 2
+        },
+        {
+          "description": "Identifica la falta de instrucción sobre el formato del NIF o NIE como incumplimiento del criterio 3.3.2 (nivel A) y añade una instrucción visible con el formato esperado",
+          "points": 2
+        },
+        {
+          "description": "Identifica el enlace «aquí» como incumplimiento del criterio 2.4.4 (nivel A) y lo sustituye por un texto que indica su destino",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "statement": "Responde de forma breve y razonada sobre la norma europea EN 301 549 en su versión V3.2.1 (2021-03). a) ¿Qué acto de la Comisión Europea publicó en el Diario Oficial de la Unión Europea la referencia de esa versión como norma armonizada? b) ¿A qué versión de las WCAG remite su cláusula sobre contenido web y qué nivel de conformidad de esas WCAG equivale a cumplir las cláusulas 9.1 a 9.4 y 9.6? c) ¿Basta con cumplir las WCAG para cumplir toda la norma? d) ¿Qué organizaciones la elaboran y por encargo de quién?",
+      "modelAnswer": "a) La Decisión de Ejecución (UE) 2021/1339, de 11 de agosto de 2021, modificó la Decisión de Ejecución (UE) 2018/2048 para publicar en el Diario Oficial de la Unión Europea la referencia de la EN 301 549 V3.2.1 (2021-03), en lugar de la V2.1.2 (2018-08), como norma armonizada. Cumplirla da, por tanto, la presunción de conformidad del Real Decreto 1112/2018 (art. 6.1).\n\nb) La cláusula 9 (web) remite a las WCAG 2.1 (EN 301 549 V3.2.1, cláusula 9.0). Cumplir el nivel AA de las WCAG 2.1 equivale a cumplir las cláusulas 9.1 a 9.4 y los requisitos de conformidad de la cláusula 9.6.\n\nc) No. La EN 301 549 contiene además requisitos propios que no son de las WCAG, como los de las cláusulas 10 (documentos que no son web) y 11 (software), que son relevantes para los documentos descargables y la aplicación móvil.\n\nd) La elaboran las organizaciones europeas de normalización CEN, CENELEC y ETSI. La norma se revisó a petición de la Comisión Europea, mediante la Decisión de Ejecución C(2017) 2585 (mandato M 554), en apoyo de la Directiva (UE) 2016/2102 (EN 301 549 V3.2.1, introducción y referencia [i.27]).",
+      "criteria": [
+        {
+          "description": "Indica que la Decisión de Ejecución (UE) 2021/1339 publicó la referencia de la V3.2.1 como norma armonizada, en sustitución de la V2.1.2",
+          "points": 1
+        },
+        {
+          "description": "Indica que la cláusula 9 remite a las WCAG 2.1 y que su nivel AA equivale a cumplir las cláusulas 9.1 a 9.4 y 9.6",
+          "points": 1
+        },
+        {
+          "description": "Indica que cumplir las WCAG no basta, porque la norma incluye otros requisitos, como los de documentos que no son web (cláusula 10) y software (cláusula 11)",
+          "points": 1
+        },
+        {
+          "description": "Indica que la elaboran CEN, CENELEC y ETSI",
+          "points": 1
+        },
+        {
+          "description": "Indica que lo hacen a petición (mandato) de la Comisión Europea",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}

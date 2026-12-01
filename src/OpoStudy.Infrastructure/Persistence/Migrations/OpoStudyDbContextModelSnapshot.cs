@@ -332,6 +332,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("exam_id");
 
+                    b.Property<int>("Format")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("format");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
@@ -474,13 +480,17 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(300)")
                         .HasColumnName("legal_reference");
 
+                    b.Property<Guid?>("PracticalCaseId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("practical_case_id");
+
                     b.Property<string>("Statement")
                         .IsRequired()
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)")
                         .HasColumnName("statement");
 
-                    b.Property<Guid>("TopicId")
+                    b.Property<Guid?>("TopicId")
                         .HasColumnType("uuid")
                         .HasColumnName("topic_id");
 
@@ -491,10 +501,16 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_questions_key");
 
+                    b.HasIndex("PracticalCaseId")
+                        .HasDatabaseName("ix_questions_practical_case_id");
+
                     b.HasIndex("TopicId")
                         .HasDatabaseName("ix_questions_topic_id");
 
-                    b.ToTable("questions", (string)null);
+                    b.ToTable("questions", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_questions_owner", "(topic_id IS NULL) <> (practical_case_id IS NULL)");
+                        });
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionBookmark", b =>
@@ -638,6 +654,10 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("mode");
 
+                    b.Property<Guid?>("PracticalCaseId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("practical_case_id");
+
                     b.Property<int>("Revision")
                         .HasColumnType("integer")
                         .HasColumnName("revision");
@@ -706,6 +726,9 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ExamId")
                         .HasDatabaseName("ix_quiz_attempts_exam_id");
+
+                    b.HasIndex("PracticalCaseId")
+                        .HasDatabaseName("ix_quiz_attempts_practical_case_id");
 
                     b.HasIndex("TopicId")
                         .HasDatabaseName("ix_quiz_attempts_topic_id");
@@ -1033,11 +1056,16 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("OpoStudy.Domain.Questions.Question", b =>
                 {
+                    b.HasOne("OpoStudy.Domain.PracticalCases.PracticalCase", null)
+                        .WithMany()
+                        .HasForeignKey("PracticalCaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_questions_practical_cases_practical_case_id");
+
                     b.HasOne("OpoStudy.Domain.Exams.Topic", null)
                         .WithMany()
                         .HasForeignKey("TopicId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_questions_topics_topic_id");
                 });
 
@@ -1106,6 +1134,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_quiz_attempts_exams_exam_id");
+
+                    b.HasOne("OpoStudy.Domain.PracticalCases.PracticalCase", null)
+                        .WithMany()
+                        .HasForeignKey("PracticalCaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_quiz_attempts_practical_cases_practical_case_id");
 
                     b.HasOne("OpoStudy.Domain.Exams.Topic", null)
                         .WithMany()

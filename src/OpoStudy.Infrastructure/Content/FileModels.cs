@@ -70,7 +70,12 @@ internal sealed class PracticalCaseFile
     public string? Section { get; init; }
     public required string Statement { get; init; }
     public required int EstimatedMinutes { get; init; }
-    public required IReadOnlyList<PracticalCaseFilePart> Parts { get; init; }
+
+    /// <summary>Parts of a developed case; exactly one of <see cref="Parts"/> and <see cref="Questions"/> is present.</summary>
+    public IReadOnlyList<PracticalCaseFilePart>? Parts { get; init; }
+
+    /// <summary>Questions of a test case.</summary>
+    public IReadOnlyList<TopicFileQuestion>? Questions { get; init; }
 }
 
 internal sealed class PracticalCaseFilePart

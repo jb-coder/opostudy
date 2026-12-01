@@ -16,4 +16,7 @@ public enum QuizMode
 
     /// <summary>Review of the questions the user bookmarked; the topic is optional.</summary>
     Bookmarks,
+
+    /// <summary>Test of a practical case: every active question of the case, in key order.</summary>
+    PracticalCase,
 }

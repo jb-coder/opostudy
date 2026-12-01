@@ -1,7 +1,9 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 using Json.Schema;
 
+using OpoStudy.Domain.PracticalCases;
 using OpoStudy.Infrastructure.Content;
 
 using Shouldly;
@@ -38,8 +40,9 @@ public sealed class RepositoryContentTests
                     problems.Add($"{practicalCase.Key}: section '{practicalCase.Section}' is not a topic section of {exam.Slug}");
                 }
 
+                // Test cases have no rubric: they are scored like any test.
                 var points = practicalCase.Parts.SelectMany(p => p.Criteria).Sum(c => c.Points);
-                if (points != ExamPracticalCasePoints)
+                if (practicalCase.Format == PracticalCaseFormat.Developed && points != ExamPracticalCasePoints)
                 {
                     problems.Add($"{practicalCase.Key}: {points} points instead of {ExamPracticalCasePoints}");
                 }
@@ -117,6 +120,59 @@ public sealed class RepositoryContentTests
     {
         var schema = LoadSchema("exam.schema.json");
         using var document = JsonDocument.Parse("""{ "slug": "a", "name": "  ", "organization": "O", "group": "C1", "topics": [] }""");
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_ValidTestCase_IsAccepted()
+    {
+        var schema = LoadSchema("practical-case.schema.json");
+        using var document = JsonDocument.Parse(TempContent.PracticalTestCaseJson("a/practical-cases/0001", questionCount: 5));
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void JsonSchema_CaseWithPartsAndQuestions_IsRejected()
+    {
+        var schema = LoadSchema("practical-case.schema.json");
+        var json = JsonNode.Parse(TempContent.PracticalCaseJson("a/practical-cases/0001"))!.AsObject();
+        json["questions"] = JsonNode.Parse(TempContent.PracticalTestCaseJson("a/practical-cases/0001"))!["questions"]!.DeepClone();
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_CaseWithoutPartsNorQuestions_IsRejected()
+    {
+        var schema = LoadSchema("practical-case.schema.json");
+        var json = JsonNode.Parse(TempContent.PracticalCaseJson("a/practical-cases/0001"))!.AsObject();
+        json.Remove("parts");
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Theory]
+    [InlineData(4)]
+    [InlineData(41)]
+    public void JsonSchema_TestCaseWithQuestionCountOutOfRange_IsRejected(int count)
+    {
+        var schema = LoadSchema("practical-case.schema.json");
+        using var document = JsonDocument.Parse(TempContent.PracticalTestCaseJson("a/practical-cases/0001", questionCount: count));
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_TestCaseQuestionWithTwoCorrectOptions_IsRejected()
+    {
+        var schema = LoadSchema("practical-case.schema.json");
+        var json = JsonNode.Parse(TempContent.PracticalTestCaseJson("a/practical-cases/0001"))!.AsObject();
+        json["questions"]![0]!["options"]![1]!["isCorrect"] = true;
+        using var document = JsonDocument.Parse(json.ToJsonString());
 
         schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
     }

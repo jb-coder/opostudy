@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../schema/practical-case.schema.json",
+  "key": "malaga-programador-c1/practical-cases/0012",
+  "title": "Solicitud de acceso a información pública en un ayuntamiento",
+  "section": "Bloque II-C. Materias específicas",
+  "statement": "Un vecino de Villasierra, municipio de la provincia de Málaga, presenta por la sede electrónica de su Ayuntamiento una solicitud de acceso a información pública sobre la reforma del centro de día municipal. Pide estos seis documentos, que obran en poder del Ayuntamiento:\n\n1. El informe sobre el estado estructural del edificio, elaborado íntegramente por los servicios técnicos de la Diputación Provincial de Málaga.\n2. Las alegaciones que presentaron en el expediente los tres propietarios de las viviendas colindantes, que constan debidamente identificados.\n3. La relación de personas usuarias del centro, con datos relativos a su salud.\n4. Los informes del expediente, con el nombre y el cargo de los técnicos municipales que los firman.\n5. La oferta técnica de la empresa adjudicataria de las obras.\n6. El listado de las obras de mantenimiento de los edificios municipales de 2020 a 2026, que el programa de gestión de expedientes genera con una consulta ordinaria.\n\nFechas de 2027: el registro de la sede electrónica anota la solicitud el lunes 15 de febrero, y la Concejalía de Servicios Sociales, que es el órgano competente para resolver, la recibe el jueves 25 de febrero.\n\nCalendario de días inhábiles en Villasierra: todos los sábados y domingos, y los festivos del 1 de marzo, el 19 de marzo, el 25 de marzo y el 26 de marzo. No hay más días inhábiles entre el 1 de febrero y el 30 de abril.\n\nCada pregunta es independiente: parte de estos hechos y añade los suyos. Salvo que la pregunta diga otra cosa, no hay suspensión ni ampliación de plazos.",
+  "estimatedMinutes": 30,
+  "questions": [
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/01",
+      "statement": "El Ayuntamiento tiene que decidir de qué norma sale el plazo máximo para dictar y notificar la resolución de esta solicitud. ¿Qué plazo se le aplica?",
+      "options": [
+        {
+          "text": "20 días hábiles desde la recepción de la solicitud por el órgano competente para resolver, previstos en la Ley 1/2014 de Andalucía",
+          "isCorrect": false
+        },
+        {
+          "text": "Tres meses desde la entrada en el registro electrónico del Ayuntamiento, previstos en la Ley 39/2015",
+          "isCorrect": false
+        },
+        {
+          "text": "Un mes desde la recepción de la solicitud por el órgano competente para resolver, previsto en la Ley 19/2013",
+          "isCorrect": true
+        },
+        {
+          "text": "20 días hábiles desde la entrada de la solicitud en el registro electrónico del Ayuntamiento, previstos en la Ley 1/2014 de Andalucía",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El art. 20.1 de la Ley 19/2013 fija el plazo máximo en «un mes desde la recepción de la solicitud por el órgano competente para resolver». La Ley 1/2014 de Andalucía sí obliga a los ayuntamientos andaluces (art. 3.1.d), pero su art. 32 solo concreta los «20 días hábiles» «en el ámbito de la Administración de la Junta de Andalucía y sus entidades instrumentales»; para el resto de entidades, el propio art. 32 se limita a decir que las solicitudes «deberán resolverse y notificarse en el menor plazo posible», y el art. 28.1 remite a la legislación básica, de modo que un ayuntamiento aplica el mes de la Ley 19/2013. Los tres meses de la Ley 39/2015 (art. 21.3) son el plazo supletorio cuando la norma del procedimiento no fija otro, y aquí sí lo fija.",
+      "legalReference": "Ley 19/2013, art. 20.1; Ley 1/2014 de Andalucía, art. 32"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/02",
+      "statement": "Sin ampliación ni suspensión alguna, ¿cuál es la fecha límite para dictar y notificar la resolución?",
+      "options": [
+        {
+          "text": "El 29 de marzo de 2027",
+          "isCorrect": true
+        },
+        {
+          "text": "El 25 de marzo de 2027",
+          "isCorrect": false
+        },
+        {
+          "text": "El 31 de marzo de 2027",
+          "isCorrect": false
+        },
+        {
+          "text": "El 15 de marzo de 2027",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El plazo es de un mes «desde la recepción de la solicitud por el órgano competente para resolver» (Ley 19/2013, art. 20.1), es decir, desde el 25 de febrero, y no desde el 15 de febrero en que se registró en la sede. Un plazo en meses «concluirá el mismo día» del mes de vencimiento (Ley 39/2015, art. 30.4): el 25 de marzo, jueves. Ese día y el siguiente (26 de marzo) son festivos, y el 27 y el 28 son sábado y domingo, así que el plazo «se entenderá prorrogado al primer día hábil siguiente» (art. 30.5): el lunes 29 de marzo. El jueves 25 es el vencimiento sin prórroga; el 31 de marzo sale de contar 20 días hábiles (plazo de la Ley 1/2014 que no se aplica a un ayuntamiento); el 15 de marzo cuenta el mes desde el registro de la sede.",
+      "legalReference": "Ley 19/2013, art. 20.1; Ley 39/2015, art. 30.4 y 30.5"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/03",
+      "statement": "Dado el volumen y la complejidad de la información que se pide, el Ayuntamiento necesita más tiempo para resolver. ¿Qué puede hacer con el plazo máximo?",
+      "options": [
+        {
+          "text": "Ampliarlo por otros 20 días hábiles, previa notificación al solicitante",
+          "isCorrect": false
+        },
+        {
+          "text": "Ampliarlo por otro mes, previa autorización del Consejo de Transparencia y Protección de Datos de Andalucía",
+          "isCorrect": false
+        },
+        {
+          "text": "Ampliarlo por otro mes, previa notificación a los terceros afectados",
+          "isCorrect": false
+        },
+        {
+          "text": "Ampliarlo por otro mes, previa notificación de la ampliación al solicitante",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El art. 20.1 de la Ley 19/2013 dice que el plazo «podrá ampliarse por otro mes en el caso de que el volumen o la complejidad de la información que se solicita así lo hagan necesario y previa notificación al solicitante». No hace falta autorización de ningún órgano ni notificar a los terceros. La prórroga «por igual período» de 20 días hábiles es la del art. 32 de la Ley 1/2014, que solo rige para la Administración de la Junta de Andalucía y sus entidades instrumentales.",
+      "legalReference": "Ley 19/2013, art. 20.1"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/04",
+      "statement": "El documento 1 lo elaboró íntegramente la Diputación Provincial de Málaga, aunque el Ayuntamiento conserva una copia en su expediente. ¿Qué debe hacer el Ayuntamiento con esa parte de la solicitud?",
+      "options": [
+        {
+          "text": "Inadmitir la solicitud de ese documento, porque no lo ha elaborado el propio Ayuntamiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Remitir la solicitud a la Diputación, para que sea ella quien decida sobre el acceso a ese documento",
+          "isCorrect": true
+        },
+        {
+          "text": "Resolver el propio Ayuntamiento, porque el documento obra en su poder, y dar traslado de la resolución a la Diputación",
+          "isCorrect": false
+        },
+        {
+          "text": "Pedir al vecino que presente de nuevo la solicitud ante la Diputación, con archivo del documento 1 de la solicitud actual",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el art. 19.4 de la Ley 19/2013, cuando la información, «aun obrando en poder del sujeto al que se dirige, haya sido elaborada o generada en su integridad o parte principal por otro, se le remitirá la solicitud a éste para que decida sobre el acceso». La inadmisión del art. 18.1.d) es para el caso de un órgano «en cuyo poder no obre la información cuando se desconozca el competente», y aquí la información sí obra en poder del Ayuntamiento y el órgano que debe decidir es conocido. Pedir una nueva solicitud no está previsto en la ley.",
+      "legalReference": "Ley 19/2013, art. 19.4"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/05",
+      "statement": "Para el documento 6, un funcionario propone inadmitir la solicitud porque tendría que reelaborarse la información. ¿Es correcto?",
+      "options": [
+        {
+          "text": "Sí, porque reunir datos de varios expedientes distintos exige una acción previa de reelaboración de la información",
+          "isCorrect": false
+        },
+        {
+          "text": "Sí, porque el vecino no ha motivado su solicitud de acceso a la información",
+          "isCorrect": false
+        },
+        {
+          "text": "No, porque las causas de inadmisión no se aplican a las solicitudes presentadas por la sede electrónica",
+          "isCorrect": false
+        },
+        {
+          "text": "No, porque lo que se obtiene con un tratamiento informatizado de uso corriente no se estima reelaboración",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El art. 18.1.c) de la Ley 19/2013 permite inadmitir las solicitudes «relativas a información para cuya divulgación sea necesaria una acción previa de reelaboración». Pero para las entidades locales andaluzas (Ley 1/2014, art. 3.1.d) el art. 30.c) añade que «no se estimará como reelaboración que justifique la inadmisión la información que pueda obtenerse mediante un tratamiento informatizado de uso corriente», y el listado sale de una consulta ordinaria del programa de gestión. La falta de motivación no es causa de inadmisión por sí sola (Ley 19/2013, art. 17.3), y las causas de inadmisión no dependen del medio de presentación.",
+      "legalReference": "Ley 1/2014 de Andalucía, art. 30.c); Ley 19/2013, art. 18.1.c)"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/06",
+      "statement": "El documento 2 puede afectar a los derechos o intereses de los tres propietarios colindantes. El Ayuntamiento les notifica el viernes 26 de febrero de 2027 el trámite que les permite alegar. Con el calendario del enunciado, ¿cuándo termina su plazo y cómo afecta el trámite al plazo para resolver?",
+      "options": [
+        {
+          "text": "Termina el viernes 19 de marzo, y el plazo para resolver queda suspendido hasta que se reciban las alegaciones o termine ese plazo",
+          "isCorrect": false
+        },
+        {
+          "text": "Termina el martes 23 de marzo, y el plazo para resolver sigue corriendo sin interrupción alguna",
+          "isCorrect": false
+        },
+        {
+          "text": "Termina el martes 23 de marzo, y el plazo para resolver queda suspendido hasta que se reciban las alegaciones o termine ese plazo",
+          "isCorrect": true
+        },
+        {
+          "text": "Termina el lunes 15 de marzo, y el plazo para resolver se interrumpe y vuelve a contarse entero desde las alegaciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El art. 19.3 de la Ley 19/2013 concede «un plazo de quince días» para alegar y prevé «la suspensión del plazo para dictar resolución hasta que se hayan recibido las alegaciones o haya transcurrido el plazo para su presentación», de lo que hay que informar al solicitante. Como la ley no dice que sean naturales, son hábiles (Ley 39/2015, art. 30.2), y se cuentan desde el día siguiente a la notificación (art. 30.3): el 27 y el 28 de febrero son fin de semana, el 1 de marzo es festivo, y los quince días hábiles van del 2 de marzo al 23 de marzo (excluidos el 19 de marzo y los fines de semana). El 19 de marzo sale de contar solo sin sábados ni domingos; el 15 de marzo, de contar quince días naturales; y no se trata de una interrupción que reinicie el plazo, sino de una suspensión.",
+      "legalReference": "Ley 19/2013, art. 19.3; Ley 39/2015, art. 30.2 y 30.3"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/07",
+      "statement": "El documento 3 contiene datos relativos a la salud de las personas usuarias del centro. ¿En qué condiciones puede autorizarse el acceso?",
+      "options": [
+        {
+          "text": "Solo con el consentimiento expreso del afectado o si el acceso está amparado por una norma con rango de ley",
+          "isCorrect": true
+        },
+        {
+          "text": "Con el consentimiento expreso y por escrito del afectado, salvo que este hubiera hecho públicos los datos con anterioridad",
+          "isCorrect": false
+        },
+        {
+          "text": "Previa ponderación suficientemente razonada entre el interés público en la divulgación y los derechos de las personas afectadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Previa autorización de la Agencia Española de Protección de Datos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el art. 15.1, segundo párrafo, de la Ley 19/2013, si la información incluyese datos personales que hagan referencia a la salud, «el acceso solo se podrá autorizar en caso de que se cuente con el consentimiento expreso del afectado o si aquel estuviera amparado por una norma con rango de ley». La exigencia de consentimiento «expreso y por escrito», con la excepción de los datos manifiestamente públicos, es la del primer párrafo y se refiere a la ideología, la afiliación sindical, la religión y las creencias. La ponderación razonada es la regla del art. 15.3 para la información que «no contuviera datos especialmente protegidos». La ley no exige autorización de la Agencia.",
+      "legalReference": "Ley 19/2013, art. 15.1"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/08",
+      "statement": "El documento 4 contiene el nombre y el cargo de los técnicos municipales que firman los informes. ¿Qué regla se aplica a esos datos?",
+      "options": [
+        {
+          "text": "Se deniega el acceso con carácter general, salvo que el técnico afectado preste su consentimiento expreso y por escrito",
+          "isCorrect": false
+        },
+        {
+          "text": "Se concede el acceso con carácter general, salvo que en el caso concreto prevalezca la protección de datos personales",
+          "isCorrect": true
+        },
+        {
+          "text": "Se concede el acceso en caso de que el solicitante justifique su petición en el ejercicio de un derecho",
+          "isCorrect": false
+        },
+        {
+          "text": "Se deniega el acceso, porque los datos identificativos de los empleados públicos son datos especialmente protegidos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El art. 15.2 de la Ley 19/2013 dice que «con carácter general, y salvo que en el caso concreto prevalezca la protección de datos personales u otros derechos constitucionalmente protegidos sobre el interés público en la divulgación que lo impida, se concederá el acceso a información que contenga datos meramente identificativos relacionados con la organización, funcionamiento o actividad pública del órgano». El nombre y el cargo de quien firma un informe son datos de ese tipo, no de los especialmente protegidos del art. 15.1. La justificación del solicitante es solo uno de los criterios de ponderación del art. 15.3.b), y el art. 17.3 no obliga a motivar la solicitud.",
+      "legalReference": "Ley 19/2013, art. 15.2"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/09",
+      "statement": "Solo una parte de la oferta técnica del documento 5 contiene información cuya divulgación perjudicaría los intereses económicos y comerciales de la empresa adjudicataria. El resto puede entregarse sin que resulte una información distorsionada o sin sentido. ¿Qué procede?",
+      "options": [
+        {
+          "text": "Denegar el acceso a toda la oferta, porque basta que un límite afecte a una parte de la información",
+          "isCorrect": false
+        },
+        {
+          "text": "Conceder el acceso a toda la oferta, previa audiencia a la empresa, porque los límites no rigen en la contratación pública",
+          "isCorrect": false
+        },
+        {
+          "text": "Conceder el acceso a la parte no afectada, omitiendo la afectada, sin necesidad de informar de ello al solicitante",
+          "isCorrect": false
+        },
+        {
+          "text": "Conceder el acceso a la parte no afectada, omitiendo la afectada e indicando al solicitante que se ha omitido información",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El art. 14.1.h) de la Ley 19/2013 limita el acceso cuando supone un perjuicio para «los intereses económicos y comerciales». Pero si el límite no afecta a la totalidad, el art. 16 manda conceder «el acceso parcial previa omisión de la información afectada por el límite salvo que de ello resulte una información distorsionada o que carezca de sentido», y añade que «deberá indicarse al solicitante que parte de la información ha sido omitida». Los límites del art. 14 no excluyen la contratación pública, y la ley no permite denegar toda la información si solo una parte está afectada.",
+      "legalReference": "Ley 19/2013, art. 16"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/10",
+      "statement": "Vence el plazo máximo para resolver, sin ampliación ni suspensión, y el Ayuntamiento no ha dictado ni notificado ninguna resolución expresa. ¿Qué se entiende?",
+      "options": [
+        {
+          "text": "Que la solicitud ha sido estimada por silencio administrativo y que el acceso debe darse de inmediato",
+          "isCorrect": false
+        },
+        {
+          "text": "Que la solicitud ha sido desestimada por silencio administrativo, vencido el plazo máximo para resolver",
+          "isCorrect": true
+        },
+        {
+          "text": "Que la solicitud ha sido inadmitida a trámite por silencio administrativo y que se archiva el procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Que el solicitante ha desistido de la solicitud, y que se archiva el procedimiento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El art. 20.4 de la Ley 19/2013 establece que, «transcurrido el plazo máximo para resolver sin que se haya dictado y notificado resolución expresa se entenderá que la solicitud ha sido desestimada». Es una norma con rango de ley que fija un silencio negativo, así que no rige la regla general del silencio positivo del art. 24.1 de la Ley 39/2015, que admite excepciones de ese tipo. La inadmisión exige una resolución motivada (Ley 19/2013, art. 18.1), y el desistimiento solo está previsto para quien no concreta la solicitud.",
+      "legalReference": "Ley 19/2013, art. 20.4"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/11",
+      "statement": "El jueves 18 de marzo de 2027, el Ayuntamiento notifica al vecino una resolución que le deniega parte del acceso. Si quiere interponer reclamación ante el Consejo de Transparencia y Protección de Datos de Andalucía, ¿hasta qué fecha puede hacerlo?",
+      "options": [
+        {
+          "text": "Hasta el 16 de abril de 2027",
+          "isCorrect": false
+        },
+        {
+          "text": "Hasta el 18 de abril de 2027",
+          "isCorrect": false
+        },
+        {
+          "text": "Hasta el 19 de abril de 2027",
+          "isCorrect": true
+        },
+        {
+          "text": "Hasta el 20 de abril de 2027",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La reclamación ante el Consejo andaluz (Ley 1/2014, art. 33.1, que remite a la legislación básica) «se interpondrá en el plazo de un mes a contar desde el día siguiente al de la notificación del acto impugnado» (Ley 19/2013, art. 24.2). Un plazo en meses concluye «el mismo día en que se produjo la notificación» del mes de vencimiento (Ley 39/2015, art. 30.4): el domingo 18 de abril. Como es inhábil, «se entenderá prorrogado al primer día hábil siguiente» (art. 30.5): el lunes 19 de abril. El 16 y el 20 de abril no corresponden a ningún modo de contar ese mes.",
+      "legalReference": "Ley 19/2013, art. 24.2; Ley 1/2014 de Andalucía, art. 33.1; Ley 39/2015, art. 30.4 y 30.5"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0012/12",
+      "statement": "El Ayuntamiento resuelve conceder el acceso al documento 2, aunque los tres propietarios colindantes se han opuesto. ¿Cuándo puede tener lugar el acceso?",
+      "options": [
+        {
+          "text": "Cuando haya transcurrido el plazo para interponer recurso contencioso-administrativo sin formalizarse, o haya sido resuelto confirmando el derecho a la información",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuando haya transcurrido el plazo para presentar reclamación ante el Consejo de Transparencia y Protección de Datos de Andalucía sin que el solicitante la haya presentado",
+          "isCorrect": false
+        },
+        {
+          "text": "Al notificarse la resolución al solicitante, siempre que el acceso se dé por vía electrónica, que es la vía preferente",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando los propietarios opuestos hayan sido notificados de la resolución y hayan prestado su conformidad expresa a la entrega",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El art. 22.2 de la Ley 19/2013 dispone: «Si ha existido oposición de tercero, el acceso sólo tendrá lugar cuando, habiéndose concedido dicho acceso, haya transcurrido el plazo para interponer recurso contencioso administrativo sin que se haya formalizado o haya sido resuelto confirmando el derecho a recibir la información». La reclamación ante el Consejo es potestativa y no figura como condición, y la preferencia por la vía electrónica del art. 22.1 no permite adelantar el acceso. La ley no pide la conformidad de los terceros.",
+      "legalReference": "Ley 19/2013, art. 22.2"
+    }
+  ]
+}

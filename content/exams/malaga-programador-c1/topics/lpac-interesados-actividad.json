@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 21.3 dispone que, cuando las normas reguladoras no fijen el plazo máximo, «éste será de tres meses». Los seis meses son el límite que, como regla general, no puede exceder el plazo fijado por la norma reguladora (art. 21.2), salvo que una norma con rango de Ley establezca uno mayor o así venga previsto en el Derecho de la Unión Europea.",
       "legalReference": "Ley 39/2015, art. 21.3"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0011",
+      "statement": "Según el artículo 3 de la Ley 39/2015, los menores de edad tienen capacidad de obrar ante las Administraciones Públicas:",
+      "options": [
+        {
+          "text": "Para cualquier procedimiento administrativo, siempre que lo autorice expresamente el órgano instructor al personarse",
+          "isCorrect": false
+        },
+        {
+          "text": "Para los procedimientos de carácter gratuito, que no exijan el pago de tasas ni de precios públicos",
+          "isCorrect": false
+        },
+        {
+          "text": "Para ejercer y defender los derechos e intereses propios que el ordenamiento jurídico les permita sin asistencia",
+          "isCorrect": true
+        },
+        {
+          "text": "Para los actos de mero trámite, previa acreditación de su edad mediante el documento nacional de identidad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 3.b) reconoce capacidad de obrar a «los menores de edad para el ejercicio y defensa de aquellos de sus derechos e intereses cuya actuación esté permitida por el ordenamiento jurídico sin la asistencia de la persona que ejerza la patria potestad, tutela o curatela». No depende de la autorización del órgano instructor, de la gratuidad del procedimiento ni de que se trate de actos de mero trámite.",
+      "legalReference": "Ley 39/2015, art. 3.b)"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0012",
+      "statement": "Según el artículo 4.1.c) de la Ley 39/2015, ¿hasta qué momento pueden personarse en el procedimiento, para adquirir la condición de interesados, quienes no lo han promovido pero tienen intereses legítimos, individuales o colectivos, que puedan resultar afectados por lo que se decida en él?",
+      "options": [
+        {
+          "text": "Hasta que haya recaído resolución definitiva en el procedimiento",
+          "isCorrect": true
+        },
+        {
+          "text": "Hasta que se haya cumplimentado el trámite de audiencia",
+          "isCorrect": false
+        },
+        {
+          "text": "Hasta que haya finalizado la fase de instrucción del procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Hasta que se haya formulado la propuesta de resolución al órgano competente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 4.1.c) considera interesados a «aquellos cuyos intereses legítimos, individuales o colectivos, puedan resultar afectados por la resolución y se personen en el procedimiento en tanto no haya recaído resolución definitiva». El límite no es el trámite de audiencia, el fin de la instrucción ni la propuesta de resolución.",
+      "legalReference": "Ley 39/2015, art. 4.1.c)"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0013",
+      "statement": "Según el artículo 5.1 de la Ley 39/2015, cuando un interesado con capacidad de obrar actúa por medio de representante, las actuaciones administrativas se entienden con este:",
+      "options": [
+        {
+          "text": "Salvo que el interesado actúe por medios electrónicos ante la Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Salvo que el órgano instructor decida entenderlas directamente con el interesado",
+          "isCorrect": false
+        },
+        {
+          "text": "Salvo que el procedimiento se haya iniciado de oficio por la propia Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Salvo que exista manifestación expresa en contra del interesado al que representa",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 5.1 dispone que los interesados con capacidad de obrar «podrán actuar por medio de representante, entendiéndose con éste las actuaciones administrativas, salvo manifestación expresa en contra del interesado». La excepción la fija el interesado, no el órgano instructor, y no depende de la forma de iniciación ni de los medios electrónicos.",
+      "legalReference": "Ley 39/2015, art. 5.1"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0014",
+      "statement": "Según el artículo 8 de la Ley 39/2015, si durante la instrucción de un procedimiento que no haya tenido publicidad se advierte la existencia de personas con derechos o intereses legítimos y directos, cuya identificación resulta del expediente, que puedan verse afectados por lo que se resuelva, la Administración debe:",
+      "options": [
+        {
+          "text": "Publicar un anuncio dirigido a esas personas en el diario oficial correspondiente",
+          "isCorrect": false
+        },
+        {
+          "text": "Comunicar a esas personas la tramitación del procedimiento que les afecta",
+          "isCorrect": true
+        },
+        {
+          "text": "Tenerlas por interesadas de oficio en el procedimiento, sin comunicación alguna",
+          "isCorrect": false
+        },
+        {
+          "text": "Esperar a que se personen en el procedimiento por su propia cuenta",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 8 establece que, en ese caso, «se comunicará a dichas personas la tramitación del procedimiento». La Ley no prevé sustituir la comunicación por un anuncio público ni esperar a que se personen.",
+      "legalReference": "Ley 39/2015, art. 8"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0015",
+      "statement": "Según el artículo 6.7 de la Ley 39/2015, las solicitudes de revocación, prórroga o denuncia de un poder pueden dirigirse a cualquier registro. ¿Desde cuándo surten efectos?",
+      "options": [
+        {
+          "text": "La fecha de su inscripción en el registro de la Administración u Organismo ante el que se ejerza el poder",
+          "isCorrect": true
+        },
+        {
+          "text": "La fecha en que la solicitud tiene entrada en el registro general al que la dirigió el poderdante o el apoderado",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha en que se notifica al apoderado la solicitud presentada por el poderdante en cualquier registro",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha en que el órgano competente resuelve la solicitud tras examinar el contenido del poder y su vigencia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 6.7 dispone que las solicitudes «podrán dirigirse a cualquier registro, debiendo quedar inscrita esta circunstancia en el registro de la Administración u Organismo ante la que tenga efectos el poder y surtiendo efectos desde la fecha en la que se produzca dicha inscripción». No cuenta la fecha de entrada en el registro de presentación ni la notificación al apoderado.",
+      "legalReference": "Ley 39/2015, art. 6.7"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0016",
+      "statement": "Según el artículo 9.3 de la Ley 39/2015, los recursos técnicos necesarios para la recogida, almacenamiento, tratamiento y gestión de los sistemas de identificación previstos en su artículo 9.2.c) deben situarse:",
+      "options": [
+        {
+          "text": "En territorio español en todo caso, con independencia de la naturaleza de los datos que se traten",
+          "isCorrect": false
+        },
+        {
+          "text": "En el territorio del Espacio Económico Europeo, y en territorio español si se tratan categorías especiales de datos",
+          "isCorrect": false
+        },
+        {
+          "text": "En el territorio de la Unión Europea, y en territorio español si se tratan categorías especiales de datos",
+          "isCorrect": true
+        },
+        {
+          "text": "En cualquier Estado con decisión de adecuación de la Comisión Europea, sin otra limitación territorial",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 9.3 establece «la obligatoriedad de que los recursos técnicos necesarios para la recogida, almacenamiento, tratamiento y gestión de dichos sistemas se encuentren situados en territorio de la Unión Europea», y solo para categorías especiales de datos, en territorio español. Las decisiones de adecuación se refieren a la transferencia de los datos a terceros países, no a la ubicación de los recursos.",
+      "legalReference": "Ley 39/2015, art. 9.3"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0017",
+      "statement": "Según el artículo 12.3 de la Ley 39/2015, los registros, u otros sistemas equivalentes, de funcionarios habilitados para la identificación o firma de los interesados deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas a los efectos de:",
+      "options": [
+        {
+          "text": "Comprobar la identidad de los interesados a los que se ha asistido",
+          "isCorrect": false
+        },
+        {
+          "text": "Compartir el sistema de firma electrónica del funcionario habilitado",
+          "isCorrect": false
+        },
+        {
+          "text": "Inscribir las copias auténticas que expidan los funcionarios habilitados",
+          "isCorrect": false
+        },
+        {
+          "text": "Comprobar la validez de las citadas habilitaciones de los funcionarios",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 12.3 dispone que estos registros o sistemas «deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de las citadas habilitaciones». La interconexión no sirve para comprobar la identidad de los interesados, que se identifican ante el funcionario (art. 12.2), ni para compartir su sistema de firma o inscribir copias auténticas.",
+      "legalReference": "Ley 39/2015, art. 12.3"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0018",
+      "statement": "Según el artículo 13 de la Ley 39/2015, quienes tienen capacidad de obrar ante las Administraciones Públicas son titulares del derecho a comunicarse con ellas a través de:",
+      "options": [
+        {
+          "text": "Una sede electrónica propia de cada órgano de la Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Un Punto de Acceso General electrónico de la Administración",
+          "isCorrect": true
+        },
+        {
+          "text": "El registro electrónico general de cada Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Una plataforma de intermediación de datos de las Administraciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 13.a) reconoce el derecho «a comunicarse con las Administraciones Públicas a través de un Punto de Acceso General electrónico de la Administración». La sede, el registro y las plataformas de intermediación no son el canal que describe ese derecho.",
+      "legalReference": "Ley 39/2015, art. 13.a)"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0019",
+      "statement": "Según el artículo 14.1 de la Ley 39/2015, las personas físicas no obligadas a relacionarse por medios electrónicos pueden elegir cómo comunicarse con las Administraciones Públicas; respecto del medio elegido:",
+      "options": [
+        {
+          "text": "Podrán modificarlo en cualquier momento, sin necesidad de autorización previa",
+          "isCorrect": true
+        },
+        {
+          "text": "Podrán modificarlo al iniciar cada procedimiento, pero no durante su tramitación",
+          "isCorrect": false
+        },
+        {
+          "text": "Podrán modificarlo una única vez por cada procedimiento que tramiten",
+          "isCorrect": false
+        },
+        {
+          "text": "Podrán modificarlo con autorización previa del órgano instructor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 14.1 dispone que «el medio elegido por la persona para comunicarse con las Administraciones Públicas podrá ser modificado por aquella en cualquier momento». No exige autorización ni limita el cambio a un momento o a un número de veces.",
+      "legalReference": "Ley 39/2015, art. 14.1"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0020",
+      "statement": "Según el artículo 15.2 de la Ley 39/2015, en los procedimientos tramitados por las Entidades Locales, el uso de la lengua se ajustará a lo previsto en:",
+      "options": [
+        {
+          "text": "La legislación estatal reguladora del procedimiento administrativo común",
+          "isCorrect": false
+        },
+        {
+          "text": "La Ley Reguladora de las Bases del Régimen Local y sus reglamentos",
+          "isCorrect": false
+        },
+        {
+          "text": "Los estatutos de cada Entidad Local y de sus organismos autónomos",
+          "isCorrect": false
+        },
+        {
+          "text": "La legislación autonómica correspondiente al territorio de que se trate",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 15.2 establece que «en los procedimientos tramitados por las Administraciones de las Comunidades Autónomas y de las Entidades Locales, el uso de la lengua se ajustará a lo previsto en la legislación autonómica correspondiente». El apartado 15.1 (castellano y lengua cooficial) se refiere solo a los procedimientos de la Administración General del Estado.",
+      "legalReference": "Ley 39/2015, art. 15.2"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0021",
+      "statement": "Según el artículo 24.4 de la Ley 39/2015, el certificado acreditativo del silencio producido se expide de oficio por el órgano competente para resolver, desde que expira el plazo máximo para resolver el procedimiento, en el plazo de:",
+      "options": [
+        {
+          "text": "Cinco días",
+          "isCorrect": false
+        },
+        {
+          "text": "Diez días",
+          "isCorrect": false
+        },
+        {
+          "text": "Quince días",
+          "isCorrect": true
+        },
+        {
+          "text": "Treinta días",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 24.4 señala que el certificado «se expedirá de oficio por el órgano competente para resolver en el plazo de quince días desde que expire el plazo máximo para resolver el procedimiento». Si lo pide el interesado, el plazo se computa desde el día siguiente a la entrada de la petición en el registro electrónico.",
+      "legalReference": "Ley 39/2015, art. 24.4"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0022",
+      "statement": "Según el artículo 25.1 de la Ley 39/2015, en un procedimiento iniciado de oficio en el que la Administración ejercita potestades sancionadoras, el vencimiento del plazo máximo sin que se haya dictado y notificado resolución expresa produce:",
+      "options": [
+        {
+          "text": "La estimación por silencio de las pretensiones de los interesados",
+          "isCorrect": false
+        },
+        {
+          "text": "La caducidad, con la orden de archivo de las actuaciones realizadas",
+          "isCorrect": true
+        },
+        {
+          "text": "La desestimación por silencio de las pretensiones de los interesados personados",
+          "isCorrect": false
+        },
+        {
+          "text": "La prescripción de la infracción, con archivo de las actuaciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 25.1.b) dispone que en los procedimientos en que la Administración ejercite potestades sancionadoras o, en general, de intervención, susceptibles de producir efectos desfavorables o de gravamen, «se producirá la caducidad», y la resolución que la declare «ordenará el archivo de las actuaciones, con los efectos previstos en el artículo 95». La desestimación por silencio del apartado 25.1.a) es para procedimientos de los que pudieran derivarse derechos o situaciones favorables.",
+      "legalReference": "Ley 39/2015, art. 25.1.b)"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0023",
+      "statement": "Según el artículo 24.2 de la Ley 39/2015, la desestimación por silencio administrativo tiene los solos efectos de:",
+      "options": [
+        {
+          "text": "Permitir la interposición del recurso administrativo o contencioso-administrativo procedente",
+          "isCorrect": true
+        },
+        {
+          "text": "Poner fin al procedimiento con la consideración de acto administrativo finalizador a todos los efectos",
+          "isCorrect": false
+        },
+        {
+          "text": "Eximir a la Administración de su obligación de dictar resolución expresa con posterioridad",
+          "isCorrect": false
+        },
+        {
+          "text": "Vincular a la Administración, en su resolución expresa posterior, al sentido negativo del silencio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 24.2 dice que «la desestimación por silencio administrativo tiene los solos efectos de permitir a los interesados la interposición del recurso administrativo o contencioso-administrativo que resulte procedente». El carácter de acto finalizador corresponde a la estimación, y según el artículo 24.3.b) la resolución expresa posterior se adopta «sin vinculación alguna al sentido del silencio».",
+      "legalReference": "Ley 39/2015, art. 24.2 y 24.3.b)"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0024",
+      "statement": "Según el artículo 19 de la Ley 39/2015, la comparecencia de las personas ante las oficinas públicas, ya sea presencialmente o por medios electrónicos, solo será obligatoria cuando así esté previsto en:",
+      "options": [
+        {
+          "text": "Cualquier norma reglamentaria publicada en el diario oficial",
+          "isCorrect": false
+        },
+        {
+          "text": "La citación efectuada por el órgano instructor del procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Las bases reguladoras o la convocatoria del procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Una norma con rango de ley que lo establezca de forma expresa",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 19.1 establece que la comparecencia «sólo será obligatoria cuando así esté previsto en una norma con rango de ley». Un reglamento, la citación del instructor o las bases no bastan para imponerla.",
+      "legalReference": "Ley 39/2015, art. 19.1"
+    },
+    {
+      "key": "malaga-programador-c1/lpac-interesados-actividad/0025",
+      "statement": "Según el artículo 33 de la Ley 39/2015, cuando se acuerda la tramitación de urgencia se reducen a la mitad los plazos establecidos para el procedimiento ordinario, salvo los relativos a:",
+      "options": [
+        {
+          "text": "La emisión de informes y dictámenes preceptivos",
+          "isCorrect": false
+        },
+        {
+          "text": "La notificación de la resolución que ponga fin al procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "La presentación de las solicitudes y de los recursos",
+          "isCorrect": true
+        },
+        {
+          "text": "La práctica de las pruebas propuestas por los interesados",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 33.1 dispone que con la tramitación de urgencia «se reducirán a la mitad los plazos establecidos para el procedimiento ordinario, salvo los relativos a la presentación de solicitudes y recursos». Los demás plazos citados sí se reducen.",
+      "legalReference": "Ley 39/2015, art. 33.1"
     }
   ]
 }
