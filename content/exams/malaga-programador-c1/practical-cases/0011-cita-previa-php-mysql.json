@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../schema/practical-case.schema.json",
+  "key": "malaga-programador-c1/practical-cases/0011",
+  "title": "Cita previa web con HTML, PHP y MySQL",
+  "section": "Bloque II-B. Materias específicas",
+  "statement": "El Ayuntamiento de Villasierra, municipio de la provincia de Málaga con 12.000 habitantes, pone en marcha una web de cita previa en https://citaprevia.villasierra.example. El vecino elige un trámite y un hueco libre, escribe su DNI y su correo electrónico, y recibe la confirmación en pantalla. Eres el programador de la Diputación de Málaga que presta apoyo técnico al Ayuntamiento y debes escribir las tres piezas de la solución.\n\nDatos del caso:\n- Formulario: DNI (ocho cifras y una letra mayúscula; en las pruebas se usan DNI ficticios), correo electrónico, trámite (PADRON, TRIBUTOS o LICENCIAS) y hueco (el identificador de un hueco libre).\n- Servidor: un único VPS con Apache HTTP Server 2.4 (o nginx, a tu elección), PHP-FPM escuchando en 127.0.0.1:9000 y MySQL 8.4 con tablas InnoDB.\n- Los scripts están en /var/www/citaprevia/public. El formulario envía los datos en JSON con fetch a /reservar.php.\n- Las credenciales de la base de datos llegan a PHP por las variables de entorno DB_DSN, DB_USER y DB_PASSWORD.\n\nTablas de partida (todavía sin ninguna restricción contra las reservas duplicadas):\n\nCREATE TABLE appointment_slots (\n  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,\n  starts_at DATETIME NOT NULL,\n  procedure_code VARCHAR(20) NOT NULL\n) ENGINE=InnoDB;\n\nCREATE TABLE appointments (\n  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,\n  slot_id INT UNSIGNED NOT NULL,\n  citizen_id CHAR(9) NOT NULL,\n  email VARCHAR(254) NOT NULL,\n  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  CONSTRAINT fk_appointments_slot FOREIGN KEY (slot_id) REFERENCES appointment_slots (id)\n) ENGINE=InnoDB;\n\nCada hueco (appointment_slots) es para un solo trámite y admite como máximo una cita (appointments). Resuelve los tres apartados y justifica tus decisiones de código.",
+  "estimatedMinutes": 80,
+  "parts": [
+    {
+      "statement": "Formulario y envío. Escribe el documento HTML de la página de reserva: el formulario con los cuatro datos del caso y la validación nativa del navegador (etiquetas, campos obligatorios, tipo del correo y patrón del DNI), sin ninguna biblioteca. Escribe también el JavaScript que, al enviar el formulario, manda los datos en JSON a /reservar.php con fetch y muestra al usuario el resultado: la cita reservada, el hueco ya ocupado u otro error, incluido un fallo de red. Cita el apartado de la norma o estándar que justifique cada decisión.",
+      "modelAnswer": "```html\n<!doctype html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cita previa del Ayuntamiento de Villasierra</title>\n</head>\n<body>\n  <h1>Cita previa</h1>\n  <form id=\"booking-form\" action=\"/reservar.php\" method=\"post\">\n    <p>\n      <label for=\"citizen-id\">DNI</label>\n      <input id=\"citizen-id\" name=\"citizenId\" type=\"text\" required maxlength=\"9\"\n             pattern=\"[0-9]{8}[A-Z]\" title=\"Ocho cifras y una letra mayúscula\">\n    </p>\n    <p>\n      <label for=\"email\">Correo electrónico</label>\n      <input id=\"email\" name=\"email\" type=\"email\" required maxlength=\"254\">\n    </p>\n    <p>\n      <label for=\"procedure\">Trámite</label>\n      <select id=\"procedure\" name=\"procedureCode\" required>\n        <option value=\"\">Elige un trámite</option>\n        <option value=\"PADRON\">Padrón</option>\n        <option value=\"TRIBUTOS\">Tributos</option>\n        <option value=\"LICENCIAS\">Licencias</option>\n      </select>\n    </p>\n    <p>\n      <label for=\"slot\">Hueco</label>\n      <select id=\"slot\" name=\"slotId\" required>\n        <option value=\"\">Elige un hueco</option>\n        <option value=\"1\">10/12/2026 09:00</option>\n        <option value=\"2\">10/12/2026 09:15</option>\n      </select>\n    </p>\n    <button type=\"submit\">Reservar cita</button>\n  </form>\n  <p id=\"result\" role=\"status\"></p>\n  <script>\n    const form = document.getElementById('booking-form');\n    const result = document.getElementById('result');\n\n    form.addEventListener('submit', async (event) => {\n      event.preventDefault();\n      const payload = {\n        citizenId: form.citizenId.value,\n        email: form.email.value,\n        procedureCode: form.procedureCode.value,\n        slotId: Number(form.slotId.value)\n      };\n      try {\n        const response = await fetch('/reservar.php', {\n          method: 'POST',\n          headers: { 'Content-Type': 'application/json' },\n          body: JSON.stringify(payload)\n        });\n        const body = await response.json().catch(() => ({}));\n        if (!response.ok) {\n          result.textContent = response.status === 409\n            ? 'Ese hueco ya está reservado. Elige otro.'\n            : (body.message ?? 'No se ha podido reservar la cita.');\n          return;\n        }\n        result.textContent = body.message;\n      } catch (error) {\n        result.textContent = 'No hay conexión con el servidor. Inténtalo de nuevo.';\n      }\n    });\n  </script>\n</body>\n</html>\n```\n\n1) Etiquetas. Cada control lleva su <label for=\"...\"> con el id del control, de modo que el nombre accesible del campo es su texto (HTML Living Standard, §4.10.4, «The label element»).\n\n2) Obligatorios y tipo. Los cuatro campos llevan required: si el valor está vacío, el campo sufre «missing» y no supera la validación (HTML Living Standard, §4.10.5.3.4). El correo usa type=\"email\", que valida el formato de una dirección (§4.10.5.1.5). En los select, la primera option tiene el value vacío para que required obligue a elegir.\n\n3) Patrón del DNI. pattern=\"[0-9]{8}[A-Z]\" se compara con el valor completo, porque el navegador lo compila como «^(?:patrón)$» (HTML Living Standard, §4.10.5.3.6). El atributo title describe el patrón, como pide ese apartado.\n\n4) Envío. Como el formulario no lleva novalidate, el navegador valida antes de lanzar el evento submit y no lo lanza si hay campos inválidos (HTML Living Standard, §4.10.22.3, «Form submission algorithm»). El manejador llama a event.preventDefault() para que el navegador no envíe el formulario por su cuenta y usa fetch con method: 'POST'.\n\n5) Cuerpo JSON. La cabecera Content-Type es application/json y el cuerpo es JSON.stringify(payload); el hueco se convierte a número con Number().\n\n6) response.ok. La promesa de fetch solo se rechaza ante un error de red (Fetch Standard, §5.6, «Fetch methods»); un 409 o un 422 la resuelven con normalidad. Por eso se comprueba response.ok, que es true solo con un estado entre 200 y 299 (Fetch Standard, §5.5, «ok getter», y §2.2.3, «ok status»). Si es false, se informa al usuario: con 409, el hueco ocupado; con otro código, el mensaje del servidor o uno genérico.\n\n7) Fallo de red. El catch recoge el rechazo de fetch (TypeError) y muestra «No hay conexión con el servidor».\n\n8) Mensaje seguro. El texto se asigna con textContent, que lo inserta como texto y nunca como HTML (DOM Standard, §4.4, «Interface Node», textContent). El mensaje del servidor lleva el correo que escribió el usuario: con innerHTML sería una vía de XSS.",
+      "criteria": [
+        {
+          "description": "Asocia cada campo del formulario con su etiqueta label (por for e id, o envolviéndolo)",
+          "points": 1
+        },
+        {
+          "description": "Marca los campos como obligatorios con required y usa type=\"email\" en el correo",
+          "points": 1
+        },
+        {
+          "description": "Valida el DNI con un pattern de ocho cifras y una letra mayúscula",
+          "points": 1
+        },
+        {
+          "description": "Intercepta el envío del formulario (evento submit y preventDefault) y envía los datos con fetch y el método POST",
+          "points": 1
+        },
+        {
+          "description": "Envía el cuerpo con JSON.stringify y la cabecera Content-Type: application/json",
+          "points": 1
+        },
+        {
+          "description": "Comprueba response.ok y, si es falso, muestra al usuario un mensaje de error, con un texto propio para el 409 (hueco ya reservado)",
+          "points": 2
+        },
+        {
+          "description": "Gestiona el fallo de red de fetch con catch y muestra un mensaje al usuario",
+          "points": 1
+        },
+        {
+          "description": "Escribe el mensaje en la página con textContent y no con innerHTML",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "statement": "Reserva en el servidor. Escribe, con las tablas del enunciado: a) la sentencia SQL que garantiza en la base de datos que un hueco no se reserva dos veces; y b) el script /reservar.php. El script lee el cuerpo JSON de la petición, valida los datos, reserva el hueco con PDO y responde siempre en JSON. Debe fijar de forma explícita el modo de errores de PDO, usar sentencias preparadas y una transacción, y devolver el código HTTP adecuado para: petición con un JSON mal formado, datos inválidos, hueco ya reservado, reserva correcta y fallo interno. Justifica por qué la restricción de la base de datos es necesaria aunque el script compruebe antes que el hueco está libre.",
+      "modelAnswer": "a) Restricción:\n\n```sql\nALTER TABLE appointments\n  ADD CONSTRAINT uq_appointments_slot UNIQUE (slot_id);\n```\n\nb) Script:\n\n```php\n<?php\ndeclare(strict_types=1);\n\nconst PROCEDURES = ['PADRON', 'TRIBUTOS', 'LICENCIAS'];\n\nfunction respond(int $status, array $body): never\n{\n    http_response_code($status);\n    header('Content-Type: application/json; charset=utf-8');\n    echo json_encode($body, JSON_UNESCAPED_UNICODE);\n    exit;\n}\n\nif (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {\n    header('Allow: POST');\n    respond(405, ['error' => 'method_not_allowed', 'message' => 'Método no permitido.']);\n}\n\ntry {\n    $input = json_decode(file_get_contents('php://input'), true, 16, JSON_THROW_ON_ERROR);\n} catch (JsonException) {\n    respond(400, ['error' => 'invalid_json', 'message' => 'La petición no es un JSON válido.']);\n}\nif (!is_array($input)) {\n    respond(400, ['error' => 'invalid_json', 'message' => 'La petición no es un JSON válido.']);\n}\n\n$citizenId = $input['citizenId'] ?? null;\n$email = $input['email'] ?? null;\n$procedureCode = $input['procedureCode'] ?? null;\n$slotId = filter_var($input['slotId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);\n\n$invalid = [];\nif (!is_string($citizenId) || preg_match('/^[0-9]{8}[A-Z]$/', $citizenId) !== 1) {\n    $invalid[] = 'citizenId';\n}\nif (!is_string($email) || strlen($email) > 254 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {\n    $invalid[] = 'email';\n}\nif (!is_string($procedureCode) || !in_array($procedureCode, PROCEDURES, true)) {\n    $invalid[] = 'procedureCode';\n}\nif ($slotId === false) {\n    $invalid[] = 'slotId';\n}\nif ($invalid !== []) {\n    respond(422, ['error' => 'validation_failed', 'fields' => $invalid, 'message' => 'Revisa los datos del formulario.']);\n}\n\ntry {\n    $pdo = new PDO(getenv('DB_DSN'), getenv('DB_USER'), getenv('DB_PASSWORD'), [\n        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n        PDO::ATTR_EMULATE_PREPARES => false,\n    ]);\n\n    $pdo->beginTransaction();\n\n    $slot = $pdo->prepare(\n        'SELECT id FROM appointment_slots WHERE id = :slot AND procedure_code = :procedure FOR UPDATE'\n    );\n    $slot->execute([':slot' => $slotId, ':procedure' => $procedureCode]);\n    if ($slot->fetchColumn() === false) {\n        $pdo->rollBack();\n        respond(422, ['error' => 'unknown_slot', 'message' => 'El hueco no existe para ese trámite.']);\n    }\n\n    $insert = $pdo->prepare(\n        'INSERT INTO appointments (slot_id, citizen_id, email) VALUES (:slot, :citizen, :email)'\n    );\n    $insert->execute([':slot' => $slotId, ':citizen' => $citizenId, ':email' => $email]);\n    $appointmentId = (int) $pdo->lastInsertId();\n\n    $pdo->commit();\n} catch (PDOException $e) {\n    if (isset($pdo) && $pdo->inTransaction()) {\n        $pdo->rollBack();\n    }\n    if ($e->getCode() === '23000' && ($e->errorInfo[1] ?? null) === 1062) {\n        respond(409, ['error' => 'slot_taken', 'message' => 'Ese hueco ya está reservado.']);\n    }\n    error_log($e->getMessage());\n    respond(500, ['error' => 'server_error', 'message' => 'No se ha podido reservar la cita.']);\n}\n\nrespond(201, [\n    'id' => $appointmentId,\n    'message' => 'Cita reservada. Enviaremos la confirmación a ' . $email . '.',\n]);\n```\n\n1) Restricción. UNIQUE (slot_id) crea una restricción por la que todos los valores del índice son distintos y cualquier INSERT con un slot_id repetido da error (MySQL 8.4, «Unique Indexes»).\n\n2) Entrada y 400. El cuerpo se lee con file_get_contents('php://input'), el flujo de solo lectura con el cuerpo en bruto de la petición (Manual de PHP, «php://input»), y se descodifica con json_decode y JSON_THROW_ON_ERROR; un JSON mal formado lanza JsonException y se responde 400 (Manual de PHP, «json_decode»).\n\n3) Validación y 422. El DNI se valida con una expresión regular anclada; el correo, con filter_var y FILTER_VALIDATE_EMAIL; el trámite, con una lista cerrada y comparación estricta, y el hueco, con FILTER_VALIDATE_INT. Si algo falla, el JSON válido pero con datos incorrectos se responde 422. Se valida también en el servidor porque la validación del navegador no obliga a quien llama a /reservar.php sin formulario.\n\n4) Modo de errores. PDO::ATTR_ERRMODE se fija a PDO::ERRMODE_EXCEPTION al crear la conexión, sin depender del valor por defecto (que desde PHP 8.0 ya es ese, pero no antes) (Manual de PHP, «Errors and error handling», PDO). Así cada error de MySQL llega como PDOException.\n\n5) Sentencias preparadas. La consulta y el INSERT usan marcadores con nombre y execute() con los valores; ningún dato del usuario se concatena en el SQL. ATTR_EMULATE_PREPARES se desactiva para que prepare MySQL.\n\n6) Transacción. beginTransaction() abre la transacción, commit() la confirma y rollBack() la deshace en el catch y en la salida por hueco inexistente (Manual de PHP, «PDO::beginTransaction»). El SELECT ... FOR UPDATE bloquea la fila del hueco hasta el final de la transacción y serializa las reservas simultáneas de ese hueco; las tablas son InnoDB, que admite transacciones.\n\n7) Clave duplicada y 409. El INSERT con un slot_id ya reservado falla con el error 1062 de MySQL, ER_DUP_ENTRY, con SQLSTATE 23000 (MySQL 8.4, «Server Error Message Reference»). PDOException::getCode() devuelve el SQLSTATE y errorInfo[1] el código de MySQL (Manual de PHP, «PDOException»). Se comprueban los dos porque 23000 también cubre otras violaciones de integridad, como la clave ajena (error 1452), que no es un conflicto sino un fallo interno. Con 1062 se responde 409; con cualquier otro error, 500 y se registra el mensaje con error_log, sin mostrárselo al usuario.\n\n8) Respuesta 201. respond() fija el código con http_response_code(), la cabecera con header('Content-Type: application/json') y el cuerpo con json_encode() (Manual de PHP, «http_response_code» y «json_encode»). La reserva correcta responde 201 con el identificador de la cita. No se usa htmlspecialchars porque la salida es JSON y no HTML; si el correo se imprimiera en una página PHP, habría que escaparlo con htmlspecialchars($email, ENT_QUOTES, 'UTF-8') (Manual de PHP, «htmlspecialchars»).\n\n9) Por qué UNIQUE. Comprobar con un SELECT que el hueco está libre y luego hacer el INSERT no basta: dos peticiones simultáneas pueden leer «libre» a la vez e insertar las dos. La restricción UNIQUE la comprueba la propia base de datos de forma atómica y es la que garantiza el invariante; el FOR UPDATE y el 409 solo mejoran la concurrencia y el mensaje.",
+      "criteria": [
+        {
+          "description": "Escribe la restricción UNIQUE sobre slot_id de appointments (ALTER TABLE ... ADD CONSTRAINT ... UNIQUE o equivalente)",
+          "points": 1
+        },
+        {
+          "description": "Lee el cuerpo con php://input, lo descodifica con json_decode y responde 400 si el JSON es inválido",
+          "points": 1
+        },
+        {
+          "description": "Valida los datos en el servidor (formato del DNI, correo, trámite permitido y hueco entero) y responde 422 con un mensaje JSON",
+          "points": 1
+        },
+        {
+          "description": "Fija PDO::ATTR_ERRMODE a PDO::ERRMODE_EXCEPTION de forma explícita al crear la conexión",
+          "points": 1
+        },
+        {
+          "description": "Usa sentencias preparadas con marcadores y execute() con los valores, sin concatenar datos en el SQL",
+          "points": 1
+        },
+        {
+          "description": "Usa una transacción: beginTransaction, commit si todo va bien y rollBack en el catch",
+          "points": 2
+        },
+        {
+          "description": "Captura PDOException y reconoce la clave duplicada por el SQLSTATE 23000 y el código 1062 de MySQL para responder 409",
+          "points": 2
+        },
+        {
+          "description": "Responde 201 con http_response_code, la cabecera Content-Type: application/json y json_encode",
+          "points": 1
+        },
+        {
+          "description": "Justifica que la restricción UNIQUE es necesaria porque un SELECT previo no evita que dos peticiones simultáneas reserven el mismo hueco",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "statement": "Servidor web. Escribe la configuración de Apache 2.4 (o de nginx) del dominio citaprevia.villasierra.example: un host virtual por nombre, la redirección de HTTP a HTTPS y el paso de los ficheros .php a PHP-FPM (127.0.0.1:9000). Indica qué módulos o directivas de TLS y de proxy FastCGI hacen falta y cómo compruebas la sintaxis antes de recargar el servidor.",
+      "modelAnswer": "```apache\nLoadModule alias_module modules/mod_alias.so\nLoadModule ssl_module modules/mod_ssl.so\nLoadModule proxy_module modules/mod_proxy.so\nLoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so\n\nListen 80\nListen 443\n\n<VirtualHost *:80>\n    ServerName citaprevia.villasierra.example\n    Redirect permanent / https://citaprevia.villasierra.example/\n</VirtualHost>\n\n<VirtualHost *:443>\n    ServerName citaprevia.villasierra.example\n    DocumentRoot \"/var/www/citaprevia/public\"\n\n    SSLEngine on\n    SSLCertificateFile \"/etc/ssl/citaprevia/fullchain.pem\"\n    SSLCertificateKeyFile \"/etc/ssl/citaprevia/privkey.pem\"\n\n    <Directory \"/var/www/citaprevia/public\">\n        Require all granted\n    </Directory>\n\n    <FilesMatch \"\\.php$\">\n        SetHandler \"proxy:fcgi://127.0.0.1:9000\"\n    </FilesMatch>\n</VirtualHost>\n```\n\n1) Host virtual y redirección. Apache elige el host virtual por nombre comparando la cabecera Host con ServerName (Apache HTTP Server 2.4, «Name-based Virtual Host Support»). El host del puerto 80 solo redirige: Redirect permanent responde 301 y conserva la ruta, y es la forma más limpia de pasar de http a https (Apache HTTP Server 2.4, «mod_alias» y «When not to use mod_rewrite»).\n\n2) HTTPS. El host del puerto 443 activa TLS con SSLEngine on y con el certificado y la clave privada (SSLCertificateFile y SSLCertificateKeyFile, Apache HTTP Server 2.4, «mod_ssl»). Con DocumentRoot y Require all granted sirve los ficheros de /var/www/citaprevia/public.\n\n3) PHP-FPM. Dentro de un FilesMatch de los .php, SetHandler \"proxy:fcgi://127.0.0.1:9000\" entrega la petición a PHP-FPM por FastCGI; esta forma, disponible desde Apache 2.4.10, deja que Apache resuelva la ruta del fichero (Apache HTTP Server 2.4, «mod_proxy_fcgi»). En nginx sería fastcgi_pass 127.0.0.1:9000 en un location de los .php.\n\n4) Módulos y comprobación. Hacen falta mod_ssl, mod_proxy y mod_proxy_fcgi, además de mod_alias para Redirect (Apache HTTP Server 2.4, «mod_proxy_fcgi» y «mod_alias»). La sintaxis se comprueba con httpd -t, que sale con código 0 y «Syntax OK» si es correcta (Apache HTTP Server 2.4, «httpd»); con nginx, nginx -t. Solo entonces se recarga el servicio.",
+      "criteria": [
+        {
+          "description": "Define un host virtual por nombre con ServerName citaprevia.villasierra.example (o server_name en nginx) y una redirección permanente de HTTP a HTTPS",
+          "points": 1
+        },
+        {
+          "description": "Configura el host de HTTPS con TLS activado, el certificado y la clave privada",
+          "points": 1
+        },
+        {
+          "description": "Pasa los .php a PHP-FPM por FastCGI hacia 127.0.0.1:9000 (SetHandler \"proxy:fcgi://127.0.0.1:9000\" en Apache o fastcgi_pass en nginx)",
+          "points": 2
+        },
+        {
+          "description": "Indica que hay que cargar los módulos de TLS y de proxy FastCGI y comprueba la sintaxis antes de recargar (httpd -t o nginx -t)",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}
