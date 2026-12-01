@@ -460,75 +460,75 @@
     },
     {
       "key": "malaga-programador-c1/lpac-acto-administrativo/0020",
-      "statement": "Según el artículo 40.4 de la Ley 39/2015, la notificación que contenga, cuando menos, el texto íntegro de la resolución y el intento de notificación debidamente acreditado será suficiente a los solos efectos de:",
+      "statement": "Según el artículo 41.4 de la Ley 39/2015, en los procedimientos iniciados de oficio, a los solos efectos de su iniciación, las Administraciones Públicas podrán recabar los datos sobre el domicilio del interesado recogidos en el Padrón Municipal mediante consulta a:",
       "options": [
         {
-          "text": "Entender notificada la resolución desde la fecha del intento, a todos los efectos legales",
+          "text": "Las bases de datos del Documento Nacional de Identidad",
           "isCorrect": false
         },
         {
-          "text": "Entender cumplida la obligación de notificar en el plazo máximo de duración del procedimiento",
+          "text": "Las bases de datos del Instituto Nacional de Estadística",
           "isCorrect": true
         },
         {
-          "text": "Entender iniciado el cómputo del plazo para interponer los recursos administrativos o judiciales",
+          "text": "Las bases de datos de la Agencia Estatal de Administración Tributaria",
           "isCorrect": false
         },
         {
-          "text": "Entender subsanadas las omisiones de los requisitos exigidos por el artículo 40.2 para ella",
+          "text": "Las bases de datos de la Tesorería General de la Seguridad Social",
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 40.4 dispone que, «a los solos efectos de entender cumplida la obligación de notificar dentro del plazo máximo de duración de los procedimientos, será suficiente la notificación que contenga, cuando menos, el texto íntegro de la resolución, así como el intento de notificación debidamente acreditado». Para el resto de efectos, como los del artículo 40.3, rige su regulación propia.",
-      "legalReference": "Ley 39/2015, art. 40.4"
+      "explanation": "El artículo 41.4 permite recabar, «mediante consulta a las bases de datos del Instituto Nacional de Estadística, los datos sobre el domicilio del interesado recogidos en el Padrón Municipal», que remiten las Entidades Locales según la Ley 7/1985. El artículo no menciona las bases de datos del DNI, de la Agencia Tributaria ni de la Seguridad Social.",
+      "legalReference": "Ley 39/2015, art. 41.4"
     },
     {
       "key": "malaga-programador-c1/lpac-acto-administrativo/0021",
-      "statement": "Según el artículo 41.5 de la Ley 39/2015, cuando el interesado o su representante rechace la notificación de una actuación administrativa, se hará constar en el expediente, especificándose las circunstancias del intento y el medio, y:",
+      "statement": "Según el artículo 42.3 de la Ley 39/2015, cuando un interesado al que se le notifica en papel accede al contenido de la notificación en la sede electrónica:",
       "options": [
         {
-          "text": "Se dará por efectuado el trámite y se seguirá con el procedimiento",
+          "text": "Se le ofrecerá la posibilidad de recibir el resto por medios electrónicos",
           "isCorrect": true
         },
         {
-          "text": "Se anotará el rechazo y se archivará el procedimiento sin más trámite",
+          "text": "Quedará obligado a recibir el resto de notificaciones por medios electrónicos",
           "isCorrect": false
         },
         {
-          "text": "Se requerirá al interesado que justifique el rechazo",
+          "text": "Se dará por rechazada la notificación en papel que esté pendiente de entrega",
           "isCorrect": false
         },
         {
-          "text": "Se suspenderá el procedimiento hasta que el interesado acepte la notificación",
+          "text": "Se le dejarán de enviar en papel las notificaciones, salvo que las pida",
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 41.5 dispone que, cuando el interesado o su representante rechace la notificación, se hará constar en el expediente, especificándose las circunstancias del intento de notificación y el medio, «dando por efectuado el trámite y siguiéndose el procedimiento». El rechazo no lleva al archivo ni a la suspensión del procedimiento, y la Ley no exige al interesado que lo justifique.",
-      "legalReference": "Ley 39/2015, art. 41.5"
+      "explanation": "El artículo 42.3 dispone que, en ese caso, «se le ofrecerá la posibilidad de que el resto de notificaciones se puedan realizar a través de medios electrónicos». Es una opción para el interesado: el acceso no le obliga a relacionarse electrónicamente ni cambia por sí solo el medio de las notificaciones, y tampoco supone el rechazo de la notificación en papel.",
+      "legalReference": "Ley 39/2015, art. 42.3"
     },
     {
       "key": "malaga-programador-c1/lpac-acto-administrativo/0022",
-      "statement": "Según el artículo 41.6 de la Ley 39/2015, la falta de práctica del aviso que las Administraciones deben enviar al dispositivo electrónico o a la dirección de correo electrónico comunicados por el interesado, informándole de la puesta a disposición de una notificación:",
+      "statement": "Según el artículo 51 de la Ley 39/2015, el órgano que declare la nulidad o anule las actuaciones dispondrá siempre la conservación de aquellos actos y trámites:",
       "options": [
         {
-          "text": "Determina la anulabilidad de la notificación, que deberá repetirse",
+          "text": "Que favorezcan al interesado, aunque deriven de la infracción cometida",
           "isCorrect": false
         },
         {
-          "text": "Suspende el cómputo de los plazos hasta que el interesado reciba el aviso",
+          "text": "Que se dictaron antes de la infracción, cualquiera que sea su contenido",
           "isCorrect": false
         },
         {
-          "text": "Mantiene la plena validez de la notificación, que no debe repetirse",
+          "text": "Cuyo contenido se hubiera mantenido igual de no haber infracción",
           "isCorrect": true
         },
         {
-          "text": "Obliga a practicar la notificación de nuevo por medios no electrónicos",
+          "text": "Que dictaron órganos distintos del que cometió la infracción",
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 41.6 establece que «La falta de práctica de este aviso no impedirá que la notificación sea considerada plenamente válida». No la hace anulable, no suspende los plazos ni obliga a repetirla por otro medio.",
-      "legalReference": "Ley 39/2015, art. 41.6"
+      "explanation": "El artículo 51 ordena conservar «aquellos actos y trámites cuyo contenido se hubiera mantenido igual de no haberse cometido la infracción». El criterio no es que favorezcan al interesado, que sean anteriores a la infracción ni que los dictara otro órgano, sino que la infracción no haya influido en su contenido.",
+      "legalReference": "Ley 39/2015, art. 51"
     },
     {
       "key": "malaga-programador-c1/lpac-acto-administrativo/0023",
@@ -580,7 +580,7 @@
     },
     {
       "key": "malaga-programador-c1/lpac-acto-administrativo/0025",
-      "statement": "Según el artículo 46 de la Ley 39/2015, si el órgano competente apreciase que la notificación por medio de anuncios o la publicación de un acto lesiona derechos o intereses legítimos, en el diario oficial que corresponda se limitará a publicar:",
+      "statement": "Según el artículo 46 de la Ley 39/2015, si el órgano competente apreciase que la notificación por medio de anuncios o la publicación de un acto lesiona derechos o intereses legítimos, se limitará a publicar:",
       "options": [
         {
           "text": "Una somera indicación del contenido del acto y del lugar de comparecencia de los interesados",
@@ -599,7 +599,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 46 establece que el órgano «se limitará a publicar en el Diario oficial que corresponda una somera indicación del contenido del acto y del lugar donde los interesados podrán comparecer, en el plazo que se establezca, para conocimiento del contenido íntegro del mencionado acto y constancia de tal conocimiento». No se publica el texto íntegro ni un extracto de la parte dispositiva.",
+      "explanation": "El artículo 46 establece que, en ese caso, el órgano se limitará a publicar «una somera indicación del contenido del acto y del lugar donde los interesados podrán comparecer, en el plazo que se establezca, para conocimiento del contenido íntegro del mencionado acto y constancia de tal conocimiento». No se publica el texto íntegro ni un extracto de la parte dispositiva.",
       "legalReference": "Ley 39/2015, art. 46"
     }
   ]

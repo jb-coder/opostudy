@@ -388,26 +388,26 @@
     },
     {
       "key": "malaga-programador-c1/lpac-interesados-actividad/0017",
-      "statement": "Según el artículo 12.3 de la Ley 39/2015, en el registro, u otro sistema equivalente, de funcionarios habilitados para la identificación o firma de los interesados que carecen de medios electrónicos deberán constar, al menos, los funcionarios que presten servicios en:",
+      "statement": "Según el artículo 12.3 de la Ley 39/2015, los registros, u otros sistemas equivalentes, de funcionarios habilitados para la identificación o firma de los interesados deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas a los efectos de:",
       "options": [
         {
-          "text": "Las unidades responsables de la gestión de la sede electrónica",
+          "text": "Comprobar la identidad de los interesados a los que se ha asistido",
           "isCorrect": false
         },
         {
-          "text": "Los servicios de informática y comunicaciones de su entidad",
+          "text": "Compartir el sistema de firma electrónica del funcionario habilitado",
           "isCorrect": false
         },
         {
-          "text": "Las secretarías generales de su Administración Pública y de sus organismos",
+          "text": "Inscribir las copias auténticas que expidan los funcionarios habilitados",
           "isCorrect": false
         },
         {
-          "text": "Las oficinas de asistencia en materia de registros de su Administración",
+          "text": "Comprobar la validez de las citadas habilitaciones de los funcionarios",
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 12.3 indica que en ese registro o sistema equivalente «al menos, constarán los funcionarios que presten servicios en las oficinas de asistencia en materia de registros».",
+      "explanation": "El artículo 12.3 dispone que estos registros o sistemas «deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de las citadas habilitaciones». La interconexión no sirve para comprobar la identidad de los interesados, que se identifican ante el funcionario (art. 12.2), ni para compartir su sistema de firma o inscribir copias auténticas.",
       "legalReference": "Ley 39/2015, art. 12.3"
     },
     {

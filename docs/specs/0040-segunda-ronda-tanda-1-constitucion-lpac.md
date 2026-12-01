@@ -132,7 +132,7 @@ La Ley 39/2015 no tiene preceptos marcados «carece de carácter básico»: su D
 
 | Supuesto | Toca el Bloque I | Frontera |
 |---|---|---|
-| 0005 Registro, SIR y Notifica | Ley 39/2015, arts. 16.3-16.5, 26.2, 31.2.b), 40.2, 41.1, 43.2, 70.3 | Ninguna pregunta nueva sobre esos apartados. El art. 41.1 no se pregunta en el tema 3 |
+| 0005 Registro, SIR y Notifica | Ley 39/2015, arts. 16.3-16.5, 26.2, 31.2.b), 40.2, 41.1, 43.2, 70.3; además resuelve, sin citarlos en el enunciado, los datos de los arts. 40.4, 41.5, 41.6 y 43.3 | Ninguna pregunta nueva sobre esos apartados (los cuatro últimos, añadidos tras la revisión del PR #119) |
 | 0012 Acceso a información pública (tipo test, 12 preguntas) | Ley 39/2015, arts. 24.1 (en una explicación), 30.2-30.5 | Ver contradicciones: sin cómputo de días o meses ni regla general del silencio |
 | 0013 Trámite en sede: identificación y firma | Ley 39/2015, arts. 9.2.a)-c), 11.1, 66.1 y 66.1.f); Ley 40/2015, arts. 40-42 | Sin preguntas sobre los sistemas del 9.2, cuándo basta la identificación (11.1) ni el contenido de la solicitud (66.1) |
 | 0007 Padrón SQL, 0008 Linux, 0010 PERT (tipo test) | No | — |
@@ -248,3 +248,5 @@ Contenido público, sin secretos ni datos personales. Los XML del BOE y los PDF 
 - **Tema 3:** motivación 1 y efectos 2 (en lugar de 2 y 1, dentro del ±1). La segunda pregunta de motivación (art. 35.1.f)) era gemela de la `0001` (misma lista del art. 35.1) y se sustituyó por una del art. 39.2.
 - **Segunda pasada:** se retocaron absolutos («solo», «únicamente») que aparecían solo en los distractores, distractores inventados o defendibles por otro artículo (arts. 16.4 y 16.5), opciones que eran la respuesta de otra pregunta del fichero (arts. 42.2, 44 y 62.5), palabras del enunciado en la correcta y longitudes extremas.
 - **`gantt-pert`:** los cálculos de `0004`-`0006` se rehicieron con script a partir del enunciado publicado (duración 16, holgura total de D 5, holgura libre de D 1): coinciden.
+- **Revisión del PR #119:** las preguntas `0020`-`0022` del tema 3 (arts. 40.4, 41.5 y 41.6) repetían datos que resuelve el supuesto 0005 y se sustituyeron por los arts. 41.4, 42.3 y 51. El tema 3 queda con motivación 1, efectos 2, nulidad y anulabilidad 3, notificación 1 y práctica de la notificación 3 (todo dentro del ±1). También se corrigieron el distractor defendible por el art. 80.4 (tema 4, `0018`), la «cuantía» obligatoria del art. 86.5 (tema 4, `0020`), el enunciado de la `0025` del tema 3 que nombraba la respuesta de la `0024`, la respuesta del tema 2 `0017` que repetía la de la `0009`, el «¿Quién?» de la Constitución `0024` (art. 87.1) y los distractores que negaban la correcta (tema 4, `0016`).
+- **Patrón de longitud:** con la regla «ni la más larga ni la más corta», la correcta es siempre la 2.ª o la 3.ª por longitud. Se mantiene la regla en esta tanda; se decide en la siguiente si se relaja.

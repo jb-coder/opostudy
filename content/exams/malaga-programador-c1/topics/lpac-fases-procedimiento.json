@@ -367,23 +367,23 @@
       "statement": "Según el artículo 71.2 de la Ley 39/2015, en el despacho de los expedientes se guardará el orden riguroso de incoación en asuntos de homogénea naturaleza, salvo que:",
       "options": [
         {
-          "text": "El instructor del procedimiento disponga otro orden sin necesidad de motivarlo",
+          "text": "El instructor del procedimiento lo acuerde por razones de eficacia",
           "isCorrect": false
         },
         {
-          "text": "El interesado solicite por escrito la tramitación preferente de su propio asunto",
+          "text": "El interesado solicite por escrito la tramitación preferente de su asunto",
           "isCorrect": false
         },
         {
-          "text": "El órgano superior jerárquico lo ordene verbalmente, sin dejar constancia de ello",
+          "text": "El órgano superior jerárquico lo disponga para un asunto concreto",
           "isCorrect": false
         },
         {
-          "text": "El titular de la unidad administrativa dé orden motivada, con constancia de ella",
+          "text": "El titular de la unidad administrativa dé orden motivada en contrario",
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 71.2 exige guardar el orden riguroso de incoación «salvo que por el titular de la unidad administrativa se dé orden motivada en contrario, de la que quede constancia». La excepción exige, pues, motivación y constancia, y la decide el titular de la unidad, no el instructor ni el interesado. El incumplimiento da lugar a responsabilidad disciplinaria.",
+      "explanation": "El artículo 71.2 exige guardar el orden riguroso de incoación «salvo que por el titular de la unidad administrativa se dé orden motivada en contrario, de la que quede constancia». La excepción la decide el titular de la unidad, con orden motivada y constancia, no el instructor, el interesado ni el órgano superior. El incumplimiento da lugar a responsabilidad disciplinaria.",
       "legalReference": "Ley 39/2015, art. 71.2"
     },
     {
@@ -412,7 +412,7 @@
     },
     {
       "key": "malaga-programador-c1/lpac-fases-procedimiento/0018",
-      "statement": "Según el artículo 80.3 de la Ley 39/2015, si no se emite en el plazo señalado un informe preceptivo, el órgano que tramita el procedimiento podrá:",
+      "statement": "Según el artículo 80.3 de la Ley 39/2015, si un órgano de la misma Administración que tramita el procedimiento no emite en el plazo señalado un informe preceptivo, el órgano que tramita podrá:",
       "options": [
         {
           "text": "Proseguir las actuaciones sin necesidad de suspender el plazo para resolver",
@@ -431,7 +431,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 80.3 señala que, de no emitirse el informe en plazo, «se podrán proseguir las actuaciones salvo cuando se trate de un informe preceptivo, en cuyo caso se podrá suspender el transcurso del plazo máximo legal para resolver el procedimiento» en los términos del art. 22.1.d). La Ley no prevé la caducidad ni la presunción de un informe favorable.",
+      "explanation": "El artículo 80.3 señala que, de no emitirse el informe en plazo, «se podrán proseguir las actuaciones salvo cuando se trate de un informe preceptivo, en cuyo caso se podrá suspender el transcurso del plazo máximo legal para resolver el procedimiento» en los términos del art. 22.1.d). Proseguir sin más solo cabe con informes no preceptivos o, según el art. 80.4, cuando el informe deba emitirlo otra Administración, que no es el caso del enunciado. La Ley no prevé la caducidad ni la presunción de un informe favorable.",
       "legalReference": "Ley 39/2015, art. 80.3"
     },
     {
@@ -463,7 +463,7 @@
       "statement": "Según el artículo 86.2 de la Ley 39/2015, ¿cuál de los siguientes elementos forma parte del contenido mínimo que deben establecer los acuerdos, pactos, convenios o contratos de terminación convencional?",
       "options": [
         {
-          "text": "La cuantía económica del instrumento suscrito",
+          "text": "Las garantías que aporten al instrumento suscrito",
           "isCorrect": false
         },
         {
@@ -479,7 +479,7 @@
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 86.2 dice que los instrumentos de terminación convencional «deberán establecer como contenido mínimo la identificación de las partes intervinientes, el ámbito personal, funcional y territorial, y el plazo de vigencia». La cuantía, el órgano de vigilancia y el régimen de recursos no figuran en esa enumeración.",
+      "explanation": "El artículo 86.2 dice que los instrumentos de terminación convencional «deberán establecer como contenido mínimo la identificación de las partes intervinientes, el ámbito personal, funcional y territorial, y el plazo de vigencia». Las garantías, el órgano de vigilancia y el régimen de recursos no figuran en esa enumeración.",
       "legalReference": "Ley 39/2015, art. 86.2"
     },
     {
@@ -532,7 +532,7 @@
     },
     {
       "key": "malaga-programador-c1/lpac-fases-procedimiento/0023",
-      "statement": "Según el artículo 96.2 de la Ley 39/2015, cuando la Administración acuerde de oficio la tramitación simplificada de un procedimiento de responsabilidad patrimonial y alguno de los interesados manifiesta su oposición expresa, la Administración deberá:",
+      "statement": "Según el artículo 96.2 de la Ley 39/2015, cuando la Administración acuerde de oficio la tramitación simplificada de un procedimiento que no es sancionador y alguno de los interesados manifiesta su oposición expresa, la Administración deberá:",
       "options": [
         {
           "text": "Archivar el procedimiento y notificarlo a los interesados",
@@ -551,7 +551,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 96.2 dispone: «Si alguno de ellos manifestara su oposición expresa, la Administración deberá seguir la tramitación ordinaria.» La excepción del art. 96.5 (sancionador por infracción leve, sin que quepa la oposición expresa) no afecta a este caso.",
+      "explanation": "El artículo 96.2 dispone: «Si alguno de ellos manifestara su oposición expresa, la Administración deberá seguir la tramitación ordinaria.» La excepción del art. 96.5 (sancionador por infracción leve, sin que quepa la oposición expresa) no se aplica, porque el procedimiento del enunciado no es sancionador.",
       "legalReference": "Ley 39/2015, art. 96.2"
     },
     {
