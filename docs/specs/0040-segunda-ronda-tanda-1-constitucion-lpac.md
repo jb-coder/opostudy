@@ -2,7 +2,7 @@
 
 - **Issue:** #97
 - **Milestone:** v0.6.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Primera tanda de la segunda ronda de preguntas (objetivo: unas 25 por tema). Solo contenido: sin cambios de código, de esquema ni de modelo.
 > Reglas canónicas: formato en la spec 0003, criterios de calidad y proceso en la spec 0004, fuentes técnicas en la spec 0022. Modelo: spec 0023 (tanda 1 de la v0.4.0). Procedimiento: skill `content-author`.
@@ -243,3 +243,8 @@ Contenido público, sin secretos ni datos personales. Los XML del BOE y los PDF 
 ## Decisiones tomadas al aprobar (01-12-2026)
 1. **Milestone:** las tandas 2 a 10 van también en la v0.6.0.
 2. **Nulidad y anulabilidad:** entran en el tema 3 (decisión 2).
+
+## Notas de la implementación
+- **Tema 3:** motivación 1 y efectos 2 (en lugar de 2 y 1, dentro del ±1). La segunda pregunta de motivación (art. 35.1.f)) era gemela de la `0001` (misma lista del art. 35.1) y se sustituyó por una del art. 39.2.
+- **Segunda pasada:** se retocaron absolutos («solo», «únicamente») que aparecían solo en los distractores, distractores inventados o defendibles por otro artículo (arts. 16.4 y 16.5), opciones que eran la respuesta de otra pregunta del fichero (arts. 42.2, 44 y 62.5), palabras del enunciado en la correcta y longitudes extremas.
+- **`gantt-pert`:** los cálculos de `0004`-`0006` se rehicieron con script a partir del enunciado publicado (duración 16, holgura total de D 5, holgura libre de D 1): coinciden.
