@@ -40,7 +40,7 @@ Sin cambios.
 Los nombres de los tokens existentes se mantienen y solo cambian sus valores. Se añaden los cuatro `*Container`.
 
 | Token | Claro | Oscuro | Uso |
-|---|---|---|---|---|
+|---|---|---|---|
 | `Primary` | `#2447C9` | `#A8BBFF` | Acción principal, enlaces, foco, progreso |
 | `OnPrimary` | `#FFFFFF` | `#0E1F66` | Texto e icono sobre `Primary` |
 | `PrimaryContainer` *(nuevo)* | `#E3E8FF` | `#22306B` | Tarjeta destacada, chip, fondo de icono de `ListRow`, pestaña activa |
@@ -67,9 +67,11 @@ Los nombres de los tokens existentes se mantienen y solo cambian sus valores. Se
   - `Primary` sobre `PrimaryContainer`: relleno del anillo.
   - `Success` sobre `SuccessContainer` y `Error` sobre `ErrorContainer`: borde de la opción.
 
-En el cálculo previo, el par de texto con menos contraste da 4,79:1 en claro y 5,93:1 en oscuro. Las tablas de `sistema-diseno.md` se regeneran con el script.
+En el cálculo previo pasan todos los pares. Los ratios que valen son los que da el script, y con ellos se regeneran las tablas de `sistema-diseno.md`.
 
 La pista del anillo usa `Surface` sobre `PrimaryContainer` y es decorativa: el valor siempre va en texto. Hay que clasificarla en la tabla de usos decorativos.
+
+`Outline` baja de contraste (≈1,4:1 sobre `Surface` en claro) y sigue siendo **solo decorativo**, como dice la regla vigente de `sistema-diseno.md`: nunca puede ser el único indicador de un control interactivo. Los controles con borde usan un trazo de 3:1 o más (`Primary`, `OnSurfaceVariant`, `Success` o `Error`), o se reconocen por otra marca que pase 3:1, como el chevron de `ListRow`.
 
 #### 2. Tipografía (`Typography.xaml`, `MauiProgram`)
 - Atkinson Hyperlegible Next, en Regular y Bold, sustituye a OpenSans.
@@ -152,10 +154,11 @@ Van en `src/OpoStudy.Mobile/Controls/` o como estilos en `Styles.xaml`, y se doc
   - La fila entera es el objetivo táctil (`TapGestureRecognizer`), con alto mínimo de 64.
   - `SemanticProperties.Description` = "`Title`. `Detail`".
   - El icono y el chevron quedan ocultos al lector.
+  - Fondo `Surface` con trazo `Outline` (decorativo). Lo que indica que la fila es interactiva es el chevron, en `OnSurfaceVariant` (≥ 3:1).
 - **`HeroCard`** (estilo de `Border`): `PrimaryContainer`, `CornerRadiusLarge`, sin trazo; el texto, con `OnPrimaryContainer`.
 - **`Chip`** (estilo de `Border` y de `Label`): `PrimaryContainer` con forma de píldora, icono y texto en Bold.
 - **Opción de respuesta:**
-  - Estilos `AnswerOptionBorder` (neutra: `Surface` con trazo `Outline`), `AnswerOptionCorrect` (`SuccessContainer` con trazo de 2 dp en `Success`) y `AnswerOptionWrong` (`ErrorContainer` con trazo de 2 dp en `Error`).
+  - Estilos `AnswerOptionBorder` (neutra: `Surface` con trazo de 1 dp en `OnSurfaceVariant`, que pasa 3:1 porque la opción es un control interactivo; nunca `Outline`), `AnswerOptionCorrect` (`SuccessContainer` con trazo de 2 dp en `Success`) y `AnswerOptionWrong` (`ErrorContainer` con trazo de 2 dp en `Error`).
   - Cada estado lleva su marca de icono (`Correct` o `Wrong`) y una etiqueta de texto: «Correcta» y «Tu respuesta».
   - Se usan en test, simulacro y supuestos tipo test.
 
@@ -176,7 +179,10 @@ Van en `src/OpoStudy.Mobile/Controls/` o como estilos en `Styles.xaml`, y se doc
 - `startup` y `login` siguen fuera de la `TabBar`, con navegación absoluta. Tras el login, la app va a `//home`.
 - Las rutas de `stats` y `settings` pasan a ser pestañas:
   - Se actualizan `Routes` (Core) y las llamadas de `INavigationService`.
-  - Inicio deja de tener el botón «Ajustes» en la barra superior y la tarjeta «Estadísticas».
+  - Inicio deja de tener el botón «Ajustes» en la barra superior y la fila «Estadísticas». Se quitan en esta sub-issue, no antes, para que las dos pantallas sigan siendo accesibles mientras no haya pestañas.
+- **Botón atrás de Android.** Por defecto, `Shell` cierra la app al pulsar atrás en la raíz de cualquier pestaña. Hay que cambiarlo:
+  - La decisión es una función pura en Core: `TabBackNavigation.ShouldGoHome(string currentTabRoute, int stackDepth)`. Devuelve `true` si la pestaña actual no es Inicio y está en su raíz (`stackDepth == 1`).
+  - `AppShell.OnBackButtonPressed` la llama. Si devuelve `true`, navega a `//home` con `INavigationService` y consume el evento. Si no, delega en `base`: con páginas apiladas vuelve atrás, y en la raíz de Inicio sale de la app.
 - La barra de pestañas usa `Surface` con trazo superior `Outline`. La pestaña activa lleva el icono y el texto en `OnSurface`, y la inactiva en `OnSurfaceVariant`.
   - El color de la barra se aplica con las propiedades de `Shell` (`Shell.TabBarBackgroundColor`, `TabBarForegroundColor` y `TabBarUnselectedColor`).
   - El indicador en píldora de la maqueta solo se intenta si `Shell` lo permite sin un renderer propio. Si no, se omite y se dice en el PR.
@@ -197,6 +203,7 @@ Usa el patrón de la dirección B. Se reutilizan las propiedades actuales de `Ho
 6. Sección «Estudiar» (`TitleLabel`):
    - Una `ListRow` por cada acceso que tiene hoy Inicio: test, repaso de hoy, simulacro, supuestos, falladas…
    - Cada fila usa el mismo comando de ahora. El detalle lleva el recuento si el ViewModel lo tiene (p. ej., «8 preguntas para hoy»).
+   - Hasta que llegue P (§7), se mantienen la fila «Estadísticas» y el botón «Ajustes» de la barra superior.
 7. El estado del servidor deja de ser una tarjeta fija: solo aparece si hay error, con `ErrorLabel` y «Reintentar».
 
 #### 9. Pregunta corregida (`QuizPage` y equivalentes)
@@ -205,7 +212,7 @@ Usa el patrón de la dirección B. Se reutilizan las propiedades actuales de `Ho
   - En el centro, el tema en Bold y «Pregunta N de M» en `CaptionLabel`.
   - `IconButton` `Bookmark` («Marcar pregunta»).
 - Debajo, `ProgressBar`.
-- **Enunciado:** `SubtitleLabel` a 19, con interlineado de 1,35.
+- **Enunciado:** `SubtitleLabel` (18), con interlineado de 1,35.
 - **Opciones:** estilos del §5, con la letra en un círculo de 28 dp.
 - **Explicación:** tarjeta con el icono `Explanation`, el texto y la cita (p. ej., «Ley 39/2015, art. 21.3») en `CaptionLabel`.
 - **Acción:** un único `PrimaryButton` al pie: «Siguiente pregunta» o «Corregir».
@@ -252,7 +259,7 @@ Si un grupo se queda grande, se puede partir. Por ejemplo, G4 en «Supuestos» y
 ## Criterios de aceptación
 - [ ] `ContrastCheck.cs` termina con código 0 con la paleta nueva y los pares nuevos, y sus tablas están pegadas en `sistema-diseno.md`.
 - [ ] La app solo usa Atkinson Hyperlegible Next e `Icons`, y no queda ninguna referencia a OpenSans.
-- [ ] `MaterialSymbolsRounded.ttf` pesa menos de 100 KB y contiene exactamente los glifos de `tools/fonts/icons.txt`.
+- [ ] `MaterialSymbolsRounded.ttf` pesa menos de 100 KB y contiene los glifos de `tools/fonts/icons.txt` y ninguno más, salvo `.notdef`.
 - [ ] `LICENSES.md`, `OFL.txt` y `Apache-2.0.txt` están en `Resources/Fonts`.
 - [ ] En las vistas no quedan emojis de estado (✓ ✗ 🔥 🛡️), hex sueltos ni `FontSize` sueltos.
 - [ ] `StyleGuidePage` muestra los tokens y componentes nuevos en claro y oscuro.
@@ -265,6 +272,7 @@ Si un grupo se queda grande, se puede partir. Por ejemplo, G4 en «Supuestos» y
 - **Unitarios (Core):**
   - Las propiedades calculadas que se añadan a los ViewModels (p. ej., la etiqueta del chip de racha o el texto del botón principal de Inicio), con xUnit y Shouldly.
   - Si cambia `Routes` o la navegación, se actualizan los tests de los ViewModels que navegan a `stats` o a `settings`.
+  - `TabBackNavigation.ShouldGoHome` (P): Progreso o Ajustes en su raíz → `true`; Inicio en su raíz → `false`; cualquier pestaña con páginas apiladas → `false`.
 - **Integración:** no aplica (sin cambios de API).
 - **Manual, en cada sub-issue y con la skill `maui-ui`:**
   - Capturas en claro, en oscuro y con `font_scale 2.0`.
