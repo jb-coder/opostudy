@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../schema/practical-case.schema.json",
+  "key": "malaga-programador-c1/practical-cases/0010",
+  "title": "Planificación de la migración de una aplicación municipal",
+  "section": "Bloque II-B. Materias específicas",
+  "statement": "La Diputación de Málaga planifica la migración de la aplicación de gestión de licencias del Ayuntamiento de Villasierra a una plataforma nueva. El equipo ha estimado cada actividad con tres valores, en días laborables, y ha recogido las prelaciones en este cuadro:\n\nActividad | Descripción | Precedentes | Optimista | Más probable | Pesimista\nA | Análisis de la aplicación actual | - | 3 | 3 | 9\nB | Diseño del nuevo modelo de datos | A | 4 | 5 | 12\nC | Migración de los datos | B | 6 | 8 | 16\nD | Desarrollo de la nueva interfaz | B | 7 | 9 | 17\nE | Adaptación de las interfaces con otros sistemas | A | 3 | 4 | 11\nF | Pruebas de integración | C, D | 4 | 4 | 10\nG | Formación de los usuarios | D, E | 2 | 2 | 8\nH | Pruebas de aceptación | F, G | 3 | 4 | 5\nI | Puesta en producción | H | 1 | 2 | 3\n\nLa duración esperada de cada actividad es (optimista + 4 · más probable + pesimista) / 6, en días. Salvo que una pregunta diga otra cosa: cada actividad empieza en cuanto terminan todas sus precedentes, no hay fechas impuestas ni límite de personas y el proyecto termina cuando termina la última actividad. Cada pregunta es independiente: parte del cuadro tal como está.",
+  "estimatedMinutes": 30,
+  "questions": [
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/01",
+      "statement": "¿Cuál es la duración esperada del proyecto?",
+      "options": [
+        {
+          "text": "27 días",
+          "isCorrect": false
+        },
+        {
+          "text": "31 días",
+          "isCorrect": true
+        },
+        {
+          "text": "30 días",
+          "isCorrect": false
+        },
+        {
+          "text": "48 días",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Con la fórmula de tres valores, las duraciones esperadas son: A 4, B 6, C 9, D 10, E 5, F 5, G 3, H 4 e I 2 días. El proyecto dura lo que la ruta más larga de la red, el camino crítico: A-B-D-F-H-I suma 4 + 6 + 10 + 5 + 4 + 2 = 31 días. Las otras rutas son más cortas: A-B-C-F-H-I suma 30, A-B-D-G-H-I suma 29 y A-E-G-H-I suma 18. Veintisiete días es lo que sale usando solo la estimación más probable de cada actividad, sin ponderarla con las otras dos; 30 es la duración de una ruta que no es la más larga, y 48 es la suma de todas las actividades, como si se hicieran una tras otra.",
+      "legalReference": "DOE, Earned Value Management Tutorial, módulo 3, «Methods for Determining Activity Duration»; NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.10"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/02",
+      "statement": "¿Qué actividades forman el camino crítico?",
+      "options": [
+        {
+          "text": "A, B, C, F, H e I",
+          "isCorrect": false
+        },
+        {
+          "text": "A, E, G, H e I",
+          "isCorrect": false
+        },
+        {
+          "text": "A, B, D, F, H e I",
+          "isCorrect": true
+        },
+        {
+          "text": "A, B, D, G, H e I",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El camino crítico es la secuencia de actividades vinculadas por la lógica de la red que tiene la mayor duración total hasta el fin del proyecto; sus actividades tienen holgura total cero. Con las duraciones esperadas (A 4, B 6, C 9, D 10, E 5, F 5, G 3, H 4, I 2), A-B-D-F-H-I suma 31 días. Las demás rutas son más cortas: A-B-C-F-H-I suma 30 días, A-B-D-G-H-I suma 29 y A-E-G-H-I suma 18, así que cualquier retraso en sus actividades se absorbe antes de afectar al fin del proyecto.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.10"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/03",
+      "statement": "¿Cuál es la holgura total de la actividad G?",
+      "options": [
+        {
+          "text": "2 días",
+          "isCorrect": true
+        },
+        {
+          "text": "0 días",
+          "isCorrect": false
+        },
+        {
+          "text": "3 días",
+          "isCorrect": false
+        },
+        {
+          "text": "5 días",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La holgura total es el tiempo que una actividad puede retrasarse sin impedir que el proyecto termine en su fecha. D termina a los 20 días de empezar el proyecto, así que G puede empezar entonces y terminar a los 23 días. Pero H no puede empezar hasta que termina F, a los 25 días, así que G puede terminar como tarde a los 25 días sin retrasar el proyecto: la holgura total de G es 25 - 23 = 2 días. Cero sería la holgura de una actividad crítica, y G no lo es; 3 es la duración esperada de G y 5, la de F, que no son holguras.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.11"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/04",
+      "statement": "¿Cuál es la holgura libre de la actividad E?",
+      "options": [
+        {
+          "text": "5 días",
+          "isCorrect": false
+        },
+        {
+          "text": "9 días",
+          "isCorrect": false
+        },
+        {
+          "text": "13 días",
+          "isCorrect": false
+        },
+        {
+          "text": "11 días",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La holgura libre es el tiempo que una actividad puede retrasarse sin afectar al comienzo temprano de sus sucesoras inmediatas. E termina a los 9 días de empezar el proyecto (4 de A y 5 suyos), y su única sucesora, G, no puede empezar hasta que termina D, a los 20 días: la holgura libre de E es 20 - 9 = 11 días. Trece es la holgura total de E, que sí admite retrasar a G hasta el límite que impone el proyecto (G puede empezar como tarde a los 22 días); 9 es el momento en que termina E y 5, su duración esperada.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.11"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/05",
+      "statement": "La adaptación de las interfaces (E) se retrasa y dura 12 días más de lo esperado. ¿Cuál es entonces la duración esperada del proyecto?",
+      "options": [
+        {
+          "text": "30 días",
+          "isCorrect": false
+        },
+        {
+          "text": "31 días",
+          "isCorrect": true
+        },
+        {
+          "text": "32 días",
+          "isCorrect": false
+        },
+        {
+          "text": "43 días",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "E tiene 13 días de holgura total: puede terminar como tarde a los 22 días de empezar el proyecto sin retrasar el fin. Con 12 días más termina a los 21, así que G empieza 1 día más tarde (a los 21 en lugar de a los 20) y termina a los 24, antes de los 25 en que H puede empezar por culpa de F. El camino crítico no cambia y el proyecto sigue durando 31 días. Cuarenta y tres es sumar el retraso a la duración como si E fuera crítica; 32 resulta de descontar solo la holgura libre (11 días), que mide cuánto puede retrasarse E sin mover a G, no sin retrasar el proyecto; y 30 es la duración de la ruta A-E-G-H-I con el retraso (4 + 17 + 3 + 4 + 2), que no es la más larga.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.11"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/06",
+      "statement": "La migración de los datos (C) se retrasa y dura 4 días más de lo esperado. ¿Cuál es entonces la duración esperada del proyecto?",
+      "options": [
+        {
+          "text": "35 días",
+          "isCorrect": false
+        },
+        {
+          "text": "31 días",
+          "isCorrect": false
+        },
+        {
+          "text": "34 días",
+          "isCorrect": true
+        },
+        {
+          "text": "33 días",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "C termina a los 19 días de empezar el proyecto y F no puede empezar hasta que termina D, a los 20 días, así que C tiene solo 1 día de holgura total. Con 4 días más, C termina a los 23 y F empieza a los 23 en lugar de a los 20: el proyecto se alarga 4 - 1 = 3 días y dura 34. La ruta A-B-C-F-H-I pasa a sumar 4 + 6 + 13 + 5 + 4 + 2 = 34 días y es ahora la más larga. Treinta y cinco es sumar el retraso entero, como si C fuera crítica; 31 supone que la holgura absorbe todo el retraso, y 33 resulta de descontar 2 días de holgura, que es la de otra actividad (G).",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.11"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/07",
+      "statement": "Se decide que la formación (G) comience 5 días después de que comience el desarrollo (D), en lugar de esperar a que D termine: una relación comienzo-comienzo con un desfase de 5 días. G sigue necesitando que haya terminado E. ¿Cuál es entonces la holgura total de G?",
+      "options": [
+        {
+          "text": "5 días",
+          "isCorrect": false
+        },
+        {
+          "text": "2 días",
+          "isCorrect": false
+        },
+        {
+          "text": "12 días",
+          "isCorrect": false
+        },
+        {
+          "text": "7 días",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "En una relación comienzo-comienzo la sucesora no puede empezar hasta que la predecesora ha empezado, y el desfase (lag) retrasa ese comienzo. D empieza a los 10 días de empezar el proyecto, así que G empieza a los 10 + 5 = 15 días (E ya ha terminado a los 9) y termina a los 18. H no puede empezar hasta que termina F, a los 25 días, por lo que la holgura total de G es 25 - 18 = 7 días y el proyecto sigue durando 31. Doce es lo que sale si se olvida el desfase (G empezaría a los 10 y terminaría a los 13); 2 es la holgura de G con la relación original, y 5 es el propio desfase.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.8.1, §5.5.8.2 y §5.5.11"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/08",
+      "statement": "La migración de los datos (C) y el desarrollo (D) pueden hacerse a la vez según el cuadro, pero la Diputación solo dispone de una técnica, Elena, que no puede hacer las dos al mismo tiempo ni recibir ayuda. Según Métrica v3, al asignar los recursos en el diagrama de Gantt se encadenan sus actividades por ocupación de recursos. ¿Cuál es entonces la duración esperada del proyecto?",
+      "options": [
+        {
+          "text": "31 días",
+          "isCorrect": false
+        },
+        {
+          "text": "41 días",
+          "isCorrect": false
+        },
+        {
+          "text": "40 días",
+          "isCorrect": true
+        },
+        {
+          "text": "48 días",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según Métrica v3, las actividades pueden hacerse en paralelo solo si no tienen dependencia funcional u orgánica, y al asignar los recursos se encadenan orgánicamente las actividades de cada uno. Elena hace C (9 días) y D (10 días) una tras otra, en cualquier orden, de modo que entre las dos ocupan 19 días desde que termina B (a los 10 días): terminan a los 29 días de empezar el proyecto, y F, que necesita las dos, empieza entonces. El proyecto dura 29 + 5 + 4 + 2 = 40 días. Treinta y uno es la duración con C y D en paralelo, 41 resulta de sumar la duración entera de D (10) al proyecto, y 48 es la suma de todas las actividades, como si todo se hiciera en serie.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Diagrama de Gantt»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/09",
+      "statement": "Según Métrica v3, en el diagrama de Gantt de la migración se añade el hito «Aplicación en producción» al terminar la actividad I. ¿Qué caracteriza a un hito?",
+      "options": [
+        {
+          "text": "Es un tipo de actividad que no representa trabajo ni tiene recursos asociados",
+          "isCorrect": true
+        },
+        {
+          "text": "Es una agrupación de actividades que se representa con una sola barra",
+          "isCorrect": false
+        },
+        {
+          "text": "Es un encadenamiento que obliga a una actividad a esperar a que otra haya terminado",
+          "isCorrect": false
+        },
+        {
+          "text": "Es un punto del diagrama en el que se decide qué recursos pasan a la siguiente fase",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 dice que «los hitos son un tipo de actividad que no representa trabajo ni tiene recursos asociados»: sirven para señalar un momento del plan, como la puesta en producción. Las actividades se agrupan en fases (segunda opción); el encadenamiento es el motivo por el que una actividad depende de otra, por prelaciones o por ocupación de recursos (tercera opción), y Métrica no atribuye a los hitos ninguna decisión sobre los recursos (cuarta opción).",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Diagrama de Gantt»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0010/10",
+      "statement": "El equipo consigue acortar el desarrollo (D) en 5 días, de modo que dura la mitad de lo esperado. ¿Cuál de estas actividades pasa entonces a formar parte del camino crítico?",
+      "options": [
+        {
+          "text": "La actividad E",
+          "isCorrect": false
+        },
+        {
+          "text": "La actividad G",
+          "isCorrect": false
+        },
+        {
+          "text": "La actividad D",
+          "isCorrect": false
+        },
+        {
+          "text": "La actividad C",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Con D en 5 días, la ruta A-B-D-F-H-I suma 4 + 6 + 5 + 5 + 4 + 2 = 26 días y deja de ser la más larga. La más larga pasa a ser A-B-C-F-H-I, con 4 + 6 + 9 + 5 + 4 + 2 = 30 días: C pasa a tener holgura total cero y el proyecto dura 30 días, uno menos, porque C tenía 1 día de holgura que limita lo que se gana al acortar D. D pasa a tener 4 días de holgura total y deja de ser crítica. G (ruta A-B-D-G-H-I, 24 días) y E (ruta A-E-G-H-I, 18 días) siguen con holgura.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.10 y §5.5.11"
+    }
+  ]
+}
