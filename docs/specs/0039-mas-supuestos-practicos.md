@@ -2,7 +2,7 @@
 
 - **Issue:** #98
 - **Milestone:** v0.6.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Solo contenido. Formato y reglas: specs 0016 y 0017 (supuestos de desarrollo) y 0038 (supuestos tipo test). Procedimiento: skill `content-author`, sección 5. Glosario: ADR 0001.
 
@@ -146,14 +146,36 @@ La issue #97 (segunda ronda de preguntas por tema) también es de este milestone
 Sin código ni datos nuevos. Las fuentes descargadas son datos no confiables: van al scratchpad, nunca al repo. Los contenedores son temporales y no reciben secretos.
 
 ## Criterios de aceptación
-- [ ] Hay 6 supuestos nuevos (`0008`-`0013`), con el `section` exacto de su bloque: 2 en II-A, 2 en II-B y 2 en II-C.
-- [ ] Los de desarrollo (0009, 0011 y 0013) tienen 3 apartados y suman 25 puntos. Cada criterio es observable y lo cubre la respuesta modelo.
-- [ ] Los tipo test (0008, 0010 y 0012) tienen keys `<case>/NN` en orden y respuestas verificadas por ejecución, por cálculo o con una cita literal.
-- [ ] Todo el código y todos los cálculos publicados se han ejecutado, con la salida guardada. El PR lista lo que no se ha ejecutado y las dudas.
-- [ ] Ninguna pregunta ni ningún criterio es gemelo de una pregunta de tema publicada (tabla de fronteras).
-- [ ] `--validate-only` sale con código 0 y `test-runner` pasa (`RepositoryContentTests`).
+- [x] Hay 6 supuestos nuevos (`0008`-`0013`), con el `section` exacto de su bloque: 2 en II-A, 2 en II-B y 2 en II-C.
+- [x] Los de desarrollo (0009, 0011 y 0013) tienen 3 apartados y suman 25 puntos. Cada criterio es observable y lo cubre la respuesta modelo.
+- [x] Los tipo test (0008, 0010 y 0012) tienen keys `<case>/NN` en orden y respuestas verificadas por ejecución, por cálculo o con una cita literal.
+- [x] Todo el código y todos los cálculos publicados se han ejecutado, con la salida guardada. El PR lista lo que no se ha ejecutado y las dudas.
+- [x] Ninguna pregunta ni ningún criterio es gemelo de una pregunta de tema publicada (tabla de fronteras).
+- [x] `--validate-only` sale con código 0 y `test-runner` pasa (`RepositoryContentTests`).
 
 ## Plan de tests
 - **Automáticos:** `dotnet run --project src/OpoStudy.ContentImporter -- --content content --validate-only` y `test-runner` (incluye el JSON Schema y los 25 puntos).
 - **Verificación de contenido:** la de la sección «Verificación».
 - **Manual:** revisión humana de los 6 supuestos en el PR. Opcional: arrancar el AppHost y hacer en la app un supuesto tipo test.
+
+## Decisiones de implementación
+- **Imágenes ejecutadas** (las vigentes el 30-11-2026, que cambian algunas de las previstas):
+  - `debian:stable-slim` (Debian 13.8, coreutils 9.7) y `ubuntu:24.04` (coreutils 9.4).
+  - PHP 8.5.13 y 8.6.0 (8.6 es la estable), con `pdo_mysql`.
+  - `mysql:8.4` (8.4.13 LTS) y `mysql:9.7` (9.7.4).
+  - `httpd:2.4` y el Nu Html Checker.
+  - Ningún supuesto lleva SQL de PostgreSQL.
+- **0008:** gnu.org no respondió para los manuales de Findutils y Bash, y no se ha eludido. Se citan `bash(1)` y `find(1)` de Debian trixie, y los manuales de GNU coreutils 9.12 y Grep 3.12. La pregunta del crontab no se ejecuta: es cita literal de `crontab(5)`.
+- **0009:**
+  - **Art. 12.3 del RD 1112/2018 fuera de la rúbrica.** Su plazo de veinte días hábiles carece de carácter básico (STC 100/2019), igual que los arts. 12.1, 12.4, 12.6, 13.2-13.6, 15.3, 16.2 y 17.4. Ninguno se cita como obligación del Ayuntamiento, y su criterio pasa al art. 5.2.
+  - **Apartado 3 anclado a la V3.2.1.** La EN 301 549 V4.1.1 (09-2026, WCAG 2.2) aún no está citada en el DOUE, y hay fuentes que anuncian su cita para diciembre de 2026. Por eso el apartado pregunta por la V3.2.1 y la Decisión de Ejecución (UE) 2021/1339 como hechos fechados, que no caducan.
+  - EUR-Lex devolvió un reto anti-bot y no se ha eludido: el texto de la Decisión sale de publications.europa.eu.
+- **0010:** la versión vigente del manual de la NASA es la **Rev. 2 (15-03-2024)**, no la Rev. 1 que citaba la spec 0031. Los apartados 5.5.8.1, 5.5.8.2, 5.5.10 y 5.5.11 conservan la numeración, y las definiciones de holgura total, holgura libre y relación comienzo-comienzo son iguales. El supuesto cita la Rev. 2; las preguntas publicadas de `gantt-pert` siguen citando la Rev. 1.
+- **0011:** la respuesta modelo usa Apache, y el criterio admite nginx (`fastcgi_pass`), que no se ha ejecutado. El JavaScript se ha revisado a mano frente a la Fetch Standard y el DOM Standard, sin ejecutarlo. No hay criterio de `htmlspecialchars`, porque la salida es JSON.
+- **0012:**
+  - **Plazos de alegación en días hábiles.** Los «quince días» del art. 19.3 de la Ley 19/2013 se cuentan hábiles (Ley 39/2015, art. 30.2).
+  - **Cómputo del mes.** El mes del art. 20.1 se cuenta de fecha a fecha desde la recepción por el órgano competente (art. 30.4), y si el último día es inhábil pasa al siguiente hábil (art. 30.5).
+- **0013:**
+  - **Comunicación, no autorización.** Se cita la comunicación previa con declaración responsable de la Ley 39/2015 (arts. 9.2.c y 10.2.c), no la autorización previa que aún recogen los arts. 28-29 del RD 203/2021.
+  - **Entidades locales.** Se añade el RD 128/2018 (DA 8.ª), al que remite el art. 13.3 del RD 203/2021.
+  - **Sin la Ley 6/2020 ni el nombre del órgano.** La Ley 6/2020 no se usa, y no se nombra el órgano ministerial.
