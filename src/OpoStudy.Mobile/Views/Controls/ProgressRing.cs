@@ -13,7 +13,7 @@ public sealed class ProgressRing : ContentView
     private const string AnimationName = "ProgressRingValue";
 
     public static readonly BindableProperty ProgressProperty =
-        BindableProperty.Create(nameof(Progress), typeof(double), typeof(ProgressRing), 0d, propertyChanged: (b, o, n) => ((ProgressRing)b).OnProgressChanged((double)o, (double)n));
+        BindableProperty.Create(nameof(Progress), typeof(double), typeof(ProgressRing), 0d, propertyChanged: (b, _, n) => ((ProgressRing)b).OnProgressChanged((double)n));
 
     public static readonly BindableProperty TrackColorProperty =
         BindableProperty.Create(nameof(TrackColor), typeof(Color), typeof(ProgressRing), Colors.Transparent, propertyChanged: (b, _, _) => ((ProgressRing)b).Redraw());
@@ -119,7 +119,7 @@ public sealed class ProgressRing : ContentView
     private static Color ResourceColor(string key) =>
         Application.Current?.Resources.TryGetValue(key, out var v) == true && v is Color c ? c : Colors.Transparent;
 
-    private void OnProgressChanged(double oldValue, double newValue)
+    private void OnProgressChanged(double newValue)
     {
         UpdateText();
 

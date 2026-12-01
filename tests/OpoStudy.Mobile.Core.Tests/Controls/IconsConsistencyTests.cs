@@ -7,15 +7,29 @@ namespace OpoStudy.Mobile.Core.Tests.Controls;
 
 public sealed class IconsConsistencyTests
 {
+    private const int PrivateUseFirst = 0xE000;
+    private const int PrivateUseLast = 0xF8FF;
+
     [Fact]
     public void IconsClass_Codepoints_MatchFontSubsetList()
     {
         var root = FindRepoRoot();
         var listed = ReadListedCodepoints(Path.Combine(root, "tools", "fonts", "icons.txt"));
-        var declared = ReadDeclaredCodepoints(Path.Combine(root, "src", "OpoStudy.Mobile", "Resources", "Icons.cs"));
+        var declared = ReadDeclaredCodepoints(IconsPath(root));
 
         listed.ShouldNotBeEmpty();
         declared.OrderBy(c => c).ShouldBe(listed.OrderBy(c => c));
+    }
+
+    [Fact]
+    public void IconsClass_Source_HasNoLiteralPrivateUseCharacters()
+    {
+        // Glyphs must be written as \uXXXX escapes: literal private-use characters are invisible in reviews.
+        var literals = File.ReadAllText(IconsPath(FindRepoRoot()))
+            .Where(c => c >= PrivateUseFirst && c <= PrivateUseLast)
+            .Select(c => ((int)c).ToString("X4", CultureInfo.InvariantCulture));
+
+        literals.ShouldBeEmpty();
     }
 
     private static HashSet<int> ReadListedCodepoints(string path)
@@ -37,27 +51,14 @@ public sealed class IconsConsistencyTests
         return set;
     }
 
-    // Icons.cs stores each glyph as a literal private-use character (or, equivalently, as a \uXXXX escape) inside a string constant.
-    private static HashSet<int> ReadDeclaredCodepoints(string path)
-    {
-        var text = File.ReadAllText(path);
-        var set = new HashSet<int>();
+    // Only the glyph constants count, e.g. public const string Home = "";
+    private static HashSet<int> ReadDeclaredCodepoints(string path) =>
+        Regex.Matches(File.ReadAllText(path), @"public const string \w+ = ""\\u([0-9A-Fa-f]{4})"";")
+            .Select(m => int.Parse(m.Groups[1].Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture))
+            .ToHashSet();
 
-        foreach (Match m in Regex.Matches(text, @"\\u([0-9A-Fa-f]{4})"))
-        {
-            set.Add(int.Parse(m.Groups[1].Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture));
-        }
-
-        foreach (var ch in text)
-        {
-            if (ch is >= '' and <= '')
-            {
-                set.Add(ch);
-            }
-        }
-
-        return set;
-    }
+    private static string IconsPath(string root) =>
+        Path.Combine(root, "src", "OpoStudy.Mobile", "Resources", "Icons.cs");
 
     private static string FindRepoRoot()
     {
