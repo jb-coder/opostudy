@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 35.1 dispone que la Junta de Gobierno «se integra por el Presidente y un número de Diputados no superior al tercio del número legal de los mismos, nombrados y separados libremente por aquél, dando cuenta al Pleno». Por tanto, ni la mitad ni los dos tercios ni un cuarto son el límite legal.",
       "legalReference": "Ley 7/1985, art. 35.1"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0011",
+      "statement": "Según el artículo 141.2 de la Constitución Española, el gobierno y la administración autónoma de las provincias estarán encomendados a:",
+      "options": [
+        {
+          "text": "Delegaciones del Gobierno u otros órganos de carácter periférico",
+          "isCorrect": false
+        },
+        {
+          "text": "Gobiernos autonómicos u otras instituciones de carácter ejecutivo",
+          "isCorrect": false
+        },
+        {
+          "text": "Diputaciones u otras Corporaciones de carácter representativo",
+          "isCorrect": true
+        },
+        {
+          "text": "Mancomunidades u otras entidades de carácter asociativo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 141.2 dispone que «El gobierno y la administración autónoma de las provincias estarán encomendados a Diputaciones u otras Corporaciones de carácter representativo». Ni los órganos periféricos del Gobierno, ni los Gobiernos autonómicos, ni las Mancomunidades son los órganos a los que el precepto encomienda ese gobierno y administración.",
+      "legalReference": "CE, art. 141.2"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0012",
+      "statement": "Según el artículo 142 de la Constitución Española, las Haciendas locales, que deberán disponer de los medios suficientes para el desempeño de las funciones que la ley atribuye a las Corporaciones respectivas, se nutrirán fundamentalmente de:",
+      "options": [
+        {
+          "text": "Tributos propios y de participación en los del Estado y de las Comunidades Autónomas",
+          "isCorrect": true
+        },
+        {
+          "text": "Tributos estatales cedidos y de participación en los de la Unión Europea",
+          "isCorrect": false
+        },
+        {
+          "text": "Transferencias estatales y de participación en los tributos autonómicos",
+          "isCorrect": false
+        },
+        {
+          "text": "Precios públicos propios y de participación en los ingresos patrimoniales",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 142 establece que las Haciendas locales «se nutrirán fundamentalmente de tributos propios y de participación en los del Estado y de las Comunidades Autónomas». Las demás opciones sustituyen los tributos propios por otras fuentes, o refieren la participación a tributos de la Unión Europea o a ingresos patrimoniales, que el precepto no menciona.",
+      "legalReference": "CE, art. 142"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0013",
+      "statement": "Según el artículo 3.2 de la Ley 7/1985, gozan de la condición de Entidades Locales, además de las territoriales:",
+      "options": [
+        {
+          "text": "Los Organismos autónomos locales",
+          "isCorrect": false
+        },
+        {
+          "text": "Las Sociedades mercantiles locales",
+          "isCorrect": false
+        },
+        {
+          "text": "Las Entidades públicas empresariales locales",
+          "isCorrect": false
+        },
+        {
+          "text": "Las Áreas Metropolitanas",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 3.2 señala que «Gozan, asimismo, de la condición de Entidades Locales» las Comarcas u otras entidades que agrupen varios Municipios (letra a), «Las Áreas Metropolitanas» (letra b) y las Mancomunidades de Municipios (letra c). Los organismos autónomos, las sociedades mercantiles y las entidades públicas empresariales locales no figuran en esa enumeración.",
+      "legalReference": "Ley 7/1985, art. 3.2.b)"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0014",
+      "statement": "Según el artículo 7.3 de la Ley 7/1985, las competencias que el Estado y las Comunidades Autónomas deleguen en las Entidades Locales preverán técnicas de dirección y control de:",
+      "options": [
+        {
+          "text": "Legalidad y economía de gestión",
+          "isCorrect": false
+        },
+        {
+          "text": "Oportunidad y eficiencia",
+          "isCorrect": true
+        },
+        {
+          "text": "Eficacia y sostenibilidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Idoneidad y eficacia técnica",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 7.3 dispone que las competencias delegadas «preverán técnicas de dirección y control de oportunidad y eficiencia». Ninguna de las otras parejas de criterios es la que recoge el precepto.",
+      "legalReference": "Ley 7/1985, art. 7.3"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0015",
+      "statement": "Según el artículo 13.4 de la Ley 7/1985, el nuevo municipio resultante de la fusión de municipios colindantes por convenio no podrá segregarse hasta transcurridos:",
+      "options": [
+        {
+          "text": "Un plazo de dos años",
+          "isCorrect": false
+        },
+        {
+          "text": "Un plazo de seis años",
+          "isCorrect": false
+        },
+        {
+          "text": "Un plazo de diez años",
+          "isCorrect": true
+        },
+        {
+          "text": "Un plazo de veinte años",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 13.4 establece que «El nuevo municipio resultante de la fusión no podrá segregarse hasta transcurridos diez años desde la adopción del convenio de fusión». Cualquier otro plazo es incorrecto.",
+      "legalReference": "Ley 7/1985, art. 13.4"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0016",
+      "statement": "Según el artículo 15 de la Ley 7/1985, la condición de vecino de un municipio se adquiere en el mismo momento de:",
+      "options": [
+        {
+          "text": "Su inscripción en el Padrón de su residencia habitual",
+          "isCorrect": true
+        },
+        {
+          "text": "La fijación de su residencia en el término municipal",
+          "isCorrect": false
+        },
+        {
+          "text": "La obtención del certificado de empadronamiento municipal",
+          "isCorrect": false
+        },
+        {
+          "text": "La notificación de la resolución de alta municipal",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 15 dispone que «La condición de vecino se adquiere en el mismo momento de su inscripción en el Padrón». Ni vivir en el municipio, ni obtener un certificado, ni la notificación de una resolución de alta son el momento que fija el precepto.",
+      "legalReference": "Ley 7/1985, art. 15"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0017",
+      "statement": "Según el artículo 20.1.d) de la Ley 7/1985, en los municipios no señalados en el título X, la Comisión Especial de Sugerencias y Reclamaciones existe cuando el Pleno así lo acuerde por el voto favorable de:",
+      "options": [
+        {
+          "text": "La mayoría simple de los miembros presentes en la sesión",
+          "isCorrect": false
+        },
+        {
+          "text": "Los dos tercios del número legal de sus miembros",
+          "isCorrect": false
+        },
+        {
+          "text": "Las tres quintas partes del número legal de sus miembros",
+          "isCorrect": false
+        },
+        {
+          "text": "La mayoría absoluta del número legal de sus miembros",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 20.1.d) señala que la Comisión Especial de Sugerencias y Reclamaciones existe en los municipios del título X «y en aquellos otros en que el Pleno así lo acuerde, por el voto favorable de la mayoría absoluta del número legal de sus miembros, o así lo disponga su Reglamento orgánico». Las demás mayorías no son las que exige el precepto.",
+      "legalReference": "Ley 7/1985, art. 20.1.d)"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0018",
+      "statement": "Según el artículo 23.3 de la Ley 7/1985, los Tenientes de Alcalde son libremente designados y removidos por el Alcalde de entre los miembros de la Junta de Gobierno Local y, donde ésta no exista, de entre:",
+      "options": [
+        {
+          "text": "Los portavoces de los grupos municipales",
+          "isCorrect": false
+        },
+        {
+          "text": "Los Concejales del Ayuntamiento",
+          "isCorrect": true
+        },
+        {
+          "text": "Los miembros de la Comisión Especial de Cuentas",
+          "isCorrect": false
+        },
+        {
+          "text": "Los funcionarios del Ayuntamiento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 23.3 establece que los Tenientes de Alcalde son «libremente designados y removidos por éste de entre los miembros de la Junta de Gobierno Local y, donde ésta no exista, de entre los Concejales». Los portavoces de los grupos, los miembros de la Comisión Especial de Cuentas y los funcionarios no son el colectivo que fija el precepto.",
+      "legalReference": "Ley 7/1985, art. 23.3"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0019",
+      "statement": "Según el artículo 46.2.b) de la Ley 7/1985, la antelación mínima con que han de convocarse las sesiones plenarias, salvo las extraordinarias que lo hayan sido con carácter urgente, es de:",
+      "options": [
+        {
+          "text": "Un día hábil",
+          "isCorrect": false
+        },
+        {
+          "text": "Tres días hábiles",
+          "isCorrect": false
+        },
+        {
+          "text": "Dos días hábiles",
+          "isCorrect": true
+        },
+        {
+          "text": "Cinco días hábiles",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 46.2.b) dispone que «Las sesiones plenarias han de convocarse, al menos, con dos días hábiles de antelación, salvo las extraordinarias que lo hayan sido con carácter urgente». Por tanto la antelación mínima es de dos días hábiles, no de uno, tres ni cinco.",
+      "legalReference": "Ley 7/1985, art. 46.2.b)"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0020",
+      "statement": "Según el artículo 25.4 de la Ley 7/1985, la Ley que determine las competencias municipales deberá ir acompañada de:",
+      "options": [
+        {
+          "text": "Una memoria económica que refleje el impacto sobre los recursos financieros de las Administraciones Públicas afectadas",
+          "isCorrect": true
+        },
+        {
+          "text": "Un informe jurídico que acredite el respeto a la autonomía de las Entidades Locales afectadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Un dictamen que valore la capacidad de gestión de cada una de las Entidades Locales afectadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Un estudio técnico que cuantifique el coste efectivo de los servicios de las Entidades Locales afectadas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 25.4 establece que la Ley a que se refiere el apartado anterior «deberá ir acompañada de una memoria económica que refleje el impacto sobre los recursos financieros de las Administraciones Públicas afectadas y el cumplimiento de los principios de estabilidad, sostenibilidad financiera y eficiencia del servicio o la actividad». No exige un informe jurídico, un dictamen sobre la capacidad de gestión ni un estudio de costes efectivos.",
+      "legalReference": "Ley 7/1985, art. 25.4"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0021",
+      "statement": "Según el artículo 26.3 de la Ley 7/1985, la asistencia de las Diputaciones a los Municipios, prevista en el artículo 36, se dirigirá preferentemente al establecimiento y adecuada prestación de:",
+      "options": [
+        {
+          "text": "Los servicios delegados",
+          "isCorrect": false
+        },
+        {
+          "text": "Los servicios de ámbito comarcal",
+          "isCorrect": false
+        },
+        {
+          "text": "Los servicios gestionados por consorcios",
+          "isCorrect": false
+        },
+        {
+          "text": "Los servicios mínimos",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 26.3 dispone que la asistencia de las Diputaciones a los Municipios, prevista en el artículo 36, «se dirigirá preferentemente al establecimiento y adecuada prestación de los servicios mínimos». Las demás opciones no son el destino preferente que fija el precepto.",
+      "legalReference": "Ley 7/1985, art. 26.3"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0022",
+      "statement": "Según el artículo 27.3 de la Ley 7/1985, entre las competencias que la Administración del Estado y las de las Comunidades Autónomas podrán delegar en los Municipios, siguiendo criterios homogéneos, figura:",
+      "options": [
+        {
+          "text": "La gestión de los centros penitenciarios situados en el término municipal",
+          "isCorrect": false
+        },
+        {
+          "text": "La expedición de los documentos de identidad de todos los vecinos",
+          "isCorrect": false
+        },
+        {
+          "text": "La gestión de oficinas unificadas de información y tramitación administrativa",
+          "isCorrect": true
+        },
+        {
+          "text": "La concesión de las prestaciones contributivas de la Seguridad Social",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 27.3 enumera, «entre otras», las competencias delegables; la letra n) es la «Gestión de oficinas unificadas de información y tramitación administrativa». La gestión de centros penitenciarios, la expedición de documentos de identidad y la concesión de prestaciones contributivas de la Seguridad Social no figuran en esa enumeración.",
+      "legalReference": "Ley 7/1985, art. 27.3.n)"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0023",
+      "statement": "Según el artículo 31.2 de la Ley 7/1985, son fines propios y específicos de la Provincia garantizar los principios de:",
+      "options": [
+        {
+          "text": "Coordinación y cooperación administrativas",
+          "isCorrect": false
+        },
+        {
+          "text": "Solidaridad y equilibrio intermunicipales",
+          "isCorrect": true
+        },
+        {
+          "text": "Subsidiariedad y proporcionalidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Descentralización y suficiencia financiera locales",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 31.2 señala que «Son fines propios y específicos de la Provincia garantizar los principios de solidaridad y equilibrio intermunicipales, en el marco de la política económica y social». Los demás pares de principios no son los que el precepto enuncia.",
+      "legalReference": "Ley 7/1985, art. 31.2"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0024",
+      "statement": "Según el artículo 36.1.h) de la Ley 7/1985, es competencia propia de la Diputación el seguimiento de:",
+      "options": [
+        {
+          "text": "Los costes efectivos de los servicios prestados por los municipios de su provincia",
+          "isCorrect": true
+        },
+        {
+          "text": "Los padrones de habitantes de los municipios de su provincia",
+          "isCorrect": false
+        },
+        {
+          "text": "Las plantillas de personal de los municipios de su provincia",
+          "isCorrect": false
+        },
+        {
+          "text": "Los contratos de servicios adjudicados por los municipios de su provincia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 36.1.h) incluye entre las competencias propias de la Diputación «El seguimiento de los costes efectivos de los servicios prestados por los municipios de su provincia». Ese precepto no atribuye a la Diputación el seguimiento de los padrones, de las plantillas ni de los contratos de los municipios.",
+      "legalReference": "Ley 7/1985, art. 36.1.h)"
+    },
+    {
+      "key": "malaga-programador-c1/regimen-local/0025",
+      "statement": "Según el artículo 36.2.b) de la Ley 7/1985, las subvenciones y ayudas que las Diputaciones otorguen con cargo a sus recursos propios para la realización y el mantenimiento de obras y servicios municipales se instrumentarán a través de:",
+      "options": [
+        {
+          "text": "Convenios singulares u otros instrumentos contractuales",
+          "isCorrect": false
+        },
+        {
+          "text": "Ordenanzas u otros instrumentos normativos",
+          "isCorrect": false
+        },
+        {
+          "text": "Resoluciones del Presidente u otros actos unilaterales",
+          "isCorrect": false
+        },
+        {
+          "text": "Planes especiales u otros instrumentos específicos",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 36.2.b) dispone que las Diputaciones «podrán otorgar subvenciones y ayudas con cargo a sus recursos propios para la realización y el mantenimiento de obras y servicios municipales, que se instrumentarán a través de planes especiales u otros instrumentos específicos». Convenios singulares, ordenanzas y resoluciones del Presidente no son los instrumentos que cita el precepto.",
+      "legalReference": "Ley 7/1985, art. 36.2.b)"
     }
   ]
 }
