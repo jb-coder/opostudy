@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../schema/practical-case.schema.json",
+  "key": "malaga-programador-c1/practical-cases/0008",
+  "title": "Administración de un servidor Linux de la Diputación",
+  "section": "Bloque II-A. Materias específicas",
+  "statement": "El Servicio de Informática de la Diputación de Málaga mantiene un servidor Linux con una carpeta compartida de proyecto, /srv/proyecto. Un administrador la dejó preparada, como root y con LC_ALL=C, con este guion (Bash):\n\ngroupadd sysadmin\ngroupadd devs\nuseradd -M -g sysadmin ana\nuseradd -M -g devs -G sysadmin luis\nuseradd -M -g devs eva\nmkdir -p /srv/proyecto/docs /srv/proyecto/scripts/old.sh /srv/proyecto/shared\ncd /srv/proyecto\nprintf 'Memoria 2026\\n' > docs/informe.txt\nprintf 'uno\\ndos\\ntres\\n' > docs/notas.txt\nprintf 'ana OK\\nluis FAIL\\nana OK\\neva OK\\nluis FAIL\\nana FAIL\\neva OK\\n' > access.log\ntouch scripts/backup.sh scripts/deploy.sh scripts/check.sh shared/sync.sh\nchown -R ana:sysadmin /srv/proyecto\nchmod 755 /srv/proyecto scripts scripts/check.sh\nchmod 775 docs\nchmod 664 docs/informe.txt docs/notas.txt\nchmod 644 access.log\nchmod 750 scripts/backup.sh scripts/deploy.sh scripts/old.sh shared/sync.sh\nchmod 2770 shared\n\nEs decir, hay tres usuarios (ana, cuyo grupo principal es sysadmin; luis, con grupo principal devs y sysadmin como grupo adicional; y eva, con grupo principal devs) y el árbol de ficheros que crea el guion. Cada pregunta es independiente: parte siempre de este estado inicial, sin los cambios de las demás. Las órdenes, que empiezan por «$», se ejecutan con Bash desde el directorio y con el usuario que indica cada enunciado. En las órdenes con ls -l, cut se queda solo con los campos que se indican; ningún resultado depende de fechas, tamaños ni del idioma.",
+  "estimatedMinutes": 30,
+  "questions": [
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/01",
+      "statement": "Como root, desde /srv/proyecto:\n\n$ chmod g+w,o-rx scripts/check.sh\n$ ls -l scripts/check.sh | cut -d' ' -f1\n\n¿Qué muestra la última orden?",
+      "options": [
+        {
+          "text": "-rwxrwx--x",
+          "isCorrect": false
+        },
+        {
+          "text": "-rwxr-x---",
+          "isCorrect": false
+        },
+        {
+          "text": "-rwxrwx---",
+          "isCorrect": true
+        },
+        {
+          "text": "-rwxrwxr-x",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el manual de coreutils, en un modo simbólico «g+w» añade el permiso de escritura al grupo y «o-rx» quita lectura y ejecución al resto de usuarios. check.sh parte de 755 (rwxr-xr-x): el grupo pasa de r-x a rwx y los demás de r-x a ---, así que queda rwxrwx--- con el carácter inicial «-» de fichero regular. «-rwxrwx--x» solo quitaría la lectura a los demás; «-rwxr-x---» ignora el g+w, y «-rwxrwxr-x» no aplica el o-rx.",
+      "legalReference": "GNU coreutils 9.12, «Symbolic Modes» y «ls: List directory contents»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/02",
+      "statement": "Como root, desde /srv/proyecto:\n\n$ chmod 2770 docs\n$ ls -ld docs | cut -d' ' -f1\n\n¿Qué muestra la última orden?",
+      "options": [
+        {
+          "text": "drwxrws---",
+          "isCorrect": true
+        },
+        {
+          "text": "drwxrwS---",
+          "isCorrect": false
+        },
+        {
+          "text": "drwxrwsr-x",
+          "isCorrect": false
+        },
+        {
+          "text": "drwsrwx---",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En el modo numérico el primer dígito (2) activa el bit set-group-ID, y los otros tres (770) dan rwx al propietario, rwx al grupo y nada al resto. Según el manual, ls combina ese bit en el tercer carácter del grupo: «s» si el bit de ejecución también está activo (aquí lo está, por el 7) y «S» si no lo está. Por eso es «drwxrws---». «drwxrwS---» exigiría un modo 2760; «drwxrwsr-x» corresponde a 2775, que da también lectura y ejecución al resto, y «drwsrwx---» es el bit set-user-ID del propietario (4770).",
+      "legalReference": "GNU coreutils 9.12, «Structure of File Mode Bits», «Numeric Modes» y «ls: List directory contents»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/03",
+      "statement": "Como luis, desde /srv/proyecto/shared:\n\n$ touch a.txt\n$ ls -l a.txt | cut -d' ' -f3,4\n\n¿Qué muestra la última orden (propietario y grupo)?",
+      "options": [
+        {
+          "text": "luis devs",
+          "isCorrect": false
+        },
+        {
+          "text": "ana sysadmin",
+          "isCorrect": false
+        },
+        {
+          "text": "root sysadmin",
+          "isCorrect": false
+        },
+        {
+          "text": "luis sysadmin",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "shared tiene el bit set-group-ID (2770) y pertenece al grupo sysadmin. Según el manual, en los directorios con ese bit los ficheros creados en ellos reciben el mismo grupo que el directorio, «no matter what group the user who creates them is in». El propietario es siempre quien crea el fichero: luis. luis puede escribir porque sysadmin es uno de sus grupos. «luis devs» sería lo que ocurriría sin el bit (en docs, por ejemplo), y ana o root no son quienes crean el fichero.",
+      "legalReference": "GNU coreutils 9.12, «Structure of File Mode Bits» y «ls: List directory contents»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/04",
+      "statement": "Como root, desde /srv/proyecto:\n\n$ chown eva: docs/informe.txt\n$ ls -l docs/informe.txt | cut -d' ' -f3,4\n\n¿Qué muestra la última orden (propietario y grupo)?",
+      "options": [
+        {
+          "text": "eva sysadmin",
+          "isCorrect": false
+        },
+        {
+          "text": "eva devs",
+          "isCorrect": true
+        },
+        {
+          "text": "eva eva",
+          "isCorrect": false
+        },
+        {
+          "text": "ana devs",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el manual, «owner:» (con los dos puntos y sin grupo) hace propietario a ese usuario y cambia el grupo del fichero al grupo de inicio de sesión (login group) del propietario. El de eva es devs, así que el resultado es «eva devs». Sin los dos puntos solo cambiaría el propietario y el grupo seguiría siendo sysadmin; y el grupo de eva no se llama eva, porque useradd -g le asignó devs.",
+      "legalReference": "GNU coreutils 9.12, «chown: Change file owner and group»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/05",
+      "statement": "Como root, desde /srv/proyecto:\n\n$ ln docs/informe.txt docs/copia.txt\n$ ln -s informe.txt docs/atajo.txt\n$ ls -l docs/informe.txt | cut -d' ' -f2\n\n¿Qué muestra la última orden (el contador de enlaces)?",
+      "options": [
+        {
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "text": "4",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El segundo campo de ls -l es el número de enlaces duros del fichero. Un enlace duro es otro nombre para el mismo inodo: ln informe.txt copia.txt lo eleva de 1 a 2. Un enlace simbólico, en cambio, es un fichero de un tipo especial que se refiere a otro por su nombre y tiene su propio inodo, así que atajo.txt no suma al contador de informe.txt.",
+      "legalReference": "GNU coreutils 9.12, «ln: Make links between files» y «ls: List directory contents»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/06",
+      "statement": "Como root, desde /srv/proyecto/docs:\n\n$ ln informe.txt dura.txt\n$ ln -s informe.txt simb.txt\n$ rm informe.txt\n$ cat dura.txt\n$ cat simb.txt 2>/dev/null\n$ echo $?\n\n¿Qué escriben estas órdenes?",
+      "options": [
+        {
+          "text": "Muestra «Memoria 2026» y después 1",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra «Memoria 2026» y después 0",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra «Memoria 2026» dos veces y después 0",
+          "isCorrect": false
+        },
+        {
+          "text": "No muestra nada y después 1",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "rm solo borra un nombre. Como dura.txt es un enlace duro (el mismo inodo), el contenido sigue ahí y cat dura.txt escribe «Memoria 2026». simb.txt es un enlace simbólico que apunta por nombre a informe.txt, que ya no existe; el sistema lo dereferencia al abrirlo y falla: cat no escribe nada por la salida estándar (su error va a /dev/null) y termina con estado 1. El «echo $?» muestra el estado de la última orden, o sea 1, no 0.",
+      "legalReference": "GNU coreutils 9.12, «ln: Make links between files»; bash(1), Debian trixie (bash 5.2.37), «REDIRECTION» y «EXIT STATUS»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/07",
+      "statement": "Como root, desde /srv/proyecto/docs (falta.txt no existe):\n\n$ cat notas.txt falta.txt 2>&1 >salida.txt | wc -l\n$ wc -l < salida.txt\n\n¿Qué números escriben, en este orden, las dos últimas órdenes?",
+      "options": [
+        {
+          "text": "Escriben 0 y 4",
+          "isCorrect": false
+        },
+        {
+          "text": "Escriben 3 y 1",
+          "isCorrect": false
+        },
+        {
+          "text": "Escriben 0 y 3",
+          "isCorrect": false
+        },
+        {
+          "text": "Escriben 1 y 3",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El orden de las redirecciones importa y se aplican de izquierda a derecha. Con «2>&1 >salida.txt» el error se duplica desde la salida estándar, que en ese momento es la tubería, y después la salida estándar se redirige al fichero. Así, la tubería recibe solo el mensaje de error de falta.txt (1 línea, que cuenta wc -l) y salida.txt recibe las 3 líneas de notas.txt. Con el orden inverso («>salida.txt 2>&1») los dos flujos irían al fichero y serían 0 y 4. El manual de Bash lo ilustra con «ls 2>&1 > dirlist», que redirige «only the standard output to file dirlist».",
+      "legalReference": "bash(1), Debian trixie (bash 5.2.37), «REDIRECTION»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/08",
+      "statement": "Como root, desde /srv/proyecto/docs:\n\n$ echo uno > a.log\n$ echo dos >> a.log\n$ echo tres > a.log\n$ echo cuatro >> a.log\n$ cat a.log\n\n¿Qué escribe la última orden?",
+      "options": [
+        {
+          "text": "Cuatro líneas: uno, dos, tres y cuatro",
+          "isCorrect": false
+        },
+        {
+          "text": "Dos líneas: tres y cuatro",
+          "isCorrect": true
+        },
+        {
+          "text": "Una línea: cuatro",
+          "isCorrect": false
+        },
+        {
+          "text": "Tres líneas: dos, tres y cuatro",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«>» abre el fichero para escribir y lo trunca: borra lo que hubiera, de modo que «echo tres > a.log» deja solo «tres». «>>» lo abre para añadir (appending) al final y lo crea si no existe. La secuencia deja «uno» y «dos» y luego los pierde con el tercer comando; después se añade «cuatro». El resultado es «tres» y «cuatro».",
+      "legalReference": "bash(1), Debian trixie (bash 5.2.37), «REDIRECTION» (Appending Redirected Output)"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/09",
+      "statement": "Como root, desde /srv/proyecto:\n\n$ grep -v OK access.log | cut -d' ' -f1 | sort | uniq -c\n\n¿Qué recuentos escribe, por nombre de usuario?",
+      "options": [
+        {
+          "text": "2 ana y 2 eva",
+          "isCorrect": false
+        },
+        {
+          "text": "3 ana, 2 eva y 2 luis",
+          "isCorrect": false
+        },
+        {
+          "text": "1 ana y 2 luis",
+          "isCorrect": true
+        },
+        {
+          "text": "2 ana y 1 luis",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«grep -v» invierte la selección: deja las líneas que no contienen OK, es decir, las tres de FAIL (luis, luis y ana). «cut -d' ' -f1» se queda con el primer campo, el usuario; «sort» las ordena (ana, luis, luis) y «uniq -c» agrupa las repetidas adyacentes y antepone el número de veces: 1 ana y 2 luis. «2 ana y 2 eva» sería grep OK, sin -v, y «3 ana, 2 eva y 2 luis» cuenta todas las líneas del fichero.",
+      "legalReference": "GNU Grep 3.12, §2.1.2 «Matching Control» (-v); GNU coreutils 9.12, «cut: Print selected parts of lines», «sort: Sort text files» y «uniq: Uniquify files»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/10",
+      "statement": "Como root, desde cualquier directorio:\n\n$ find /srv/proyecto -type f -name '*.sh' -perm 750 | sort\n\n¿Qué ficheros encuentra (se indican solo los nombres)?",
+      "options": [
+        {
+          "text": "backup.sh, deploy.sh y sync.sh",
+          "isCorrect": true
+        },
+        {
+          "text": "backup.sh, deploy.sh, old.sh y sync.sh",
+          "isCorrect": false
+        },
+        {
+          "text": "backup.sh, check.sh, deploy.sh y sync.sh",
+          "isCorrect": false
+        },
+        {
+          "text": "backup.sh y deploy.sh",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Las pruebas de find se combinan con un Y implícito. «-type f» deja solo los ficheros regulares (descarta el directorio old.sh, aunque su nombre y su modo 750 coincidan), «-name '*.sh'» los que acaban en .sh y «-perm 750» los que tienen exactamente esos permisos: «File's permission bits are exactly mode». check.sh queda fuera porque su modo es 755, y sync.sh, en shared, sí entra. Por eso salen backup.sh, deploy.sh y sync.sh.",
+      "legalReference": "find(1), Debian trixie (findutils 4.10.0), «-type», «-name» y «-perm»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/11",
+      "statement": "Como root, desde /srv/proyecto:\n\n$ grep -c root access.log && echo hay || echo ninguno\n$ echo $?\n\n¿Qué escriben estas dos líneas?",
+      "options": [
+        {
+          "text": "Escriben 0, hay y 0",
+          "isCorrect": false
+        },
+        {
+          "text": "Escriben ninguno y 0",
+          "isCorrect": false
+        },
+        {
+          "text": "Escriben 0, ninguno y 1",
+          "isCorrect": false
+        },
+        {
+          "text": "Escriben 0, ninguno y 0",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Con -c, grep escribe cuántas líneas coinciden (0, porque ningún usuario es root), pero su estado de salida sigue la regla general: «0 if a line is selected, 1 if no lines were selected». Al no seleccionar ninguna, termina con 1 aunque haya escrito el 0. Por eso el «&&» no ejecuta echo hay y el «||» sí ejecuta echo ninguno. El estado de la lista es el de la última orden ejecutada (echo ninguno, 0), y eso es lo que muestra «echo $?».",
+      "legalReference": "GNU Grep 3.12, §2.3 «Exit Status» y §2.1.3 «General Output Control»; bash(1), Debian trixie (bash 5.2.37), «Lists»"
+    },
+    {
+      "key": "malaga-programador-c1/practical-cases/0008/12",
+      "statement": "Un usuario añade esta línea a su crontab:\n\n30 2 * * 1-5 /srv/proyecto/scripts/backup.sh\n\n¿Cuándo ejecuta cron la orden?",
+      "options": [
+        {
+          "text": "A las 02:30, los días 1 a 5 de cada mes",
+          "isCorrect": false
+        },
+        {
+          "text": "A las 02:30, de lunes a viernes",
+          "isCorrect": true
+        },
+        {
+          "text": "A las 02:30, de enero a mayo",
+          "isCorrect": false
+        },
+        {
+          "text": "A las 02:30, de domingo a jueves",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Los cinco campos de crontab(5) son, por orden, minuto (0-59), hora (0-23), día del mes, mes y día de la semana (0-7, donde 0 o 7 es domingo), y los rangos son inclusivos. Así, «30 2» es la hora 02:30; los dos asteriscos dejan libres el día del mes y el mes; y «1-5» está en el campo del día de la semana, con lunes = 1, es decir, de lunes a viernes. «Los días 1 a 5 de cada mes» confunde el campo con el día del mes, «de enero a mayo» con el mes, y «de domingo a jueves» supone que el 1 es el domingo.",
+      "legalReference": "crontab(5), Debian trixie (cron 3.0pl1), «DESCRIPTION»"
+    }
+  ]
+}
