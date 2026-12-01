@@ -6,6 +6,26 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-01
+
+Más material para practicar: supuestos prácticos tipo test corregidos sin LLM, seis supuestos nuevos y las dos primeras tandas de la segunda ronda de preguntas. El Bloque I ya tiene 25 preguntas por tema.
+
+### Añadido
+
+- Supuestos prácticos tipo test: enunciado común plegable y preguntas de test corregidas al momento, sin LLM ni cuota (#99).
+- Seis supuestos prácticos nuevos (de 7 a 13), dos por bloque, que cubren 12 temas del Bloque II sin supuesto hasta ahora (#98).
+- Segunda ronda de preguntas, tanda 1: 50 preguntas más de la Constitución y la Ley 39/2015 (#97).
+- Segunda ronda de preguntas, tanda 2: 60 preguntas más de régimen local, personal, presupuesto y contratos de las entidades locales (#120).
+
+### Corregido
+
+- El título del enunciado se ajusta con letra grande y la duración de los supuestos tipo test se muestra como aproximada (#99).
+- Las preguntas de Gantt y PERT citan la revisión vigente del manual de la NASA (#97).
+
+### Mantenimiento
+
+- Hoja de ruta reordenada: v0.7.0 es el rediseño accesible, v0.8.0 el resto de la segunda ronda de preguntas, v0.9.0 el despliegue en VPS, v1.0.0 la publicación en Play Store y v1.1.0 iOS.
+
 ## [0.5.0] - 2026-11-30
 
 Más formas de estudiar: simulacro de examen, repaso espaciado, preguntas marcadas, repaso de falladas sin conexión y pantalla de ajustes, con el sistema de diseño revisado para accesibilidad.
@@ -122,7 +142,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/jb-coder/opostudy/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jb-coder/opostudy/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jb-coder/opostudy/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jb-coder/opostudy/compare/v0.2.0...v0.3.0
