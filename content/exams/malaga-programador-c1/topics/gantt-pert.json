@@ -96,7 +96,7 @@
         }
       ],
       "explanation": "El camino crítico es la secuencia de actividades de mayor duración total, y esa duración es la mínima posible del proyecto. Las rutas son A-C-E-F (4 + 5 + 4 + 3 = 16 semanas), A-D-F (4 + 6 + 3 = 13) y B-D-F (3 + 6 + 3 = 12), así que el camino crítico es A-C-E-F y el proyecto dura 16 semanas. Trece es la suma de una ruta no crítica, doce es la de la ruta más corta y 25 resulta de sumar todas las actividades como si se hicieran una tras otra.",
-      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 1), §5.5.10"
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.10"
     },
     {
       "key": "malaga-programador-c1/gantt-pert/0005",
@@ -120,7 +120,7 @@
         }
       ],
       "explanation": "La holgura total es el tiempo que una actividad puede retrasarse sin retrasar el fin del proyecto. El camino crítico es A-C-E-G, con 3 + 4 + 6 + 2 = 15 semanas, y la ruta que pasa por D es A-D-F-G, con 3 + 2 + 3 + 2 = 10 semanas, así que la holgura total de D es 15 - 10 = 5 semanas. Cero es la holgura libre de D, porque F empieza en cuanto D termina; 10 es la duración de su ruta y 13 resulta de restar a la duración del proyecto solo la duración de D (15 - 2).",
-      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 1), §5.5.10 y §5.5.11"
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.10 y §5.5.11"
     },
     {
       "key": "malaga-programador-c1/gantt-pert/0006",
@@ -144,7 +144,7 @@
         }
       ],
       "explanation": "La holgura libre es el tiempo que una actividad puede retrasarse sin afectar al inicio temprano de sus sucesoras inmediatas. D puede terminar al final de la semana 5 y su sucesora inmediata, E, no puede empezar hasta que termina B, al final de la semana 6, así que la holgura libre de D es 6 - 5 = 1 semana. Cuatro es la holgura total de D: el proyecto dura 16 semanas por el camino crítico A-B-C-F y la ruta D-E-F suma 12. Tres es la holgura de E (16 menos las 13 semanas de la ruta A-B-E-F) y cinco es la duración de D.",
-      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 1), §5.5.10 y §5.5.11"
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.10 y §5.5.11"
     },
     {
       "key": "malaga-programador-c1/gantt-pert/0007",
@@ -168,7 +168,7 @@
         }
       ],
       "explanation": "En la relación comienzo-comienzo la sucesora no puede empezar hasta que la predecesora ha empezado, y se usa cuando dos actividades han de arrancar a la vez, por ejemplo en los puntos de integración. La primera opción es la relación fin-comienzo, la más habitual; la tercera es fin-fin, y la cuarta, comienzo-fin, que el manual califica de muy poco común.",
-      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 1), §5.5.8.1"
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.8.1"
     },
     {
       "key": "malaga-programador-c1/gantt-pert/0008",
