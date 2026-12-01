@@ -171,11 +171,11 @@ Sin código ni datos nuevos. Las fuentes descargadas son datos no confiables: va
   - **Apartado 3 anclado a la V3.2.1.** La EN 301 549 V4.1.1 (09-2026, WCAG 2.2) aún no está citada en el DOUE, y hay fuentes que anuncian su cita para diciembre de 2026. Por eso el apartado pregunta por la V3.2.1 y la Decisión de Ejecución (UE) 2021/1339 como hechos fechados, que no caducan.
   - EUR-Lex devolvió un reto anti-bot y no se ha eludido: el texto de la Decisión sale de publications.europa.eu.
 - **0010:** la versión vigente del manual de la NASA es la **Rev. 2 (15-03-2024)**, no la Rev. 1 que citaba la spec 0031. Los apartados 5.5.8.1, 5.5.8.2, 5.5.10 y 5.5.11 conservan la numeración, y las definiciones de holgura total, holgura libre y relación comienzo-comienzo son iguales. El supuesto cita la Rev. 2; las preguntas publicadas de `gantt-pert` siguen citando la Rev. 1.
-- **0011:** la respuesta modelo usa Apache, y el criterio admite nginx (`fastcgi_pass`), que no se ha ejecutado. El JavaScript se ha revisado a mano frente a la Fetch Standard y el DOM Standard, sin ejecutarlo. No hay criterio de `htmlspecialchars`, porque la salida es JSON.
+- **0011:** el DNI se valida con `\z` y no con `$`, que acepta un salto de línea final, y un último `catch (Throwable)` responde 500 en JSON (cambios de la revisión del PR). La respuesta modelo usa Apache, y el criterio admite nginx (`fastcgi_pass`), que no se ha ejecutado. El JavaScript se ha revisado a mano frente a la Fetch Standard y el DOM Standard, sin ejecutarlo. No hay criterio de `htmlspecialchars`, porque la salida es JSON.
 - **0012:**
   - **Plazos de alegación en días hábiles.** Los «quince días» del art. 19.3 de la Ley 19/2013 se cuentan hábiles (Ley 39/2015, art. 30.2).
   - **Cómputo del mes.** El mes del art. 20.1 se cuenta de fecha a fecha desde la recepción por el órgano competente (art. 30.4), y si el último día es inhábil pasa al siguiente hábil (art. 30.5).
 - **0013:**
   - **Comunicación, no autorización.** Se cita la comunicación previa con declaración responsable de la Ley 39/2015 (arts. 9.2.c y 10.2.c), no la autorización previa que aún recogen los arts. 28-29 del RD 203/2021.
-  - **Entidades locales.** Se añade el RD 128/2018 (DA 8.ª), al que remite el art. 13.3 del RD 203/2021.
+  - **Entidades locales.** Tras la revisión del PR se retira el criterio de la DA 8.ª del RD 128/2018 (al que remite el art. 13.3 del RD 203/2021), porque su aplicación a la actuación automatizada era discutible. Lo sustituye el de las garantías del CSV (RD 203/2021, art. 21.2).
   - **Sin la Ley 6/2020 ni el nombre del órgano.** La Ley 6/2020 no se usa, y no se nombra el órgano ministerial.
