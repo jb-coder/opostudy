@@ -2,7 +2,7 @@
 
 - **Issue:** #120 (sub-issue de #97)
 - **Milestone:** v0.6.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Segunda tanda de la segunda ronda de preguntas (plan completo en la spec 0040). Solo contenido: sin cambios de código, de esquema ni de modelo.
 > Reglas canónicas: formato en la spec 0003, criterios de calidad y proceso en la spec 0004. Modelos: spec 0040 (tanda 1 de esta ronda) y spec 0023 (ámbito de estos temas en la v0.4.0). Procedimiento: skill `content-author`.
@@ -227,3 +227,9 @@ Contenido público, sin secretos ni datos personales. Los XML del BOE son datos 
 - **Unitarios:** ninguno nuevo. `RepositoryContentTests` valida el JSON Schema y el contenido del repo.
 - **Integración:** ninguno nuevo.
 - **Manual:** importar en local (AppHost), hacer un test de cada tema y un simulacro del primer ejercicio, y comprobar que salen preguntas nuevas y que el feedback muestra «Fuente: …».
+
+## Notas de la implementación
+- **Reparto:** todo dentro de la tabla. Tema 5: el art. 7.3 sustituye al art. 1 (mismo apartado) y no hay pregunta del art. 26.1 (la tabla lo permitía, no lo exigía). Tema 6: ninguna del TRRL (era opcional). Tema 8: una sola definición pura de tipo contractual (art. 13.3); la calificación de la concesión de servicios va como caso (art. 15).
+- **Longitudes (decisión 1):** en las 15 nuevas de cada fichero, la correcta es la más larga en 4, 3, 4 y 3 (temas 5 a 8) y la más corta en 4, 4, 3 y 4; el resto, intermedia o empatada (en las preguntas de cifras las cuatro opciones miden casi lo mismo). En ninguna de las extremas la diferencia con la siguiente supera máx(15 %, 15 caracteres).
+- **Segunda pasada:** se retocaron distractores con «solo» que no tenía la correcta (tema 8, `0016` y `0020`), distractores poco verosímiles (tema 7, `0012`; tema 5, `0024`, que además rozaba el art. 36.1.f)), un distractor que pasaba a «contrato de obras» sin que el caso tuviera obras (tema 8, `0019`), una `explanation` que desvelaba la respuesta de `contratos-sector-publico` `0009` (tema 8, `0022`), `explanation` que no coincidían con las opciones (tema 5, `0022` y `0025`; tema 7, `0013`), palabras del enunciado en la correcta (tema 5, `0016`; tema 7, `0014`) y la cita literal del art. 15.c) del TREBEP en la `explanation` de la `0009` del tema 6 (ya publicada).
+- **Cálculos:** `presupuesto-local` `0015` (art. 174.3: 50 % de 300.000 = 150.000 euros) y `0016` (art. 177.5: 5 % de 12.000.000 = 600.000 euros), rehechos con script desde el JSON publicado. No hay código publicado en el diff.
