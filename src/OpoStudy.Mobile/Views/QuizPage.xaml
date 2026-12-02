@@ -18,8 +18,13 @@
         <!-- Header -->
         <Grid
             Grid.Row="0"
-            ColumnDefinitions="Auto,*,Auto"
             Padding="{StaticResource HeaderPadding}">
+            <!-- Fixed side columns, so the title stays centred when the bookmark button is hidden -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{StaticResource MinTouchTarget}" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="{StaticResource MinTouchTarget}" />
+            </Grid.ColumnDefinitions>
             <Button
                 Style="{StaticResource IconButton}"
                 Text="{x:Static res:Icons.Close}"
@@ -122,59 +127,14 @@
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding Options}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:QuizOptionItem">
-                                <Border
-                                    Style="{StaticResource AnswerOptionBorder}"
-                                    SemanticProperties.Description="{Binding AccessibilityText}">
-                                    <Border.Triggers>
-                                        <DataTrigger TargetType="Border" Binding="{Binding State}" Value="{x:Static vm:OptionState.Correct}">
-                                            <Setter Property="Style" Value="{StaticResource AnswerOptionCorrect}" />
-                                        </DataTrigger>
-                                        <DataTrigger TargetType="Border" Binding="{Binding State}" Value="{x:Static vm:OptionState.Incorrect}">
-                                            <Setter Property="Style" Value="{StaticResource AnswerOptionWrong}" />
-                                        </DataTrigger>
-                                        <DataTrigger TargetType="Border" Binding="{Binding State}" Value="{x:Static vm:OptionState.Dimmed}">
-                                            <Setter Property="Opacity" Value="{StaticResource DimmedOpacity}" />
-                                        </DataTrigger>
-                                    </Border.Triggers>
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer
-                                            Command="{Binding AnswerCommand, Source={RelativeSource AncestorType={x:Type vm:QuizViewModel}}}"
-                                            CommandParameter="{Binding .}" />
-                                    </Border.GestureRecognizers>
-                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceM}">
-                                        <!-- Letter in a circle -->
-                                        <Border
-                                            Padding="0"
-                                            Stroke="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}"
-                                            StrokeThickness="{StaticResource AnswerOptionStroke}"
-                                            BackgroundColor="Transparent"
-                                            MinimumWidthRequest="{StaticResource AnswerLetterSize}"
-                                            MinimumHeightRequest="{StaticResource AnswerLetterSize}"
-                                            VerticalOptions="Start">
-                                            <Border.StrokeShape>
-                                                <RoundRectangle CornerRadius="{StaticResource CornerRadiusPillShape}" />
-                                            </Border.StrokeShape>
-                                            <Label
-                                                Style="{StaticResource ChipLabel}"
-                                                TextColor="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}"
-                                                Text="{Binding Letter}"
-                                                HorizontalOptions="Center"
-                                                VerticalOptions="Center" />
-                                        </Border>
-                                        <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXs}">
-                                            <Label Text="{Binding Text}" VerticalOptions="Center" />
-                                            <!-- State: icon and text, so it does not depend on colour -->
-                                            <HorizontalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding IsCorrectState}">
-                                                <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
-                                                <Label Style="{StaticResource AnswerCorrectLabel}" Text="{Binding StateText}" VerticalOptions="Center" />
-                                            </HorizontalStackLayout>
-                                            <HorizontalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding IsIncorrectState}">
-                                                <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" />
-                                                <Label Style="{StaticResource AnswerWrongLabel}" Text="{Binding StateText}" VerticalOptions="Center" />
-                                            </HorizontalStackLayout>
-                                        </VerticalStackLayout>
-                                    </Grid>
-                                </Border>
+                                <controls:AnswerOption
+                                    Letter="{Binding Letter}"
+                                    Text="{Binding Text}"
+                                    State="{Binding State}"
+                                    StateText="{Binding StateText}"
+                                    Description="{Binding AccessibilityText}"
+                                    Command="{Binding AnswerCommand, Source={RelativeSource AncestorType={x:Type vm:QuizViewModel}}}"
+                                    CommandParameter="{Binding .}" />
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
@@ -301,10 +261,11 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <!-- Single action at the bottom: next question, or the result after the last one -->
-        <Grid Grid.Row="3" Padding="{StaticResource PagePadding}" IsVisible="{Binding IsQuestionVisible}">
+        <!-- Single action at the bottom: next question, or the result after the last one. The margin is on the button, so the row takes no space before answering. -->
+        <Grid Grid.Row="3" IsVisible="{Binding IsQuestionVisible}">
             <Button
                 Style="{StaticResource PrimaryButton}"
+                Margin="{StaticResource PagePadding}"
                 Text="{Binding NextButtonText}"
                 Command="{Binding NextCommand}"
                 IsVisible="{Binding IsAnswered}" />

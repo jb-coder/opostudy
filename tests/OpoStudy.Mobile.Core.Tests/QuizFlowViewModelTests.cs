@@ -714,6 +714,52 @@ public sealed class QuizViewModelTests
     }
 
     [Fact]
+    public async Task AnswerCommand_GoalMetAndLevelUp_AnnouncesNoticesAfterResult()
+    {
+        var question = Question(1);
+        var correct = question.Options[0].Id;
+        GivenQuiz(Quiz(0, 0, question));
+        _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
+            .Returns(new AnswerFeedbackResponse(question.QuestionId, Feedback(correct, correct), true, 1, 0, 1, 1, new OpoStudy.Contracts.Progress.DailyProgressResponse(10, 10, true, 1), new OpoStudy.Contracts.Progress.XpGainResponse(65, 55, 120, 2, true)));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("¡Correcto!. ¡Objetivo diario cumplido! Racha: 1 día · +55 XP. ¡Has subido al nivel 2!");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_OnlyLevelUp_AnnouncesLevelUpAfterResult()
+    {
+        var question = Question(1);
+        var correct = question.Options[0].Id;
+        GivenQuiz(Quiz(0, 0, question));
+        GivenAnswerWithXp(question, correct, correct, true, 1, 0, 1, new OpoStudy.Contracts.Progress.XpGainResponse(10, 0, 120, 2, true));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("¡Correcto!. ¡Has subido al nivel 2!");
+    }
+
+    [Fact]
+    public async Task NextCommand_LastQuestionAnswered_AnnouncesQuizFinished()
+    {
+        var q = Question(1);
+        GivenQuiz(Quiz(0, 0, q));
+        GivenAnswer(q, q.Options[0].Id, q.Options[0].Id, true, 1, 0, 1);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await sut.NextCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce("Test terminado. 1 de 1 correctas");
+    }
+
+    [Fact]
     public async Task OnAppearingAsync_AnsweredQuestionAlreadyShown_DoesNotAnnounce()
     {
         var q = Question(1);

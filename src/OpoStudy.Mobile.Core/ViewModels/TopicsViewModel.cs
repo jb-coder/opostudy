@@ -452,6 +452,9 @@ public sealed partial class TopicsViewModel(
             item.MistakeCount = _mistakesByTopic.GetValueOrDefault(item.Id);
             item.MistakesMode = MistakesOnly;
         }
+
+        // A topic row is enabled by its availability, which depends on the mode and the mistake counts.
+        StartTopicQuizCommand.NotifyCanExecuteChanged();
     }
 
     [RelayCommand(CanExecute = nameof(CanStartTopicQuiz))]

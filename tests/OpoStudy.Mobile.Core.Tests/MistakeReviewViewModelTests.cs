@@ -107,6 +107,28 @@ public sealed class TopicsMistakesViewModelTests
     }
 
     [Fact]
+    public async Task MistakesOnly_Toggled_RaisesCanExecuteChangedAndUpdatesTopicAvailability()
+    {
+        GivenMistakes(1, 0);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var raised = 0;
+        sut.StartTopicQuizCommand.CanExecuteChanged += (_, _) => raised++;
+        sut.StartTopicQuizCommand.CanExecute(sut.Topics[1]).ShouldBeTrue();
+
+        sut.MistakesOnly = true;
+
+        raised.ShouldBeGreaterThan(0);
+        sut.StartTopicQuizCommand.CanExecute(sut.Topics[1]).ShouldBeFalse();
+
+        raised = 0;
+        sut.MistakesOnly = false;
+
+        raised.ShouldBeGreaterThan(0);
+        sut.StartTopicQuizCommand.CanExecute(sut.Topics[1]).ShouldBeTrue();
+    }
+
+    [Fact]
     public async Task MistakesOnly_EnabledWithSeveral_UsesPlural()
     {
         GivenMistakes(3, 2);

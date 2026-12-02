@@ -1,0 +1,145 @@
+using System.Windows.Input;
+
+using OpoStudy.Mobile.Core.ViewModels;
+
+namespace OpoStudy.Mobile.Views.Controls;
+
+/// <summary>
+/// One answer option: letter in a circle, text and, once corrected, an icon plus label ("Correcta", "Tu respuesta"). The whole option is
+/// the touch target and the reader gets one button described by <see cref="Description"/> (letter, text and state); on Android the
+/// native view is a clickable, focusable button. The option is disabled while <see cref="Command"/> cannot execute (it is not dimmed
+/// for that: the dimming of the options that are neither correct nor chosen comes from <see cref="State"/>).
+/// </summary>
+public partial class AnswerOption : ContentView
+{
+    public static readonly BindableProperty LetterProperty =
+        BindableProperty.Create(nameof(Letter), typeof(string), typeof(AnswerOption), string.Empty);
+
+    public static readonly BindableProperty TextProperty =
+        BindableProperty.Create(nameof(Text), typeof(string), typeof(AnswerOption), string.Empty);
+
+    public static readonly BindableProperty StateProperty =
+        BindableProperty.Create(
+            nameof(State),
+            typeof(OptionState),
+            typeof(AnswerOption),
+            OptionState.Neutral,
+            propertyChanged: (b, _, _) => ((AnswerOption)b).OnStateChanged());
+
+    public static readonly BindableProperty StateTextProperty =
+        BindableProperty.Create(nameof(StateText), typeof(string), typeof(AnswerOption), string.Empty);
+
+    /// <summary>What the screen reader says: letter, text and state. Set by the caller, which owns the wording.</summary>
+    public static readonly BindableProperty DescriptionProperty =
+        BindableProperty.Create(
+            nameof(Description),
+            typeof(string),
+            typeof(AnswerOption),
+            string.Empty,
+            propertyChanged: (b, _, n) => SemanticProperties.SetDescription((AnswerOption)b, n as string));
+
+    public static readonly BindableProperty CommandProperty =
+        BindableProperty.Create(
+            nameof(Command),
+            typeof(ICommand),
+            typeof(AnswerOption),
+            propertyChanged: (b, _, n) => ((AnswerOption)b).OnCommandChanged(n as ICommand));
+
+    public static readonly BindableProperty CommandParameterProperty =
+        BindableProperty.Create(nameof(CommandParameter), typeof(object), typeof(AnswerOption), propertyChanged: (b, _, _) => ((AnswerOption)b).UpdateEnabled());
+
+    public static readonly BindableProperty IsCorrectStateProperty =
+        BindableProperty.Create(nameof(IsCorrectState), typeof(bool), typeof(AnswerOption), false);
+
+    public static readonly BindableProperty IsIncorrectStateProperty =
+        BindableProperty.Create(nameof(IsIncorrectState), typeof(bool), typeof(AnswerOption), false);
+
+    private readonly CommandWatcher _watcher;
+    private NativeButton? _button;
+
+    public AnswerOption()
+    {
+        _watcher = new CommandWatcher(() => Dispatcher, UpdateEnabled);
+        InitializeComponent();
+        UpdateEnabled();
+        Loaded += (_, _) => _watcher.Load();
+        Unloaded += (_, _) => _watcher.Unload();
+    }
+
+    public string Letter
+    {
+        get => (string)GetValue(LetterProperty);
+        set => SetValue(LetterProperty, value);
+    }
+
+    public string Text
+    {
+        get => (string)GetValue(TextProperty);
+        set => SetValue(TextProperty, value);
+    }
+
+    public OptionState State
+    {
+        get => (OptionState)GetValue(StateProperty);
+        set => SetValue(StateProperty, value);
+    }
+
+    /// <summary>Visible label of the state ("Correcta", "Tu respuesta").</summary>
+    public string StateText
+    {
+        get => (string)GetValue(StateTextProperty);
+        set => SetValue(StateTextProperty, value);
+    }
+
+    public string Description
+    {
+        get => (string)GetValue(DescriptionProperty);
+        set => SetValue(DescriptionProperty, value);
+    }
+
+    public ICommand? Command
+    {
+        get => (ICommand?)GetValue(CommandProperty);
+        set => SetValue(CommandProperty, value);
+    }
+
+    public object? CommandParameter
+    {
+        get => GetValue(CommandParameterProperty);
+        set => SetValue(CommandParameterProperty, value);
+    }
+
+    public bool IsCorrectState => (bool)GetValue(IsCorrectStateProperty);
+
+    public bool IsIncorrectState => (bool)GetValue(IsIncorrectStateProperty);
+
+    private void OnStateChanged()
+    {
+        SetValue(IsCorrectStateProperty, State == OptionState.Correct);
+        SetValue(IsIncorrectStateProperty, State == OptionState.Incorrect);
+    }
+
+    private void OnCommandChanged(ICommand? newCommand)
+    {
+        _watcher.SetCommand(newCommand);
+        UpdateEnabled();
+    }
+
+    /// <summary>An option without a command, or whose command cannot execute, is disabled (not clickable).</summary>
+    private void UpdateEnabled() => IsEnabled = Command is { } command && command.CanExecute(CommandParameter);
+
+    private void Run()
+    {
+        if (IsEnabled && Command is { } command && command.CanExecute(CommandParameter))
+        {
+            command.Execute(CommandParameter);
+        }
+    }
+
+    protected override void OnHandlerChanged()
+    {
+        base.OnHandlerChanged();
+        _button ??= new NativeButton(() => Description, Run);
+        _button.Attach(Handler);
+    }
+}

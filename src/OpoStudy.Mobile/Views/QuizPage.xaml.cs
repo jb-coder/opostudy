@@ -28,13 +28,20 @@ public partial class QuizPage : ViewModelPage
         if (e.PropertyName == nameof(QuizViewModel.Progress) && sender is QuizViewModel viewModel)
         {
             // The progress advances over 200 ms, or jumps when the system has animations off (WCAG 2.3.3).
+            // The animation is our own (named), not ProgressTo's, so that it can be cancelled by name.
+            QuizProgress.AbortAnimation(ProgressAnimationName);
             if (Motion.AnimationsEnabled && IsLoaded)
             {
-                _ = QuizProgress.ProgressTo(viewModel.Progress, Motion.ProgressMilliseconds, Easing.CubicOut);
+                QuizProgress.Animate(
+                    ProgressAnimationName,
+                    value => QuizProgress.Progress = value,
+                    QuizProgress.Progress,
+                    viewModel.Progress,
+                    length: Motion.ProgressMilliseconds,
+                    easing: Easing.CubicOut);
             }
             else
             {
-                QuizProgress.AbortAnimation(ProgressAnimationName);
                 QuizProgress.Progress = viewModel.Progress;
             }
         }

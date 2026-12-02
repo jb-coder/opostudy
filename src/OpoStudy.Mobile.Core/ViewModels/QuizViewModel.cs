@@ -883,13 +883,22 @@ public sealed partial class QuizViewModel(
         LevelUpText = string.Empty;
     }
 
-    /// <summary>Says the result of the answer just given (the screen shows it without navigating): correct or not, and the right option.</summary>
+    /// <summary>Says the result of the answer just given (the screen shows it without navigating): correct or not, the right option and the goal or level-up notice, if any.</summary>
     private void AnnounceResult()
     {
         var correct = Options.FirstOrDefault(o => o.State == OptionState.Correct);
-        announcer.Announce(IsCorrect || correct is null
+        var message = IsCorrect || correct is null
             ? FeedbackTitle
-            : $"{FeedbackTitle}. La respuesta correcta es la opción {correct.Letter}");
+            : $"{FeedbackTitle}. La respuesta correcta es la opción {correct.Letter}";
+        foreach (var notice in new[] { GoalMetText, LevelUpText })
+        {
+            if (notice.Length > 0)
+            {
+                message = $"{message}. {notice}";
+            }
+        }
+
+        announcer.Announce(message);
     }
 
     private void ShowQuestion(int index)

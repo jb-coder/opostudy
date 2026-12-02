@@ -1,10 +1,5 @@
 using System.Windows.Input;
 
-#if ANDROID
-using AndroidX.Core.View;
-using AndroidX.Core.View.Accessibility;
-#endif
-
 using OpoStudy.Mobile.Core.Controls;
 
 namespace OpoStudy.Mobile.Views.Controls;
@@ -40,19 +35,12 @@ public partial class ListRow : ContentView
 
     public ListRow()
     {
+        _watcher = new CommandWatcher(() => Dispatcher, UpdateEnabled);
         InitializeComponent();
         UpdateDescription();
         UpdateEnabled();
-        Loaded += (_, _) =>
-        {
-            _loaded = true;
-            Subscribe(Command);
-        };
-        Unloaded += (_, _) =>
-        {
-            _loaded = false;
-            Unsubscribe();
-        };
+        Loaded += (_, _) => _watcher.Load();
+        Unloaded += (_, _) => _watcher.Unload();
     }
 
     /// <summary>Codepoint of the <c>Icons</c> font, e.g. <c>{x:Static res:Icons.Quiz}</c>.</summary>
@@ -88,10 +76,7 @@ public partial class ListRow : ContentView
 
     public bool HasDetail => (bool)GetValue(HasDetailProperty);
 
-    private bool _loaded;
-
-    /// <summary>The command whose <c>CanExecuteChanged</c> this row is currently subscribed to; null while unloaded.</summary>
-    private ICommand? _subscribedCommand;
+    private readonly CommandWatcher _watcher;
 
     private void UpdateDescription()
     {
@@ -103,50 +88,8 @@ public partial class ListRow : ContentView
 
     private void OnCommandChanged(ICommand? newCommand)
     {
-        Unsubscribe();
-        if (_loaded)
-        {
-            Subscribe(newCommand);
-        }
-
+        _watcher.SetCommand(newCommand);
         UpdateEnabled();
-    }
-
-    private void Subscribe(ICommand? command)
-    {
-        Unsubscribe();
-        if (command is null)
-        {
-            return;
-        }
-
-        command.CanExecuteChanged += OnCanExecuteChanged;
-        _subscribedCommand = command;
-        UpdateEnabled();
-    }
-
-    private void Unsubscribe()
-    {
-        if (_subscribedCommand is null)
-        {
-            return;
-        }
-
-        _subscribedCommand.CanExecuteChanged -= OnCanExecuteChanged;
-        _subscribedCommand = null;
-    }
-
-    private void OnCanExecuteChanged(object? sender, EventArgs e)
-    {
-        // CanExecuteChanged can be raised from any thread.
-        if (Dispatcher.IsDispatchRequired)
-        {
-            Dispatcher.Dispatch(UpdateEnabled);
-        }
-        else
-        {
-            UpdateEnabled();
-        }
     }
 
     /// <summary>A row without a command, or whose command cannot execute, is disabled: not clickable and dimmed by the Disabled visual state.</summary>
@@ -160,52 +103,12 @@ public partial class ListRow : ContentView
         }
     }
 
-#if ANDROID
-    private Android.Views.View? _native;
+    private NativeButton? _button;
 
     protected override void OnHandlerChanged()
     {
         base.OnHandlerChanged();
-        if (_native is not null)
-        {
-            _native.Click -= OnNativeClick;
-            _native = null;
-        }
-
-        if (Handler?.PlatformView is not Android.Views.View view)
-        {
-            return;
-        }
-
-        _native = view;
-        view.Clickable = true;
-        view.Focusable = true;
-        view.Click += OnNativeClick;
-        ViewCompat.SetAccessibilityDelegate(view, new ButtonAccessibilityDelegate(this));
+        _button ??= new NativeButton(() => ListRowText.Description(Title, Detail), Run);
+        _button.Attach(Handler);
     }
-
-    private void OnNativeClick(object? sender, EventArgs e) => Run();
-
-    /// <summary>
-    /// Exposes the row to TalkBack as a button: it announces "botón" and offers the click action. The description is read from the row
-    /// each time the node is built, because rows whose Title and Detail are set only in XAML got it before the handler existed and the
-    /// native view ended up without it.
-    /// </summary>
-    private sealed class ButtonAccessibilityDelegate(ListRow row) : AccessibilityDelegateCompat
-    {
-        public override void OnInitializeAccessibilityNodeInfo(Android.Views.View? host, AccessibilityNodeInfoCompat? info)
-        {
-            base.OnInitializeAccessibilityNodeInfo(host, info);
-            if (info is null)
-            {
-                return;
-            }
-
-            info.ContentDescription = ListRowText.Description(row.Title, row.Detail);
-            info.ClassName = "android.widget.Button";
-            info.Clickable = true;
-            info.AddAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ActionClick);
-        }
-    }
-#endif
 }

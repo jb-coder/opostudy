@@ -230,6 +230,8 @@ public sealed class QuizOfflineViewModelTests
 
     private readonly OfflineDoubles _offline = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private readonly Guid _quizId = Guid.NewGuid();
 
     private readonly Guid _examId = Guid.NewGuid();
@@ -240,7 +242,7 @@ public sealed class QuizOfflineViewModelTests
             _api,
             Substitute.For<INavigationService>(),
             Substitute.For<IDialogService>(),
-            Substitute.For<IScreenReaderAnnouncer>(),
+            _announcer,
             ReminderTestSupport.CreateService(),
             _offline.Quizzes,
             _offline.Synchronizer,
@@ -283,6 +285,22 @@ public sealed class QuizOfflineViewModelTests
         var answered = ok + ko;
         _offline.Quizzes.AnswerAsync(_quizId, question.QuestionId, Arg.Any<Guid>(), Arg.Any<CancellationToken>())
             .Returns(new OfflineAnswerResult(Feedback(question), finished, ok, ko, answered, 3));
+    }
+
+    [Fact]
+    public async Task AnswerCommand_Offline_AnnouncesResult()
+    {
+        var q1 = Question(1);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
+        _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new HttpRequestException());
+        GivenOfflineAnswer(q1, finished: true, ok: 1, ko: 0);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("¡Correcto!");
     }
 
     [Fact]
