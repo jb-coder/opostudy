@@ -47,7 +47,13 @@ public sealed partial class SettingsViewModel(
     public partial ExamItem? SelectedExam { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDailyGoal), nameof(DailyGoalDescription), nameof(ShowInitialLoading), nameof(ShowRefreshIndicator))]
     public partial string DailyGoalText { get; set; } = string.Empty;
+
+    public bool HasDailyGoal => DailyGoalText.Length > 0;
+
+    /// <summary>What the screen reader says for the goal row; without a loaded goal it says only the label.</summary>
+    public string DailyGoalDescription => HasDailyGoal ? $"Objetivo diario: {DailyGoalText}" : "Objetivo diario";
 
     /// <summary>Whether the reminder section is shown (only on platforms with a scheduler).</summary>
     public bool IsReminderSupported => reminders.IsSupported;
@@ -83,7 +89,8 @@ public sealed partial class SettingsViewModel(
 
     /// <summary>True while the exams, daily goal and profile are loading (separate from <c>IsBusy</c>, which guards sign-out and delete).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowInitialLoading))]
+    [NotifyPropertyChangedFor(nameof(ShowInitialLoading), nameof(ShowRefreshIndicator))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     public partial bool IsLoading { get; set; }
 
     /// <summary>True when the exams or the daily goal failed to load; shows the retry button.</summary>
@@ -101,6 +108,9 @@ public sealed partial class SettingsViewModel(
     /// <summary>Loading and nothing loaded yet (no exams and no daily goal).</summary>
     public bool ShowInitialLoading => IsLoading && Exams.Count == 0 && DailyGoalText.Length == 0;
 
+    /// <summary>The pull-to-refresh spinner, only when there is data on screen: the first load shows its own indicator and text.</summary>
+    public bool ShowRefreshIndicator => IsLoading && !ShowInitialLoading;
+
     public override async Task OnAppearingAsync()
     {
         LoadReminder();
@@ -108,7 +118,10 @@ public sealed partial class SettingsViewModel(
         await LoadAllAsync(PageToken);
     }
 
-    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    /// <summary>No refresh while another load runs (RefreshView also runs the command when IsRefreshing turns true) or while signing out or deleting.</summary>
+    private bool CanRefresh => IsNotBusy && !IsLoading;
+
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
     private async Task RefreshAsync(CancellationToken cancellationToken)
     {
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, PageToken);
@@ -117,6 +130,12 @@ public sealed partial class SettingsViewModel(
 
     private async Task LoadAllAsync(CancellationToken cancellationToken)
     {
+        if (IsLoading)
+        {
+            // A load is already running (appearing again, or a refresh): it brings the same data.
+            return;
+        }
+
         ErrorMessage = null;
         HasLoadError = false;
         HasNoExams = false;
@@ -139,8 +158,6 @@ public sealed partial class SettingsViewModel(
             IsLoading = false;
         }
     }
-
-    partial void OnDailyGoalTextChanged(string value) => OnPropertyChanged(nameof(ShowInitialLoading));
 
     protected override void OnBusyChanged()
     {
@@ -167,6 +184,8 @@ public sealed partial class SettingsViewModel(
                 }
 
                 SelectedExam = Exams.FirstOrDefault(e => saved is not null && e.Exam.Id == saved.ExamId);
+                OnPropertyChanged(nameof(ShowInitialLoading));
+                OnPropertyChanged(nameof(ShowRefreshIndicator));
             }
             finally
             {
