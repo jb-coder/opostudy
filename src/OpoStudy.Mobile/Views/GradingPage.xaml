@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:texts="clr-namespace:OpoStudy.Mobile.Core.PracticalCases;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
@@ -21,45 +22,98 @@
                 <Label Style="{StaticResource CaptionLabel}" Text="{Binding SubmittedText}" />
             </VerticalStackLayout>
 
-            <Border>
+            <!-- Summary. The state is always in the text; the status icons are decorative (hidden from the reader). -->
+            <Border Style="{StaticResource HeroCard}">
                 <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                    <!-- In progress: the spinner is accompanied by the status text. -->
+                    <!-- In progress -->
                     <ActivityIndicator IsRunning="{Binding IsInProgress}" IsVisible="{Binding IsInProgress}" />
 
-                    <!-- The state is in the text, never only in the icon or the colour. -->
-                    <Label
-                        Style="{StaticResource SuccessIconLabel}"
-                        Text="{x:Static res:Icons.Correct}"
-                        AutomationProperties.IsInAccessibleTree="True"
-                        IsVisible="{Binding IsCompleted}"
-                        SemanticProperties.Description="Corrección completada" />
-                    <Label
-                        Style="{StaticResource ErrorIconLabel}"
-                        Text="{x:Static res:Icons.Wrong}"
-                        AutomationProperties.IsInAccessibleTree="True"
-                        IsVisible="{Binding IsFailed}"
-                        SemanticProperties.Description="Corrección fallida" />
+                    <!-- Completed: score ring plus score text -->
+                    <FlexLayout
+                        Wrap="Wrap"
+                        JustifyContent="Center"
+                        AlignItems="Center"
+                        IsVisible="{Binding IsCompleted}">
+                        <controls:ProgressRing
+                            Margin="{StaticResource CatalogItemMargin}"
+                            Progress="{Binding ScoreProgress}"
+                            Label="Nota" />
+                        <VerticalStackLayout
+                            Margin="{StaticResource CatalogItemMargin}"
+                            Spacing="{StaticResource SpaceXs}"
+                            VerticalOptions="Center">
+                            <Label
+                                Style="{StaticResource HeroLabel}"
+                                FontFamily="AppBold"
+                                FontSize="{StaticResource FontSizeTitle}"
+                                Text="{Binding ScoreText}"
+                                IsVisible="{Binding HasScore}" />
+                            <Label
+                                Style="{StaticResource HeroLabel}"
+                                Text="{Binding StatusText}"
+                                SemanticProperties.Description="{Binding StatusText}" />
+                        </VerticalStackLayout>
+                    </FlexLayout>
 
+                    <!-- Failed: icon plus text -->
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="{StaticResource SpaceS}"
+                        IsVisible="{Binding IsFailed}">
+                        <Label Style="{StaticResource HeroIcon}" Text="{x:Static res:Icons.Wrong}" VerticalOptions="Start" />
+                        <Label
+                            Grid.Column="1"
+                            Style="{StaticResource HeroLabel}"
+                            FontFamily="AppBold"
+                            Text="{Binding StatusText}"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="{Binding StatusText}" />
+                    </Grid>
+
+                    <!-- In progress: status text -->
                     <Label
-                        Style="{StaticResource SubtitleLabel}"
+                        Style="{StaticResource HeroLabel}"
+                        FontFamily="AppBold"
                         Text="{Binding StatusText}"
+                        IsVisible="{Binding IsInProgress}"
                         SemanticProperties.Description="{Binding StatusText}" />
-                    <Label
-                        Style="{StaticResource DisplayLabel}"
-                        Text="{Binding ScoreText}"
-                        IsVisible="{Binding HasScore}" />
-                    <Label
-                        Style="{StaticResource SubtitleLabel}"
-                        Text="{Binding XpText}"
-                        IsVisible="{Binding HasXp}" />
+
+                    <!-- XP as an icon plus text line: a Chip shares PrimaryContainer with the HeroCard and would not show. -->
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="{StaticResource SpaceS}"
+                        IsVisible="{Binding HasXp}">
+                        <Label Style="{StaticResource HeroIcon}" Text="{x:Static res:Icons.Level}" VerticalOptions="Start" />
+                        <Label
+                            Grid.Column="1"
+                            Style="{StaticResource HeroLabel}"
+                            FontFamily="AppBold"
+                            Text="{Binding XpText}"
+                            VerticalOptions="Center" />
+                    </Grid>
+
                     <!-- The goal is announced with icon and text, never only with colour. -->
-                    <HorizontalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding MetDailyGoal}">
-                        <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
-                        <Label Style="{StaticResource SuccessLabel}" Text="{x:Static texts:PracticalCaseTexts.GoalMet}" />
-                    </HorizontalStackLayout>
-                    <Label Text="{Binding FeedbackText}" IsVisible="{Binding HasFeedback}" />
-                    <Label Style="{StaticResource CaptionLabel}" Text="{x:Static texts:PracticalCaseTexts.FailedNotCounted}" IsVisible="{Binding IsFailed}" />
-                    <Label Style="{StaticResource CaptionLabel}" Text="{x:Static texts:PracticalCaseTexts.InProgressHint}" IsVisible="{Binding ShowInProgressHint}" />
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="{StaticResource SpaceS}"
+                        IsVisible="{Binding MetDailyGoal}">
+                        <Label Style="{StaticResource HeroIcon}" Text="{x:Static res:Icons.Correct}" VerticalOptions="Start" />
+                        <Label
+                            Grid.Column="1"
+                            Style="{StaticResource HeroLabel}"
+                            Text="{x:Static texts:PracticalCaseTexts.GoalMet}"
+                            VerticalOptions="Center" />
+                    </Grid>
+
+                    <Label Style="{StaticResource HeroLabel}" Text="{Binding FeedbackText}" IsVisible="{Binding HasFeedback}" />
+                    <Label
+                        Style="{StaticResource HeroLabel}"
+                        Text="{x:Static texts:PracticalCaseTexts.FailedNotCounted}"
+                        IsVisible="{Binding IsFailed}" />
+                    <Label
+                        Style="{StaticResource HeroLabel}"
+                        Text="{x:Static texts:PracticalCaseTexts.InProgressHint}"
+                        IsVisible="{Binding ShowInProgressHint}" />
                 </VerticalStackLayout>
             </Border>
 
@@ -80,35 +134,38 @@
                                 <Label Text="{Binding Feedback}" IsVisible="{Binding HasFeedback}" />
 
                                 <VerticalStackLayout
-                                    Spacing="{StaticResource SpaceS}"
+                                    Spacing="{StaticResource SpaceM}"
                                     IsVisible="{Binding HasCriteria}"
                                     BindableLayout.ItemsSource="{Binding Criteria}">
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="vm:CriterionItem">
-                                            <Grid
-                                                ColumnDefinitions="*,Auto"
-                                                ColumnSpacing="{StaticResource SpaceM}"
+                                            <!-- Description at full width and the mark plus points below it: a side column
+                                                 squeezed the description into a narrow strip at 200 % font scale. -->
+                                            <VerticalStackLayout
+                                                Spacing="{StaticResource SpaceXs}"
                                                 SemanticProperties.Description="{Binding AccessibilityText}">
                                                 <Label Text="{Binding Description}" />
-                                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
-                                                    <Label Text="{Binding PointsText}" HorizontalTextAlignment="End" />
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceM}">
+                                                    <!-- The mark is icon plus text, never only colour. -->
+                                                    <HorizontalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding IsComplete}">
+                                                        <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
+                                                        <Label Style="{StaticResource SuccessLabel}" Text="{Binding MarkText}" VerticalOptions="Center" />
+                                                    </HorizontalStackLayout>
+                                                    <HorizontalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding IsNone}">
+                                                        <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" />
+                                                        <Label Style="{StaticResource ErrorLabel}" Text="{Binding MarkText}" VerticalOptions="Center" />
+                                                    </HorizontalStackLayout>
+                                                    <HorizontalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding IsPartial}">
+                                                        <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Partial}" />
+                                                        <Label Style="{StaticResource WarningLabel}" Text="{Binding MarkText}" VerticalOptions="Center" />
+                                                    </HorizontalStackLayout>
                                                     <Label
-                                                        Style="{StaticResource SuccessLabel}"
-                                                        Text="{Binding MarkLabel}"
+                                                        Grid.Column="1"
+                                                        Text="{Binding PointsText}"
                                                         HorizontalTextAlignment="End"
-                                                        IsVisible="{Binding IsComplete}" />
-                                                    <Label
-                                                        Style="{StaticResource ErrorLabel}"
-                                                        Text="{Binding MarkLabel}"
-                                                        HorizontalTextAlignment="End"
-                                                        IsVisible="{Binding IsNone}" />
-                                                    <Label
-                                                        Style="{StaticResource WarningLabel}"
-                                                        Text="{Binding MarkLabel}"
-                                                        HorizontalTextAlignment="End"
-                                                        IsVisible="{Binding IsPartial}" />
-                                                </VerticalStackLayout>
-                                            </Grid>
+                                                        VerticalOptions="Center" />
+                                                </Grid>
+                                            </VerticalStackLayout>
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>
                                 </VerticalStackLayout>
@@ -119,20 +176,11 @@
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="vm:GradingBlock">
                                             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                                <HorizontalStackLayout
-                                                    Spacing="{StaticResource SpaceS}"
-                                                    MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                                                    SemanticProperties.Description="{Binding StateText}"
-                                                    SemanticProperties.Hint="Toca dos veces para desplegar o plegar">
-                                                    <HorizontalStackLayout.GestureRecognizers>
-                                                        <TapGestureRecognizer Command="{Binding ToggleCommand}" />
-                                                    </HorizontalStackLayout.GestureRecognizers>
-                                                    <Label Text="{Binding Indicator}" VerticalOptions="Center" />
-                                                    <Label
-                                                        Style="{StaticResource SubtitleLabel}"
-                                                        Text="{Binding Title}"
-                                                        VerticalOptions="Center" />
-                                                </HorizontalStackLayout>
+                                                <controls:CollapsibleHeader
+                                                    Title="{Binding Title}"
+                                                    Description="{Binding StateText}"
+                                                    IsExpanded="{Binding IsExpanded}"
+                                                    Command="{Binding ToggleCommand}" />
                                                 <Label Text="{Binding Content}" IsVisible="{Binding IsExpanded}" />
                                             </VerticalStackLayout>
                                         </DataTemplate>
@@ -144,17 +192,22 @@
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
 
-            <Label
-                Style="{StaticResource WarningLabel}"
-                Text="{Binding ConnectionNotice}"
-                IsVisible="{Binding HasConnectionNotice}" />
-            <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding HasConnectionNotice}">
+                <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Offline}" VerticalOptions="Start" />
+                <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{Binding ConnectionNotice}" VerticalOptions="Center" />
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding HasError}">
+                <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" VerticalOptions="Start" />
+                <Label Grid.Column="1" Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" VerticalOptions="Center" />
+            </Grid>
 
             <Button
+                Style="{StaticResource PrimaryButton}"
                 Text="Recuperar mis respuestas"
                 Command="{Binding RecoverAnswersCommand}"
                 IsVisible="{Binding IsFailed}" />
             <Button
+                Style="{StaticResource PrimaryButton}"
                 Text="{x:Static texts:PracticalCaseTexts.RepeatCase}"
                 Command="{Binding RepeatCaseCommand}"
                 IsVisible="{Binding IsCompleted}" />

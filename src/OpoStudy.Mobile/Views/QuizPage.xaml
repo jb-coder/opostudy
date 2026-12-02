@@ -92,24 +92,13 @@
                 <!-- Common statement of a practical case: expanded until the first answer, then collapsed -->
                 <Border IsVisible="{Binding IsPracticalCase}">
                     <VerticalStackLayout BindingContext="{Binding CaseStatement}" Spacing="{StaticResource SpaceXs}">
-                        <!-- Grid instead of HorizontalStackLayout so the title wraps at large font scales -->
-                        <Grid
+                        <!-- Same collapsible header as GradingPage: native button for TalkBack, chevron icon, title wraps. -->
+                        <controls:CollapsibleHeader
                             x:DataType="vm:GradingBlock"
-                            ColumnDefinitions="Auto,*"
-                            ColumnSpacing="{StaticResource SpaceS}"
-                            MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                            SemanticProperties.Description="{Binding StateText}"
-                            SemanticProperties.Hint="Toca dos veces para desplegar o plegar">
-                            <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ToggleCommand}" />
-                            </Grid.GestureRecognizers>
-                            <Label Text="{Binding Indicator}" VerticalOptions="Center" />
-                            <Label
-                                Grid.Column="1"
-                                Style="{StaticResource SubtitleLabel}"
-                                Text="{Binding Title}"
-                                VerticalOptions="Center" />
-                        </Grid>
+                            Title="{Binding Title}"
+                            Description="{Binding StateText}"
+                            IsExpanded="{Binding IsExpanded}"
+                            Command="{Binding ToggleCommand}" />
                         <controls:SelectableLabel
                             x:DataType="vm:GradingBlock"
                             Text="{Binding Content}"

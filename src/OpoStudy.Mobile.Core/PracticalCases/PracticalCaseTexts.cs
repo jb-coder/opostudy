@@ -51,6 +51,10 @@ public static class PracticalCaseTexts
 
     public const string LoadingGradings = "Cargando correcciones…";
 
+    public const string MyGradingsDetail = "Historial de supuestos corregidos";
+
+    public const string PendingGradingDetail = "Toca para ver el estado";
+
     public const string LoadMore = "Cargar más";
 
     public const string HistoryInProgress = "En curso";

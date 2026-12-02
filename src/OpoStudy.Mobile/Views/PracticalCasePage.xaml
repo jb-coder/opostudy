@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:texts="clr-namespace:OpoStudy.Mobile.Core.PracticalCases;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:PracticalCaseViewModel"
@@ -22,13 +23,24 @@
                 </HorizontalStackLayout>
 
                 <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding NeedsConnection}">
-                    <Label Style="{StaticResource WarningLabel}" Text="{x:Static texts:PracticalCaseTexts.NeedsConnection}" />
-                    <Button Text="Reintentar" Command="{Binding LoadCommand}" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                        <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Offline}" VerticalOptions="Start" />
+                        <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{x:Static texts:PracticalCaseTexts.NeedsConnection}" VerticalOptions="Center" />
+                    </Grid>
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Reintentar"
+                        Command="{Binding LoadCommand}"
+                        SemanticProperties.Hint="Vuelve a cargar el supuesto" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasLoadError}">
                     <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                    <Button Text="Reintentar" Command="{Binding LoadCommand}" />
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Reintentar"
+                        Command="{Binding LoadCommand}"
+                        SemanticProperties.Hint="Vuelve a cargar el supuesto" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="{StaticResource SpaceL}" IsVisible="{Binding IsLoaded}">
@@ -41,13 +53,17 @@
                     </VerticalStackLayout>
 
                     <Border>
-                        <Label Text="{Binding Statement}" />
+                        <Label Text="{Binding Statement}" LineHeight="{StaticResource StatementLineHeight}" />
                     </Border>
 
-                    <Label
-                        Style="{StaticResource CaptionLabel}"
-                        Text="{Binding DraftNotice}"
-                        IsVisible="{Binding HasDraftNotice}" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding HasDraftNotice}">
+                        <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Review}" VerticalOptions="Start" />
+                        <Label
+                            Grid.Column="1"
+                            Style="{StaticResource CaptionLabel}"
+                            Text="{Binding DraftNotice}"
+                            VerticalOptions="Center" />
+                    </Grid>
 
                     <!--
                         BindableLayout instead of CollectionView (exception to the list rule): a case has at most 8 parts and
@@ -61,8 +77,8 @@
                                         Style="{StaticResource SubtitleLabel}"
                                         Text="{Binding Title}"
                                         SemanticProperties.HeadingLevel="Level2" />
-                                    <Label Text="{Binding Statement}" />
-                                    <Border Padding="{StaticResource SpaceS}">
+                                    <Label Text="{Binding Statement}" LineHeight="{StaticResource StatementLineHeight}" />
+                                    <Border Style="{StaticResource AnswerEditorBorder}">
                                         <Editor
                                             Style="{StaticResource AnswerEditorStyle}"
                                             Text="{Binding Answer}"
@@ -76,11 +92,19 @@
                                         HorizontalOptions="End"
                                         Text="{Binding CharacterCountText}"
                                         IsVisible="{Binding IsNotNearLimit}" />
-                                    <Label
-                                        Style="{StaticResource WarningLabel}"
+                                    <!-- Near the limit: warning icon plus text, aligned to the right. -->
+                                    <Grid
+                                        ColumnDefinitions="Auto,Auto"
+                                        ColumnSpacing="{StaticResource SpaceS}"
                                         HorizontalOptions="End"
-                                        Text="{Binding CharacterCountText}"
-                                        IsVisible="{Binding IsNearLimit}" />
+                                        IsVisible="{Binding IsNearLimit}">
+                                        <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Center" />
+                                        <Label
+                                            Grid.Column="1"
+                                            Style="{StaticResource WarningLabel}"
+                                            Text="{Binding CharacterCountText}"
+                                            VerticalOptions="Center" />
+                                    </Grid>
                                 </VerticalStackLayout>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
@@ -89,24 +113,31 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <!-- Fixed bottom bar: messages, quota and submit. -->
-        <Border Grid.Row="1" IsVisible="{Binding IsLoaded}">
-            <VerticalStackLayout Spacing="{StaticResource SpaceS}">
-                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
-                <Label Style="{StaticResource WarningLabel}" Text="{Binding QuotaMessage}" IsVisible="{Binding HasQuotaMessage}" />
-                <Label Style="{StaticResource CaptionLabel}" Text="{Binding SavedNotice}" IsVisible="{Binding HasSavedNotice}" />
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceM}">
-                    <Label
-                        Style="{StaticResource CaptionLabel}"
-                        Text="{Binding QuotaSummary}"
-                        IsVisible="{Binding HasQuota}"
-                        VerticalOptions="Center" />
-                    <Button
-                        Grid.Column="1"
-                        Text="Enviar a corregir"
-                        Command="{Binding SubmitCommand}" />
+        <!-- Fixed bottom bar: Surface with an Outline line on top (decorative); messages, quota and submit, stacked so nothing is squeezed at 200 %. -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            IsVisible="{Binding IsLoaded}"
+            BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}">
+            <BoxView
+                HeightRequest="{StaticResource AnswerOptionStroke}"
+                Color="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}"
+                AutomationProperties.IsInAccessibleTree="False" />
+            <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceS}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding HasError}">
+                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" VerticalOptions="Start" />
+                    <Label Grid.Column="1" Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" VerticalOptions="Center" />
                 </Grid>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding HasQuotaMessage}">
+                    <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                    <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{Binding QuotaMessage}" VerticalOptions="Center" />
+                </Grid>
+                <Label Style="{StaticResource CaptionLabel}" Text="{Binding SavedNotice}" IsVisible="{Binding HasSavedNotice}" />
+                <Label Style="{StaticResource CaptionLabel}" Text="{Binding QuotaSummary}" IsVisible="{Binding HasQuota}" />
+                <Button
+                    Style="{StaticResource PrimaryButton}"
+                    Text="Enviar a corregir"
+                    Command="{Binding SubmitCommand}" />
             </VerticalStackLayout>
-        </Border>
+        </VerticalStackLayout>
     </Grid>
 </views:ViewModelPage>

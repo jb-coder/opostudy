@@ -43,6 +43,7 @@
     <!-- Statistics: month calendar cells and the practical case bar chart -->
     <Thickness x:Key="ListHeaderPadding">0,0,0,12</Thickness>
     <Thickness x:Key="ListFooterPadding">0,12,0,0</Thickness>
+    <Thickness x:Key="GroupHeaderPadding">0,12,0,4</Thickness>
     <Thickness x:Key="CalendarCellGap">2</Thickness>
     <Thickness x:Key="IndexCellMargin">4</Thickness>
     <CornerRadius x:Key="CalendarCornerRadius">8</CornerRadius>

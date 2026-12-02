@@ -30,7 +30,8 @@ public sealed record PracticalCaseItem(PracticalCaseSummaryResponse Case, bool H
         ? PracticalCaseTexts.TestCaseDetails(Case.QuestionCount, Case.EstimatedMinutes)
         : PracticalCaseTexts.CaseDetails(Case.PartCount, Case.MaxPoints, Case.EstimatedMinutes);
 
-    public string AccessibilityText => HasDraft ? $"{Title}. {Details}. {PracticalCaseTexts.DraftMark}" : $"{Title}. {Details}";
+    /// <summary>Details and, when there is a local draft, the draft mark: "3 apartados · 25 puntos · 40 min · Borrador".</summary>
+    public string DetailText => HasDraft ? $"{Details} · {PracticalCaseTexts.DraftMark}" : Details;
 }
 
 /// <summary>The cases of a block (<see cref="PracticalCaseSummaryResponse.Section"/>).</summary>
