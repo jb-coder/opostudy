@@ -6,8 +6,8 @@ namespace OpoStudy.Mobile.Views.Controls;
 
 /// <summary>
 /// One answer option: letter in a circle, text and, once corrected, an icon plus label ("Correcta", "Tu respuesta"). The whole option is
-/// the touch target and the reader gets one button described by <see cref="Description"/> (letter, text and state); on Android the
-/// native view is a clickable, focusable button. While <see cref="Command"/> cannot execute the option is NOT disabled (no dimming, no
+/// the touch target and the reader gets one node described by <see cref="Description"/> (letter, text and state); on Android it is a
+/// clickable, focusable button while the option can be answered, and plain focusable text once answered. While <see cref="Command"/> cannot execute the option is NOT disabled (no dimming, no
 /// "desactivado" for the reader): it just stops being clickable and the reader hears it as plain text. The dimming of the options that are
 /// neither correct nor chosen comes from <see cref="State"/>.
 /// </summary>
