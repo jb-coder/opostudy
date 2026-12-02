@@ -45,6 +45,7 @@ catch (System.Xml.XmlException ex)
     ("Warning", "Surface", 4.5, "Text"),
     ("OnPrimaryContainer", "PrimaryContainer", 4.5, "Text"),
     ("Primary", "PrimaryContainer", 4.5, "Text"),
+    ("OnSurface", "PrimaryContainer", 4.5, "Text"),
     ("OnSurface", "SuccessContainer", 4.5, "Text"),
     ("OnSurface", "ErrorContainer", 4.5, "Text"),
     ("Success", "SuccessContainer", 4.5, "Text"),

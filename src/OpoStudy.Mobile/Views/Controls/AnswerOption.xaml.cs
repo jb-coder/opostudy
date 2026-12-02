@@ -59,6 +59,9 @@ public partial class AnswerOption : ContentView
     public static readonly BindableProperty IsIncorrectStateProperty =
         BindableProperty.Create(nameof(IsIncorrectState), typeof(bool), typeof(AnswerOption), false);
 
+    public static readonly BindableProperty IsSelectedStateProperty =
+        BindableProperty.Create(nameof(IsSelectedState), typeof(bool), typeof(AnswerOption), false);
+
     private readonly CommandWatcher _watcher;
     private NativeButton? _button;
 
@@ -118,8 +121,11 @@ public partial class AnswerOption : ContentView
 
     public bool IsIncorrectState => (bool)GetValue(IsIncorrectStateProperty);
 
+    public bool IsSelectedState => (bool)GetValue(IsSelectedStateProperty);
+
     private void OnStateChanged()
     {
+        SetValue(IsSelectedStateProperty, State == OptionState.Selected);
         SetValue(IsCorrectStateProperty, State == OptionState.Correct);
         SetValue(IsIncorrectStateProperty, State == OptionState.Incorrect);
         _button?.Refresh();

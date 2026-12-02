@@ -30,7 +30,10 @@ public sealed partial class MockExamOptionItem(Guid id, string letter, string te
     [NotifyPropertyChangedFor(nameof(StateText))]
     [NotifyPropertyChangedFor(nameof(HasStateText))]
     [NotifyPropertyChangedFor(nameof(AccessibilityText))]
+    [NotifyPropertyChangedFor(nameof(State))]
     public partial bool IsSelected { get; set; }
+
+    public OptionState State => IsSelected ? OptionState.Selected : OptionState.Neutral;
 
     public string StateText => IsSelected ? "Seleccionada" : string.Empty;
 
@@ -63,24 +66,21 @@ public sealed partial class MockExamQuestionItem : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAnswered))]
     [NotifyPropertyChangedFor(nameof(StatusText))]
-    [NotifyPropertyChangedFor(nameof(AnsweredMark))]
     [NotifyPropertyChangedFor(nameof(IndexDescription))]
     public partial Guid? SelectedOptionId { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IndexDescription))]
     public partial bool IsCurrent { get; set; }
 
     public bool IsAnswered => SelectedOptionId is not null;
 
     public string StatusText => IsAnswered ? "respondida" : "en blanco";
 
-    /// <summary>Visible mark of an answered question in the index (the state is not only a color).</summary>
-    public string AnsweredMark => IsAnswered ? "✓" : "–";
-
     public string NumberText => Number.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>What the screen reader says for the index button: the state is text, not only a color.</summary>
-    public string IndexDescription => $"Pregunta {Number}, {StatusText}";
+    public string IndexDescription => IsCurrent ? $"Pregunta {Number}, {StatusText}, actual" : $"Pregunta {Number}, {StatusText}";
 
     public void Select(Guid optionId)
     {
@@ -223,7 +223,14 @@ public sealed partial class MockExamViewModel(
     public partial int CurrentIndex { get; set; }
 
     [ObservableProperty]
-    public partial string ProgressText { get; set; } = string.Empty;
+    public partial string PositionText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string AnsweredText { get; set; } = string.Empty;
+
+    /// <summary>Answered questions over the total, 0 to 1 (0 when there are no questions).</summary>
+    [ObservableProperty]
+    public partial double AnsweredProgress { get; set; }
 
     public bool CanGoPrevious => CurrentIndex > 0;
 
@@ -526,7 +533,9 @@ public sealed partial class MockExamViewModel(
     private void UpdateProgress()
     {
         var answered = Questions.Count(q => q.IsAnswered);
-        ProgressText = MockExamTexts.Progress(CurrentIndex + 1, Questions.Count, answered);
+        PositionText = MockExamTexts.Position(CurrentIndex + 1, Questions.Count);
+        AnsweredText = MockExamTexts.Answered(answered, Questions.Count);
+        AnsweredProgress = Questions.Count == 0 ? 0 : (double)answered / Questions.Count;
         ClearAnswerCommand.NotifyCanExecuteChanged();
     }
 

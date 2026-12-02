@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:texts="clr-namespace:OpoStudy.Mobile.Core.MockExams;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
@@ -33,12 +34,15 @@
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
                         <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}" Text="Reintentar" Command="{Binding RefreshCommand}" />
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding NeedsConnection}">
-                        <Label Style="{StaticResource WarningLabel}" Text="{x:Static texts:MockExamTexts.NeedsConnection}" />
-                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                            <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Offline}" VerticalOptions="Start" />
+                            <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{x:Static texts:MockExamTexts.NeedsConnection}" VerticalOptions="Center" />
+                        </Grid>
+                        <Button Style="{StaticResource SecondaryButton}" Text="Reintentar" Command="{Binding RefreshCommand}" />
                     </VerticalStackLayout>
 
                     <Label
@@ -54,18 +58,50 @@
                 <DataTemplate x:DataType="vm:ExerciseItem">
                     <Border>
                         <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}" SemanticProperties.Description="{Binding AccessibilityText}">
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="{StaticResource SpaceM}"
+                                SemanticProperties.Description="{Binding AccessibilityText}">
+                                <Border
+                                    Padding="0"
+                                    Stroke="Transparent"
+                                    StrokeThickness="0"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}"
+                                    MinimumWidthRequest="{StaticResource IconContainerSize}"
+                                    MinimumHeightRequest="{StaticResource IconContainerSize}"
+                                    VerticalOptions="Start"
+                                    AutomationProperties.IsInAccessibleTree="False">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="{StaticResource CornerRadiusPillShape}" />
+                                    </Border.StrokeShape>
+                                    <Label
+                                        Style="{StaticResource IconLabel}"
+                                        Text="{x:Static res:Icons.MockExam}"
+                                        TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXs}" VerticalOptions="Center">
+                                    <Label
+                                        Style="{StaticResource SubtitleLabel}"
+                                        Text="{Binding Title}"
+                                        SemanticProperties.HeadingLevel="Level2" />
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding Details}" />
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding PenaltyText}" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="{StaticResource SpaceS}"
+                                IsVisible="{Binding HasAvailabilityText}">
+                                <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
                                 <Label
-                                    Style="{StaticResource SubtitleLabel}"
-                                    Text="{Binding Title}"
-                                    SemanticProperties.HeadingLevel="Level2" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{Binding Details}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{Binding PenaltyText}" />
-                                <Label
+                                    Grid.Column="1"
                                     Style="{StaticResource WarningLabel}"
                                     Text="{Binding AvailabilityText}"
-                                    IsVisible="{Binding HasAvailabilityText}" />
-                            </VerticalStackLayout>
+                                    VerticalOptions="Center" />
+                            </Grid>
 
                             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
                                 <Label Text="Nota para aprobar" />
@@ -81,6 +117,7 @@
                             </VerticalStackLayout>
 
                             <Button
+                                Style="{StaticResource PrimaryButton}"
                                 Text="Empezar"
                                 Command="{Binding StartCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamsViewModel}}}"
                                 CommandParameter="{Binding .}"

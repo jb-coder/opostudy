@@ -19,6 +19,9 @@
             <DataTrigger TargetType="Border" Binding="{Binding State, Source={x:Reference Root}}" Value="{x:Static vm:OptionState.Incorrect}">
                 <Setter Property="Style" Value="{StaticResource AnswerOptionWrong}" />
             </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding State, Source={x:Reference Root}}" Value="{x:Static vm:OptionState.Selected}">
+                <Setter Property="Style" Value="{StaticResource AnswerOptionSelected}" />
+            </DataTrigger>
             <DataTrigger TargetType="Border" Binding="{Binding State, Source={x:Reference Root}}" Value="{x:Static vm:OptionState.Dimmed}">
                 <Setter Property="Opacity" Value="{StaticResource DimmedOpacity}" />
             </DataTrigger>
@@ -57,6 +60,11 @@
                     <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" />
                     <Label Style="{StaticResource AnswerWrongLabel}" Text="{Binding StateText, Source={x:Reference Root}}" VerticalOptions="Center" />
                 </HorizontalStackLayout>
+                <!-- Chosen, not corrected yet: text only (there is no "selected" icon); Primary on PrimaryContainer is a validated pair -->
+                <Label
+                    Style="{StaticResource AnswerSelectedLabel}"
+                    Text="{Binding StateText, Source={x:Reference Root}}"
+                    IsVisible="{Binding IsSelectedState, Source={x:Reference Root}}" />
             </VerticalStackLayout>
         </Grid>
     </Border>

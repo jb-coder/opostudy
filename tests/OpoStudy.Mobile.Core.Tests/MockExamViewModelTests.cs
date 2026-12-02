@@ -113,7 +113,9 @@ public sealed class MockExamViewModelTests
         sut.Questions.Count.ShouldBe(4);
         sut.Title.ShouldBe("Primer ejercicio");
         sut.RemainingText.ShouldBe("50:00");
-        sut.ProgressText.ShouldBe("Pregunta 1 de 4 · 0 respondidas");
+        sut.PositionText.ShouldBe("Pregunta 1 de 4");
+        sut.AnsweredText.ShouldBe("0 de 4 respondidas");
+        sut.AnsweredProgress.ShouldBe(0d);
     }
 
     [Fact]
@@ -138,19 +140,23 @@ public sealed class MockExamViewModelTests
         var question = sut.CurrentQuestion!;
 
         sut.SelectOptionCommand.Execute(question.Options[0]);
-        sut.ProgressText.ShouldBe("Pregunta 1 de 4 · 1 respondida");
+        sut.AnsweredText.ShouldBe("1 de 4 respondida");
+        sut.AnsweredProgress.ShouldBe(0.25d);
         sut.SelectOptionCommand.Execute(question.Options[1]);
         question.SelectedOptionId.ShouldBe(question.Options[1].Id);
         question.Options[0].IsSelected.ShouldBeFalse();
         question.Options[1].IsSelected.ShouldBeTrue();
-        sut.ProgressText.ShouldBe("Pregunta 1 de 4 · 1 respondida");
+        sut.AnsweredText.ShouldBe("1 de 4 respondida");
+        sut.AnsweredProgress.ShouldBe(0.25d);
 
         sut.ClearAnswerCommand.Execute(null);
 
         question.IsAnswered.ShouldBeFalse();
         question.StatusText.ShouldBe("en blanco");
         question.Options.ShouldAllBe(o => !o.IsSelected);
-        sut.ProgressText.ShouldBe("Pregunta 1 de 4 · 0 respondidas");
+        sut.PositionText.ShouldBe("Pregunta 1 de 4");
+        sut.AnsweredText.ShouldBe("0 de 4 respondidas");
+        sut.AnsweredProgress.ShouldBe(0d);
     }
 
     [Fact]
@@ -165,10 +171,36 @@ public sealed class MockExamViewModelTests
         sut.GoToQuestionCommand.Execute(sut.Questions[3]);
         sut.CurrentIndex.ShouldBe(3);
         sut.NextCommand.CanExecute(null).ShouldBeFalse();
-        sut.ProgressText.ShouldStartWith("Pregunta 4 de 4");
+        sut.PositionText.ShouldBe("Pregunta 4 de 4");
         sut.Questions[3].IsCurrent.ShouldBeTrue();
         sut.Questions[0].IsCurrent.ShouldBeFalse();
-        sut.Questions[3].IndexDescription.ShouldBe("Pregunta 4, en blanco");
+        sut.Questions[3].IndexDescription.ShouldBe("Pregunta 4, en blanco, actual");
+        sut.Questions[0].IndexDescription.ShouldBe("Pregunta 1, en blanco");
+    }
+
+    [Fact]
+    public async Task Select_ChooseAndClear_UpdatesOptionStateAndIndexDescription()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var question = sut.CurrentQuestion!;
+        question.Options[0].State.ShouldBe(OptionState.Neutral);
+        question.IndexDescription.ShouldBe("Pregunta 1, en blanco, actual");
+
+        sut.SelectOptionCommand.Execute(question.Options[0]);
+
+        question.Options[0].State.ShouldBe(OptionState.Selected);
+        question.Options[1].State.ShouldBe(OptionState.Neutral);
+        question.IndexDescription.ShouldBe("Pregunta 1, respondida, actual");
+
+        sut.NextCommand.Execute(null);
+        question.IndexDescription.ShouldBe("Pregunta 1, respondida");
+        sut.AnsweredText.ShouldBe("1 de 4 respondida");
+
+        sut.PreviousCommand.Execute(null);
+        sut.ClearAnswerCommand.Execute(null);
+        question.Options[0].State.ShouldBe(OptionState.Neutral);
+        sut.AnsweredProgress.ShouldBe(0d);
     }
 
     [Fact]

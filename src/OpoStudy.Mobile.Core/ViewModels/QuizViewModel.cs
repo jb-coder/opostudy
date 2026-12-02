@@ -26,6 +26,9 @@ public enum OptionState
     Correct,
     Incorrect,
     Dimmed,
+
+    /// <summary>Chosen in a mock exam, not corrected yet.</summary>
+    Selected,
 }
 
 /// <summary>An answer option of the current question.</summary>

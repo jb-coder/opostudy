@@ -149,6 +149,10 @@
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
     </Style>
 
+    <Style x:Key="WarningIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
+    </Style>
+
     <Style x:Key="ErrorIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
     </Style>
@@ -231,6 +235,31 @@
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ErrorContainerLight}, Dark={StaticResource ErrorContainerDark}}" />
         <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
         <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStateStroke}" />
+    </Style>
+
+    <!-- Chosen in a mock exam, not corrected yet: PrimaryContainer fill and a Primary 2 dp stroke (the state also has a text label). -->
+    <Style x:Key="AnswerOptionSelected" TargetType="Border" BasedOn="{StaticResource AnswerOptionBorder}">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStateStroke}" />
+    </Style>
+
+    <Style x:Key="AnswerSelectedLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="AppBold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+    </Style>
+
+    <!-- Cell of the mock exam question index: outlined, filled with Primary once answered (DataTrigger in the view). -->
+    <Style x:Key="IndexCellButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="AppBold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="BorderWidth" Value="{StaticResource AnswerOptionStroke}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource CornerRadius}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource MinTouchTarget}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
     </Style>
 
     <Style x:Key="AnswerCorrectLabel" TargetType="Label" BasedOn="{StaticResource SuccessLabel}">
