@@ -409,26 +409,6 @@ public sealed class HomeViewModelTests
     }
 
     [Fact]
-    public async Task OpenSettingsCommand_Executed_NavigatesToSettings()
-    {
-        var sut = CreateSut();
-
-        await sut.OpenSettingsCommand.ExecuteAsync(null);
-
-        await _navigation.Received(1).GoToAsync(Routes.Settings);
-    }
-
-    [Fact]
-    public async Task OpenStatsCommand_Executed_NavigatesToStats()
-    {
-        var sut = CreateSut();
-
-        await sut.OpenStatsCommand.ExecuteAsync(null);
-
-        await _navigation.Received(1).GoToAsync(Routes.Stats);
-    }
-
-    [Fact]
     public async Task RefreshCommand_ApiResponds_SetsVersion()
     {
         _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));

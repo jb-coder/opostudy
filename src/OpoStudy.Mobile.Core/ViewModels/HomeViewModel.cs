@@ -623,12 +623,6 @@ public sealed partial class HomeViewModel(
         return navigation.GoToAsync(Routes.Exams);
     }
 
-    [RelayCommand]
-    private Task OpenStatsAsync() => navigation.GoToAsync(Routes.Stats);
-
-    [RelayCommand]
-    private Task OpenSettingsAsync() => navigation.GoToAsync(Routes.Settings);
-
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not sync the time zone ({ExceptionType})")]
     private partial void LogTimeZoneSyncFailed(Exception exception, string? exceptionType);
 

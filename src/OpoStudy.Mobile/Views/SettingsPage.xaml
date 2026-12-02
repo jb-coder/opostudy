@@ -7,7 +7,8 @@
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:SettingsViewModel"
-    Title="Ajustes">
+    Title="Ajustes"
+    Shell.TabBarIsVisible="True">
 
     <RefreshView
         Command="{Binding RefreshCommand}"

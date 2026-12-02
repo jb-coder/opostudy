@@ -9,7 +9,8 @@
     xmlns:stats="clr-namespace:OpoStudy.Mobile.Core.Stats;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:StatsViewModel"
-    Title="Estadísticas">
+    Title="Estadísticas"
+    Shell.TabBarIsVisible="True">
 
     <RefreshView
         Command="{Binding RefreshCommand}"

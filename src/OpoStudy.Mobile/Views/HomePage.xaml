@@ -8,14 +8,8 @@
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:HomeViewModel"
-    Title="OpoStudy">
-
-    <ContentPage.ToolbarItems>
-        <ToolbarItem
-            Text="Ajustes"
-            Command="{Binding OpenSettingsCommand}"
-            SemanticProperties.Hint="Abre los ajustes de la app" />
-    </ContentPage.ToolbarItems>
+    Title="OpoStudy"
+    Shell.TabBarIsVisible="True">
 
     <RefreshView
         Command="{Binding RefreshCommand}"
@@ -220,12 +214,6 @@
                         Style="{StaticResource ErrorLabel}"
                         Text="{Binding DueReviewErrorMessage}"
                         IsVisible="{Binding HasDueReviewError}" />
-                    <!-- Goes away with the tab bar (sub-issue #139). -->
-                    <controls:ListRow
-                        Icon="{x:Static res:Icons.Progress}"
-                        Title="Estadísticas"
-                        Detail="Aciertos, temas más flojos y calendario"
-                        Command="{Binding OpenStatsCommand}" />
                 </VerticalStackLayout>
 
                 <!-- The server status only shows when something failed. -->
