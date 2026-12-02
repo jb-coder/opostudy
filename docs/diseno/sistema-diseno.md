@@ -180,7 +180,7 @@ Escala de 4 (`Spacing.xaml`):
 | `AnswerOptionStroke`, `AnswerOptionStateStroke` | 1 (opción neutra) y 2 (correcta o incorrecta) |
 | `HeaderPadding`, `ProgressBarMargin` (`Thickness`) | 8,8,8,0 y 16,0 (cabecera propia con botones de icono de 48 dp y la barra de progreso de debajo, en el test) |
 | `AnswerLetterSize` | 28 (círculo con la letra de una opción de respuesta; crece con la fuente) |
-| `StatementLineHeight` (`Typography.xaml`) | 1,35 (interlineado del enunciado de una pregunta) |
+| `StatementLineHeight` (`Typography.xaml`) | 1,05 (enunciado de una pregunta; Android lo multiplica sobre el interlineado propio de la fuente, ≈1,3, y queda en ≈1,35) |
 | `IconCatalogCellWidth` | 88 (celda del catálogo de iconos de `StyleGuidePage`) |
 | `DimmedOpacity` | 0,6 (elementos atenuados o no disponibles; nunca como único indicador de estado) |
 | `AnswerEditorMinHeight` | 160 (alto mínimo del editor de respuestas de los supuestos) |
