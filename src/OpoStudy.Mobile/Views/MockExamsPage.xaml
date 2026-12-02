@@ -116,8 +116,9 @@
                                     IsVisible="{Binding HasPassScoreError}" />
                             </VerticalStackLayout>
 
+                            <!-- Secondary: one card per exercise, so a primary button would repeat on screen (one primary action at a time) -->
                             <Button
-                                Style="{StaticResource PrimaryButton}"
+                                Style="{StaticResource SecondaryButton}"
                                 Text="Empezar"
                                 Command="{Binding StartCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamsViewModel}}}"
                                 CommandParameter="{Binding .}"
