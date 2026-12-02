@@ -81,18 +81,70 @@ public sealed partial class SettingsViewModel(
 
     public string VersionText => $"Versión {appInfo.Version} ({appInfo.Build})";
 
+    /// <summary>True while the exams, daily goal and profile are loading (separate from <c>IsBusy</c>, which guards sign-out and delete).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowInitialLoading))]
+    public partial bool IsLoading { get; set; }
+
+    /// <summary>True when the exams or the daily goal failed to load; shows the retry button.</summary>
+    [ObservableProperty]
+    public partial bool HasLoadError { get; set; }
+
+    /// <summary>True when the exams loaded without error and the list is empty.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowExamPicker))]
+    public partial bool HasNoExams { get; set; }
+
+    /// <summary>The exam picker is hidden while the empty state is shown.</summary>
+    public bool ShowExamPicker => !HasNoExams;
+
+    /// <summary>Loading and nothing loaded yet (no exams and no daily goal).</summary>
+    public bool ShowInitialLoading => IsLoading && Exams.Count == 0 && DailyGoalText.Length == 0;
+
     public override async Task OnAppearingAsync()
     {
         LoadReminder();
         OnPropertyChanged(nameof(Email));
-        ErrorMessage = null;
-
-        // Two independent loads: one failing must not hide what the other brought.
-        await Task.WhenAll(LoadExamsAsync(PageToken), LoadDailyGoalAsync(PageToken), LoadMemberSinceAsync(PageToken));
+        await LoadAllAsync(PageToken);
     }
+
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task RefreshAsync(CancellationToken cancellationToken)
+    {
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, PageToken);
+        await LoadAllAsync(linked.Token);
+    }
+
+    private async Task LoadAllAsync(CancellationToken cancellationToken)
+    {
+        ErrorMessage = null;
+        HasLoadError = false;
+        HasNoExams = false;
+        IsLoading = true;
+        try
+        {
+            // Independent loads: one failing must not hide what the others brought.
+            await Task.WhenAll(
+                LoadExamsAsync(cancellationToken),
+                LoadDailyGoalAsync(cancellationToken),
+                LoadMemberSinceAsync(cancellationToken));
+            HasNoExams = !HasLoadError && Exams.Count == 0;
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // The page went away: nothing to show. A command must not rethrow it (it would crash the app).
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    partial void OnDailyGoalTextChanged(string value) => OnPropertyChanged(nameof(ShowInitialLoading));
 
     protected override void OnBusyChanged()
     {
+        RefreshCommand.NotifyCanExecuteChanged();
         ChangeDailyGoalCommand.NotifyCanExecuteChanged();
         SignOutCommand.NotifyCanExecuteChanged();
         DeleteAccountCommand.NotifyCanExecuteChanged();
@@ -127,9 +179,10 @@ public sealed partial class SettingsViewModel(
                 selectedExams.Clear();
             }
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
             LogExamsFailed(ex, ex.GetType().FullName);
+            HasLoadError = true;
             ErrorMessage = ApiErrorMessages.From(ex);
         }
     }
@@ -141,9 +194,10 @@ public sealed partial class SettingsViewModel(
             var streak = await api.GetStreakAsync(cancellationToken);
             DailyGoalText = DailyGoalLabel(streak.DailyGoal);
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
             LogStreakFailed(ex, ex.GetType().FullName);
+            HasLoadError = true;
             ErrorMessage = ApiErrorMessages.From(ex);
         }
     }
@@ -157,7 +211,7 @@ public sealed partial class SettingsViewModel(
             var since = TimeZoneInfo.ConvertTime(me.CreatedAt, time.LocalTimeZone).ToString("d 'de' MMMM 'de' yyyy", SpanishCulture);
             MemberSinceText = $"Miembro desde {since}";
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
             LogMemberSinceFailed(ex, ex.GetType().FullName);
         }

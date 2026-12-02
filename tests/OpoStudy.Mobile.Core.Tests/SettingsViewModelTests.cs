@@ -489,4 +489,149 @@ public sealed class SettingsViewModelTests
         sut.HasMemberSince.ShouldBeFalse();
         sut.HasError.ShouldBeFalse();
     }
+
+    [Fact]
+    public async Task RefreshCommand_Executed_ReloadsExamsAndGoal()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(StreakWith(30));
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.DailyGoalText.ShouldBe("30 preguntas al día");
+        await _api.Received(2).GetExamsAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task ShowInitialLoading_WhileLoading_IsTrueAndFalseAfter()
+    {
+        var gate = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        var goalGate = new TaskCompletionSource<StreakResponse>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(gate.Task);
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(goalGate.Task);
+        var sut = CreateSut();
+
+        var load = sut.OnAppearingAsync();
+
+        sut.IsLoading.ShouldBeTrue();
+        sut.ShowInitialLoading.ShouldBeTrue();
+        gate.SetResult([ExamA]);
+        goalGate.SetResult(StreakWith(10));
+        await load;
+        sut.IsLoading.ShouldBeFalse();
+        sut.ShowInitialLoading.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasLoadError_ExamsFail_IsTrue()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasLoadError.ShouldBeTrue();
+        sut.HasError.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task HasLoadError_GoalFails_IsTrue()
+    {
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasLoadError.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_HttpTimeout_ShowsLoadErrorWithoutThrowing()
+    {
+        // HttpClient reports its timeout as a TaskCanceledException although nobody cancelled the command.
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new TaskCanceledException());
+        var sut = CreateSut();
+
+        await Should.NotThrowAsync(() => sut.RefreshCommand.ExecuteAsync(null));
+
+        sut.HasLoadError.ShouldBeTrue();
+        sut.ErrorMessage.ShouldBe(ApiErrorMessages.Timeout);
+        sut.IsLoading.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_Cancelled_DoesNotThrowNorShowError()
+    {
+        var sut = CreateSut();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(async call =>
+        {
+            await Task.Delay(Timeout.Infinite, call.Arg<CancellationToken>());
+            return (IReadOnlyList<ExamResponse>)[];
+        });
+
+        var refresh = sut.RefreshCommand.ExecuteAsync(null);
+        sut.RefreshCommand.Cancel();
+
+        await Should.NotThrowAsync(() => refresh);
+        sut.HasLoadError.ShouldBeFalse();
+        sut.HasError.ShouldBeFalse();
+        sut.IsLoading.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasLoadError_Success_IsFalse()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasLoadError.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasLoadError_RetrySucceeds_IsClearedWithTheMessage()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.HasLoadError.ShouldBeFalse();
+        sut.HasError.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasNoExams_EmptyList_IsTrue()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasNoExams.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task HasNoExams_WithExams_IsFalse()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasNoExams.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasNoExams_LoadFails_IsFalse()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasNoExams.ShouldBeFalse();
+    }
 }
