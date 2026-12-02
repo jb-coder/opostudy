@@ -489,4 +489,283 @@ public sealed class SettingsViewModelTests
         sut.HasMemberSince.ShouldBeFalse();
         sut.HasError.ShouldBeFalse();
     }
+
+    [Fact]
+    public async Task RefreshCommand_Executed_ReloadsExamsAndGoal()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(StreakWith(30));
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.DailyGoalText.ShouldBe("30 preguntas al día");
+        await _api.Received(2).GetExamsAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task ShowInitialLoading_WhileLoading_IsTrueAndFalseAfter()
+    {
+        var gate = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        var goalGate = new TaskCompletionSource<StreakResponse>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(gate.Task);
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(goalGate.Task);
+        var sut = CreateSut();
+
+        var load = sut.OnAppearingAsync();
+
+        sut.IsLoading.ShouldBeTrue();
+        sut.ShowInitialLoading.ShouldBeTrue();
+        gate.SetResult([ExamA]);
+        goalGate.SetResult(StreakWith(10));
+        await load;
+        sut.IsLoading.ShouldBeFalse();
+        sut.ShowInitialLoading.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task ShowInitialLoading_ExamsArriveFirst_TurnsFalseAndNotifies()
+    {
+        var gate = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        var goalGate = new TaskCompletionSource<StreakResponse>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(gate.Task);
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(goalGate.Task);
+        var sut = CreateSut();
+        var changed = new List<string?>();
+        var load = sut.OnAppearingAsync();
+        sut.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        gate.SetResult([ExamA]);
+
+        sut.ShowInitialLoading.ShouldBeFalse();
+        changed.ShouldContain(nameof(SettingsViewModel.ShowInitialLoading));
+        goalGate.SetResult(StreakWith(10));
+        await load;
+    }
+
+    [Fact]
+    public void ShowRefreshIndicator_FirstLoad_IsFalse()
+    {
+        var gate = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(gate.Task);
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(new TaskCompletionSource<StreakResponse>().Task);
+        var sut = CreateSut();
+
+        _ = sut.OnAppearingAsync();
+
+        sut.ShowInitialLoading.ShouldBeTrue();
+        sut.ShowRefreshIndicator.ShouldBeFalse();
+        gate.SetResult([ExamA]);
+        sut.ShowRefreshIndicator.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task ShowRefreshIndicator_RefreshWithData_IsTrueWhileLoading()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var gate = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(gate.Task);
+
+        var refresh = sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.ShowRefreshIndicator.ShouldBeTrue();
+        gate.SetResult([ExamA]);
+        await refresh;
+        sut.ShowRefreshIndicator.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_WhileLoading_CannotExecuteAndDoesNotReload()
+    {
+        var gate = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(gate.Task);
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(StreakWith(10));
+        var sut = CreateSut();
+
+        var load = sut.OnAppearingAsync();
+
+        sut.RefreshCommand.CanExecute(null).ShouldBeFalse();
+        await sut.OnAppearingAsync();
+        sut.IsLoading.ShouldBeTrue();
+        gate.SetResult([ExamA]);
+        await load;
+        sut.IsLoading.ShouldBeFalse();
+        sut.RefreshCommand.CanExecute(null).ShouldBeTrue();
+        await _api.Received(1).GetExamsAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ReappearsBeforeCancelledLoadEnds_LoadsAgain()
+    {
+        // The first request ignores the token, so the cancelled load is still running when the page comes back.
+        var first = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        var second = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(first.Task, second.Task);
+        var sut = CreateSut();
+
+        var stale = sut.OnAppearingAsync();
+        sut.OnDisappearing();
+        var load = sut.OnAppearingAsync();
+        first.SetException(new TaskCanceledException());
+        await stale;
+
+        sut.IsLoading.ShouldBeTrue();
+        second.SetResult([ExamA, ExamB]);
+        await load;
+        sut.IsLoading.ShouldBeFalse();
+        sut.Exams.Count.ShouldBe(2);
+        sut.HasError.ShouldBeFalse();
+        await _api.Received(2).GetExamsAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task RefreshCommand_WhileSigningOut_CannotExecute()
+    {
+        var gate = new TaskCompletionSource();
+        _auth.SignOutAsync().Returns(gate.Task);
+        var sut = CreateSut();
+
+        var running = sut.SignOutCommand.ExecuteAsync(null);
+
+        sut.RefreshCommand.CanExecute(null).ShouldBeFalse();
+        gate.SetResult();
+        await running;
+    }
+
+    [Fact]
+    public async Task DailyGoalDescription_GoalNotLoaded_SaysOnlyTheLabel()
+    {
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasDailyGoal.ShouldBeFalse();
+        sut.DailyGoalDescription.ShouldBe("Objetivo diario");
+    }
+
+    [Fact]
+    public async Task DailyGoalDescription_GoalLoaded_IncludesTheGoal()
+    {
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(StreakWith(20));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasDailyGoal.ShouldBeTrue();
+        sut.DailyGoalDescription.ShouldBe("Objetivo diario: 20 preguntas al día");
+    }
+
+    [Fact]
+    public async Task HasLoadError_ExamsFail_IsTrue()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasLoadError.ShouldBeTrue();
+        sut.HasError.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task HasLoadError_GoalFails_IsTrue()
+    {
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasLoadError.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_HttpTimeout_ShowsLoadErrorWithoutThrowing()
+    {
+        // HttpClient reports its timeout as a TaskCanceledException although nobody cancelled the command.
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new TaskCanceledException());
+        var sut = CreateSut();
+
+        await Should.NotThrowAsync(() => sut.RefreshCommand.ExecuteAsync(null));
+
+        sut.HasLoadError.ShouldBeTrue();
+        sut.ErrorMessage.ShouldBe(ApiErrorMessages.Timeout);
+        sut.IsLoading.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_Cancelled_DoesNotThrowNorShowError()
+    {
+        var sut = CreateSut();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(async call =>
+        {
+            await Task.Delay(Timeout.Infinite, call.Arg<CancellationToken>());
+            return (IReadOnlyList<ExamResponse>)[];
+        });
+
+        var refresh = sut.RefreshCommand.ExecuteAsync(null);
+        sut.RefreshCommand.Cancel();
+
+        await Should.NotThrowAsync(() => refresh);
+        sut.HasLoadError.ShouldBeFalse();
+        sut.HasError.ShouldBeFalse();
+        sut.IsLoading.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasLoadError_Success_IsFalse()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasLoadError.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasLoadError_RetrySucceeds_IsClearedWithTheMessage()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.HasLoadError.ShouldBeFalse();
+        sut.HasError.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasNoExams_EmptyList_IsTrue()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasNoExams.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task HasNoExams_WithExams_IsFalse()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasNoExams.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task HasNoExams_LoadFails_IsFalse()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasNoExams.ShouldBeFalse();
+    }
 }
