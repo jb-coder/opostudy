@@ -22,8 +22,6 @@ public sealed record GradingHistoryItem(GradingSummaryResponse Grading)
 
     public string? Section => string.IsNullOrWhiteSpace(Grading.Section) ? null : Grading.Section;
 
-    public bool HasSection => Section is not null;
-
     public string DateText => PracticalCaseTexts.HistoryDate(Grading.SubmittedAt);
 
     public bool IsCompleted => Grading.Status == GradingStatus.Completed;
@@ -42,9 +40,6 @@ public sealed record GradingHistoryItem(GradingSummaryResponse Grading)
 
     /// <summary>Section (if any), date and status joined with " · ": the detail line of the row.</summary>
     public string DetailText => string.Join(" · ", new[] { Section, DateText, StatusText }.OfType<string>());
-
-    public string AccessibilityText =>
-        $"{CaseTitle}. {(Section is null ? string.Empty : Section + ". ")}{DateText}. {StatusText}";
 }
 
 /// <summary>History of the user's corrections (newest first), paginated.</summary>

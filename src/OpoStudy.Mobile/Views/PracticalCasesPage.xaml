@@ -55,7 +55,7 @@
                     </VerticalStackLayout>
 
                     <controls:ListRow
-                        Icon="{x:Static res:Icons.Correct}"
+                        Icon="{x:Static res:Icons.PracticalCase}"
                         Title="{x:Static texts:PracticalCaseTexts.MyGradings}"
                         Detail="{x:Static texts:PracticalCaseTexts.MyGradingsDetail}"
                         Command="{Binding OpenGradingsCommand}" />

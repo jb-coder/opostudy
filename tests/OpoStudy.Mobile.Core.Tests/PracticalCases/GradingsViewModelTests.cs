@@ -69,12 +69,7 @@ public sealed class GradingsViewModelTests
         var item = new GradingHistoryItem(Summary("Failed", section: null));
 
         item.DetailText.ShouldBe($"{item.DateText} · No corregida");
-        item.AccessibilityText.ShouldContain("No corregida");
     }
-
-    [Fact]
-    public void Item_WithoutSection_HidesIt() =>
-        new GradingHistoryItem(Summary("Completed", section: null)).HasSection.ShouldBeFalse();
 
     [Fact]
     public async Task OnAppearingAsync_NoGradings_ShowsEmptyState()

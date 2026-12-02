@@ -72,7 +72,7 @@
                         CommandParameter="{Binding .}">
                         <controls:ListRow.Triggers>
                             <DataTrigger TargetType="controls:ListRow" Binding="{Binding IsCompleted}" Value="True">
-                                <Setter Property="Icon" Value="{x:Static res:Icons.Correct}" />
+                                <Setter Property="Icon" Value="{x:Static res:Icons.PracticalCase}" />
                             </DataTrigger>
                             <DataTrigger TargetType="controls:ListRow" Binding="{Binding IsFailed}" Value="True">
                                 <Setter Property="Icon" Value="{x:Static res:Icons.Wrong}" />

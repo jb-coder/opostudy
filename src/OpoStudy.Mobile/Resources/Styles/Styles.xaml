@@ -194,12 +194,12 @@
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
     </Style>
 
-    <!-- Chip: pill on PrimaryContainer with an icon (ChipIcon) and a Bold text (ChipLabel). -->
     <!-- Status icon inside a HeroCard: OnPrimaryContainer (the Success/Error pairs are not validated on PrimaryContainer); the text next to it says the state. -->
     <Style x:Key="HeroIcon" TargetType="Label" BasedOn="{StaticResource IconLabel}">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
     </Style>
 
+    <!-- Chip: pill on PrimaryContainer with an icon (ChipIcon) and a Bold text (ChipLabel). -->
     <Style x:Key="Chip" TargetType="Border" BasedOn="{StaticResource CardBorder}">
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
         <Setter Property="Stroke" Value="Transparent" />

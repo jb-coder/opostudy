@@ -78,12 +78,19 @@
                         IsVisible="{Binding IsInProgress}"
                         SemanticProperties.Description="{Binding StatusText}" />
 
-                    <Border Style="{StaticResource Chip}" HorizontalOptions="Start" IsVisible="{Binding HasXp}">
-                        <HorizontalStackLayout Spacing="{StaticResource SpaceXs}">
-                            <Label Style="{StaticResource ChipIcon}" Text="{x:Static res:Icons.Level}" />
-                            <Label Style="{StaticResource ChipLabel}" Text="{Binding XpText}" />
-                        </HorizontalStackLayout>
-                    </Border>
+                    <!-- XP as an icon plus text line: a Chip shares PrimaryContainer with the HeroCard and would not show. -->
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="{StaticResource SpaceS}"
+                        IsVisible="{Binding HasXp}">
+                        <Label Style="{StaticResource HeroIcon}" Text="{x:Static res:Icons.Level}" VerticalOptions="Start" />
+                        <Label
+                            Grid.Column="1"
+                            Style="{StaticResource HeroLabel}"
+                            FontFamily="AppBold"
+                            Text="{Binding XpText}"
+                            VerticalOptions="Center" />
+                    </Grid>
 
                     <!-- The goal is announced with icon and text, never only with colour. -->
                     <Grid
