@@ -42,6 +42,7 @@ public sealed class QuizQuestionActionsViewModelTests
             _api,
             _navigation,
             _dialogs,
+            Substitute.For<IScreenReaderAnnouncer>(),
             ReminderTestSupport.CreateService(new FakeReminderStore()),
             _offline.Quizzes,
             _offline.Synchronizer,
@@ -88,6 +89,7 @@ public sealed class QuizQuestionActionsViewModelTests
         sut.IsCurrentBookmarked.ShouldBeTrue();
         sut.BookmarkText.ShouldBe("Marcada");
         sut.BookmarkDescription.ShouldBe("Quitar marca");
+        sut.HeaderDetailText.ShouldBe("Pregunta 1 de 2 · Marcada");
         sut.ShowQuestionActions.ShouldBeTrue();
     }
 

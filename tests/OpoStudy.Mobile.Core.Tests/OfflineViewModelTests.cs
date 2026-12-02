@@ -240,6 +240,7 @@ public sealed class QuizOfflineViewModelTests
             _api,
             Substitute.For<INavigationService>(),
             Substitute.For<IDialogService>(),
+            Substitute.For<IScreenReaderAnnouncer>(),
             ReminderTestSupport.CreateService(),
             _offline.Quizzes,
             _offline.Synchronizer,

@@ -12,6 +12,9 @@
     <x:Double x:Key="SpaceXxl">32</x:Double>
 
     <Thickness x:Key="PagePadding">16</Thickness>
+    <!-- Custom page header (icon buttons of 48 dp) and the progress bar under it. -->
+    <Thickness x:Key="HeaderPadding">8,8,8,0</Thickness>
+    <Thickness x:Key="ProgressBarMargin">16,0</Thickness>
     <Thickness x:Key="CardPadding">16</Thickness>
 
     <x:Double x:Key="CornerRadius">12</x:Double>
@@ -31,6 +34,7 @@
     <x:Double x:Key="ProgressRingThickness">10</x:Double>
     <x:Double x:Key="AnswerOptionStroke">1</x:Double>
     <x:Double x:Key="AnswerOptionStateStroke">2</x:Double>
+    <x:Double x:Key="AnswerLetterSize">28</x:Double>
     <x:Double x:Key="DimmedOpacity">0.6</x:Double>
     <x:Double x:Key="AnswerEditorMinHeight">160</x:Double>
 

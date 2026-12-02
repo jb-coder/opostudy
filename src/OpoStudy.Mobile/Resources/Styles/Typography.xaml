@@ -11,6 +11,8 @@
     <x:Double x:Key="FontSizeCaption">14</x:Double>
     <x:Double x:Key="FontSizeIcon">24</x:Double>
     <x:Double x:Key="FontSizeIconSmall">18</x:Double>
+    <!-- Line height of a question statement (multiplier of the font size). -->
+    <x:Double x:Key="StatementLineHeight">1.35</x:Double>
 
     <Style x:Key="DisplayLabel" TargetType="Label">
         <Setter Property="FontFamily" Value="AppBold" />

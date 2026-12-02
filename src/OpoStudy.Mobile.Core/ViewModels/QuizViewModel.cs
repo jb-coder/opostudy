@@ -40,18 +40,32 @@ public sealed partial class QuizOptionItem(Guid id, string letter, string text) 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(StateText))]
     [NotifyPropertyChangedFor(nameof(HasStateText))]
+    [NotifyPropertyChangedFor(nameof(IsCorrectState))]
+    [NotifyPropertyChangedFor(nameof(IsIncorrectState))]
+    [NotifyPropertyChangedFor(nameof(AccessibilityText))]
     public partial OptionState State { get; set; }
 
+    /// <summary>Visible label of the state (next to an icon, so it is not conveyed by colour alone).</summary>
     public string StateText => State switch
     {
         OptionState.Correct => "Correcta",
-        OptionState.Incorrect => "Tu respuesta: incorrecta",
+        OptionState.Incorrect => "Tu respuesta",
         _ => string.Empty,
     };
 
     public bool HasStateText => StateText.Length > 0;
 
-    public string AccessibilityText => $"Opción {Letter}: {Text}";
+    public bool IsCorrectState => State == OptionState.Correct;
+
+    public bool IsIncorrectState => State == OptionState.Incorrect;
+
+    /// <summary>Letter, text and, once corrected, the state: what the screen reader says for the option.</summary>
+    public string AccessibilityText => State switch
+    {
+        OptionState.Correct => $"Opción {Letter}: {Text}. Correcta",
+        OptionState.Incorrect => $"Opción {Letter}: {Text}. Tu respuesta, incorrecta",
+        _ => $"Opción {Letter}: {Text}",
+    };
 }
 
 /// <summary>A line of the final summary.</summary>
@@ -63,6 +77,8 @@ public sealed record SummaryItem(
     string LegalReference)
 {
     public string ResultText => IsCorrect ? "Acertada" : "Fallada";
+
+    public bool IsIncorrect => !IsCorrect;
 
     public string NumberedStatement => $"{Number}. {Statement}";
 
@@ -77,6 +93,7 @@ public sealed partial class QuizViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
     IDialogService dialogs,
+    IScreenReaderAnnouncer announcer,
     ReminderService reminders,
     IOfflineQuizService offlineQuizzes,
     IOfflineSynchronizer synchronizer,
@@ -171,11 +188,15 @@ public sealed partial class QuizViewModel(
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(BookmarkText))]
     [NotifyPropertyChangedFor(nameof(BookmarkDescription))]
+    [NotifyPropertyChangedFor(nameof(HeaderDetailText))]
     public partial bool IsCurrentBookmarked { get; set; }
 
     public string BookmarkText => IsCurrentBookmarked ? "Marcada" : "Marcar";
 
-    public string BookmarkDescription => IsCurrentBookmarked ? "Quitar marca" : "Marcar pregunta para repasar";
+    public string BookmarkDescription => IsCurrentBookmarked ? "Quitar marca" : "Marcar pregunta";
+
+    /// <summary>Header line under the topic name: "Pregunta N de M", plus "Marcada" so the bookmark state is not conveyed by colour alone.</summary>
+    public string HeaderDetailText => IsCurrentBookmarked ? $"{ProgressText} · Marcada" : ProgressText;
 
     /// <summary>A bookmark or report call is in progress.</summary>
     [ObservableProperty]
@@ -201,6 +222,7 @@ public sealed partial class QuizViewModel(
     public partial bool IsFinished { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HeaderDetailText))]
     public partial string ProgressText { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -217,7 +239,11 @@ public sealed partial class QuizViewModel(
     public partial bool IsAnswered { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsIncorrect))]
     public partial bool IsCorrect { get; set; }
+
+    /// <summary>Whether the answer shown is wrong (only meaningful while <see cref="IsAnswered"/>).</summary>
+    public bool IsIncorrect => !IsCorrect;
 
     [ObservableProperty]
     public partial string FeedbackTitle { get; set; } = string.Empty;
@@ -228,10 +254,26 @@ public sealed partial class QuizViewModel(
     [ObservableProperty]
     public partial string LegalReferenceText { get; set; } = string.Empty;
 
-    /// <summary>Non-blocking notice shown when the answer just sent met the daily goal.</summary>
+    /// <summary>Goal-met line of the notice (shown with the <c>Correct</c> icon); empty when the answer did not meet the daily goal.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasGoalMetText))]
+    [NotifyPropertyChangedFor(nameof(GoalNotice))]
     [NotifyPropertyChangedFor(nameof(HasGoalNotice))]
-    public partial string GoalNotice { get; set; } = string.Empty;
+    public partial string GoalMetText { get; set; } = string.Empty;
+
+    /// <summary>Level-up line of the notice (shown with the <c>Level</c> icon); empty when the answer did not level up.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasLevelUpText))]
+    [NotifyPropertyChangedFor(nameof(GoalNotice))]
+    [NotifyPropertyChangedFor(nameof(HasGoalNotice))]
+    public partial string LevelUpText { get; set; } = string.Empty;
+
+    public bool HasGoalMetText => GoalMetText.Length > 0;
+
+    public bool HasLevelUpText => LevelUpText.Length > 0;
+
+    /// <summary>Non-blocking notice shown when the answer just sent met the daily goal and/or levelled up (one line each).</summary>
+    public string GoalNotice => string.Join('\n', new[] { GoalMetText, LevelUpText }.Where(line => line.Length > 0));
 
     public bool HasGoalNotice => GoalNotice.Length > 0;
 
@@ -383,7 +425,7 @@ public sealed partial class QuizViewModel(
         var question = _questions[_index];
         IsBusy = true;
         ErrorMessage = null;
-        GoalNotice = string.Empty;
+        ClearNotice();
         try
         {
             if (IsOffline)
@@ -403,7 +445,9 @@ public sealed partial class QuizViewModel(
             ShowFeedback(response.Feedback);
             UpdateProgress();
             reminders.UpdateFromProgress(response.DailyProgress);
-            GoalNotice = LevelCard.Notice(response.DailyProgress, response.Xp);
+            GoalMetText = LevelCard.GoalMetLine(response.DailyProgress, response.Xp);
+            LevelUpText = LevelCard.LevelUpLine(response.Xp);
+            AnnounceResult();
             CollapseStatementAfterFirstAnswer();
             if (!IsPracticalCase)
             {
@@ -497,6 +541,7 @@ public sealed partial class QuizViewModel(
         _incorrectCount = result.IncorrectCount;
         ShowFeedback(result.Feedback);
         UpdateProgress();
+        AnnounceResult();
         if (result.QuizFinished && OfflineState.HasInternet)
         {
             // Not awaited: the user should not wait for the server to see the result.
@@ -603,6 +648,7 @@ public sealed partial class QuizViewModel(
         if (next < 0)
         {
             ShowSummary();
+            announcer.Announce($"Test terminado. {ResultText}");
             try
             {
                 await LoadMistakesLeftAsync(PageToken);
@@ -831,9 +877,24 @@ public sealed partial class QuizViewModel(
         return -1;
     }
 
+    private void ClearNotice()
+    {
+        GoalMetText = string.Empty;
+        LevelUpText = string.Empty;
+    }
+
+    /// <summary>Says the result of the answer just given (the screen shows it without navigating): correct or not, and the right option.</summary>
+    private void AnnounceResult()
+    {
+        var correct = Options.FirstOrDefault(o => o.State == OptionState.Correct);
+        announcer.Announce(IsCorrect || correct is null
+            ? FeedbackTitle
+            : $"{FeedbackTitle}. La respuesta correcta es la opción {correct.Letter}");
+    }
+
     private void ShowQuestion(int index)
     {
-        GoalNotice = string.Empty;
+        ClearNotice();
         _index = index;
         var question = _questions[index];
 

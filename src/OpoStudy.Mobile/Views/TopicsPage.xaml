@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:TopicsViewModel"
     Title="{Binding ExamName}">
@@ -16,7 +17,7 @@
             ItemsSource="{Binding Topics}"
             Margin="{StaticResource PagePadding}">
             <CollectionView.Header>
-                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="0,0,0,12">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="{StaticResource ListHeaderPadding}">
                     <Label
                         Style="{StaticResource TitleLabel}"
                         Text="{Binding ExamName}"
@@ -41,7 +42,11 @@
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
                         <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Reintentar"
+                            Command="{Binding RefreshCommand}"
+                            SemanticProperties.Hint="Vuelve a cargar los temas" />
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
@@ -70,62 +75,23 @@
                             SemanticProperties.Description="Solo preguntas marcadas" />
                     </Grid>
 
-                    <Border
-                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                        SemanticProperties.Description="Simulacro de examen. Con tiempo y penalización, como el examen real">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding StartMockExamCommand}" />
-                        </Border.GestureRecognizers>
-                        <Grid ColumnDefinitions="*,Auto">
-                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                <Label Style="{StaticResource SubtitleLabel}" Text="Simulacro de examen" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="Con tiempo y penalización, como el examen real" />
-                            </VerticalStackLayout>
-                            <Label
-                                Grid.Column="1"
-                                Style="{StaticResource SubtitleLabel}"
-                                Text="›"
-                                VerticalOptions="Center"
-                                SemanticProperties.Description="Abrir" />
-                        </Grid>
-                    </Border>
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.MockExam}"
+                        Title="Simulacro de examen"
+                        Detail="Con tiempo y penalización, como el examen real"
+                        Command="{Binding StartMockExamCommand}" />
 
-                    <Border
-                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                        SemanticProperties.Description="{Binding RandomCardDescription}">
-                        <Border.Triggers>
-                            <DataTrigger TargetType="Border" Binding="{Binding IsRandomCardAvailable}" Value="False">
-                                <Setter Property="Opacity" Value="{StaticResource DimmedOpacity}" />
-                            </DataTrigger>
-                        </Border.Triggers>
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding StartRandomQuizCommand}" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                            <Label Style="{StaticResource SubtitleLabel}" Text="{Binding RandomCardTitle}" />
-                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding RandomCardSubtitle}" />
-                        </VerticalStackLayout>
-                    </Border>
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Quiz}"
+                        Title="{Binding RandomCardTitle}"
+                        Detail="{Binding RandomCardSubtitle}"
+                        Command="{Binding StartRandomQuizCommand}" />
 
-                    <Border
-                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                        SemanticProperties.Description="Supuestos prácticos">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding OpenPracticalCasesCommand}" />
-                        </Border.GestureRecognizers>
-                        <Grid ColumnDefinitions="*,Auto">
-                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                <Label Style="{StaticResource SubtitleLabel}" Text="Supuestos prácticos" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="Redacta y recibe una corrección" />
-                            </VerticalStackLayout>
-                            <Label
-                                Grid.Column="1"
-                                Style="{StaticResource SubtitleLabel}"
-                                Text="›"
-                                VerticalOptions="Center"
-                                SemanticProperties.Description="Abrir" />
-                        </Grid>
-                    </Border>
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.PracticalCase}"
+                        Title="Supuestos prácticos"
+                        Detail="Redacta y recibe una corrección"
+                        Command="{Binding OpenPracticalCasesCommand}" />
 
                     <Label
                         Style="{StaticResource CaptionLabel}"
@@ -138,28 +104,12 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:TopicItem">
-                    <Border
-                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                        SemanticProperties.Description="{Binding Title}">
-                        <Border.Triggers>
-                            <DataTrigger TargetType="Border" Binding="{Binding IsAvailable}" Value="False">
-                                <Setter Property="Opacity" Value="{StaticResource DimmedOpacity}" />
-                            </DataTrigger>
-                        </Border.Triggers>
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer
-                                Command="{Binding StartTopicQuizCommand, Source={RelativeSource AncestorType={x:Type vm:TopicsViewModel}}}"
-                                CommandParameter="{Binding .}" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                            <Label Style="{StaticResource SubtitleLabel}" Text="{Binding Title}" />
-                            <Label
-                                Style="{StaticResource CaptionLabel}"
-                                Text="{Binding Section}"
-                                IsVisible="{Binding HasSection}" />
-                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding QuestionCountText}" />
-                        </VerticalStackLayout>
-                    </Border>
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Quiz}"
+                        Title="{Binding Title}"
+                        Detail="{Binding DetailText}"
+                        Command="{Binding StartTopicQuizCommand, Source={RelativeSource AncestorType={x:Type vm:TopicsViewModel}}}"
+                        CommandParameter="{Binding .}" />
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
