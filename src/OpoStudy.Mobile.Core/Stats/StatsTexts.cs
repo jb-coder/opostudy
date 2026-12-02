@@ -35,10 +35,6 @@ public static class StatsTexts
 
     public const string ExamLabel = "Oposición";
 
-    public const string PreviousGlyph = "‹";
-
-    public const string NextGlyph = "›";
-
     public const string AnsweredLabel = "Respondidas";
 
     public const string AccuracyLabel = "Aciertos";
@@ -49,7 +45,7 @@ public static class StatsTexts
 
     public const string TopicsSection = "Por tema";
 
-    public const string PracticeTopic = "Practicar este tema";
+    public const string PracticeTopic = "Practicar";
 
     public const string ShowFewer = "Ver menos";
 
@@ -59,7 +55,11 @@ public static class StatsTexts
 
     public const string NextMonth = "Mes siguiente";
 
-    public const string Legend = "✓ objetivo cumplido · • con actividad · 🛡️ protegido";
+    public const string LegendGoalMet = "objetivo cumplido";
+
+    public const string LegendActivity = "con actividad";
+
+    public const string LegendProtected = "protegido";
 
     public const string GradingsSection = "Supuestos";
 

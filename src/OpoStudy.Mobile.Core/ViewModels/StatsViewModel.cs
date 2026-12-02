@@ -96,6 +96,14 @@ public sealed partial class StatsViewModel(
     [ObservableProperty]
     public partial string AccuracyText { get; set; } = string.Empty;
 
+    /// <summary>Whether any question was answered: without answers the ring is hidden and the dash of <see cref="AccuracyText"/> shows instead.</summary>
+    [ObservableProperty]
+    public partial bool HasAccuracy { get; set; }
+
+    /// <summary>Share of correct answers (0 to 1) for the ring of the summary, from the same counts as <see cref="AccuracyText"/>.</summary>
+    [ObservableProperty]
+    public partial double AccuracyProgress { get; set; }
+
     [ObservableProperty]
     public partial string QuizzesText { get; set; } = string.Empty;
 
@@ -414,6 +422,8 @@ public sealed partial class StatsViewModel(
 
         AnsweredText = quizzes.AnsweredCount.ToString(StatsTexts.Culture);
         AccuracyText = StatsTexts.Percent(quizzes.CorrectCount, quizzes.AnsweredCount);
+        HasAccuracy = quizzes.AnsweredCount > 0;
+        AccuracyProgress = StatsTexts.Fraction(quizzes.CorrectCount, quizzes.AnsweredCount);
         QuizzesText = quizzes.FinishedQuizCount.ToString(StatsTexts.Culture);
         TopicsText = StatsTexts.TopicsPracticed(quizzes.Topics.Count, quizzes.AvailableTopicCount);
 

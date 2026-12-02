@@ -52,42 +52,65 @@ public sealed class ActivityCalendarTests
     }
 
     [Fact]
-    public void BuildCells_GoalMetDay_ShowsCheckMark()
+    public void BuildCells_GoalMetDay_IsGoalMetOnly()
     {
         var day = Day(new DateOnly(2026, 11, 12), answered: 14, met: true, xp: 160);
 
         var cell = Cell(day);
 
-        cell.Mark.ShouldBe("✓");
+        cell.IsProtected.ShouldBeFalse();
+        cell.IsActivityOnly.ShouldBeFalse();
         cell.State.ShouldBe(CalendarDayState.GoalMet);
         cell.IsGoalMet.ShouldBeTrue();
     }
 
     [Fact]
-    public void BuildCells_ActivityWithoutGoal_ShowsDot()
+    public void BuildCells_ActivityWithoutGoal_IsActivityOnly()
     {
         var cell = Cell(Day(new DateOnly(2026, 11, 12), answered: 3, xp: 30));
 
-        cell.Mark.ShouldBe("•");
+        cell.IsGoalMet.ShouldBeFalse();
+        cell.IsProtected.ShouldBeFalse();
         cell.IsActivityOnly.ShouldBeTrue();
     }
 
     [Fact]
-    public void BuildCells_ProtectedDay_ShowsShield()
+    public void BuildCells_ProtectedDay_IsProtected()
     {
         var cell = Cell(Day(new DateOnly(2026, 11, 12), isProtected: true));
 
-        cell.Mark.ShouldBe("🛡️");
+        cell.IsProtected.ShouldBeTrue();
+        cell.IsGoalMet.ShouldBeFalse();
         cell.State.ShouldBe(CalendarDayState.Protected);
     }
 
     [Fact]
-    public void BuildCells_DayWithoutRow_HasNoMark()
+    public void BuildCells_MonthWithGoalActivityAndProtectedDays_DescriptionsHaveNoEmojiOrSymbols()
+    {
+        var cells = ActivityCalendar.BuildCells(
+            new DateOnly(2026, 11, 1),
+            Today,
+            [
+                Day(new DateOnly(2026, 11, 10), answered: 14, met: true, xp: 160),
+                Day(new DateOnly(2026, 11, 11), answered: 3, xp: 30),
+                Day(new DateOnly(2026, 11, 12), isProtected: true),
+            ]);
+
+        var chars = cells.SelectMany(c => c.Description);
+
+        // Emojis are surrogate pairs or OtherSymbol (check, shield...): the view draws the marks with the Icons font.
+        chars.ShouldNotContain(c => char.IsSurrogate(c) || char.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.OtherSymbol);
+    }
+
+    [Fact]
+    public void BuildCells_DayWithoutRow_HasNoState()
     {
         var cell = ActivityCalendar.BuildCells(new DateOnly(2026, 11, 1), Today, [])
             .Single(c => c.Date == new DateOnly(2026, 11, 12));
 
-        cell.Mark.ShouldBeEmpty();
+        cell.IsGoalMet.ShouldBeFalse();
+        cell.IsActivityOnly.ShouldBeFalse();
+        cell.IsProtected.ShouldBeFalse();
         cell.State.ShouldBe(CalendarDayState.Empty);
         cell.Description.ShouldBe("Jueves 12 de noviembre: sin actividad");
     }
@@ -128,7 +151,7 @@ public sealed class ActivityCalendarTests
             Today,
             [Day(new DateOnly(2026, 10, 31), answered: 5, met: true), Day(new DateOnly(2026, 12, 1), answered: 5, met: true)]);
 
-        cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.Mark.Length == 0);
+        cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.State == CalendarDayState.Empty);
     }
 
     [Fact]

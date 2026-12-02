@@ -112,8 +112,19 @@ public sealed class StatsTextsTests
         item.Progress.ShouldBe(0.72);
         item.ScoreText.ShouldBe("72 % · 18 de 25");
         item.LastPracticeText.ShouldBe("Última práctica: 12 nov 2026");
+        item.SummaryText.ShouldBe("72 % · 18 de 25 · Última práctica: 12 nov 2026");
         item.HasSection.ShouldBeTrue();
         item.HasQuestions.ShouldBeFalse();
+    }
+
+    [Theory]
+    [InlineData("SQL", "SQL · 18,5 / 25 · 74 % · 2 intentos")]
+    [InlineData(null, "18,5 / 25 · 74 % · 2 intentos")]
+    public void BestScoreItem_WithOrWithoutSection_BuildsCompactDetail(string? section, string expected)
+    {
+        var best = new CaseBestScoreResponse(Guid.NewGuid(), "Caso A", section, 2, Guid.NewGuid(), 18.5m, 25, 74m);
+
+        new BestScoreItem(best).DetailText.ShouldBe(expected);
     }
 
     private static PracticalCaseStatsResponse Grading(int completed, decimal? average) => new(completed, average, [], []);
