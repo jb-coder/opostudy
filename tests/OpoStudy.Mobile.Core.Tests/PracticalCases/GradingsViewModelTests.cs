@@ -56,6 +56,23 @@ public sealed class GradingsViewModelTests
     }
 
     [Fact]
+    public void Item_DetailText_JoinsSectionDateAndStatus()
+    {
+        var item = new GradingHistoryItem(Summary("Completed", score: 18.5m));
+
+        item.DetailText.ShouldBe($"Bloque A · {item.DateText} · 18,5 / 25 puntos");
+    }
+
+    [Fact]
+    public void Item_DetailTextWithoutSection_SkipsIt()
+    {
+        var item = new GradingHistoryItem(Summary("Failed", section: null));
+
+        item.DetailText.ShouldBe($"{item.DateText} · No corregida");
+        item.AccessibilityText.ShouldContain("No corregida");
+    }
+
+    [Fact]
     public void Item_WithoutSection_HidesIt() =>
         new GradingHistoryItem(Summary("Completed", section: null)).HasSection.ShouldBeFalse();
 

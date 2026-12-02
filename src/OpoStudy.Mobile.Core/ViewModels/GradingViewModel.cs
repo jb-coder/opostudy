@@ -86,6 +86,12 @@ public sealed partial class GradingViewModel(
     [ObservableProperty]
     public partial bool IsFailed { get; set; }
 
+    /// <summary>Score over the maximum, from 0 to 1 (for the ring); 0 until the grading is completed.</summary>
+    public double ScoreProgress =>
+        _grading is { Status: GradingStatus.Completed, MaxPoints: > 0 } grading
+            ? Math.Clamp((double)(grading.Score ?? 0) / grading.MaxPoints, 0d, 1d)
+            : 0d;
+
     public bool HasFeedback => !string.IsNullOrWhiteSpace(FeedbackText);
 
     public bool HasXp => !string.IsNullOrEmpty(XpText);
@@ -252,6 +258,7 @@ public sealed partial class GradingViewModel(
         IsInProgress = !IsCompleted && !IsFailed;
         OnPropertyChanged(nameof(IsInProgress));
         OnPropertyChanged(nameof(ShowInProgressHint));
+        OnPropertyChanged(nameof(ScoreProgress));
 
         ScoreText = IsCompleted ? PracticalCaseTexts.Score(grading.Score, grading.MaxPoints) : null;
         FeedbackText = IsCompleted ? grading.Feedback : null;

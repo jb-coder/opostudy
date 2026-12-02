@@ -40,7 +40,8 @@ public sealed record GradingHistoryItem(GradingSummaryResponse Grading)
         _ => PracticalCaseTexts.HistoryInProgress,
     };
 
-    public string StatusIcon => IsCompleted ? "✓" : IsFailed ? "✕" : "…";
+    /// <summary>Section (if any), date and status joined with " · ": the detail line of the row.</summary>
+    public string DetailText => string.Join(" · ", new[] { Section, DateText, StatusText }.OfType<string>());
 
     public string AccessibilityText =>
         $"{CaseTitle}. {(Section is null ? string.Empty : Section + ". ")}{DateText}. {StatusText}";

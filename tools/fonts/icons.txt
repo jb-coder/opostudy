@@ -17,3 +17,4 @@ U+E5C4  # arrow_back
 U+EA23  # emoji_events
 U+E648  # wifi_off
 U+F083  # warning
+U+EB37  # contrast

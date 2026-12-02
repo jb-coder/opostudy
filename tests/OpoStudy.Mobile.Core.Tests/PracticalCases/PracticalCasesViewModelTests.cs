@@ -42,6 +42,15 @@ public sealed class PracticalCasesViewModelTests
         return sut;
     }
 
+    [Fact]
+    public void Item_DetailText_AddsTheDraftMarkOnlyWhenThereIsADraft()
+    {
+        var summary = PracticalCaseTestData.Summary("S1", "A");
+
+        new PracticalCaseItem(summary, false).DetailText.ShouldBe(new PracticalCaseItem(summary, false).Details);
+        new PracticalCaseItem(summary, true).DetailText.ShouldBe($"{new PracticalCaseItem(summary, true).Details} · Borrador");
+    }
+
     private void GivenCases(params PracticalCaseSummaryResponse[] cases) =>
         _api.GetPracticalCasesAsync(_examId, Arg.Any<CancellationToken>()).Returns(cases);
 

@@ -30,4 +30,5 @@ public static class Icons
     public const string Level = "\uEA23";          // emoji_events
     public const string Offline = "\uE648";        // wifi_off
     public const string Warning = "\uF083";        // warning
+    public const string Partial = "\uEB37";        // contrast
 }

@@ -195,6 +195,11 @@
     </Style>
 
     <!-- Chip: pill on PrimaryContainer with an icon (ChipIcon) and a Bold text (ChipLabel). -->
+    <!-- Status icon inside a HeroCard: OnPrimaryContainer (the Success/Error pairs are not validated on PrimaryContainer); the text next to it says the state. -->
+    <Style x:Key="HeroIcon" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+    </Style>
+
     <Style x:Key="Chip" TargetType="Border" BasedOn="{StaticResource CardBorder}">
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
         <Setter Property="Stroke" Value="Transparent" />
@@ -287,6 +292,13 @@
         <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource AnswerEditorMinHeight}" />
+    </Style>
+
+    <!-- Frame of the answer editor: the Editor is an interactive control, so the stroke is OnSurfaceVariant (3:1), never Outline. -->
+    <Style x:Key="AnswerEditorBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStroke}" />
+        <Setter Property="Padding" Value="{StaticResource SpaceM}" />
     </Style>
 
     <Style TargetType="Picker">

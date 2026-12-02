@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:texts="clr-namespace:OpoStudy.Mobile.Core.PracticalCases;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:PracticalCasesViewModel"
@@ -18,7 +19,7 @@
             IsGrouped="True"
             Margin="{StaticResource PagePadding}">
             <CollectionView.Header>
-                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="0,0,0,12">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="{StaticResource ListHeaderPadding}">
                     <Label
                         Style="{StaticResource TitleLabel}"
                         Text="Supuestos prácticos"
@@ -34,42 +35,68 @@
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
                         <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Reintentar"
+                            Command="{Binding RefreshCommand}"
+                            SemanticProperties.Hint="Vuelve a cargar los supuestos" />
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding NeedsConnection}">
-                        <Label Style="{StaticResource WarningLabel}" Text="{x:Static texts:PracticalCaseTexts.NeedsConnection}" />
-                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                            <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Offline}" VerticalOptions="Start" />
+                            <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{x:Static texts:PracticalCaseTexts.NeedsConnection}" VerticalOptions="Center" />
+                        </Grid>
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Reintentar"
+                            Command="{Binding RefreshCommand}"
+                            SemanticProperties.Hint="Vuelve a cargar los supuestos" />
                     </VerticalStackLayout>
 
-                    <Button
-                        Style="{StaticResource TextButton}"
-                        Text="{x:Static texts:PracticalCaseTexts.MyGradings}"
-                        Command="{Binding OpenGradingsCommand}"
-                        HorizontalOptions="Start" />
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Correct}"
+                        Title="{x:Static texts:PracticalCaseTexts.MyGradings}"
+                        Detail="{x:Static texts:PracticalCaseTexts.MyGradingsDetail}"
+                        Command="{Binding OpenGradingsCommand}" />
 
+                    <!-- Quota: when it is exhausted the text carries a warning icon, never only the colour. -->
                     <Border IsVisible="{Binding HasQuota}">
                         <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                            <Label Text="{Binding QuotaText}" SemanticProperties.Description="{Binding QuotaText}">
-                                <Label.Triggers>
-                                    <DataTrigger TargetType="Label" Binding="{Binding IsQuotaExhausted}" Value="True">
-                                        <Setter Property="Style" Value="{StaticResource WarningLabel}" />
+                            <!-- No spacing while the icon is hidden: Grid keeps ColumnSpacing even for a collapsed column. -->
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="0">
+                                <Grid.Triggers>
+                                    <DataTrigger TargetType="Grid" Binding="{Binding IsQuotaExhausted}" Value="True">
+                                        <Setter Property="ColumnSpacing" Value="{StaticResource SpaceS}" />
                                     </DataTrigger>
-                                </Label.Triggers>
-                            </Label>
+                                </Grid.Triggers>
+                                <Label
+                                    Style="{StaticResource WarningIconLabel}"
+                                    Text="{x:Static res:Icons.Warning}"
+                                    VerticalOptions="Start"
+                                    IsVisible="{Binding IsQuotaExhausted}" />
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding QuotaText}"
+                                    VerticalOptions="Center"
+                                    SemanticProperties.Description="{Binding QuotaText}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsQuotaExhausted}" Value="True">
+                                            <Setter Property="Style" Value="{StaticResource WarningLabel}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Grid>
                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding QuotaResetText}" />
                         </VerticalStackLayout>
                     </Border>
 
-                    <Border
-                        IsVisible="{Binding HasPendingGrading}"
-                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                        SemanticProperties.Description="{Binding PendingGradingText}">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding OpenPendingGradingCommand}" />
-                        </Border.GestureRecognizers>
-                        <Label Style="{StaticResource SubtitleLabel}" Text="{Binding PendingGradingText}" />
-                    </Border>
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Review}"
+                        Title="{Binding PendingGradingText}"
+                        Detail="{x:Static texts:PracticalCaseTexts.PendingGradingDetail}"
+                        Command="{Binding OpenPendingGradingCommand}"
+                        IsVisible="{Binding HasPendingGrading}" />
 
                     <Label
                         Style="{StaticResource CaptionLabel}"
@@ -85,29 +112,24 @@
                     <Label
                         Style="{StaticResource SubtitleLabel}"
                         Text="{Binding Title}"
-                        Padding="0,12,0,4"
+                        Padding="{StaticResource GroupHeaderPadding}"
                         SemanticProperties.HeadingLevel="Level2" />
                 </DataTemplate>
             </CollectionView.GroupHeaderTemplate>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:PracticalCaseItem">
-                    <Border
-                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                        SemanticProperties.Description="{Binding AccessibilityText}">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer
-                                Command="{Binding OpenCaseCommand, Source={RelativeSource AncestorType={x:Type vm:PracticalCasesViewModel}}}"
-                                CommandParameter="{Binding .}" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                            <Label Style="{StaticResource SubtitleLabel}" Text="{Binding Title}" />
-                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding Details}" />
-                            <Label
-                                Style="{StaticResource WarningLabel}"
-                                Text="{x:Static texts:PracticalCaseTexts.DraftMark}"
-                                IsVisible="{Binding HasDraft}" />
-                        </VerticalStackLayout>
-                    </Border>
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.PracticalCase}"
+                        Title="{Binding Title}"
+                        Detail="{Binding DetailText}"
+                        Command="{Binding OpenCaseCommand, Source={RelativeSource AncestorType={x:Type vm:PracticalCasesViewModel}}}"
+                        CommandParameter="{Binding .}">
+                        <controls:ListRow.Triggers>
+                            <DataTrigger TargetType="controls:ListRow" Binding="{Binding IsTest}" Value="True">
+                                <Setter Property="Icon" Value="{x:Static res:Icons.Quiz}" />
+                            </DataTrigger>
+                        </controls:ListRow.Triggers>
+                    </controls:ListRow>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
