@@ -470,6 +470,55 @@ public sealed class HomeUnfinishedQuizViewModelTests
     }
 
     [Fact]
+    public async Task PrimaryActionText_UnfinishedQuiz_IsContinueTest()
+    {
+        GivenLatest(Summary("Random", null, null, 2, 1));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.PrimaryActionText.ShouldBe("Continuar test");
+    }
+
+    [Fact]
+    public async Task PrimaryActionText_NoUnfinishedQuiz_IsStartTest()
+    {
+        GivenLatest(Summary("Random", null, DateTimeOffset.UtcNow, 5, 5));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.PrimaryActionText.ShouldBe("Hacer un test");
+    }
+
+    [Fact]
+    public async Task PrimaryActionCommand_UnfinishedQuiz_NavigatesToTheQuiz()
+    {
+        var quiz = Summary("Random", null, null, 2, 1);
+        GivenLatest(quiz);
+        var sut = CreateSut();
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        await sut.PrimaryActionCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync(
+            Routes.Quiz,
+            Arg.Is<IReadOnlyDictionary<string, object>>(q => (Guid)q[QueryKeys.QuizId] == quiz.Id));
+    }
+
+    [Fact]
+    public async Task PrimaryActionCommand_NoUnfinishedQuiz_NavigatesToExams()
+    {
+        GivenLatest(null);
+        var sut = CreateSut();
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        await sut.PrimaryActionCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync(Routes.Exams);
+    }
+
+    [Fact]
     public async Task RefreshCommand_FinishedQuiz_HidesCard()
     {
         GivenLatest(Summary("Random", null, DateTimeOffset.UtcNow, 5, 5));

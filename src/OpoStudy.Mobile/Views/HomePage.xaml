@@ -23,42 +23,97 @@
         <ScrollView>
             <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceXl}">
 
-                <Label
-                    Style="{StaticResource CaptionLabel}"
-                    Text="Programador/a C1 · Diputación de Málaga" />
-
                 <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
 
                 <controls:OfflineBanner IsVisible="{Binding HasDiscardedNotice}" Text="{Binding DiscardedNotice}" />
 
-                <Border IsVisible="{Binding HasStreak}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                <!-- Header: exam and "Hoy" on the left, streak chip on the right. It wraps at large font sizes. -->
+                <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center">
+                    <VerticalStackLayout FlexLayout.Grow="1" FlexLayout.Basis="50%">
                         <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Objetivo diario"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <ProgressBar
-                            Progress="{Binding GoalProgress}"
-                            SemanticProperties.Description="{Binding GoalProgressText}" />
-                        <Label Text="{Binding GoalProgressText}" />
-                        <Grid ColumnDefinitions="*,Auto">
+                            Style="{StaticResource CaptionLabel}"
+                            Text="{Binding SelectedExamName}"
+                            IsVisible="{Binding HasSelectedExam}" />
+                        <Label
+                            Style="{StaticResource DisplayLabel}"
+                            Text="Hoy"
+                            SemanticProperties.HeadingLevel="Level1" />
+                    </VerticalStackLayout>
+                    <Border
+                        Style="{StaticResource Chip}"
+                        IsVisible="{Binding HasStreak}"
+                        SemanticProperties.Description="{Binding StreakDescription}">
+                        <HorizontalStackLayout Spacing="{StaticResource SpaceXs}">
                             <Label
-                                Style="{StaticResource SubtitleLabel}"
+                                Style="{StaticResource ChipIcon}"
+                                Text="{x:Static res:Icons.Streak}"
+                                AutomationProperties.IsInAccessibleTree="False" />
+                            <Label
+                                Style="{StaticResource ChipLabel}"
                                 Text="{Binding StreakText}"
-                                VerticalOptions="Center" />
+                                AutomationProperties.IsInAccessibleTree="False" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </FlexLayout>
+
+                <Border Style="{StaticResource HeroCard}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceL}">
+                        <FlexLayout Wrap="Wrap" JustifyContent="Center" AlignItems="Center">
+                            <controls:ProgressRing
+                                Margin="{StaticResource CatalogItemMargin}"
+                                IsVisible="{Binding HasStreak}"
+                                Progress="{Binding GoalProgress}"
+                                Label="Objetivo diario" />
+                            <VerticalStackLayout
+                                Margin="{StaticResource CatalogItemMargin}"
+                                Spacing="{StaticResource SpaceXs}"
+                                VerticalOptions="Center">
+                                <Label
+                                    Style="{StaticResource SubtitleLabel}"
+                                    Text="Objetivo diario"
+                                    TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                    SemanticProperties.HeadingLevel="Level2" />
+                                <Label
+                                    Style="{StaticResource HeroLabel}"
+                                    Text="{Binding GoalProgressText}"
+                                    IsVisible="{Binding HasStreak}" />
+                            </VerticalStackLayout>
+                        </FlexLayout>
+                        <VerticalStackLayout IsVisible="{Binding HasUnfinishedQuiz}">
+                            <Label Style="{StaticResource HeroLabel}" FontFamily="AppBold" Text="{Binding UnfinishedQuizTitle}" />
+                            <Label Style="{StaticResource HeroLabel}" Text="{Binding UnfinishedQuizProgressText}" />
+                        </VerticalStackLayout>
+                        <Button
+                            Text="{Binding PrimaryActionText}"
+                            Command="{Binding PrimaryActionCommand}"
+                            SemanticProperties.Hint="Hace un test o retoma el último en la primera pregunta pendiente" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding HasStreak}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                        <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center">
+                            <HorizontalStackLayout Spacing="{StaticResource SpaceS}">
+                                <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Streak}" VerticalOptions="Center" />
+                                <Label
+                                    Style="{StaticResource SubtitleLabel}"
+                                    Text="Racha"
+                                    VerticalOptions="Center"
+                                    SemanticProperties.HeadingLevel="Level2" />
+                            </HorizontalStackLayout>
                             <Label
-                                Grid.Column="1"
                                 Style="{StaticResource CaptionLabel}"
                                 Text="{Binding LongestStreakText}"
                                 VerticalOptions="Center" />
-                        </Grid>
-                        <HorizontalStackLayout
-                            Spacing="{StaticResource SpaceM}"
-                            HorizontalOptions="Center"
+                        </FlexLayout>
+                        <FlexLayout
+                            Wrap="Wrap"
+                            JustifyContent="Center"
                             BindableLayout.ItemsSource="{Binding Dots}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:DayDot">
                                     <VerticalStackLayout
+                                        Padding="{StaticResource SpaceXs}"
                                         Spacing="{StaticResource SpaceXs}"
                                         SemanticProperties.Description="{Binding AccessibilityText}">
                                         <Border
@@ -87,17 +142,20 @@
                                     </VerticalStackLayout>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
-                        </HorizontalStackLayout>
+                        </FlexLayout>
                         <Label
                             Text="{Binding KeepStreakText}"
                             IsVisible="{Binding HasKeepStreakText}" />
-                        <Label
-                            Text="{Binding FreezesNotice}"
-                            IsVisible="{Binding HasFreezesNotice}"
-                            SemanticProperties.Description="{Binding FreezesNotice}" />
-                        <Label Text="{Binding FreezesText}" />
+                        <HorizontalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding HasFreezesNotice}">
+                            <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Freeze}" VerticalOptions="Start" />
+                            <Label Text="{Binding FreezesNotice}" SemanticProperties.Description="{Binding FreezesNotice}" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="{StaticResource SpaceS}">
+                            <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Freeze}" VerticalOptions="Start" />
+                            <Label Text="{Binding FreezesText}" />
+                        </HorizontalStackLayout>
                         <Button
-                            Style="{StaticResource SecondaryButton}"
+                            Style="{StaticResource TextButton}"
                             Text="{Binding BuyFreezeText}"
                             Command="{Binding BuyStreakFreezeCommand}" />
                         <Label
@@ -108,15 +166,23 @@
                 </Border>
 
                 <Border Style="{StaticResource CardBorder}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                        <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Experiencia"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasLevel}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                        <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center">
+                            <HorizontalStackLayout Spacing="{StaticResource SpaceS}">
+                                <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Level}" VerticalOptions="Center" />
+                                <Label
+                                    Style="{StaticResource SubtitleLabel}"
+                                    Text="Experiencia"
+                                    VerticalOptions="Center"
+                                    SemanticProperties.HeadingLevel="Level2" />
+                            </HorizontalStackLayout>
                             <Label
-                                Style="{StaticResource DisplayLabel}"
-                                Text="{Binding LevelTitleText}" />
+                                FontFamily="AppBold"
+                                Text="{Binding LevelTitleText}"
+                                IsVisible="{Binding HasLevel}"
+                                VerticalOptions="Center" />
+                        </FlexLayout>
+                        <VerticalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding HasLevel}">
                             <ProgressBar
                                 Progress="{Binding LevelProgress}"
                                 SemanticProperties.Description="{Binding LevelDetailText}" />
@@ -134,91 +200,43 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding HasUnfinishedQuiz}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                        <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Test a medias"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <Label Text="{Binding UnfinishedQuizTitle}" />
-                        <Label Style="{StaticResource CaptionLabel}" Text="{Binding UnfinishedQuizProgressText}" />
-                        <Button
-                            Text="Continuar"
-                            Command="{Binding ContinueQuizCommand}"
-                            SemanticProperties.Hint="Retoma el último test en la primera pregunta pendiente" />
-                    </VerticalStackLayout>
-                </Border>
+                <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                    <Label
+                        Style="{StaticResource TitleLabel}"
+                        Text="Estudiar"
+                        SemanticProperties.HeadingLevel="Level2" />
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Quiz}"
+                        Title="Hacer un test"
+                        Detail="Elige un tema y repasa la aclaración de cada pregunta"
+                        Command="{Binding StartQuizCommand}" />
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Review}"
+                        Title="Repaso de hoy"
+                        Detail="{Binding DueReviewsText}"
+                        Command="{Binding StartDueReviewCommand}"
+                        IsVisible="{Binding HasDueReviews}" />
+                    <Label
+                        Style="{StaticResource ErrorLabel}"
+                        Text="{Binding DueReviewErrorMessage}"
+                        IsVisible="{Binding HasDueReviewError}" />
+                    <!-- Goes away with the tab bar (sub-issue #139). -->
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Progress}"
+                        Title="Estadísticas"
+                        Detail="Aciertos, temas más flojos y calendario"
+                        Command="{Binding OpenStatsCommand}" />
+                </VerticalStackLayout>
 
-                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding HasDueReviews}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                        <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Repaso de hoy"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <Label Text="{Binding DueReviewsText}" />
-                        <Label Style="{StaticResource CaptionLabel}" Text="Las que ya sabías, antes de que se te olviden." />
-                        <Button
-                            Text="Repasar"
-                            Command="{Binding StartDueReviewCommand}"
-                            SemanticProperties.Hint="Crea un test con las preguntas que tocan repasar hoy" />
-                        <Label
-                            Style="{StaticResource ErrorLabel}"
-                            Text="{Binding DueReviewErrorMessage}"
-                            IsVisible="{Binding HasDueReviewError}" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource CardBorder}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                        <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Practicar"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <Label Text="Haz un test y repasa la aclaración de cada pregunta." />
-                        <Button Text="Hacer un test" Command="{Binding StartQuizCommand}" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource CardBorder}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                        <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Estadísticas"
-                            SemanticProperties.HeadingLevel="Level2" />
-                        <Label Text="Consulta tus aciertos, tus temas más flojos y tu calendario." />
-                        <Button
-                            Style="{StaticResource SecondaryButton}"
-                            Text="Ver estadísticas"
-                            Command="{Binding OpenStatsCommand}" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource CardBorder}">
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
-                        <Label
-                            Style="{StaticResource SubtitleLabel}"
-                            Text="Estado del servidor"
-                            SemanticProperties.HeadingLevel="Level2" />
-
-                        <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsBusy}">
-                            <ActivityIndicator IsRunning="{Binding IsBusy}" />
-                            <Label Text="Comprobando conexión…" VerticalOptions="Center" />
-                        </HorizontalStackLayout>
-
-                        <Label
-                            Style="{StaticResource SuccessLabel}"
-                            Text="{Binding ConnectionText}"
-                            IsVisible="{Binding IsConnected}" />
-
-                        <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
-                            <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                            <Button
-                                Text="Reintentar"
-                                Command="{Binding RefreshCommand}"
-                                SemanticProperties.Hint="Vuelve a comprobar la conexión con el servidor" />
-                        </VerticalStackLayout>
-                    </VerticalStackLayout>
-                </Border>
+                <!-- The server status only shows when something failed. -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
+                    <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Reintentar"
+                        Command="{Binding RefreshCommand}"
+                        SemanticProperties.Hint="Vuelve a comprobar la conexión con el servidor" />
+                </VerticalStackLayout>
 
             </VerticalStackLayout>
         </ScrollView>

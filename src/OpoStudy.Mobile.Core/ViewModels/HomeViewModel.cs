@@ -50,6 +50,7 @@ public sealed partial class HomeViewModel(
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasStreak))]
+    [NotifyPropertyChangedFor(nameof(StreakDescription))]
     public partial StreakResponse? Streak { get; set; }
 
     [ObservableProperty]
@@ -124,6 +125,19 @@ public sealed partial class HomeViewModel(
     /// <summary>Whether the daily goal card has data to show.</summary>
     public bool HasStreak => Streak is not null;
 
+    /// <summary>Full description of the streak chip for the screen reader, e.g. "Racha de 5 días". Empty until the streak loads.</summary>
+    public string StreakDescription => Streak is { } streak ? DailyGoalCard.StreakDescription(streak.CurrentStreak) : string.Empty;
+
+    /// <summary>Text of the main button: continue the unfinished quiz, or start a new one.</summary>
+    public string PrimaryActionText => HasUnfinishedQuiz ? "Continuar test" : "Hacer un test";
+
+    /// <summary>Name of the exam the user picked (header caption); null until one is picked.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSelectedExam))]
+    public partial string? SelectedExamName { get; set; }
+
+    public bool HasSelectedExam => SelectedExamName is not null;
+
     public bool HasKeepStreakText => KeepStreakText.Length > 0;
 
     public string ConnectionText => ApiVersion is null ? string.Empty : $"Conectado · API {StripBuildMetadata(ApiVersion)}";
@@ -131,6 +145,8 @@ public sealed partial class HomeViewModel(
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+        // Read on every appearance: the exam can change in Settings.
+        SelectedExamName = auth.UserId is { } userId ? selectedExams.Find(userId)?.ExamName : null;
         synchronizer.ReconnectSynced -= OnReconnectSynced;
         synchronizer.ReconnectSynced += OnReconnectSynced;
 
@@ -327,8 +343,9 @@ public sealed partial class HomeViewModel(
 
     private Guid _unfinishedQuizId;
 
-    /// <summary>Whether the "unfinished quiz" card is shown.</summary>
+    /// <summary>Whether there is an unfinished quiz to continue (the main button changes).</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PrimaryActionText))]
     public partial bool HasUnfinishedQuiz { get; set; }
 
     [ObservableProperty]
@@ -603,6 +620,10 @@ public sealed partial class HomeViewModel(
             IsBusy = false;
         }
     }
+
+    /// <summary>Main button of the hero card: continues the unfinished quiz if there is one, otherwise starts a new one.</summary>
+    [RelayCommand]
+    private Task PrimaryActionAsync() => HasUnfinishedQuiz ? ContinueQuizAsync() : StartQuizAsync();
 
     [RelayCommand]
     private Task StartQuizAsync()
