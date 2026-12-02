@@ -30,7 +30,7 @@ public partial class ListRow : ContentView
             nameof(Command),
             typeof(ICommand),
             typeof(ListRow),
-            propertyChanged: (b, o, n) => ((ListRow)b).OnCommandChanged(o as ICommand, n as ICommand));
+            propertyChanged: (b, _, n) => ((ListRow)b).OnCommandChanged(n as ICommand));
 
     public static readonly BindableProperty CommandParameterProperty =
         BindableProperty.Create(nameof(CommandParameter), typeof(object), typeof(ListRow), propertyChanged: (b, _, _) => ((ListRow)b).UpdateEnabled());
@@ -42,8 +42,17 @@ public partial class ListRow : ContentView
     {
         InitializeComponent();
         UpdateDescription();
-        Loaded += (_, _) => Subscribe(Command);
-        Unloaded += (_, _) => Unsubscribe(Command);
+        UpdateEnabled();
+        Loaded += (_, _) =>
+        {
+            _loaded = true;
+            Subscribe(Command);
+        };
+        Unloaded += (_, _) =>
+        {
+            _loaded = false;
+            Unsubscribe();
+        };
     }
 
     /// <summary>Codepoint of the <c>Icons</c> font, e.g. <c>{x:Static res:Icons.Quiz}</c>.</summary>
@@ -79,7 +88,10 @@ public partial class ListRow : ContentView
 
     public bool HasDetail => (bool)GetValue(HasDetailProperty);
 
-    private bool _subscribed;
+    private bool _loaded;
+
+    /// <summary>The command whose <c>CanExecuteChanged</c> this row is currently subscribed to; null while unloaded.</summary>
+    private ICommand? _subscribedCommand;
 
     private void UpdateDescription()
     {
@@ -89,34 +101,39 @@ public partial class ListRow : ContentView
         SemanticProperties.SetDescription(this, ListRowText.Description(Title, Detail));
     }
 
-    private void OnCommandChanged(ICommand? oldCommand, ICommand? newCommand)
+    private void OnCommandChanged(ICommand? newCommand)
     {
-        Unsubscribe(oldCommand);
-        Subscribe(newCommand);
+        Unsubscribe();
+        if (_loaded)
+        {
+            Subscribe(newCommand);
+        }
+
         UpdateEnabled();
     }
 
     private void Subscribe(ICommand? command)
     {
-        if (command is null || _subscribed)
+        Unsubscribe();
+        if (command is null)
         {
             return;
         }
 
         command.CanExecuteChanged += OnCanExecuteChanged;
-        _subscribed = true;
+        _subscribedCommand = command;
         UpdateEnabled();
     }
 
-    private void Unsubscribe(ICommand? command)
+    private void Unsubscribe()
     {
-        if (command is null || !_subscribed)
+        if (_subscribedCommand is null)
         {
             return;
         }
 
-        command.CanExecuteChanged -= OnCanExecuteChanged;
-        _subscribed = false;
+        _subscribedCommand.CanExecuteChanged -= OnCanExecuteChanged;
+        _subscribedCommand = null;
     }
 
     private void OnCanExecuteChanged(object? sender, EventArgs e)

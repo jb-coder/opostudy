@@ -18,7 +18,7 @@ using OpoStudy.Mobile.Core.Services;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
-/// <summary>Home screen: API connection status and the user account card.</summary>
+/// <summary>Home screen: daily goal, streak, level, unfinished quiz and spaced review cards.</summary>
 public sealed partial class HomeViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
@@ -35,11 +35,7 @@ public sealed partial class HomeViewModel(
     private const string NoDueReviewsCode = "quiz.no_due_reviews";
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ConnectionText))]
     public partial string? ApiVersion { get; set; }
-
-    [ObservableProperty]
-    public partial bool IsConnected { get; set; }
 
     /// <summary>Non-blocking notice shown when a quiz made offline was discarded by the server; it goes away on the next refresh.</summary>
     [ObservableProperty]
@@ -140,8 +136,6 @@ public sealed partial class HomeViewModel(
 
     public bool HasKeepStreakText => KeepStreakText.Length > 0;
 
-    public string ConnectionText => ApiVersion is null ? string.Empty : $"Conectado · API {StripBuildMetadata(ApiVersion)}";
-
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
@@ -204,13 +198,6 @@ public sealed partial class HomeViewModel(
     /// <summary>Shows the quizzes discarded since the last refresh (none clears the notice).</summary>
     private void ShowDiscardedNotice() => DiscardedNotice = OfflineState.DiscardedNotice(OfflineState.TakeDiscardedQuizzes());
 
-    /// <summary>Drops the SemVer build metadata (everything from '+'), e.g. "1.0.0+abc123" becomes "1.0.0".</summary>
-    private static string StripBuildMetadata(string version)
-    {
-        var index = version.IndexOf('+', StringComparison.Ordinal);
-        return index < 0 ? version : version[..index];
-    }
-
     protected override void OnBusyChanged()
     {
         RefreshCommand.NotifyCanExecuteChanged();
@@ -227,7 +214,6 @@ public sealed partial class HomeViewModel(
         {
             var response = await api.GetVersionAsync(cancellationToken);
             ApiVersion = response.Version;
-            IsConnected = true;
             OfflineState.ReportSuccess();
 
             var me = await api.GetMeAsync(cancellationToken);
@@ -243,7 +229,6 @@ public sealed partial class HomeViewModel(
         catch (Exception ex)
         {
             LogLoadFailed(ex, ex.GetType().FullName);
-            IsConnected = false;
             ErrorMessage = ApiErrorMessages.From(ex);
             if (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
             {
