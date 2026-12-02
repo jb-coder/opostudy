@@ -894,7 +894,9 @@ public sealed partial class QuizViewModel(
         {
             if (notice.Length > 0)
             {
-                message = $"{message}. {notice}";
+                message = message.EndsWith('.') || message.EndsWith('!') || message.EndsWith('?')
+                    ? $"{message} {notice}"
+                    : $"{message}. {notice}";
             }
         }
 

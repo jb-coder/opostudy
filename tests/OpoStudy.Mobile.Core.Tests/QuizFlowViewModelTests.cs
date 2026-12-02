@@ -726,7 +726,21 @@ public sealed class QuizViewModelTests
 
         await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
 
-        _announcer.Received(1).Announce("¡Correcto!. ¡Objetivo diario cumplido! Racha: 1 día · +55 XP. ¡Has subido al nivel 2!");
+        _announcer.Received(1).Announce("¡Correcto! ¡Objetivo diario cumplido! Racha: 1 día · +55 XP. ¡Has subido al nivel 2!");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_WrongOptionWithLevelUp_JoinsPartsWithoutDoublePunctuation()
+    {
+        var question = Question(1);
+        GivenQuiz(Quiz(0, 0, question, Question(2)));
+        GivenAnswerWithXp(question, question.Options[0].Id, question.Options[2].Id, false, 0, 1, 2, new OpoStudy.Contracts.Progress.XpGainResponse(10, 0, 120, 2, true));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("Incorrecto. La respuesta correcta es la opción C. ¡Has subido al nivel 2!");
     }
 
     [Fact]
@@ -741,7 +755,7 @@ public sealed class QuizViewModelTests
 
         await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
 
-        _announcer.Received(1).Announce("¡Correcto!. ¡Has subido al nivel 2!");
+        _announcer.Received(1).Announce("¡Correcto! ¡Has subido al nivel 2!");
     }
 
     [Fact]

@@ -7,8 +7,9 @@ namespace OpoStudy.Mobile.Views.Controls;
 /// <summary>
 /// One answer option: letter in a circle, text and, once corrected, an icon plus label ("Correcta", "Tu respuesta"). The whole option is
 /// the touch target and the reader gets one button described by <see cref="Description"/> (letter, text and state); on Android the
-/// native view is a clickable, focusable button. The option is disabled while <see cref="Command"/> cannot execute (it is not dimmed
-/// for that: the dimming of the options that are neither correct nor chosen comes from <see cref="State"/>).
+/// native view is a clickable, focusable button. While <see cref="Command"/> cannot execute the option is NOT disabled (no dimming, no
+/// "desactivado" for the reader): it just stops being clickable and the reader hears it as plain text. The dimming of the options that are
+/// neither correct nor chosen comes from <see cref="State"/>.
 /// </summary>
 public partial class AnswerOption : ContentView
 {
@@ -36,7 +37,11 @@ public partial class AnswerOption : ContentView
             typeof(string),
             typeof(AnswerOption),
             string.Empty,
-            propertyChanged: (b, _, n) => SemanticProperties.SetDescription((AnswerOption)b, n as string));
+            propertyChanged: (b, _, n) =>
+            {
+                SemanticProperties.SetDescription((AnswerOption)b, n as string);
+                ((AnswerOption)b)._button?.Refresh();
+            });
 
     public static readonly BindableProperty CommandProperty =
         BindableProperty.Create(
@@ -117,6 +122,7 @@ public partial class AnswerOption : ContentView
     {
         SetValue(IsCorrectStateProperty, State == OptionState.Correct);
         SetValue(IsIncorrectStateProperty, State == OptionState.Incorrect);
+        _button?.Refresh();
     }
 
     private void OnCommandChanged(ICommand? newCommand)
@@ -125,12 +131,14 @@ public partial class AnswerOption : ContentView
         UpdateEnabled();
     }
 
-    /// <summary>An option without a command, or whose command cannot execute, is disabled (not clickable).</summary>
-    private void UpdateEnabled() => IsEnabled = Command is { } command && command.CanExecute(CommandParameter);
+    private bool CanClick() => Command is { } command && command.CanExecute(CommandParameter);
+
+    /// <summary>The control stays enabled (full contrast); only the native view stops being clickable.</summary>
+    private void UpdateEnabled() => _button?.Refresh();
 
     private void Run()
     {
-        if (IsEnabled && Command is { } command && command.CanExecute(CommandParameter))
+        if (CanClick() && Command is { } command)
         {
             command.Execute(CommandParameter);
         }
@@ -139,7 +147,7 @@ public partial class AnswerOption : ContentView
     protected override void OnHandlerChanged()
     {
         base.OnHandlerChanged();
-        _button ??= new NativeButton(() => Description, Run);
+        _button ??= new NativeButton(() => Description, Run, CanClick);
         _button.Attach(Handler);
     }
 }
