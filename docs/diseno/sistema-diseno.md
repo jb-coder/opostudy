@@ -53,6 +53,7 @@ Ratios calculados con `dotnet run tools/a11y/ContrastCheck.cs` (fórmula de lumi
 | `Warning` sobre `Surface` | 4,5:1 | 6,33:1 | 11,16:1 | OK |
 | `OnPrimaryContainer` sobre `PrimaryContainer` | 4,5:1 | 12,27:1 | 9,69:1 | OK |
 | `Primary` sobre `PrimaryContainer` | 4,5:1 | 6,12:1 | 6,59:1 | OK |
+| `OnSurface` sobre `PrimaryContainer` | 4,5:1 | 14,45:1 | 10,07:1 | OK |
 | `OnSurface` sobre `SuccessContainer` | 4,5:1 | 15,43:1 | 11,63:1 | OK |
 | `OnSurface` sobre `ErrorContainer` | 4,5:1 | 14,93:1 | 12,60:1 | OK |
 | `Success` sobre `SuccessContainer` | 4,5:1 | 4,79:1 | 8,26:1 | OK |
@@ -136,7 +137,7 @@ Fuente Material Symbols Rounded (licencia Apache 2.0, alias `Icons`), reducida a
 `Wrong` y `Close` comparten glifo (`close`), por eso `icons.txt` tiene una sola línea para ambos.
 
 Estilos:
-- `IconLabel` (`SuccessIconLabel`, `ErrorIconLabel`): `Label` con la fuente `Icons` a 24 dp. Oculto al lector por defecto (`AutomationProperties.IsInAccessibleTree="False"`): si el icono es lo único que dice algo, hay que poner `SemanticProperties.Description` y `IsInAccessibleTree="True"`.
+- `IconLabel` (`SuccessIconLabel`, `WarningIconLabel`, `ErrorIconLabel`): `Label` con la fuente `Icons` a 24 dp. Oculto al lector por defecto (`AutomationProperties.IsInAccessibleTree="False"`): si el icono es lo único que dice algo, hay que poner `SemanticProperties.Description` y `IsInAccessibleTree="True"`.
 - `IconButton`: botón de icono de 48×48 dp mínimo, sin fondo, `OnSurfaceVariant`. Exige `SemanticProperties.Description`.
 
 ### Cómo añadir un icono y regenerar la fuente
@@ -177,7 +178,7 @@ Escala de 4 (`Spacing.xaml`):
 | `IconContainerSize` | 40 (fondo del icono de `ListRow`; el objetivo táctil es la fila entera) |
 | `ListRowPadding`, `ChipPadding` (`Thickness`) | 12 y 12,4 |
 | `ProgressRingSize`, `ProgressRingThickness` | 96 y 10 |
-| `AnswerOptionStroke`, `AnswerOptionStateStroke` | 1 (opción neutra) y 2 (correcta o incorrecta) |
+| `AnswerOptionStroke`, `AnswerOptionStateStroke` | 1 (opción neutra) y 2 (seleccionada, correcta o incorrecta; también el marco de la pregunta actual del índice del simulacro) |
 | `HeaderPadding`, `ProgressBarMargin` (`Thickness`) | 8,8,8,0 y 16,0 (cabecera propia con botones de icono de 48 dp y la barra de progreso de debajo, en el test) |
 | `AnswerLetterSize` | 28 (círculo con la letra de una opción de respuesta; crece con la fuente) |
 | `StatementLineHeight` (`Typography.xaml`) | 1,05 (enunciado de una pregunta; Android lo multiplica sobre el interlineado propio de la fuente, ≈1,3, y queda en ≈1,35) |
@@ -188,6 +189,7 @@ Escala de 4 (`Spacing.xaml`):
 | `CalendarCornerRadius` (`CornerRadius`) | 8 (esquinas de cada día del calendario) |
 | `CalendarCellGap` (`Thickness`) | 2 (margen de cada día del calendario; 4 dp entre celdas) |
 | `IndexCellMargin` (`Thickness`) | 4 (margen de cada número del índice de preguntas del simulacro; celdas de 48 dp) |
+| `IndexFrameCornerRadius` (`CornerRadius`) | 16 (marco de la pregunta actual del índice: `CornerRadius` + `IndexCellMargin`, concéntrico con la celda) |
 | `CalendarTodayStroke` | 2 (grosor del borde del día de hoy en el calendario) |
 | `ChartBarAreaHeight` | 96 (alto de las barras de la gráfica de notas de supuestos) |
 | `ChartBarWidth` | 32 (ancho de una barra de la gráfica) |
@@ -211,11 +213,11 @@ Con clave:
 | `ErrorLabel`, `SuccessLabel`, `WarningLabel` | Mensajes de estado (`WarningLabel` también para avisos de límite, borrador o conexión: siempre acompañado de texto) |
 | `AnswerEditorStyle` | `Editor` multilínea de respuesta (supuestos): fondo `Surface`, texto `OnSurface`, alto mínimo `AnswerEditorMinHeight` (160 dp, ~6 líneas); se envuelve en un `Border` y crece con `AutoSize="TextChanges"` |
 | `DisplayLabel`, `TitleLabel`, `SubtitleLabel`, `BodyLabel`, `CaptionLabel` | Tipografía |
-| `IconLabel`, `SuccessIconLabel`, `ErrorIconLabel` | Icono de la fuente `Icons` (ver «Iconos») |
+| `IconLabel`, `SuccessIconLabel`, `WarningIconLabel`, `ErrorIconLabel` | Icono de la fuente `Icons` (ver «Iconos») |
 | `IconButton` | Botón de icono de 48×48 dp, sin fondo, con `SemanticProperties.Description` obligatoria |
 | `HeroCard`, `HeroLabel` | Tarjeta destacada (`PrimaryContainer`, `CornerRadiusLarge`, sin trazo) y su texto (`OnPrimaryContainer`) |
 | `Chip`, `ChipIcon`, `ChipLabel` | Chip en píldora sobre `PrimaryContainer`, con icono y texto en Bold |
-| `AnswerOptionBorder`, `AnswerOptionCorrect`, `AnswerOptionWrong` | Opción de respuesta: neutra (trazo de 1 dp en `OnSurfaceVariant`), correcta (`SuccessContainer`, trazo de 2 dp en `Success`) e incorrecta (`ErrorContainer`, trazo de 2 dp en `Error`). Cada estado lleva icono (`Correct` / `Wrong`) y etiqueta de texto («Correcta» / «Tu respuesta», con `AnswerCorrectLabel` / `AnswerWrongLabel`) |
+| `AnswerOptionBorder`, `AnswerOptionSelected`, `AnswerOptionCorrect`, `AnswerOptionWrong` | Opción de respuesta: neutra (trazo de 1 dp en `OnSurfaceVariant`), seleccionada en el simulacro, aún sin corregir (`PrimaryContainer`, trazo de 2 dp en `Primary`, etiqueta «Seleccionada» en negrita con `AnswerSelectedLabel`, sin icono: no hay icono de «seleccionada»), correcta (`SuccessContainer`, trazo de 2 dp en `Success`) e incorrecta (`ErrorContainer`, trazo de 2 dp en `Error`). Cada estado lleva icono (`Correct` / `Wrong`) y etiqueta de texto («Correcta» / «Tu respuesta», con `AnswerCorrectLabel` / `AnswerWrongLabel`) |
 
 En modo `Debug`, Ajustes tiene un botón "Catálogo de estilos" (ruta `styleguide`) para revisar todo en claro y oscuro (`adb shell cmd uimode night yes|no`).
 
@@ -225,10 +227,11 @@ Controles en `src/OpoStudy.Mobile/Views/Controls/` (namespace `OpoStudy.Mobile.V
 
 - **`ProgressRing`**: anillo de progreso de 96 dp (`GraphicsView` con `IDrawable`). Propiedades: `Progress` (0 a 1, se recorta), `TrackColor` (por defecto `Surface`), `ProgressColor` (`Primary`), `Thickness` y `Label` (nombre de lo que mide). Muestra el porcentaje centrado y expone `SemanticProperties.Description` («Label: 40 %»). La pista es decorativa. Anima el cambio en 200 ms solo si `Motion.AnimationsEnabled`.
 - **`ListRow`**: fila navegable. Propiedades: `Icon`, `Title`, `Detail`, `Command` y `CommandParameter`. Icono sobre `PrimaryContainer`, título en Bold, detalle en `CaptionLabel` y chevron en `OnSurfaceVariant`; `Surface` con trazo `Outline`. La fila entera es el objetivo táctil (alto mínimo 64) y el lector oye un solo elemento, «Title. Detail».
-- **`AnswerOption`**: opción de respuesta del test (se usa en `QuizPage`, una por cada `QuizOptionItem`). Propiedades: `Letter`, `Text`, `State` (`OptionState`: `Neutral`, `Correct`, `Incorrect`, `Dimmed`), `StateText` («Correcta», «Tu respuesta»), `Description` (lo que dice el lector: letra, texto y estado, lo pone quien la usa), `Command` y `CommandParameter`. Letra en círculo, texto y, tras corregir, icono más etiqueta. `Correct` e `Incorrect` cambian el estilo del borde; `Dimmed` atenúa solo las opciones que no son ni la correcta ni la elegida. A diferencia de `ListRow`, cuando `Command` no puede ejecutarse la opción **no** se deshabilita ni se atenúa: conserva el contraste completo de sus estados, pero deja de ser pulsable. El lector oye un solo elemento, p. ej. «Opción C: …. Correcta», sin «desactivado»; antes de responder es un botón y después un elemento de texto sin acción de clic. Internamente usa `NativeButton` con `canClick`, que refresca el nodo de accesibilidad al cambiar el estado o la descripción.
+- **`AnswerOption`**: opción de respuesta del test (se usa en `QuizPage`, una por cada `QuizOptionItem`, y en `MockExamPage`). Propiedades: `Letter`, `Text`, `State` (`OptionState`: `Neutral`, `Selected`, `Correct`, `Incorrect`, `Dimmed`), `StateText` («Correcta», «Tu respuesta»), `Description` (lo que dice el lector: letra, texto y estado, lo pone quien la usa), `Command` y `CommandParameter`. Letra en círculo, texto y, tras corregir, icono más etiqueta. `Selected` (estilo `AnswerOptionSelected`, etiqueta «Seleccionada», sin icono) y `Correct` / `Incorrect` cambian el estilo del borde; `Dimmed` atenúa solo las opciones que no son ni la correcta ni la elegida. A diferencia de `ListRow`, cuando `Command` no puede ejecutarse la opción **no** se deshabilita ni se atenúa: conserva el contraste completo de sus estados, pero deja de ser pulsable. El lector oye un solo elemento, p. ej. «Opción C: …. Correcta», sin «desactivado»; antes de responder es un botón y después un elemento de texto sin acción de clic. Internamente usa `NativeButton` con `canClick`, que refresca el nodo de accesibilidad al cambiar el estado o la descripción.
+- **Celda del índice del simulacro** (`IndexCellButton` en `Styles.xaml`, usada en `MockExamPage`): botón de 48 dp mínimo (crece con la escala de fuente) con el número de pregunta. En blanco: fondo `Surface`, borde de 1 dp en `OnSurfaceVariant`, texto `OnSurface`. Respondida: relleno y borde `Primary` con texto `OnPrimary` (DataTrigger en la vista). Pregunta actual: marco de 2 dp en `OnSurface` (un `Border` transparente detrás del botón, fuera del árbol accesible). Respondida y actual se distinguen en escala de grises por luminancia (relleno) y forma (marco), y el lector oye el estado como texto: «Pregunta 3, respondida, actual». La leyenda visible dice «Rellena: respondida. Con marco: pregunta actual.».
 - **`HeroCard`, `Chip`, `IconButton`, bordes de opción de respuesta**: estilos de `Styles.xaml` (ver la tabla de estilos).
 
-`StyleGuidePage` (Ajustes, solo en Debug) muestra todos los tokens y componentes.
+`StyleGuidePage` (Ajustes, solo en Debug) muestra todos los tokens y componentes. Incluye la opción de respuesta seleccionada, los iconos de estado (`SuccessIconLabel`, `ErrorIconLabel`, `WarningIconLabel`) y una muestra del índice del simulacro (celda en blanco, respondida y actual).
 
 ## Forma
 

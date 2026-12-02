@@ -22,4 +22,15 @@ public sealed class MockExamTextsTests
     [InlineData(0, 2, "Netas: 0 − 2 × 0,5 = −1")]
     public void NetCalculation_GivenCounts_UsesMinusSign(int correct, int incorrect, string expected) =>
         MockExamTexts.NetCalculation(correct, incorrect, 0.5m).ShouldBe(expected);
+
+    [Fact]
+    public void Position_GivenNumberAndTotal_ReadsPosition() =>
+        MockExamTexts.Position(3, 10).ShouldBe("Pregunta 3 de 10");
+
+    [Theory]
+    [InlineData(0, "0 de 4 respondidas")]
+    [InlineData(1, "1 de 4 respondida")]
+    [InlineData(3, "3 de 4 respondidas")]
+    public void Answered_GivenCount_UsesSingularOnlyForOne(int answered, string expected) =>
+        MockExamTexts.Answered(answered, 4).ShouldBe(expected);
 }

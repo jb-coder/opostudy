@@ -84,6 +84,7 @@ public partial class ListRow : ContentView
 
         // The description goes on the row itself: it is the native, clickable view that TalkBack focuses.
         SemanticProperties.SetDescription(this, ListRowText.Description(Title, Detail));
+        _button?.Refresh();
     }
 
     private void OnCommandChanged(ICommand? newCommand)
@@ -93,7 +94,11 @@ public partial class ListRow : ContentView
     }
 
     /// <summary>A row without a command, or whose command cannot execute, is disabled: not clickable and dimmed by the Disabled visual state.</summary>
-    private void UpdateEnabled() => IsEnabled = Command is { } command && command.CanExecute(CommandParameter);
+    private void UpdateEnabled()
+    {
+        IsEnabled = Command is { } command && command.CanExecute(CommandParameter);
+        _button?.Refresh();
+    }
 
     private void Run()
     {

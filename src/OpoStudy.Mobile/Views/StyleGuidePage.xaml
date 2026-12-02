@@ -121,6 +121,12 @@
                 <Border Style="{StaticResource AnswerOptionBorder}">
                     <Label Text="Opción neutra" />
                 </Border>
+                <Border Style="{StaticResource AnswerOptionSelected}">
+                    <VerticalStackLayout>
+                        <Label Text="Opción seleccionada" />
+                        <Label Style="{StaticResource AnswerSelectedLabel}" Text="Seleccionada" />
+                    </VerticalStackLayout>
+                </Border>
                 <Border Style="{StaticResource AnswerOptionCorrect}">
                     <HorizontalStackLayout Spacing="{StaticResource SpaceS}">
                         <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
@@ -140,6 +146,45 @@
                     </HorizontalStackLayout>
                 </Border>
             </VerticalStackLayout>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Estados y aviso" SemanticProperties.HeadingLevel="Level1" />
+            <HorizontalStackLayout Spacing="{StaticResource SpaceM}">
+                <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
+                <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" />
+                <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" />
+            </HorizontalStackLayout>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Índice del simulacro" SemanticProperties.HeadingLevel="Level1" />
+            <Label Style="{StaticResource CaptionLabel}" Text="En blanco, respondida y pregunta actual." />
+            <HorizontalStackLayout>
+                <Grid>
+                    <Button Style="{StaticResource IndexCellButton}" Margin="{StaticResource IndexCellMargin}" Text="1" SemanticProperties.Description="Pregunta 1, sin responder" />
+                </Grid>
+                <Grid>
+                    <Button
+                        Style="{StaticResource IndexCellButton}"
+                        Margin="{StaticResource IndexCellMargin}"
+                        Text="2"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                        BorderColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"
+                        SemanticProperties.Description="Pregunta 2, respondida" />
+                </Grid>
+                <Grid>
+                    <Border
+                        BackgroundColor="Transparent"
+                        Padding="0"
+                        StrokeThickness="{StaticResource AnswerOptionStateStroke}"
+                        InputTransparent="True"
+                        AutomationProperties.IsInAccessibleTree="False"
+                        Stroke="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="{StaticResource IndexFrameCornerRadius}" />
+                        </Border.StrokeShape>
+                    </Border>
+                    <Button Style="{StaticResource IndexCellButton}" Margin="{StaticResource IndexCellMargin}" Text="3" SemanticProperties.Description="Pregunta 3, actual" />
+                </Grid>
+            </HorizontalStackLayout>
 
             <Label Style="{StaticResource TitleLabel}" Text="Iconos" SemanticProperties.HeadingLevel="Level1" />
             <FlexLayout BindableLayout.ItemsSource="{Binding IconItems}" Wrap="Wrap" Direction="Row" JustifyContent="Start">

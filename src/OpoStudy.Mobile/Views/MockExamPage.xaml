@@ -4,25 +4,64 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:MockExamViewModel"
+    Shell.NavBarIsVisible="False"
     Title="{Binding Title}">
 
-    <Grid RowDefinitions="Auto,*">
+    <!-- The Shell bar is hidden: the page has its own header. The close button, the Android back button and the (hidden) back arrow
+         all run ExitCommand, which only asks for confirmation while the exam is running. -->
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
 
-        <!-- Timer: always visible while the exam runs. Low time changes the style and also shows text. -->
-        <Border Grid.Row="0" IsVisible="{Binding IsRunning}" Margin="{StaticResource PagePadding}">
-            <Border.Triggers>
-                <DataTrigger TargetType="Border" Binding="{Binding IsTimeLow}" Value="True">
-                    <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
-                </DataTrigger>
-            </Border.Triggers>
-            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
+        <!-- Header -->
+        <Grid
+            Grid.Row="0"
+            Padding="{StaticResource HeaderPadding}">
+            <!-- Fixed side columns, so the title stays centred -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{StaticResource MinTouchTarget}" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="{StaticResource MinTouchTarget}" />
+            </Grid.ColumnDefinitions>
+            <Button
+                Style="{StaticResource IconButton}"
+                Text="{x:Static res:Icons.Close}"
+                Command="{Binding ExitCommand}"
+                SemanticProperties.Description="Salir del simulacro" />
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center">
                 <Label
-                    Style="{StaticResource TitleLabel}"
-                    Text="{Binding RemainingText}"
-                    HorizontalOptions="Center"
-                    SemanticProperties.Description="{Binding RemainingDescription}">
+                    Style="{StaticResource SubtitleLabel}"
+                    Text="{Binding Title}"
+                    HorizontalTextAlignment="Center"
+                    LineBreakMode="TailTruncation"
+                    MaxLines="2"
+                    SemanticProperties.HeadingLevel="Level1" />
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{Binding PositionText}"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding IsRunning}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Progress: answered questions (animated from the code-behind only when animations are on) -->
+        <ProgressBar
+            x:Name="AnsweredBar"
+            Grid.Row="1"
+            Margin="{StaticResource ProgressBarMargin}"
+            IsVisible="{Binding IsRunning}"
+            SemanticProperties.Description="{Binding AnsweredText}" />
+
+        <!-- Timer: always visible while the exam runs. Low time changes the colour and also says it in text. -->
+        <VerticalStackLayout
+            Grid.Row="2"
+            Padding="{StaticResource PagePadding}"
+            Spacing="{StaticResource SpaceXs}"
+            IsVisible="{Binding IsRunning}">
+            <HorizontalStackLayout Spacing="{StaticResource SpaceS}" HorizontalOptions="Center">
+                <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.MockExam}" VerticalOptions="Center">
                     <Label.Triggers>
                         <DataTrigger TargetType="Label" Binding="{Binding IsTimeLow}" Value="True">
                             <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
@@ -30,14 +69,24 @@
                     </Label.Triggers>
                 </Label>
                 <Label
-                    Style="{StaticResource WarningLabel}"
-                    Text="{Binding TimeLowText}"
-                    HorizontalOptions="Center"
-                    IsVisible="{Binding IsTimeLow}" />
-            </VerticalStackLayout>
-        </Border>
+                    Style="{StaticResource SubtitleLabel}"
+                    Text="{Binding RemainingText}"
+                    VerticalOptions="Center"
+                    SemanticProperties.Description="{Binding RemainingDescription}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsTimeLow}" Value="True">
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="{StaticResource SpaceXs}" HorizontalOptions="Center" IsVisible="{Binding IsTimeLow}">
+                <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Center" />
+                <Label Style="{StaticResource WarningLabel}" Text="{Binding TimeLowText}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
 
-        <ScrollView Grid.Row="1" IsVisible="{Binding ShowExam}">
+        <ScrollView Grid.Row="3" IsVisible="{Binding ShowExam}">
             <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceL}">
 
                 <!-- Creating the mock exam -->
@@ -48,100 +97,82 @@
 
                 <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowLoadError}">
                     <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                    <Button Text="Volver" Command="{Binding ExitCommand}" />
+                    <Button Style="{StaticResource SecondaryButton}" Text="Volver" Command="{Binding ExitCommand}" />
                 </VerticalStackLayout>
 
                 <!-- Question view -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceL}" IsVisible="{Binding IsRunning}">
-                    <Label
-                        Style="{StaticResource CaptionLabel}"
-                        Text="{Binding ProgressText}"
-                        SemanticProperties.HeadingLevel="Level1" />
-
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindingContext="{Binding CurrentQuestion}" x:DataType="vm:MockExamQuestionItem">
-                        <Border>
-                            <Label Style="{StaticResource TitleLabel}" Text="{Binding Statement}" />
-                        </Border>
+                    <VerticalStackLayout Spacing="{StaticResource SpaceL}" BindingContext="{Binding CurrentQuestion}" x:DataType="vm:MockExamQuestionItem">
+                        <Label
+                            Style="{StaticResource SubtitleLabel}"
+                            LineHeight="{StaticResource StatementLineHeight}"
+                            Text="{Binding Statement}" />
 
                         <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding Options}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:MockExamOptionItem">
-                                    <Border
-                                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                                        SemanticProperties.Description="{Binding AccessibilityText}">
-                                        <Border.Triggers>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
-                                            </DataTrigger>
-                                        </Border.Triggers>
-                                        <Border.GestureRecognizers>
-                                            <TapGestureRecognizer
-                                                Command="{Binding SelectOptionCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamViewModel}}}"
-                                                CommandParameter="{Binding .}" />
-                                        </Border.GestureRecognizers>
-                                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceM}">
-                                                <Label Style="{StaticResource SubtitleLabel}" Text="{Binding Letter}" />
-                                                <Label Grid.Column="1" Text="{Binding Text}" VerticalOptions="Center" />
-                                            </Grid>
-                                            <Label Text="{Binding StateText}" IsVisible="{Binding HasStateText}" Style="{StaticResource CaptionLabel}" />
-                                        </VerticalStackLayout>
-                                    </Border>
+                                    <controls:AnswerOption
+                                        Letter="{Binding Letter}"
+                                        Text="{Binding Text}"
+                                        State="{Binding State}"
+                                        StateText="{Binding StateText}"
+                                        Description="{Binding AccessibilityText}"
+                                        Command="{Binding SelectOptionCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamViewModel}}}"
+                                        CommandParameter="{Binding .}" />
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
                     </VerticalStackLayout>
 
                     <Button
-                        Style="{StaticResource SecondaryButton}"
+                        Style="{StaticResource TextButton}"
                         Text="Dejar en blanco"
                         Command="{Binding ClearAnswerCommand}" />
 
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceM}">
-                        <Button
-                            Style="{StaticResource SecondaryButton}"
-                            Text="Anterior"
-                            Command="{Binding PreviousCommand}" />
-                        <Button
-                            Grid.Column="1"
-                            Style="{StaticResource SecondaryButton}"
-                            Text="Siguiente"
-                            Command="{Binding NextCommand}" />
-                    </Grid>
-
-                    <!-- Index: tap a number to jump to that question. The state is also text for the screen reader. -->
+                    <!-- Index: tap a number to jump to that question. Answered = filled, current = framed; the state is also text for the reader. -->
                     <VerticalStackLayout Spacing="{StaticResource SpaceS}">
                         <Label
                             Style="{StaticResource SubtitleLabel}"
                             Text="Preguntas"
                             SemanticProperties.HeadingLevel="Level2" />
+                        <Label Style="{StaticResource CaptionLabel}" Text="Rellena: respondida. Con marco: pregunta actual." />
                         <FlexLayout Wrap="Wrap" BindableLayout.ItemsSource="{Binding Questions}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:MockExamQuestionItem">
-                                    <Border
-                                        WidthRequest="{StaticResource MinTouchTarget}"
-                                        HeightRequest="{StaticResource MinTouchTarget}"
-                                        Margin="{StaticResource IndexCellMargin}"
-                                        Padding="0"
-                                        SemanticProperties.Description="{Binding IndexDescription}">
-                                        <Border.Triggers>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsCurrent}" Value="True">
-                                                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
-                                            </DataTrigger>
-                                        </Border.Triggers>
-                                        <Border.GestureRecognizers>
-                                            <TapGestureRecognizer
-                                                Command="{Binding GoToQuestionCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamViewModel}}}"
-                                                CommandParameter="{Binding .}" />
-                                        </Border.GestureRecognizers>
-                                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
-                                            <Label Text="{Binding NumberText}" HorizontalOptions="Center" />
-                                            <Label
-                                                Style="{StaticResource CaptionLabel}"
-                                                Text="{Binding AnsweredMark}"
-                                                HorizontalOptions="Center" />
-                                        </VerticalStackLayout>
-                                    </Border>
+                                    <Grid>
+                                        <!-- Current-question frame: fills the cell, never takes touches and is not read -->
+                                        <Border
+                                            BackgroundColor="Transparent"
+                                            Padding="0"
+                                            StrokeThickness="{StaticResource AnswerOptionStateStroke}"
+                                            InputTransparent="True"
+                                            AutomationProperties.IsInAccessibleTree="False"
+                                            Stroke="Transparent">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="{StaticResource IndexFrameCornerRadius}" />
+                                            </Border.StrokeShape>
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding IsCurrent}" Value="True">
+                                                    <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                        </Border>
+                                        <Button
+                                            Style="{StaticResource IndexCellButton}"
+                                            Margin="{StaticResource IndexCellMargin}"
+                                            Text="{Binding NumberText}"
+                                            Command="{Binding GoToQuestionCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamViewModel}}}"
+                                            CommandParameter="{Binding .}"
+                                            SemanticProperties.Description="{Binding IndexDescription}">
+                                            <Button.Triggers>
+                                                <DataTrigger TargetType="Button" Binding="{Binding IsAnswered}" Value="True">
+                                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                                    <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                                                </DataTrigger>
+                                            </Button.Triggers>
+                                        </Button>
+                                    </Grid>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </FlexLayout>
@@ -149,7 +180,7 @@
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowSubmitError}">
                         <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                        <Button Text="Reintentar entrega" Command="{Binding RetrySubmitCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}" Text="Reintentar entrega" Command="{Binding RetrySubmitCommand}" />
                     </VerticalStackLayout>
 
                     <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsSubmitting}">
@@ -157,73 +188,114 @@
                         <Label Text="Entregando…" VerticalOptions="Center" />
                     </HorizontalStackLayout>
 
-                    <Button Text="Entregar" Command="{Binding SubmitCommand}" />
+                    <Button Style="{StaticResource PrimaryButton}" Text="Entregar" Command="{Binding SubmitCommand}" />
                 </VerticalStackLayout>
 
             </VerticalStackLayout>
         </ScrollView>
 
         <!-- Result: its own scroll so it opens at the top -->
-        <ScrollView Grid.Row="1" IsVisible="{Binding IsFinished}">
-            <VerticalStackLayout Padding="{StaticResource PagePadding}">
-                <VerticalStackLayout Spacing="{StaticResource SpaceL}">
-                    <Label
-                        Style="{StaticResource TitleLabel}"
-                        Text="Resultado"
-                        SemanticProperties.HeadingLevel="Level1" />
-                    <Label Style="{StaticResource DisplayLabel}" Text="{Binding ScoreText}" />
-                    <Label Style="{StaticResource SubtitleLabel}" Text="{Binding PassedText}">
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding IsPassed}" Value="True">
-                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
-                            </DataTrigger>
-                            <DataTrigger TargetType="Label" Binding="{Binding IsPassed}" Value="False">
-                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding PassScoreText}" />
-                    <Label Text="{Binding BreakdownText}" />
-                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding NetText}" />
-                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding TimeText}" />
-                    <Label Style="{StaticResource WarningLabel}" Text="{Binding LateText}" IsVisible="{Binding IsLate}" />
-                    <Label Style="{StaticResource SubtitleLabel}" Text="{Binding XpText}" IsVisible="{Binding HasXpText}" />
+        <ScrollView Grid.Row="3" IsVisible="{Binding IsFinished}">
+            <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceL}">
+                <Border Style="{StaticResource HeroCard}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                        <Label
+                            Style="{StaticResource TitleLabel}"
+                            Text="Resultado"
+                            TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                            SemanticProperties.HeadingLevel="Level2" />
+                        <Label Style="{StaticResource DisplayLabel}" Text="{Binding ScoreText}" TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                            <Label
+                                Style="{StaticResource IconLabel}"
+                                Text="{x:Static res:Icons.Wrong}"
+                                TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsPassed}" Value="True">
+                                        <Setter Property="Text" Value="{x:Static res:Icons.Correct}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label
+                                Grid.Column="1"
+                                Style="{StaticResource HeroLabel}"
+                                FontFamily="AppBold"
+                                Text="{Binding PassedText}"
+                                VerticalOptions="Center" />
+                        </Grid>
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding PassScoreText}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding BreakdownText}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding NetText}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding TimeText}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding XpText}" IsVisible="{Binding HasXpText}" />
+                    </VerticalStackLayout>
+                </Border>
 
-                    <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding ResultLines}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="vm:MockExamResultLine">
-                                <Border SemanticProperties.Description="{Binding AccessibilityText}">
-                                    <VerticalStackLayout Spacing="{StaticResource SpaceS}">
-                                        <Label Text="{Binding NumberedStatement}" />
-                                        <Label Text="{Binding OutcomeText}" Style="{StaticResource CaptionLabel}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding IsLate}">
+                    <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                    <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{Binding LateText}" VerticalOptions="Center" />
+                </Grid>
+
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding ResultLines}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:MockExamResultLine">
+                            <Border SemanticProperties.Description="{Binding AccessibilityText}">
+                                <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                                    <Label Text="{Binding NumberedStatement}" />
+                                    <HorizontalStackLayout Spacing="{StaticResource SpaceXs}">
+                                        <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" IsVisible="{Binding IsCorrect}" />
+                                        <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" IsVisible="{Binding IsIncorrect}" />
+                                        <Label Text="{Binding OutcomeText}" Style="{StaticResource CaptionLabel}" VerticalOptions="Center">
                                             <Label.Triggers>
                                                 <DataTrigger TargetType="Label" Binding="{Binding IsCorrect}" Value="True">
-                                                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
+                                                    <Setter Property="Style" Value="{StaticResource AnswerCorrectLabel}" />
                                                 </DataTrigger>
                                                 <DataTrigger TargetType="Label" Binding="{Binding IsIncorrect}" Value="True">
-                                                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
+                                                    <Setter Property="Style" Value="{StaticResource AnswerWrongLabel}" />
                                                 </DataTrigger>
                                             </Label.Triggers>
                                         </Label>
-                                        <Label Style="{StaticResource CaptionLabel}" Text="{Binding YourAnswerText}" />
-                                        <Label Style="{StaticResource CaptionLabel}" Text="{Binding CorrectAnswerText}" />
-                                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding ShowDetails}">
-                                            <Label Text="{Binding Explanation}" />
+                                    </HorizontalStackLayout>
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding YourAnswerText}" />
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding CorrectAnswerText}" />
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding ShowDetails}">
+                                        <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Explanation}" VerticalOptions="Start" />
+                                        <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceS}">
+                                            <Label Style="{StaticResource BodyLabel}" Text="{Binding Explanation}" />
                                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding ReferenceText}" />
                                         </VerticalStackLayout>
-                                    </VerticalStackLayout>
-                                </Border>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-
-                    <Button Text="Hacer otro simulacro" Command="{Binding AnotherCommand}" />
-                    <Button
-                        Style="{StaticResource SecondaryButton}"
-                        Text="Volver al inicio"
-                        Command="{Binding GoHomeCommand}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
+
+                <Button Style="{StaticResource PrimaryButton}" Text="Hacer otro simulacro" Command="{Binding AnotherCommand}" />
+                <Button
+                    Style="{StaticResource SecondaryButton}"
+                    Text="Volver al inicio"
+                    Command="{Binding GoHomeCommand}" />
             </VerticalStackLayout>
         </ScrollView>
+
+        <!-- Fixed footer: previous and next question -->
+        <Grid
+            Grid.Row="4"
+            Padding="{StaticResource PagePadding}"
+            ColumnDefinitions="*,*"
+            ColumnSpacing="{StaticResource SpaceM}"
+            IsVisible="{Binding IsRunning}">
+            <Button
+                Style="{StaticResource SecondaryButton}"
+                Text="Anterior"
+                Command="{Binding PreviousCommand}" />
+            <Button
+                Grid.Column="1"
+                Style="{StaticResource SecondaryButton}"
+                Text="Siguiente"
+                Command="{Binding NextCommand}" />
+        </Grid>
     </Grid>
 </views:ViewModelPage>
