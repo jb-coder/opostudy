@@ -34,6 +34,9 @@ public sealed partial class StatsViewModel(
 
     private Guid _examId;
 
+    /// <summary>Account the displayed state was loaded for.</summary>
+    private string? _loadedUserId;
+
     private string _examName = string.Empty;
 
     /// <summary>Set while the exam picker is filled from code, so it does not trigger a second load.</summary>
@@ -183,6 +186,14 @@ public sealed partial class StatsViewModel(
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+
+        // The page is cached by Shell: another account must not see the previous one's numbers while loading.
+        if (auth.UserId != _loadedUserId)
+        {
+            ResetForNewUser();
+        }
+
+        _loadedUserId = auth.UserId;
         RebuildCalendar();
 
         // Reloaded every time: the user may be back from a quiz.
@@ -440,6 +451,53 @@ public sealed partial class StatsViewModel(
         IsEmptyStats = quizzes.AnsweredCount == 0 && gradings.CompletedCount == 0;
         HasStats = true;
         OnPropertyChanged(nameof(ShowStatsBlocks));
+    }
+
+    /// <summary>Drops everything that belongs to the previous account, back to the first-load state.</summary>
+    private void ResetForNewUser()
+    {
+        // Responses still in flight for the previous account are discarded.
+        _statsVersion++;
+        _activityVersion++;
+
+        ClearStats();
+        ErrorMessage = null;
+        _showAllTopics = false;
+        AnsweredText = string.Empty;
+        AccuracyText = string.Empty;
+        HasAccuracy = false;
+        AccuracyProgress = 0;
+        QuizzesText = string.Empty;
+        TopicsText = string.Empty;
+        ToggleTopicsText = string.Empty;
+        GradingsSummaryText = string.Empty;
+
+        _suppressExamChange = true;
+        try
+        {
+            Exams.Clear();
+            SelectedExam = null;
+        }
+        finally
+        {
+            _suppressExamChange = false;
+        }
+
+        OnPropertyChanged(nameof(ShowExamPicker));
+        _examId = Guid.Empty;
+        _examName = string.Empty;
+        NoExams = false;
+
+        _today = DateOnly.FromDateTime(time.GetLocalNow().DateTime);
+        _todayKnown = false;
+        _month = ActivityCalendar.MonthOf(_today);
+        _userNavigated = false;
+        _activityMonth = null;
+        _activityDays = [];
+        _selectedDate = null;
+        SelectedDayText = null;
+        ActivityError = null;
+        IsActivityLoading = false;
     }
 
     private void ClearStats()

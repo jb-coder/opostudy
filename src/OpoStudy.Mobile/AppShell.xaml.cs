@@ -1,4 +1,6 @@
-﻿using OpoStudy.Mobile.Core.Auth;
+using Microsoft.Extensions.Logging;
+
+using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Views;
 
@@ -6,13 +8,19 @@ namespace OpoStudy.Mobile;
 
 public partial class AppShell : Shell
 {
-    public AppShell(SessionExpiredHandler sessionExpiredHandler)
+    private readonly INavigationService _navigation;
+    private readonly ILogger<AppShell> _logger;
+
+    public AppShell(SessionExpiredHandler sessionExpiredHandler, INavigationService navigation, ILogger<AppShell> logger)
     {
+        _navigation = navigation;
+        _logger = logger;
+
         InitializeComponent();
 
+        // home, stats and settings are tabs declared in AppShell.xaml: they must not be registered here too.
         Routing.RegisterRoute(Routes.Register, typeof(RegisterPage));
         Routing.RegisterRoute(Routes.ForgotPassword, typeof(ForgotPasswordPage));
-        Routing.RegisterRoute(Routes.Settings, typeof(SettingsPage));
         Routing.RegisterRoute(Routes.Exams, typeof(ExamsPage));
         Routing.RegisterRoute(Routes.Topics, typeof(TopicsPage));
         Routing.RegisterRoute(Routes.Quiz, typeof(QuizPage));
@@ -20,7 +28,6 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.PracticalCase, typeof(PracticalCasePage));
         Routing.RegisterRoute(Routes.Grading, typeof(GradingPage));
         Routing.RegisterRoute(Routes.Gradings, typeof(GradingsPage));
-        Routing.RegisterRoute(Routes.Stats, typeof(StatsPage));
         Routing.RegisterRoute(Routes.MockExams, typeof(MockExamsPage));
         Routing.RegisterRoute(Routes.MockExam, typeof(MockExamPage));
 #if DEBUG
@@ -29,4 +36,37 @@ public partial class AppShell : Shell
 
         sessionExpiredHandler.Start();
     }
+
+    /// <summary>On the root of Progress or Settings, back goes to Home instead of closing the app.</summary>
+    protected override bool OnBackButtonPressed()
+    {
+        // The tab route lives on the ShellContent: the ShellSection that wraps it is implicit and gets a generated route.
+        var section = CurrentItem?.CurrentItem;
+        var route = section?.CurrentItem?.Route;
+        var depth = section?.Navigation.NavigationStack.Count ?? 0;
+
+        if (!TabBackNavigation.ShouldGoHome(route, depth))
+        {
+            return base.OnBackButtonPressed();
+        }
+
+        _ = GoHomeAsync();
+        return true;
+    }
+
+    private async Task GoHomeAsync()
+    {
+        try
+        {
+            await _navigation.GoToAsync(Routes.Root(Routes.Home));
+        }
+        catch (Exception ex)
+        {
+            // Fire and forget from a synchronous override: log instead of losing the exception.
+            LogGoHomeFailed(_logger, ex);
+        }
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not go back to Home")]
+    private static partial void LogGoHomeFailed(ILogger logger, Exception exception);
 }

@@ -768,4 +768,58 @@ public sealed class SettingsViewModelTests
 
         sut.HasNoExams.ShouldBeFalse();
     }
+
+    [Fact]
+    public async Task OnAppearingAsync_OtherUserSignedIn_ClearsPreviousUserData()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.Exams.Count.ShouldBe(2);
+        sut.DailyGoalText.ShouldNotBeEmpty();
+        sut.MemberSinceText.ShouldNotBeEmpty();
+
+        _auth.UserId.Returns("u2");
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _api.GetMeAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        await sut.OnAppearingAsync();
+
+        sut.Exams.ShouldBeEmpty();
+        sut.SelectedExam.ShouldBeNull();
+        sut.DailyGoalText.ShouldBeEmpty();
+        sut.MemberSinceText.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_OtherUserSignedInWhileLoadPending_StartsNewLoad()
+    {
+        var pending = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(pending.Task);
+        var sut = CreateSut();
+        var first = sut.OnAppearingAsync();
+
+        _auth.UserId.Returns("u2");
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamB]);
+        await sut.OnAppearingAsync();
+
+        sut.Exams.Single().Exam.Id.ShouldBe(ExamB.Id);
+        pending.SetResult([ExamA]);
+        await first;
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_SameUserAppearsAgain_KeepsDataWhileReloading()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var pending = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(pending.Task);
+
+        var reload = sut.OnAppearingAsync();
+
+        sut.Exams.Count.ShouldBe(2);
+        sut.DailyGoalText.ShouldBe("10 preguntas al día");
+        pending.SetResult([ExamA, ExamB]);
+        await reload;
+    }
 }
