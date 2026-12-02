@@ -455,7 +455,7 @@ public sealed class QuizViewModelTests
         await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
 
         sut.HasGoalNotice.ShouldBeTrue();
-        sut.GoalNotice.ShouldBe("🎯 ¡Objetivo diario cumplido! Racha: 3 días · +55 XP");
+        sut.GoalNotice.ShouldBe("¡Objetivo diario cumplido! Racha: 3 días · +55 XP");
     }
 
     [Fact]
@@ -511,7 +511,7 @@ public sealed class QuizViewModelTests
 
         await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
 
-        sut.GoalNotice.ShouldBe("🎯 ¡Objetivo diario cumplido! Racha: 1 día · +55 XP\n⭐ ¡Has subido al nivel 2!");
+        sut.GoalNotice.ShouldBe("¡Objetivo diario cumplido! Racha: 1 día · +55 XP\n¡Has subido al nivel 2!");
     }
 
     private void GivenAnswerWithXp(QuizQuestionResponse question, Guid selected, Guid correct, bool finished, int ok, int ko, int total, OpoStudy.Contracts.Progress.XpGainResponse xp) =>

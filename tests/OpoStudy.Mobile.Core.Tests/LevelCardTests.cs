@@ -53,10 +53,10 @@ public sealed class LevelCardTests
     [Fact]
     public void Notice_LevelUpOnly_ShowsLevelLine() =>
         LevelCard.Notice(new DailyProgressResponse(3, 10, false, 1), new XpGainResponse(10, 0, 100, 2, true))
-            .ShouldBe("⭐ ¡Has subido al nivel 2!");
+            .ShouldBe("¡Has subido al nivel 2!");
 
     [Fact]
     public void Notice_GoalMetAndLevelUp_ShowsSingleNoticeWithTwoLines() =>
         LevelCard.Notice(new DailyProgressResponse(10, 10, true, 1), new XpGainResponse(65, 55, 120, 2, true))
-            .ShouldBe("🎯 ¡Objetivo diario cumplido! Racha: 1 día · +55 XP\n⭐ ¡Has subido al nivel 2!");
+            .ShouldBe("¡Objetivo diario cumplido! Racha: 1 día · +55 XP\n¡Has subido al nivel 2!");
 }

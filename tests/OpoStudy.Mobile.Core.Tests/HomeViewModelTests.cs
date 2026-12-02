@@ -101,7 +101,7 @@ public sealed class HomeViewModelTests
         await sut.RefreshCommand.ExecuteAsync(null);
 
         sut.HasError.ShouldBeFalse();
-        sut.IsConnected.ShouldBeTrue();
+        sut.ApiVersion.ShouldBe("0.1.0");
         sut.HasStreak.ShouldBeFalse();
     }
 
@@ -130,10 +130,25 @@ public sealed class HomeViewModelTests
 
         sut.GoalProgressText.ShouldBe("7 de 10 preguntas");
         sut.GoalProgress.ShouldBe(0.7);
-        sut.StreakText.ShouldBe("🔥 5 días");
+        sut.StreakText.ShouldBe("5 días");
         sut.LongestStreakText.ShouldBe("Mejor racha: 12");
         sut.KeepStreakText.ShouldBe("Responde 3 preguntas más para mantener tu racha");
     }
+
+    [Fact]
+    public async Task StreakDescription_StreakLoaded_IsFullSentence()
+    {
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.StreakDescription.ShouldBe("Racha de 5 días");
+    }
+
+    [Fact]
+    public void StreakDescription_NotLoaded_IsEmpty() =>
+        CreateSut().StreakDescription.ShouldBeEmpty();
 
     private async Task<HomeViewModel> LoadedSutAsync()
     {
@@ -148,7 +163,7 @@ public sealed class HomeViewModelTests
     {
         var sut = await LoadedSutAsync();
 
-        sut.FreezesText.ShouldBe("🛡️ Protectores: 1 de 2");
+        sut.FreezesText.ShouldBe("Protectores: 1 de 2");
         sut.BuyFreezeText.ShouldBe("Comprar protector · 200 XP");
         sut.BuyStreakFreezeCommand.CanExecute(null).ShouldBeTrue();
         sut.HasSpendableXpText.ShouldBeFalse();
@@ -175,7 +190,7 @@ public sealed class HomeViewModelTests
 
         await sut.BuyStreakFreezeCommand.ExecuteAsync(null);
 
-        sut.FreezesText.ShouldBe("🛡️ Protectores: 2 de 2");
+        sut.FreezesText.ShouldBe("Protectores: 2 de 2");
         sut.BuyFreezeText.ShouldBe("Tienes el máximo de protectores");
         sut.BuyStreakFreezeCommand.CanExecute(null).ShouldBeFalse();
         sut.SpendableXpText.ShouldBe("Disponible: 830 XP");
@@ -238,7 +253,7 @@ public sealed class HomeViewModelTests
         var sut = await LoadedSutAsync();
 
         sut.HasFreezesNotice.ShouldBeTrue();
-        sut.FreezesNotice.ShouldBe("🛡️ 2 protectores han salvado tu racha");
+        sut.FreezesNotice.ShouldBe("2 protectores han salvado tu racha");
     }
 
     [Fact]
@@ -368,6 +383,32 @@ public sealed class HomeViewModelTests
     }
 
     [Fact]
+    public async Task OnAppearingAsync_SelectedExam_ShowsItsName()
+    {
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns(new SelectedExam(Guid.NewGuid(), "Programador C1"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.SelectedExamName.ShouldBe("Programador C1");
+        sut.HasSelectedExam.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoSelectedExam_HidesExamName()
+    {
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns((SelectedExam?)null);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.SelectedExamName.ShouldBeNull();
+        sut.HasSelectedExam.ShouldBeFalse();
+    }
+
+    [Fact]
     public async Task OpenSettingsCommand_Executed_NavigatesToSettings()
     {
         var sut = CreateSut();
@@ -388,7 +429,7 @@ public sealed class HomeViewModelTests
     }
 
     [Fact]
-    public async Task RefreshCommand_ApiResponds_SetsVersionAndConnected()
+    public async Task RefreshCommand_ApiResponds_SetsVersion()
     {
         _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
         var sut = CreateSut();
@@ -396,31 +437,18 @@ public sealed class HomeViewModelTests
         await sut.RefreshCommand.ExecuteAsync(null);
 
         sut.ApiVersion.ShouldBe("0.1.0");
-        sut.IsConnected.ShouldBeTrue();
         sut.HasError.ShouldBeFalse();
-        sut.ConnectionText.ShouldBe("Conectado · API 0.1.0");
     }
 
     [Fact]
-    public async Task ConnectionText_VersionWithBuildMetadata_OmitsMetadata()
-    {
-        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("1.0.0+70845da50d8c1234"));
-        var sut = CreateSut();
-
-        await sut.RefreshCommand.ExecuteAsync(null);
-
-        sut.ConnectionText.ShouldBe("Conectado · API 1.0.0");
-    }
-
-    [Fact]
-    public async Task RefreshCommand_ApiUnreachable_SetsErrorAndNotConnected()
+    public async Task RefreshCommand_ApiUnreachable_SetsError()
     {
         _api.GetVersionAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
         var sut = CreateSut();
 
         await sut.RefreshCommand.ExecuteAsync(null);
 
-        sut.IsConnected.ShouldBeFalse();
+        sut.ApiVersion.ShouldBeNull();
         sut.HasError.ShouldBeTrue();
         sut.ErrorMessage.ShouldBe(ApiErrorMessages.Unreachable);
     }
@@ -441,7 +469,7 @@ public sealed class HomeViewModelTests
 
         sut.HasError.ShouldBeFalse();
         sut.ErrorMessage.ShouldBeNull();
-        sut.IsConnected.ShouldBeTrue();
+        sut.ApiVersion.ShouldBe("0.1.0");
     }
 
     [Fact]

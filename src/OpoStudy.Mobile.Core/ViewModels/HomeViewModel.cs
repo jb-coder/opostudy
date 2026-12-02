@@ -18,7 +18,7 @@ using OpoStudy.Mobile.Core.Services;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
-/// <summary>Home screen: API connection status and the user account card.</summary>
+/// <summary>Home screen: daily goal, streak, level, unfinished quiz and spaced review cards.</summary>
 public sealed partial class HomeViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
@@ -35,11 +35,7 @@ public sealed partial class HomeViewModel(
     private const string NoDueReviewsCode = "quiz.no_due_reviews";
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ConnectionText))]
     public partial string? ApiVersion { get; set; }
-
-    [ObservableProperty]
-    public partial bool IsConnected { get; set; }
 
     /// <summary>Non-blocking notice shown when a quiz made offline was discarded by the server; it goes away on the next refresh.</summary>
     [ObservableProperty]
@@ -50,6 +46,7 @@ public sealed partial class HomeViewModel(
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasStreak))]
+    [NotifyPropertyChangedFor(nameof(StreakDescription))]
     public partial StreakResponse? Streak { get; set; }
 
     [ObservableProperty]
@@ -124,13 +121,26 @@ public sealed partial class HomeViewModel(
     /// <summary>Whether the daily goal card has data to show.</summary>
     public bool HasStreak => Streak is not null;
 
-    public bool HasKeepStreakText => KeepStreakText.Length > 0;
+    /// <summary>Full description of the streak chip for the screen reader, e.g. "Racha de 5 días". Empty until the streak loads.</summary>
+    public string StreakDescription => Streak is { } streak ? DailyGoalCard.StreakDescription(streak.CurrentStreak) : string.Empty;
 
-    public string ConnectionText => ApiVersion is null ? string.Empty : $"Conectado · API {StripBuildMetadata(ApiVersion)}";
+    /// <summary>Text of the main button: continue the unfinished quiz, or start a new one.</summary>
+    public string PrimaryActionText => HasUnfinishedQuiz ? "Continuar test" : "Hacer un test";
+
+    /// <summary>Name of the exam the user picked (header caption); null until one is picked.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSelectedExam))]
+    public partial string? SelectedExamName { get; set; }
+
+    public bool HasSelectedExam => SelectedExamName is not null;
+
+    public bool HasKeepStreakText => KeepStreakText.Length > 0;
 
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+        // Read on every appearance: the exam can change in Settings.
+        SelectedExamName = auth.UserId is { } userId ? selectedExams.Find(userId)?.ExamName : null;
         synchronizer.ReconnectSynced -= OnReconnectSynced;
         synchronizer.ReconnectSynced += OnReconnectSynced;
 
@@ -188,13 +198,6 @@ public sealed partial class HomeViewModel(
     /// <summary>Shows the quizzes discarded since the last refresh (none clears the notice).</summary>
     private void ShowDiscardedNotice() => DiscardedNotice = OfflineState.DiscardedNotice(OfflineState.TakeDiscardedQuizzes());
 
-    /// <summary>Drops the SemVer build metadata (everything from '+'), e.g. "1.0.0+abc123" becomes "1.0.0".</summary>
-    private static string StripBuildMetadata(string version)
-    {
-        var index = version.IndexOf('+', StringComparison.Ordinal);
-        return index < 0 ? version : version[..index];
-    }
-
     protected override void OnBusyChanged()
     {
         RefreshCommand.NotifyCanExecuteChanged();
@@ -211,7 +214,6 @@ public sealed partial class HomeViewModel(
         {
             var response = await api.GetVersionAsync(cancellationToken);
             ApiVersion = response.Version;
-            IsConnected = true;
             OfflineState.ReportSuccess();
 
             var me = await api.GetMeAsync(cancellationToken);
@@ -227,7 +229,6 @@ public sealed partial class HomeViewModel(
         catch (Exception ex)
         {
             LogLoadFailed(ex, ex.GetType().FullName);
-            IsConnected = false;
             ErrorMessage = ApiErrorMessages.From(ex);
             if (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
             {
@@ -327,8 +328,9 @@ public sealed partial class HomeViewModel(
 
     private Guid _unfinishedQuizId;
 
-    /// <summary>Whether the "unfinished quiz" card is shown.</summary>
+    /// <summary>Whether there is an unfinished quiz to continue (the main button changes).</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PrimaryActionText))]
     public partial bool HasUnfinishedQuiz { get; set; }
 
     [ObservableProperty]
@@ -603,6 +605,10 @@ public sealed partial class HomeViewModel(
             IsBusy = false;
         }
     }
+
+    /// <summary>Main button of the hero card: continues the unfinished quiz if there is one, otherwise starts a new one.</summary>
+    [RelayCommand]
+    private Task PrimaryActionAsync() => HasUnfinishedQuiz ? ContinueQuizAsync() : StartQuizAsync();
 
     [RelayCommand]
     private Task StartQuizAsync()

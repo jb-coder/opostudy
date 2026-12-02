@@ -34,8 +34,16 @@ public static class DailyGoalCard
     public static string StreakText(int days) => days switch
     {
         <= 0 => "Sin racha",
-        1 => "🔥 1 día",
-        _ => string.Create(CultureInfo.InvariantCulture, $"🔥 {days} días"),
+        1 => "1 día",
+        _ => string.Create(CultureInfo.InvariantCulture, $"{days} días"),
+    };
+
+    /// <summary>Full description of the streak for the screen reader, e.g. "Racha de 5 días".</summary>
+    public static string StreakDescription(int days) => days switch
+    {
+        <= 0 => "Sin racha",
+        1 => "Racha de 1 día",
+        _ => string.Create(CultureInfo.InvariantCulture, $"Racha de {days} días"),
     };
 
     public static string LongestText(int days) => string.Create(CultureInfo.InvariantCulture, $"Mejor racha: {days}");
@@ -69,11 +77,11 @@ public static class DailyGoalCard
         ];
     }
 
-    /// <summary>Streak freezes in stock, e.g. "🛡️ Protectores: 1 de 2".</summary>
+    /// <summary>Streak freezes in stock, e.g. "Protectores: 1 de 2".</summary>
     public static string FreezesText(StreakResponse streak)
     {
         ArgumentNullException.ThrowIfNull(streak);
-        return string.Create(CultureInfo.InvariantCulture, $"🛡️ Protectores: {streak.StreakFreezes} de {streak.MaxStreakFreezes}");
+        return string.Create(CultureInfo.InvariantCulture, $"Protectores: {streak.StreakFreezes} de {streak.MaxStreakFreezes}");
     }
 
     /// <summary>Whether the buy button can be pressed: below the maximum and with enough spendable XP.</summary>
@@ -113,13 +121,13 @@ public static class DailyGoalCard
         return streak.FreezesUsedNow switch
         {
             <= 0 => string.Empty,
-            1 => "🛡️ Un protector ha salvado tu racha",
-            var n => string.Create(CultureInfo.InvariantCulture, $"🛡️ {n} protectores han salvado tu racha"),
+            1 => "Un protector ha salvado tu racha",
+            var n => string.Create(CultureInfo.InvariantCulture, $"{n} protectores han salvado tu racha"),
         };
     }
 
     public static string GoalMetNotice(int currentStreak) =>
-        string.Create(CultureInfo.InvariantCulture, $"🎯 ¡Objetivo diario cumplido! Racha: {currentStreak} {(currentStreak == 1 ? "día" : "días")}");
+        string.Create(CultureInfo.InvariantCulture, $"¡Objetivo diario cumplido! Racha: {currentStreak} {(currentStreak == 1 ? "día" : "días")}");
 
     public static string GoalMetNotice(int currentStreak, int bonusXp) =>
         bonusXp <= 0

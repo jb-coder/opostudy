@@ -14,7 +14,7 @@ public sealed class DailyGoalCardTests
 
     [Fact]
     public void FreezesText_Stock_ShowsCountOfMax() =>
-        DailyGoalCard.FreezesText(Streak()).ShouldBe("🛡️ Protectores: 1 de 2");
+        DailyGoalCard.FreezesText(Streak()).ShouldBe("Protectores: 1 de 2");
 
     [Fact]
     public void BuyFreezeButtonText_EnoughXp_ShowsPrice() =>
@@ -42,8 +42,8 @@ public sealed class DailyGoalCardTests
 
     [Theory]
     [InlineData(0, "")]
-    [InlineData(1, "🛡️ Un protector ha salvado tu racha")]
-    [InlineData(2, "🛡️ 2 protectores han salvado tu racha")]
+    [InlineData(1, "Un protector ha salvado tu racha")]
+    [InlineData(2, "2 protectores han salvado tu racha")]
     public void FreezesUsedNotice_UsedNow_FormatsSingularPluralAndNone(int used, string expected) =>
         DailyGoalCard.FreezesUsedNotice(Streak() with { FreezesUsedNow = used }).ShouldBe(expected);
 
@@ -68,10 +68,17 @@ public sealed class DailyGoalCardTests
 
     [Theory]
     [InlineData(0, "Sin racha")]
-    [InlineData(1, "🔥 1 día")]
-    [InlineData(5, "🔥 5 días")]
+    [InlineData(1, "1 día")]
+    [InlineData(5, "5 días")]
     public void StreakText_Days_FormatsSingularPluralAndNone(int days, string expected) =>
         DailyGoalCard.StreakText(days).ShouldBe(expected);
+
+    [Theory]
+    [InlineData(0, "Sin racha")]
+    [InlineData(1, "Racha de 1 día")]
+    [InlineData(5, "Racha de 5 días")]
+    public void StreakDescription_Days_IsFullSentence(int days, string expected) =>
+        DailyGoalCard.StreakDescription(days).ShouldBe(expected);
 
     [Fact]
     public void ProgressText_GoalMet_ShowsCompletedMessage() =>
@@ -117,8 +124,8 @@ public sealed class DailyGoalCardTests
     }
 
     [Theory]
-    [InlineData(1, "🎯 ¡Objetivo diario cumplido! Racha: 1 día")]
-    [InlineData(6, "🎯 ¡Objetivo diario cumplido! Racha: 6 días")]
+    [InlineData(1, "¡Objetivo diario cumplido! Racha: 1 día")]
+    [InlineData(6, "¡Objetivo diario cumplido! Racha: 6 días")]
     public void GoalMetNotice_Streak_FormatsSingularAndPlural(int streak, string expected) =>
         DailyGoalCard.GoalMetNotice(streak).ShouldBe(expected);
 }

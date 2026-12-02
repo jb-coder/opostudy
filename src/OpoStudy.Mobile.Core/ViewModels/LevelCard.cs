@@ -67,7 +67,7 @@ public static class LevelCard
 
         if (xp is { LeveledUp: true })
         {
-            lines.Add(string.Create(CultureInfo.InvariantCulture, $"⭐ ¡Has subido al nivel {xp.Level}!"));
+            lines.Add(string.Create(CultureInfo.InvariantCulture, $"¡Has subido al nivel {xp.Level}!"));
         }
 
         return string.Join('\n', lines);

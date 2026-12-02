@@ -8,14 +8,23 @@
     x:DataType="controls:ListRow"
     x:Name="Root">
 
-    <!-- The whole row is the touch target. The Outline stroke is decorative: the chevron (OnSurfaceVariant, 3:1) says the row is interactive. -->
+    <!-- A row whose command cannot run is disabled (not clickable) and dimmed. -->
+    <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup x:Name="CommonStates">
+            <VisualState x:Name="Normal" />
+            <VisualState x:Name="Disabled">
+                <VisualState.Setters>
+                    <Setter Property="Opacity" Value="{StaticResource DimmedOpacity}" />
+                </VisualState.Setters>
+            </VisualState>
+        </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+
+    <!-- The whole row is the touch target (the native view is clickable, see ListRow.xaml.cs). The Outline stroke is decorative: the chevron (OnSurfaceVariant, 3:1) says the row is interactive. -->
     <Border
         x:Name="RowBorder"
         Padding="{StaticResource ListRowPadding}"
         MinimumHeightRequest="{StaticResource ListRowMinHeight}">
-        <Border.GestureRecognizers>
-            <TapGestureRecognizer Tapped="OnTapped" />
-        </Border.GestureRecognizers>
 
         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceM}">
             <Border
