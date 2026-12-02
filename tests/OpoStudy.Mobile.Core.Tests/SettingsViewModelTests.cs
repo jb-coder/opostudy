@@ -596,6 +596,30 @@ public sealed class SettingsViewModelTests
     }
 
     [Fact]
+    public async Task OnAppearingAsync_ReappearsBeforeCancelledLoadEnds_LoadsAgain()
+    {
+        // The first request ignores the token, so the cancelled load is still running when the page comes back.
+        var first = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        var second = new TaskCompletionSource<IReadOnlyList<ExamResponse>>();
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns(first.Task, second.Task);
+        var sut = CreateSut();
+
+        var stale = sut.OnAppearingAsync();
+        sut.OnDisappearing();
+        var load = sut.OnAppearingAsync();
+        first.SetException(new TaskCanceledException());
+        await stale;
+
+        sut.IsLoading.ShouldBeTrue();
+        second.SetResult([ExamA, ExamB]);
+        await load;
+        sut.IsLoading.ShouldBeFalse();
+        sut.Exams.Count.ShouldBe(2);
+        sut.HasError.ShouldBeFalse();
+        await _api.Received(2).GetExamsAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
     public async Task RefreshCommand_WhileSigningOut_CannotExecute()
     {
         var gate = new TaskCompletionSource();

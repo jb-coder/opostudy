@@ -41,6 +41,11 @@ public sealed partial class SettingsViewModel(
     /// <summary>Set while the exam picker is changed from code, so it does not save the selection.</summary>
     private bool _suppressExamChange;
 
+    /// <summary>Token and number of the latest load, to tell a live load from a cancelled one still finishing.</summary>
+    private CancellationToken _loadToken;
+
+    private int _loadVersion;
+
     public ObservableCollection<ExamItem> Exams { get; } = [];
 
     [ObservableProperty]
@@ -130,12 +135,15 @@ public sealed partial class SettingsViewModel(
 
     private async Task LoadAllAsync(CancellationToken cancellationToken)
     {
-        if (IsLoading)
+        if (IsLoading && !_loadToken.IsCancellationRequested)
         {
-            // A load is already running (appearing again, or a refresh): it brings the same data.
+            // A live load is already running (appearing again, or a refresh): it brings the same data.
+            // A cancelled one (the page went away and came back) does not, so a new load starts.
             return;
         }
 
+        var version = ++_loadVersion;
+        _loadToken = cancellationToken;
         ErrorMessage = null;
         HasLoadError = false;
         HasNoExams = false;
@@ -155,7 +163,11 @@ public sealed partial class SettingsViewModel(
         }
         finally
         {
-            IsLoading = false;
+            // A cancelled load that ends after a newer one started must not hide the newer one's indicator.
+            if (version == _loadVersion)
+            {
+                IsLoading = false;
+            }
         }
     }
 
