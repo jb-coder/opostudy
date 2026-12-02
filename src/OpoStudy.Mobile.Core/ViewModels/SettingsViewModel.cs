@@ -46,6 +46,9 @@ public sealed partial class SettingsViewModel(
 
     private int _loadVersion;
 
+    /// <summary>Account the displayed state was loaded for.</summary>
+    private string? _loadedUserId;
+
     public ObservableCollection<ExamItem> Exams { get; } = [];
 
     [ObservableProperty]
@@ -118,9 +121,42 @@ public sealed partial class SettingsViewModel(
 
     public override async Task OnAppearingAsync()
     {
+        // The page is cached by Shell: another account must not see the previous one's data while loading.
+        if (auth.UserId != _loadedUserId)
+        {
+            ResetForNewUser();
+        }
+
+        _loadedUserId = auth.UserId;
         LoadReminder();
         OnPropertyChanged(nameof(Email));
         await LoadAllAsync(PageToken);
+    }
+
+    /// <summary>Drops everything loaded for the previous account, back to the first-load state.</summary>
+    private void ResetForNewUser()
+    {
+        // A load still running for the previous account no longer counts as live: the next one starts anew.
+        _loadVersion++;
+        IsLoading = false;
+
+        _suppressExamChange = true;
+        try
+        {
+            Exams.Clear();
+            SelectedExam = null;
+        }
+        finally
+        {
+            _suppressExamChange = false;
+        }
+
+        DailyGoalText = string.Empty;
+        MemberSinceText = string.Empty;
+        ReminderNotice = string.Empty;
+        ErrorMessage = null;
+        HasLoadError = false;
+        HasNoExams = false;
     }
 
     /// <summary>No refresh while another load runs (RefreshView also runs the command when IsRefreshing turns true) or while signing out or deleting.</summary>

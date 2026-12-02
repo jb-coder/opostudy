@@ -1041,4 +1041,45 @@ public sealed class StatsViewModelTests
         _offline.State.IsOffline.ShouldBeFalse();
         sut.ShowOfflineBanner.ShouldBeFalse();
     }
+
+    [Fact]
+    public async Task OnAppearingAsync_OtherUserSignedIn_ClearsPreviousUserData()
+    {
+        _auth.UserId.Returns("u1");
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.HasStats.ShouldBeTrue();
+        sut.VisibleTopics.ShouldNotBeEmpty();
+        sut.Exams.ShouldNotBeEmpty();
+
+        _auth.UserId.Returns("u2");
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _api.GetActivityAsync(Arg.Any<DateOnly>(), Arg.Any<DateOnly>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        await sut.OnAppearingAsync();
+
+        sut.HasStats.ShouldBeFalse();
+        sut.VisibleTopics.ShouldBeEmpty();
+        sut.Exams.ShouldBeEmpty();
+        sut.AnsweredText.ShouldBeEmpty();
+        sut.GradingsSummaryText.ShouldBeEmpty();
+        sut.BestScores.ShouldBeEmpty();
+        sut.HasActivitySummary.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_SameUserAppearsAgain_KeepsDataWhileReloading()
+    {
+        _auth.UserId.Returns("u1");
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var pending = new TaskCompletionSource<StatsResponse>();
+        _api.GetStatsAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(pending.Task);
+
+        var reload = sut.OnAppearingAsync();
+
+        sut.HasStats.ShouldBeTrue();
+        sut.VisibleTopics.ShouldNotBeEmpty();
+        pending.SetResult(FullStats());
+        await reload;
+    }
 }

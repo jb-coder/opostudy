@@ -732,4 +732,45 @@ public sealed class HomeViewModelTests
         summary.Total.ShouldBe(3);
         summary.Exams.Single().ExamName.ShouldBe("Programador C1");
     }
+
+    [Fact]
+    public async Task OnAppearingAsync_OtherUserSignedIn_ClearsPreviousUserData()
+    {
+        _auth.UserId.Returns("u1");
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.HasStreak.ShouldBeTrue();
+        sut.HasLevel.ShouldBeTrue();
+
+        _auth.UserId.Returns("u2");
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        await sut.OnAppearingAsync();
+
+        sut.HasStreak.ShouldBeFalse();
+        sut.HasLevel.ShouldBeFalse();
+        sut.StreakText.ShouldBeEmpty();
+        sut.GoalProgressText.ShouldBeEmpty();
+        sut.LevelTitleText.ShouldBeEmpty();
+        sut.HasUnfinishedQuiz.ShouldBeFalse();
+        sut.HasDueReviews.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_SameUserAppearsAgain_KeepsDataWhileReloading()
+    {
+        _auth.UserId.Returns("u1");
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var pending = new TaskCompletionSource<StreakResponse>();
+        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(pending.Task);
+
+        var reload = sut.OnAppearingAsync();
+
+        sut.HasStreak.ShouldBeTrue();
+        sut.HasLevel.ShouldBeTrue();
+        pending.SetResult(StreakWith());
+        await reload;
+    }
 }

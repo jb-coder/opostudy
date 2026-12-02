@@ -34,6 +34,9 @@ public sealed partial class HomeViewModel(
 {
     private const string NoDueReviewsCode = "quiz.no_due_reviews";
 
+    /// <summary>Account the displayed state was loaded for.</summary>
+    private string? _loadedUserId;
+
     [ObservableProperty]
     public partial string? ApiVersion { get; set; }
 
@@ -139,6 +142,15 @@ public sealed partial class HomeViewModel(
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+
+        // The page is cached by Shell: another account must not see the previous one's data while loading.
+        if (auth.UserId != _loadedUserId)
+        {
+            ResetForNewUser();
+        }
+
+        _loadedUserId = auth.UserId;
+
         // Read on every appearance: the exam can change in Settings.
         SelectedExamName = auth.UserId is { } userId ? selectedExams.Find(userId)?.ExamName : null;
         synchronizer.ReconnectSynced -= OnReconnectSynced;
@@ -165,6 +177,49 @@ public sealed partial class HomeViewModel(
         {
             await RefreshCommand.ExecuteAsync(null);
         }
+    }
+
+    /// <summary>Drops everything loaded for the previous account, so the next load starts from the first-load state.</summary>
+    private void ResetForNewUser()
+    {
+        // Responses still in flight for the previous account are discarded.
+        _streakVersion++;
+        _levelVersion++;
+        _quizVersion++;
+        _dueReviewsVersion++;
+
+        ApiVersion = null;
+        ErrorMessage = null;
+        DiscardedNotice = null;
+
+        Streak = null;
+        GoalProgressText = string.Empty;
+        GoalProgress = 0;
+        StreakText = string.Empty;
+        LongestStreakText = string.Empty;
+        KeepStreakText = string.Empty;
+        FreezesText = string.Empty;
+        BuyFreezeText = string.Empty;
+        FreezesNotice = string.Empty;
+        BuyFreezeErrorMessage = null;
+        Dots = [];
+
+        Level = null;
+        LevelTitleText = string.Empty;
+        LevelProgress = 0;
+        LevelDetailText = string.Empty;
+        XpTodayText = string.Empty;
+        SpendableXpText = string.Empty;
+        LevelErrorMessage = null;
+
+        _unfinishedQuizId = Guid.Empty;
+        HasUnfinishedQuiz = false;
+        UnfinishedQuizTitle = string.Empty;
+        UnfinishedQuizProgressText = string.Empty;
+
+        ApplyDueReviews(null);
+        DueReviewErrorMessage = null;
+        BuyStreakFreezeCommand.NotifyCanExecuteChanged();
     }
 
     public override void OnDisappearing()

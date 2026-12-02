@@ -7,7 +7,7 @@ namespace OpoStudy.Mobile.Core.Stats;
 /// <summary>User-facing texts (Spanish) and formats of the statistics screen. Pure formatting, no state.</summary>
 public static class StatsTexts
 {
-    public const string Title = "Estadísticas";
+    public const string Title = "Progreso";
 
     public const string Loading = "Cargando estadísticas…";
 
