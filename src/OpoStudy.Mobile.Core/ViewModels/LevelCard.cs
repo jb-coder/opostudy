@@ -60,16 +60,24 @@ public static class LevelCard
     public static string Notice(DailyProgressResponse? daily, XpGainResponse? xp)
     {
         var lines = new List<string>(2);
-        if (daily is { GoalMetNow: true })
+        if (GoalMetLine(daily, xp) is { Length: > 0 } goal)
         {
-            lines.Add(DailyGoalCard.GoalMetNotice(daily.CurrentStreak, xp?.Bonus ?? 0));
+            lines.Add(goal);
         }
 
-        if (xp is { LeveledUp: true })
+        if (LevelUpLine(xp) is { Length: > 0 } level)
         {
-            lines.Add(string.Create(CultureInfo.InvariantCulture, $"¡Has subido al nivel {xp.Level}!"));
+            lines.Add(level);
         }
 
         return string.Join('\n', lines);
     }
+
+    /// <summary>Goal-met line of the notice (with its bonus); empty when the goal was not met by this answer.</summary>
+    public static string GoalMetLine(DailyProgressResponse? daily, XpGainResponse? xp) =>
+        daily is { GoalMetNow: true } ? DailyGoalCard.GoalMetNotice(daily.CurrentStreak, xp?.Bonus ?? 0) : string.Empty;
+
+    /// <summary>Level-up line of the notice; empty when the answer did not level up.</summary>
+    public static string LevelUpLine(XpGainResponse? xp) =>
+        xp is { LeveledUp: true } ? string.Create(CultureInfo.InvariantCulture, $"¡Has subido al nivel {xp.Level}!") : string.Empty;
 }

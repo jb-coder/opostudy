@@ -178,6 +178,9 @@ Escala de 4 (`Spacing.xaml`):
 | `ListRowPadding`, `ChipPadding` (`Thickness`) | 12 y 12,4 |
 | `ProgressRingSize`, `ProgressRingThickness` | 96 y 10 |
 | `AnswerOptionStroke`, `AnswerOptionStateStroke` | 1 (opción neutra) y 2 (correcta o incorrecta) |
+| `HeaderPadding`, `ProgressBarMargin` (`Thickness`) | 8,8,8,0 y 16,0 (cabecera propia con botones de icono de 48 dp y la barra de progreso de debajo, en el test) |
+| `AnswerLetterSize` | 28 (círculo con la letra de una opción de respuesta; crece con la fuente) |
+| `StatementLineHeight` (`Typography.xaml`) | 1,05 (enunciado de una pregunta; Android lo multiplica sobre el interlineado propio de la fuente, ≈1,3, y queda en ≈1,35) |
 | `IconCatalogCellWidth` | 88 (celda del catálogo de iconos de `StyleGuidePage`) |
 | `DimmedOpacity` | 0,6 (elementos atenuados o no disponibles; nunca como único indicador de estado) |
 | `AnswerEditorMinHeight` | 160 (alto mínimo del editor de respuestas de los supuestos) |
@@ -222,7 +225,8 @@ Controles en `src/OpoStudy.Mobile/Views/Controls/` (namespace `OpoStudy.Mobile.V
 
 - **`ProgressRing`**: anillo de progreso de 96 dp (`GraphicsView` con `IDrawable`). Propiedades: `Progress` (0 a 1, se recorta), `TrackColor` (por defecto `Surface`), `ProgressColor` (`Primary`), `Thickness` y `Label` (nombre de lo que mide). Muestra el porcentaje centrado y expone `SemanticProperties.Description` («Label: 40 %»). La pista es decorativa. Anima el cambio en 200 ms solo si `Motion.AnimationsEnabled`.
 - **`ListRow`**: fila navegable. Propiedades: `Icon`, `Title`, `Detail`, `Command` y `CommandParameter`. Icono sobre `PrimaryContainer`, título en Bold, detalle en `CaptionLabel` y chevron en `OnSurfaceVariant`; `Surface` con trazo `Outline`. La fila entera es el objetivo táctil (alto mínimo 64) y el lector oye un solo elemento, «Title. Detail».
-- **`HeroCard`, `Chip`, `IconButton`, opciones de respuesta**: estilos de `Styles.xaml` (ver la tabla de estilos).
+- **`AnswerOption`**: opción de respuesta del test (se usa en `QuizPage`, una por cada `QuizOptionItem`). Propiedades: `Letter`, `Text`, `State` (`OptionState`: `Neutral`, `Correct`, `Incorrect`, `Dimmed`), `StateText` («Correcta», «Tu respuesta»), `Description` (lo que dice el lector: letra, texto y estado, lo pone quien la usa), `Command` y `CommandParameter`. Letra en círculo, texto y, tras corregir, icono más etiqueta. `Correct` e `Incorrect` cambian el estilo del borde; `Dimmed` atenúa solo las opciones que no son ni la correcta ni la elegida. A diferencia de `ListRow`, cuando `Command` no puede ejecutarse la opción **no** se deshabilita ni se atenúa: conserva el contraste completo de sus estados, pero deja de ser pulsable. El lector oye un solo elemento, p. ej. «Opción C: …. Correcta», sin «desactivado»; antes de responder es un botón y después un elemento de texto sin acción de clic. Internamente usa `NativeButton` con `canClick`, que refresca el nodo de accesibilidad al cambiar el estado o la descripción.
+- **`HeroCard`, `Chip`, `IconButton`, bordes de opción de respuesta**: estilos de `Styles.xaml` (ver la tabla de estilos).
 
 `StyleGuidePage` (Ajustes, solo en Debug) muestra todos los tokens y componentes.
 

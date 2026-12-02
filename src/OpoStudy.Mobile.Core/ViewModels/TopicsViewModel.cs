@@ -28,12 +28,14 @@ public sealed partial class TopicItem(TopicResponse topic) : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAvailable))]
     [NotifyPropertyChangedFor(nameof(QuestionCountText))]
+    [NotifyPropertyChangedFor(nameof(DetailText))]
     public partial int MistakeCount { get; set; }
 
     /// <summary>Whether the list shows the mistakes to review instead of the questions available.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAvailable))]
     [NotifyPropertyChangedFor(nameof(QuestionCountText))]
+    [NotifyPropertyChangedFor(nameof(DetailText))]
     public partial bool MistakesMode { get; set; }
 
     public Guid Id => Topic.Id;
@@ -47,6 +49,9 @@ public sealed partial class TopicItem(TopicResponse topic) : ObservableObject
     public string? Section => Topic.Section;
 
     public bool HasSection => !string.IsNullOrWhiteSpace(Topic.Section);
+
+    /// <summary>Second line of the topic row: the section (when it has one) and the question or mistake count.</summary>
+    public string DetailText => HasSection ? $"{Section} · {QuestionCountText}" : QuestionCountText;
 
     public bool IsAvailable => MistakesMode ? MistakeCount > 0 : Topic.QuestionCount > 0;
 
@@ -447,6 +452,9 @@ public sealed partial class TopicsViewModel(
             item.MistakeCount = _mistakesByTopic.GetValueOrDefault(item.Id);
             item.MistakesMode = MistakesOnly;
         }
+
+        // A topic row is enabled by its availability, which depends on the mode and the mistake counts.
+        StartTopicQuizCommand.NotifyCanExecuteChanged();
     }
 
     [RelayCommand(CanExecute = nameof(CanStartTopicQuiz))]
