@@ -79,6 +79,4 @@ public sealed record BestScoreItem(CaseBestScoreResponse Best)
 
     /// <summary>Compact line under the title: <c>SQL · 18,5 / 25 · 74 % · 2 intentos</c> (the section only when there is one).</summary>
     public string DetailText => HasSection ? $"{Section} · {ScoreText} · {AttemptsText}" : $"{ScoreText} · {AttemptsText}";
-
-    public string AccessibilityText => $"{Title}. {ScoreText}. {AttemptsText}";
 }

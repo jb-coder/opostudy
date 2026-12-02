@@ -79,11 +79,30 @@
                     <!-- Summary: the accuracy ring and the three counts. The flex layout wraps (ring above the counts) at large font sizes. -->
                     <Border Style="{StaticResource HeroCard}" IsVisible="{Binding ShowStatsBlocks}">
                         <FlexLayout Wrap="Wrap" JustifyContent="Center" AlignItems="Center">
+                            <!-- Without answers the ring would say "0 %" while the text says "—": the dash replaces it (same footprint). -->
                             <VerticalStackLayout
                                 Margin="{StaticResource CatalogItemMargin}"
-                                Spacing="{StaticResource SpaceXs}"
-                                SemanticProperties.Description="{Binding AccuracyText, StringFormat='Aciertos: {0}'}">
-                                <controls:ProgressRing Progress="{Binding AccuracyProgress}" />
+                                Spacing="{StaticResource SpaceXs}">
+                                <controls:ProgressRing
+                                    IsVisible="{Binding HasAccuracy}"
+                                    Progress="{Binding AccuracyProgress}"
+                                    Label="{x:Static stats:StatsTexts.AccuracyLabel}" />
+                                <Label
+                                    Style="{StaticResource DisplayLabel}"
+                                    Text="{Binding AccuracyText}"
+                                    TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                    IsVisible="False"
+                                    MinimumWidthRequest="{StaticResource ProgressRingSize}"
+                                    MinimumHeightRequest="{StaticResource ProgressRingSize}"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    SemanticProperties.Description="{Binding AccuracyText, StringFormat='Aciertos: {0}'}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding HasAccuracy}" Value="False">
+                                            <Setter Property="IsVisible" Value="True" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
                                 <Label
                                     Style="{StaticResource HeroLabel}"
                                     Text="{x:Static stats:StatsTexts.AccuracyLabel}"
@@ -252,7 +271,7 @@
                                                     </Label>
                                                     <!-- Mark row: an invisible icon reserves the height so every row of the grid is even; one mark shows on top of it. -->
                                                     <Grid HorizontalOptions="Center">
-                                                        <Label Style="{StaticResource CalendarMarkIcon}" Text="{x:Static res:Icons.Correct}" Opacity="0" />
+                                                        <Label Style="{StaticResource CalendarMarkIcon}" Text="{x:Static res:Icons.Correct}" Opacity="0" AutomationProperties.IsInAccessibleTree="False" />
                                                         <Label
                                                             Style="{StaticResource CalendarMarkIcon}"
                                                             Text="{x:Static res:Icons.Correct}"
@@ -267,6 +286,7 @@
                                                             Text="{x:Static stats:ActivityCalendar.ActivityMark}"
                                                             HorizontalOptions="Center"
                                                             VerticalOptions="Center"
+                                                            AutomationProperties.IsInAccessibleTree="False"
                                                             IsVisible="{Binding IsActivityOnly}" />
                                                     </Grid>
                                                 </VerticalStackLayout>

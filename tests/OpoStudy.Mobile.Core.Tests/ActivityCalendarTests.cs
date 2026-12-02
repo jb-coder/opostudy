@@ -81,8 +81,25 @@ public sealed class ActivityCalendarTests
 
         cell.IsProtected.ShouldBeTrue();
         cell.IsGoalMet.ShouldBeFalse();
-        cell.Description.ShouldNotContain("🛡");
         cell.State.ShouldBe(CalendarDayState.Protected);
+    }
+
+    [Fact]
+    public void BuildCells_MonthWithGoalActivityAndProtectedDays_DescriptionsHaveNoEmojiOrSymbols()
+    {
+        var cells = ActivityCalendar.BuildCells(
+            new DateOnly(2026, 11, 1),
+            Today,
+            [
+                Day(new DateOnly(2026, 11, 10), answered: 14, met: true, xp: 160),
+                Day(new DateOnly(2026, 11, 11), answered: 3, xp: 30),
+                Day(new DateOnly(2026, 11, 12), isProtected: true),
+            ]);
+
+        var chars = cells.SelectMany(c => c.Description);
+
+        // Emojis are surrogate pairs or OtherSymbol (check, shield...): the view draws the marks with the Icons font.
+        chars.ShouldNotContain(c => char.IsSurrogate(c) || char.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.OtherSymbol);
     }
 
     [Fact]

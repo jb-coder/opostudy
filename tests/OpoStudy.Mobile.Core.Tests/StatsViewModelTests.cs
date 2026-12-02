@@ -126,6 +126,7 @@ public sealed class StatsViewModelTests
         sut.AnsweredText.ShouldBe("100");
         sut.AccuracyText.ShouldBe("72 %");
         sut.AccuracyProgress.ShouldBe(0.72);
+        sut.HasAccuracy.ShouldBeTrue();
         sut.QuizzesText.ShouldBe("9");
         sut.TopicsText.ShouldBe("7 de 12");
         sut.GradingsSummaryText.ShouldBe("3 correcciones · media 74,5 %");
@@ -196,6 +197,7 @@ public sealed class StatsViewModelTests
 
         sut.AccuracyText.ShouldBe("—");
         sut.AccuracyProgress.ShouldBe(0);
+        sut.HasAccuracy.ShouldBeFalse();
         sut.ShowNoAnswers.ShouldBeTrue();
         sut.ShowNoGradings.ShouldBeFalse();
         sut.IsEmptyStats.ShouldBeFalse();
