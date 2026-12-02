@@ -23,6 +23,8 @@
     <!-- Same radii as CornerRadius-typed resources: RoundRectangle.CornerRadius does not accept an x:Double. -->
     <CornerRadius x:Key="CornerRadiusLargeShape">20</CornerRadius>
     <CornerRadius x:Key="CornerRadiusPillShape">999</CornerRadius>
+    <!-- Frame of the current question in the mock exam index: CornerRadius + IndexCellMargin, so it is concentric with the cell. -->
+    <CornerRadius x:Key="IndexFrameCornerRadius">16</CornerRadius>
     <Thickness x:Key="ListRowPadding">12</Thickness>
     <Thickness x:Key="CatalogItemMargin">8</Thickness>
     <Thickness x:Key="ChipPadding">12,4</Thickness>

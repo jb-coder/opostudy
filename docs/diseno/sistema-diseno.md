@@ -189,6 +189,7 @@ Escala de 4 (`Spacing.xaml`):
 | `CalendarCornerRadius` (`CornerRadius`) | 8 (esquinas de cada día del calendario) |
 | `CalendarCellGap` (`Thickness`) | 2 (margen de cada día del calendario; 4 dp entre celdas) |
 | `IndexCellMargin` (`Thickness`) | 4 (margen de cada número del índice de preguntas del simulacro; celdas de 48 dp) |
+| `IndexFrameCornerRadius` (`CornerRadius`) | 16 (marco de la pregunta actual del índice: `CornerRadius` + `IndexCellMargin`, concéntrico con la celda) |
 | `CalendarTodayStroke` | 2 (grosor del borde del día de hoy en el calendario) |
 | `ChartBarAreaHeight` | 96 (alto de las barras de la gráfica de notas de supuestos) |
 | `ChartBarWidth` | 32 (ancho de una barra de la gráfica) |

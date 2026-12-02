@@ -149,7 +149,7 @@
                                             AutomationProperties.IsInAccessibleTree="False"
                                             Stroke="Transparent">
                                             <Border.StrokeShape>
-                                                <RoundRectangle CornerRadius="{StaticResource CornerRadiusLargeShape}" />
+                                                <RoundRectangle CornerRadius="{StaticResource IndexFrameCornerRadius}" />
                                             </Border.StrokeShape>
                                             <Border.Triggers>
                                                 <DataTrigger TargetType="Border" Binding="{Binding IsCurrent}" Value="True">
