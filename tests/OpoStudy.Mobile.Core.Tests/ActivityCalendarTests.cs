@@ -52,42 +52,48 @@ public sealed class ActivityCalendarTests
     }
 
     [Fact]
-    public void BuildCells_GoalMetDay_ShowsCheckMark()
+    public void BuildCells_GoalMetDay_IsGoalMetOnly()
     {
         var day = Day(new DateOnly(2026, 11, 12), answered: 14, met: true, xp: 160);
 
         var cell = Cell(day);
 
-        cell.Mark.ShouldBe("✓");
+        cell.IsProtected.ShouldBeFalse();
+        cell.IsActivityOnly.ShouldBeFalse();
         cell.State.ShouldBe(CalendarDayState.GoalMet);
         cell.IsGoalMet.ShouldBeTrue();
     }
 
     [Fact]
-    public void BuildCells_ActivityWithoutGoal_ShowsDot()
+    public void BuildCells_ActivityWithoutGoal_IsActivityOnly()
     {
         var cell = Cell(Day(new DateOnly(2026, 11, 12), answered: 3, xp: 30));
 
-        cell.Mark.ShouldBe("•");
+        cell.IsGoalMet.ShouldBeFalse();
+        cell.IsProtected.ShouldBeFalse();
         cell.IsActivityOnly.ShouldBeTrue();
     }
 
     [Fact]
-    public void BuildCells_ProtectedDay_ShowsShield()
+    public void BuildCells_ProtectedDay_IsProtected()
     {
         var cell = Cell(Day(new DateOnly(2026, 11, 12), isProtected: true));
 
-        cell.Mark.ShouldBe("🛡️");
+        cell.IsProtected.ShouldBeTrue();
+        cell.IsGoalMet.ShouldBeFalse();
+        cell.Description.ShouldNotContain("🛡");
         cell.State.ShouldBe(CalendarDayState.Protected);
     }
 
     [Fact]
-    public void BuildCells_DayWithoutRow_HasNoMark()
+    public void BuildCells_DayWithoutRow_HasNoState()
     {
         var cell = ActivityCalendar.BuildCells(new DateOnly(2026, 11, 1), Today, [])
             .Single(c => c.Date == new DateOnly(2026, 11, 12));
 
-        cell.Mark.ShouldBeEmpty();
+        cell.IsGoalMet.ShouldBeFalse();
+        cell.IsActivityOnly.ShouldBeFalse();
+        cell.IsProtected.ShouldBeFalse();
         cell.State.ShouldBe(CalendarDayState.Empty);
         cell.Description.ShouldBe("Jueves 12 de noviembre: sin actividad");
     }
@@ -128,7 +134,7 @@ public sealed class ActivityCalendarTests
             Today,
             [Day(new DateOnly(2026, 10, 31), answered: 5, met: true), Day(new DateOnly(2026, 12, 1), answered: 5, met: true)]);
 
-        cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.Mark.Length == 0);
+        cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.State == CalendarDayState.Empty);
     }
 
     [Fact]

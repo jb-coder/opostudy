@@ -127,9 +127,9 @@ Fuente Material Symbols Rounded (licencia Apache 2.0, alias `Icons`), reducida a
 | `Close` | `close` | `U+E5CD` | Salir o cerrar (siempre con `SemanticProperties.Description`) |
 | `Bookmark` | `bookmark` | `U+E8E7` | Pregunta marcada |
 | `Explanation` | `lightbulb` | `U+E90F` | Explicación |
-| `Next` | `arrow_forward` | `U+E5C8` | Continuar o siguiente |
+| `Next` | `arrow_forward` | `U+E5C8` | Continuar o siguiente; mes siguiente en el calendario |
 | `Chevron` | `chevron_right` | `U+E5CC` | Fila navegable |
-| `Back` | `arrow_back` | `U+E5C4` | Volver |
+| `Back` | `arrow_back` | `U+E5C4` | Volver; mes anterior en el calendario |
 | `Level` | `emoji_events` | `U+EA23` | Nivel y experiencia |
 | `Offline` | `wifi_off` | `U+E648` | Sin conexión |
 | `Warning` | `warning` | `U+F083` | Aviso |
@@ -139,6 +139,7 @@ Fuente Material Symbols Rounded (licencia Apache 2.0, alias `Icons`), reducida a
 
 Estilos:
 - `IconLabel` (`SuccessIconLabel`, `WarningIconLabel`, `ErrorIconLabel`): `Label` con la fuente `Icons` a 24 dp. Oculto al lector por defecto (`AutomationProperties.IsInAccessibleTree="False"`): si el icono es lo único que dice algo, hay que poner `SemanticProperties.Description` y `IsInAccessibleTree="True"`.
+- `CalendarMarkIcon`: `IconLabel` a `FontSizeIconSmall` (18 dp) para la marca de un día del calendario de Estadísticas (`Correct` objetivo cumplido, `Freeze` protegido) y su leyenda; la actividad sin objetivo es el punto de texto «•».
 - `IconButton`: botón de icono de 48×48 dp mínimo, sin fondo, `OnSurfaceVariant`. Exige `SemanticProperties.Description`.
 
 ### Cómo añadir un icono y regenerar la fuente
@@ -195,7 +196,7 @@ Escala de 4 (`Spacing.xaml`):
 | `CalendarTodayStroke` | 2 (grosor del borde del día de hoy en el calendario) |
 | `ChartBarAreaHeight` | 96 (alto de las barras de la gráfica de notas de supuestos) |
 | `ChartBarWidth` | 32 (ancho de una barra de la gráfica) |
-| `ChartBarSlotWidth` | 56 (ancho de la columna de una barra: porcentaje, barra y fecha) |
+| `ChartBarSlotWidth` | 56 (ancho mínimo de la columna de una barra: porcentaje, barra y fecha) |
 
 ## Estilos
 

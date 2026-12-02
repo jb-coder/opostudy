@@ -157,6 +157,12 @@
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
     </Style>
 
+    <!-- Mark of a calendar day and of its legend (Correct, Freeze): small icon so it fits a 48 dp cell next to the day number. -->
+    <Style x:Key="CalendarMarkIcon" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="FontSize" Value="{StaticResource FontSizeIconSmall}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+    </Style>
+
     <!-- Icon button, 48 x 48 dp minimum (grows with the font size), no background. Always needs SemanticProperties.Description. -->
     <Style x:Key="IconButton" TargetType="Button">
         <Setter Property="FontFamily" Value="Icons" />

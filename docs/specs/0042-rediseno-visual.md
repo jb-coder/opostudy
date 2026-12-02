@@ -119,9 +119,9 @@ La pista del anillo usa `Surface` sobre `PrimaryContainer` y es decorativa: el v
 | `Close` | `close` | Salir o cerrar (siempre con `SemanticProperties.Description`) |
 | `Bookmark` | `bookmark` | Pregunta marcada |
 | `Explanation` | `lightbulb` | Explicación |
-| `Next` | `arrow_forward` | Continuar o siguiente |
+| `Next` | `arrow_forward` | Continuar o siguiente; mes siguiente en el calendario |
 | `Chevron` | `chevron_right` | Fila navegable |
-| `Back` | `arrow_back` | Volver |
+| `Back` | `arrow_back` | Volver; mes anterior en el calendario |
 | `Level` | `emoji_events` | Nivel y experiencia |
 | `Offline` | `wifi_off` | Sin conexión |
 | `Warning` | `warning` | Aviso |

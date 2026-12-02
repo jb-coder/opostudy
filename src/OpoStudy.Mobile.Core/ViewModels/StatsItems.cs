@@ -28,6 +28,9 @@ public sealed partial class TopicStatItem(TopicStatsResponse topic, TimeZoneInfo
 
     public string LastPracticeText => StatsTexts.LastPractice(Topic.LastAnsweredAt, zone);
 
+    /// <summary>Score and last practice on one line: <c>72 % · 18 de 25 · Última práctica: 12 nov 2026</c>.</summary>
+    public string SummaryText => $"{ScoreText} · {LastPracticeText}";
+
     /// <summary>Whether the topic has active questions to practice.</summary>
     public bool HasQuestions => Topic.AvailableQuestionCount > 0;
 
@@ -73,6 +76,9 @@ public sealed record BestScoreItem(CaseBestScoreResponse Best)
     public string ScoreText => StatsTexts.BestScore(Best);
 
     public string AttemptsText => StatsTexts.Attempts(Best.GradingCount);
+
+    /// <summary>Compact line under the title: <c>SQL · 18,5 / 25 · 74 % · 2 intentos</c> (the section only when there is one).</summary>
+    public string DetailText => HasSection ? $"{Section} · {ScoreText} · {AttemptsText}" : $"{ScoreText} · {AttemptsText}";
 
     public string AccessibilityText => $"{Title}. {ScoreText}. {AttemptsText}";
 }

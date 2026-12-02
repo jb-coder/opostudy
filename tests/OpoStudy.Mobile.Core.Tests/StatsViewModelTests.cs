@@ -125,6 +125,7 @@ public sealed class StatsViewModelTests
         sut.HasError.ShouldBeFalse();
         sut.AnsweredText.ShouldBe("100");
         sut.AccuracyText.ShouldBe("72 %");
+        sut.AccuracyProgress.ShouldBe(0.72);
         sut.QuizzesText.ShouldBe("9");
         sut.TopicsText.ShouldBe("7 de 12");
         sut.GradingsSummaryText.ShouldBe("3 correcciones · media 74,5 %");
@@ -194,6 +195,7 @@ public sealed class StatsViewModelTests
         await sut.OnAppearingAsync();
 
         sut.AccuracyText.ShouldBe("—");
+        sut.AccuracyProgress.ShouldBe(0);
         sut.ShowNoAnswers.ShouldBeTrue();
         sut.ShowNoGradings.ShouldBeFalse();
         sut.IsEmptyStats.ShouldBeFalse();
@@ -648,7 +650,7 @@ public sealed class StatsViewModelTests
 
         sut.IsActivityLoading.ShouldBeTrue();
         sut.HasActivitySummary.ShouldBeFalse();
-        sut.Cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.Mark.Length == 0);
+        sut.Cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.State == CalendarDayState.Empty);
         gate.SetResult(Activity());
         await running;
     }
@@ -691,7 +693,7 @@ public sealed class StatsViewModelTests
         sut.HasActivityError.ShouldBeTrue();
         sut.MonthTitle.ShouldBe("Octubre de 2026");
         sut.HasActivitySummary.ShouldBeFalse();
-        sut.Cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.Mark.Length == 0);
+        sut.Cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.State == CalendarDayState.Empty);
     }
 
     [Fact]
@@ -913,14 +915,6 @@ public sealed class StatsViewModelTests
         sut.IsActivityLoading.ShouldBeFalse();
         sut.HasActivityError.ShouldBeFalse();
         await _api.DidNotReceive().GetActivityAsync(new DateOnly(2026, 12, 1), new DateOnly(2026, 12, 31), Arg.Any<CancellationToken>());
-    }
-
-    [Fact]
-    public void BuildCells_EveryCell_ReservesTheMarkLine()
-    {
-        var cells = ActivityCalendar.BuildCells(new DateOnly(2026, 11, 1), Today, []);
-
-        cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.MarkLine.Length > 0);
     }
 
     [Fact]
