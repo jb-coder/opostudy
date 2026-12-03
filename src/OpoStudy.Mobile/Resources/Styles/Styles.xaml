@@ -91,6 +91,12 @@
 
     <Style TargetType="Border" BasedOn="{StaticResource CardBorder}" />
 
+    <!-- Visible label above a form field: the Entry carries the same text in SemanticProperties.Description, so the label is hidden from the reader to avoid reading it twice. -->
+    <Style x:Key="FieldLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="AppBold" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
     <!-- Decorative horizontal rule (e.g. the "o" separator): Outline is fine here because it is not a control. -->
     <Style x:Key="DividerLine" TargetType="BoxView">
         <Setter Property="HeightRequest" Value="{StaticResource DividerThickness}" />

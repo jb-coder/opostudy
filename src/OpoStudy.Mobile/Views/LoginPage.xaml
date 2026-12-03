@@ -39,7 +39,7 @@
             </Grid>
 
             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                <Label Text="Correo electrónico" FontFamily="AppBold" AutomationProperties.IsInAccessibleTree="False" />
+                <Label Style="{StaticResource FieldLabel}" Text="Correo electrónico" />
                 <Entry
                     Keyboard="Email"
                     Text="{Binding Email}"
@@ -48,7 +48,7 @@
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                <Label Text="Contraseña" FontFamily="AppBold" AutomationProperties.IsInAccessibleTree="False" />
+                <Label Style="{StaticResource FieldLabel}" Text="Contraseña" />
                 <Entry
                     IsPassword="True"
                     Text="{Binding Password}"

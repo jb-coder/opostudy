@@ -141,6 +141,20 @@ public sealed class ForgotPasswordViewModelTests
     }
 
     [Fact]
+    public async Task SendAsync_EmailNotFound_AnnouncesConfirmation()
+    {
+        _auth.SendPasswordResetAsync(Arg.Any<string>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new FirebaseAuthException("EMAIL_NOT_FOUND"));
+        var sut = new ForgotPasswordViewModel(_auth, _announcer) { Email = "a@b.com" };
+
+        await sut.SendCommand.ExecuteAsync(null);
+
+        sut.IsSent.ShouldBeTrue();
+        sut.HasError.ShouldBeFalse();
+        _announcer.Received(1).Announce(ForgotPasswordViewModel.Confirmation);
+    }
+
+    [Fact]
     public void ApplyQuery_EmailParameter_PrefillsEmail()
     {
         var sut = new ForgotPasswordViewModel(_auth, _announcer);
