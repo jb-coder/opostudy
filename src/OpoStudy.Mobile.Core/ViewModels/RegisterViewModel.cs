@@ -4,11 +4,12 @@ using CommunityToolkit.Mvvm.Input;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Services;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
 /// <summary>Account creation with email and password.</summary>
-public sealed partial class RegisterViewModel(IAuthService auth, INavigationService navigation) : ViewModelBase
+public sealed partial class RegisterViewModel(IAuthService auth, INavigationService navigation, IScreenReaderAnnouncer announcer) : ViewModelBase
 {
     [ObservableProperty]
     public partial string Email { get; set; } = string.Empty;
@@ -21,25 +22,31 @@ public sealed partial class RegisterViewModel(IAuthService auth, INavigationServ
 
     protected override void OnBusyChanged() => RegisterCommand.NotifyCanExecuteChanged();
 
+    private void ShowError(string message)
+    {
+        ErrorMessage = message;
+        announcer.Announce(message);
+    }
+
     [RelayCommand(CanExecute = nameof(IsNotBusy))]
     private async Task RegisterAsync(CancellationToken cancellationToken)
     {
         ErrorMessage = null;
         if (!InputValidation.IsValidEmail(Email))
         {
-            ErrorMessage = InputValidation.InvalidEmailMessage;
+            ShowError(InputValidation.InvalidEmailMessage);
             return;
         }
 
         if (Password.Length < InputValidation.MinPasswordLength)
         {
-            ErrorMessage = InputValidation.PasswordTooShortMessage;
+            ShowError(InputValidation.PasswordTooShortMessage);
             return;
         }
 
         if (Password != ConfirmPassword)
         {
-            ErrorMessage = InputValidation.PasswordsDoNotMatchMessage;
+            ShowError(InputValidation.PasswordsDoNotMatchMessage);
             return;
         }
 
@@ -53,7 +60,7 @@ public sealed partial class RegisterViewModel(IAuthService auth, INavigationServ
         }
         catch (Exception ex)
         {
-            ErrorMessage = ApiErrorMessages.From(ex);
+            ShowError(ApiErrorMessages.From(ex));
         }
         finally
         {

@@ -91,6 +91,13 @@
 
     <Style TargetType="Border" BasedOn="{StaticResource CardBorder}" />
 
+    <!-- Decorative horizontal rule (e.g. the "o" separator): Outline is fine here because it is not a control. -->
+    <Style x:Key="DividerLine" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="{StaticResource DividerThickness}" />
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
     <!-- Dot of a day on the daily goal card: outline by default, filled by a trigger when the goal was met. -->
     <Style x:Key="DayDotBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
         <Setter Property="WidthRequest" Value="32" />

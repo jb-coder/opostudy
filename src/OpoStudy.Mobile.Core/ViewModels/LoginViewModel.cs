@@ -4,11 +4,12 @@ using CommunityToolkit.Mvvm.Input;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Services;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
 /// <summary>Login with email and password or with Google.</summary>
-public sealed partial class LoginViewModel(IAuthService auth, INavigationService navigation) : ViewModelBase
+public sealed partial class LoginViewModel(IAuthService auth, INavigationService navigation, IScreenReaderAnnouncer announcer) : ViewModelBase
 {
     [ObservableProperty]
     public partial string Email { get; set; } = string.Empty;
@@ -22,19 +23,25 @@ public sealed partial class LoginViewModel(IAuthService auth, INavigationService
         SignInWithGoogleCommand.NotifyCanExecuteChanged();
     }
 
+    private void ShowError(string message)
+    {
+        ErrorMessage = message;
+        announcer.Announce(message);
+    }
+
     [RelayCommand(CanExecute = nameof(IsNotBusy))]
     private async Task SignInAsync(CancellationToken cancellationToken)
     {
         ErrorMessage = null;
         if (!InputValidation.IsValidEmail(Email))
         {
-            ErrorMessage = InputValidation.InvalidEmailMessage;
+            ShowError(InputValidation.InvalidEmailMessage);
             return;
         }
 
         if (string.IsNullOrEmpty(Password))
         {
-            ErrorMessage = InputValidation.PasswordRequiredMessage;
+            ShowError(InputValidation.PasswordRequiredMessage);
             return;
         }
 
@@ -46,7 +53,7 @@ public sealed partial class LoginViewModel(IAuthService auth, INavigationService
         }
         catch (Exception ex)
         {
-            ErrorMessage = ApiErrorMessages.From(ex);
+            ShowError(ApiErrorMessages.From(ex));
         }
         finally
         {
@@ -68,7 +75,7 @@ public sealed partial class LoginViewModel(IAuthService auth, INavigationService
         }
         catch (Exception ex)
         {
-            ErrorMessage = ApiErrorMessages.From(ex);
+            ShowError(ApiErrorMessages.From(ex));
         }
         finally
         {
