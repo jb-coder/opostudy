@@ -160,10 +160,9 @@ Se puede mover 1 pregunta entre apartados de un mismo tema, sin salirse de su á
 | Tema | Apartado | Fuente (sin los ya preguntados ni los excluidos) | Nº |
 |---|---|---|---|
 | 30 | Servicios de las Administraciones disponibles por medios electrónicos | ENI, art. 8.1 | 2 |
-| 30 | Inventarios y Normas Técnicas | ENI, art. 9.2 (segundo inciso y uso de SIA y DIR3 para los propios inventarios); DA 1.ª.1.m) | 2 |
-| 30 | Instrumentos para la interoperabilidad | ENI, DA 1.ª.4.a) (contenido, sin el nombre) | 1 |
-| 30 | DIR3 en las facturas | Orden HAP/492/2014, DA 3.ª y anexo II (validación de códigos) | 2 |
-| 30 | SIA y DIR3 en otras NTI | NTI de Expediente, anexo I (clasificación); SICRES 4.0 (definición de DIR3, errores de direccionamiento) | 2 |
+| 30 | Inventarios y Normas Técnicas | ENI, art. 9.2 (uso de SIA y DIR3 para los propios inventarios; remisión a los estándares del art. 11); DA 1.ª.1.m) | 3 |
+| 30 | DIR3 en las facturas | Orden HAP/492/2014, DA 1.ª.1.d) (ámbito estatal) y anexo II, 8.a) (validación de códigos) | 2 |
+| 30 | SIA y DIR3 en otras NTI | SICRES 4.0, VI.4 (DIRe) y VI.5.b) (errores de direccionamiento) | 2 |
 | 30 | SIA: contenidos y servicios web | PAe, SIA (Guía, grupos 2 y 5-7; inserción; consulta de trámites) | 3 |
 | 30 | DIR3: modelo de información e integración | PAe, DIR3 (atributos, integración, buenas prácticas) | 3 |
 | 35 | eIDAS: definiciones y efectos | eIDAS, arts. 3 (salvo 1-5 y 24), 25.1, 25.3, 26, 35, 36, 41.1 | 3 |
@@ -263,3 +262,4 @@ Contenido público, sin secretos ni datos personales. Los XML del BOE y del DOUE
   - `factura-electronica` `0020`: el distractor «informe de conformidad» era defendible por el primer inciso del art. 7 (fecha de aceptación o rechazo).
   - `firma-electronica` `0011` (correcta con «y no de forma ocasional», que no está en el art. 3.16) y `0023` (el enunciado delataba la `0020`); `clave` `0024` (distractor con el código por SMS, que la Resolución prevé como refuerzo); `sia-dir3` `0021` (distractor defendible por la excepción del volumen de tramitaciones) y `0013` (distractor poco verosímil).
   - Se mantienen `factura-electronica` `0012` (la correcta no cita la Ley 30/1992) y `clave` `0021` (pregunta el contenido de las prescripciones, no el registro de usuarios).
+- **Revisión del PR #159 (ronda 2):** 1 importante y 4 menores. Se mantiene `sia-dir3` `0015` (decisión del usuario): la `explanation` de la `0003` publicada menciona que el art. 9.2 remite a los estándares, pero solo se ve tras responder la `0003` y no quedan datos del ENI sobre SIA y DIR3 sin preguntar. Se cambian su distractor C (infraestructuras y servicios comunes, defendible por el art. 9.2) y el distractor C de `factura-electronica` `0020` (fecha de pago, que la DA 1.ª.5.b) anota en la AGE). Se mantiene `clave` `0024` (el distractor B falla por el identificador). La tabla de reparto refleja ya el tema 30 final.

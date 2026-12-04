@@ -351,7 +351,7 @@
           "isCorrect": false
         },
         {
-          "text": "Las infraestructuras y servicios comunes",
+          "text": "El plan de direccionamiento de las redes",
           "isCorrect": false
         },
         {
@@ -359,7 +359,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El último inciso del artículo 9.2 dispone: «Para la descripción y modelización de los procedimientos administrativos y de los procesos que los soportan será de aplicación lo previsto sobre estándares en el artículo 11». Ese artículo obliga a usar «estándares abiertos, así como, en su caso y de forma complementaria, estándares que sean de uso generalizado por los ciudadanos». El licenciamiento de las aplicaciones (artículo 16), las infraestructuras y servicios comunes (artículo 12) y la conservación (artículo 21) son otras materias del ENI a las que el artículo 9.2 no remite.",
+      "explanation": "El último inciso del artículo 9.2 dispone: «Para la descripción y modelización de los procedimientos administrativos y de los procesos que los soportan será de aplicación lo previsto sobre estándares en el artículo 11». Ese artículo obliga a usar «estándares abiertos, así como, en su caso y de forma complementaria, estándares que sean de uso generalizado por los ciudadanos». El licenciamiento de las aplicaciones (artículo 16), el plan de direccionamiento (artículo 14) y la conservación (artículo 21) son otras materias del ENI a las que el artículo 9.2 no remite.",
       "legalReference": "RD 4/2010 (ENI), arts. 9.2 y 11.1"
     },
     {
