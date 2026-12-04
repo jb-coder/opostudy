@@ -101,7 +101,7 @@ public sealed partial class QuizViewModel(
     IOfflineQuizService offlineQuizzes,
     IOfflineSynchronizer synchronizer,
     OfflineState offlineState,
-    ILogger<QuizViewModel> logger) : OfflineAwareViewModel(offlineState), IQueryReceiver
+    ILogger<QuizViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
     /// <summary>Shown instead of the XP while the answer waits to be synchronized.</summary>
     public const string PendingXpText = "XP pendiente de sincronizar";
@@ -651,7 +651,7 @@ public sealed partial class QuizViewModel(
         if (next < 0)
         {
             ShowSummary();
-            announcer.Announce($"Test terminado. {ResultText}");
+            Announce($"Test terminado. {ResultText}");
             try
             {
                 await LoadMistakesLeftAsync(PageToken);
@@ -903,7 +903,7 @@ public sealed partial class QuizViewModel(
             }
         }
 
-        announcer.Announce(message);
+        Announce(message);
     }
 
     private void ShowQuestion(int index)

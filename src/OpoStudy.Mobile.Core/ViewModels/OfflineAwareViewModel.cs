@@ -6,7 +6,7 @@ namespace OpoStudy.Mobile.Core.ViewModels;
 /// <summary>Base of the screens that show the offline banner. It follows <see cref="OfflineState"/> while the page is visible.</summary>
 public abstract class OfflineAwareViewModel : ViewModelBase
 {
-    protected OfflineAwareViewModel(OfflineState offlineState, IScreenReaderAnnouncer? announcer = null)
+    protected OfflineAwareViewModel(OfflineState offlineState, IScreenReaderAnnouncer announcer)
         : base(announcer)
     {
         ArgumentNullException.ThrowIfNull(offlineState);

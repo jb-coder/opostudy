@@ -157,7 +157,7 @@
                             <VerticalStackLayout Spacing="{StaticResource SpaceS}" SemanticProperties.Description="{Binding AccessibilityText}">
                                 <Label AutomationProperties.IsInAccessibleTree="False" FontFamily="AppBold" Text="{Binding Title}" />
                                 <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource CaptionLabel}" Text="{Binding Section}" IsVisible="{Binding HasSection}" />
-                                <ProgressBar Progress="{Binding Progress}" />
+                                <ProgressBar Progress="{Binding Progress}" AutomationProperties.IsInAccessibleTree="False" />
                                 <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource CaptionLabel}" Text="{Binding SummaryText}" />
                             </VerticalStackLayout>
                             <Grid

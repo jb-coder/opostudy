@@ -17,7 +17,21 @@ internal static class PasswordEntrySemantics
     public static void Register()
     {
         EntryHandler.Mapper.AppendToMapping(nameof(IView.Semantics), Apply);
-        EntryHandler.Mapper.AppendToMapping(nameof(IEntry.IsPassword), Apply);
+        EntryHandler.Mapper.AppendToMapping(nameof(IEntry.IsPassword), OnIsPasswordChanged);
+    }
+
+    // When a field stops being a password field, MAUI's own semantics come back.
+    private static void OnIsPasswordChanged(IEntryHandler handler, IEntry entry)
+    {
+        if (entry.IsPassword)
+        {
+            Apply(handler, entry);
+        }
+        else
+        {
+            ViewCompat.SetAccessibilityDelegate(handler.PlatformView, null);
+            handler.UpdateValue(nameof(IView.Semantics));
+        }
     }
 
     private static void Apply(IEntryHandler handler, IEntry entry)

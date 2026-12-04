@@ -696,6 +696,18 @@ public sealed class QuizViewModelTests
     }
 
     [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesErrorOnce()
+    {
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(ApiErrorMessages.Unreachable);
+        _announcer.ReceivedCalls().Count().ShouldBe(1);
+    }
+
+    [Fact]
     public async Task AnswerCommand_CorrectOption_MarksCorrectAndDimsRest()
     {
         var q = Question(1);

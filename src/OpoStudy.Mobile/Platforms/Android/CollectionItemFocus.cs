@@ -20,25 +20,26 @@ internal static class CollectionItemFocus
     public static void Register() =>
         CollectionViewHandler.Mapper.AppendToMapping("NoItemFocus", (handler, view) =>
         {
-            if (view.SelectionMode != SelectionMode.None)
-            {
-                return;
-            }
-
             if (Listeners.TryGetValue(handler.PlatformView, out _))
             {
                 return;
             }
 
-            var listener = new ItemListener();
+            var listener = new ItemListener(new WeakReference<CollectionView>(view));
             Listeners.Add(handler.PlatformView, listener);
             handler.PlatformView.AddOnChildAttachStateChangeListener(listener);
         });
 
-    private sealed class ItemListener : Java.Lang.Object, RecyclerView.IOnChildAttachStateChangeListener
+    // The selection mode is read each time an item is attached, so a list that changes it later is handled too.
+    private sealed class ItemListener(WeakReference<CollectionView> collection) : Java.Lang.Object, RecyclerView.IOnChildAttachStateChangeListener
     {
         public void OnChildViewAttachedToWindow(AView view)
         {
+            if (!collection.TryGetTarget(out var list) || list.SelectionMode != SelectionMode.None)
+            {
+                return;
+            }
+
             view.Clickable = false;
             view.Focusable = false;
             view.ImportantForAccessibility = Android.Views.ImportantForAccessibility.No;

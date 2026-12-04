@@ -253,6 +253,20 @@ public sealed class MockExamViewModelTests
     }
 
     [Fact]
+    public async Task Submit_Fails_AnnouncesErrorOnce()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _api.SubmitMockExamAsync(_mockExamId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new HttpRequestException());
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+        _announcer.ReceivedCalls().Count().ShouldBe(1);
+    }
+
+    [Fact]
     public async Task Submit_Fails_KeepsAnswersAndRetrySucceeds()
     {
         var sut = CreateSut();
