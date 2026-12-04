@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:RegisterViewModel"
     Title="Crear cuenta">
@@ -17,7 +18,7 @@
                 SemanticProperties.HeadingLevel="Level1" />
 
             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                <Label Text="Correo electrónico" />
+                <Label Style="{StaticResource FieldLabel}" Text="Correo electrónico" />
                 <Entry
                     Keyboard="Email"
                     Text="{Binding Email}"
@@ -26,7 +27,7 @@
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                <Label Text="Contraseña" />
+                <Label Style="{StaticResource FieldLabel}" Text="Contraseña" />
                 <Entry
                     IsPassword="True"
                     Text="{Binding Password}"
@@ -36,7 +37,7 @@
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                <Label Text="Repetir contraseña" />
+                <Label Style="{StaticResource FieldLabel}" Text="Repetir contraseña" />
                 <Entry
                     IsPassword="True"
                     Text="{Binding ConfirmPassword}"
@@ -45,18 +46,20 @@
                     SemanticProperties.Description="Repetir contraseña" />
             </VerticalStackLayout>
 
-            <Label
-                Style="{StaticResource ErrorLabel}"
-                Text="{Binding ErrorMessage}"
-                IsVisible="{Binding HasError}" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding HasError}">
+                <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                <Label Grid.Column="1" Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" VerticalOptions="Center" />
+            </Grid>
 
-            <Button Text="Crear cuenta" Command="{Binding RegisterCommand}" />
+            <Button
+                Style="{StaticResource PrimaryButton}"
+                Text="Crear cuenta"
+                Command="{Binding RegisterCommand}" />
 
-            <ActivityIndicator
-                IsRunning="{Binding IsBusy}"
-                IsVisible="{Binding IsBusy}"
-                HorizontalOptions="Center"
-                SemanticProperties.Description="Creando la cuenta" />
+            <HorizontalStackLayout Spacing="{StaticResource SpaceM}" HorizontalOptions="Center" IsVisible="{Binding IsBusy}">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" AutomationProperties.IsInAccessibleTree="False" />
+                <Label Style="{StaticResource CaptionLabel}" Text="Creando la cuenta…" VerticalOptions="Center" />
+            </HorizontalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </views:ViewModelPage>

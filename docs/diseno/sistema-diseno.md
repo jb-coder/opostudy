@@ -197,6 +197,7 @@ Escala de 4 (`Spacing.xaml`):
 | `ChartBarAreaHeight` | 96 (alto de las barras de la gráfica de notas de supuestos) |
 | `ChartBarWidth` | 32 (ancho de una barra de la gráfica) |
 | `ChartBarSlotWidth` | 56 (ancho mínimo de la columna de una barra: porcentaje, barra y fecha) |
+| `DividerThickness` | 1 (grosor de `DividerLine`) |
 
 ## Estilos
 
@@ -216,6 +217,8 @@ Con clave:
 | `ErrorLabel`, `SuccessLabel`, `WarningLabel` | Mensajes de estado (`WarningLabel` también para avisos de límite, borrador o conexión: siempre acompañado de texto) |
 | `AnswerEditorStyle` | `Editor` multilínea de respuesta (supuestos): fondo `Surface`, texto `OnSurface`, alto mínimo `AnswerEditorMinHeight` (160 dp, ~6 líneas); se envuelve en un `Border` y crece con `AutoSize="TextChanges"` |
 | `AnswerEditorBorder` | Marco del `Editor` de respuesta: tarjeta con trazo de 1 dp en `OnSurfaceVariant` (3:1, es un control; nunca `Outline`) y relleno `SpaceM` |
+| `FieldLabel` | Etiqueta visible en negrita encima de un campo de formulario; oculta al lector porque el campo lleva el mismo texto en `SemanticProperties.Description` |
+| `DividerLine` | Línea horizontal decorativa de `BoxView` (`Outline`, oculta al lector), p. ej. a los lados del separador «o» del inicio de sesión |
 | `DisplayLabel`, `TitleLabel`, `SubtitleLabel`, `BodyLabel`, `CaptionLabel` | Tipografía |
 | `IconLabel`, `SuccessIconLabel`, `WarningIconLabel`, `ErrorIconLabel` | Icono de la fuente `Icons` (ver «Iconos») |
 | `IconButton` | Botón de icono de 48×48 dp, sin fondo, con `SemanticProperties.Description` obligatoria |

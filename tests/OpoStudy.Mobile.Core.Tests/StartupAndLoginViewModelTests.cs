@@ -3,6 +3,7 @@ using NSubstitute.ExceptionExtensions;
 
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
 
 using Shouldly;
@@ -41,7 +42,58 @@ public sealed class LoginViewModelTests
     private readonly IAuthService _auth = Substitute.For<IAuthService>();
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
-    private LoginViewModel CreateSut() => new(_auth, _navigation);
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
+    private LoginViewModel CreateSut() => new(_auth, _navigation, _announcer);
+
+    [Fact]
+    public async Task SignInAsync_InvalidEmail_AnnouncesError()
+    {
+        var sut = CreateSut();
+        sut.Email = "nope";
+        sut.Password = "secret1";
+
+        await sut.SignInCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task SignInAsync_ApiFails_AnnouncesError()
+    {
+        _auth.SignInWithEmailAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new FirebaseAuthException("INVALID_LOGIN_CREDENTIALS"));
+        var sut = CreateSut();
+        sut.Email = "a@b.com";
+        sut.Password = "wrong";
+
+        await sut.SignInCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce("Correo o contraseña incorrectos.");
+    }
+
+    [Fact]
+    public async Task SignInAsync_Success_AnnouncesNothing()
+    {
+        var sut = CreateSut();
+        sut.Email = "a@b.com";
+        sut.Password = "secret1";
+
+        await sut.SignInCommand.ExecuteAsync(null);
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+    }
+
+    [Fact]
+    public async Task SignInWithGoogleAsync_GoogleFailure_AnnouncesError()
+    {
+        _auth.SignInWithGoogleAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new GoogleSignInException(GoogleSignInFailure.NoAccount));
+        var sut = CreateSut();
+
+        await sut.SignInWithGoogleCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce("No hay ninguna cuenta de Google en el dispositivo.");
+    }
 
     [Theory]
     [InlineData("", "secret1")]

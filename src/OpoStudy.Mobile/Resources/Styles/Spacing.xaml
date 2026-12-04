@@ -37,6 +37,7 @@
     <x:Double x:Key="AnswerOptionStroke">1</x:Double>
     <x:Double x:Key="AnswerOptionStateStroke">2</x:Double>
     <x:Double x:Key="AnswerLetterSize">28</x:Double>
+    <x:Double x:Key="DividerThickness">1</x:Double>
     <x:Double x:Key="DimmedOpacity">0.6</x:Double>
     <x:Double x:Key="AnswerEditorMinHeight">160</x:Double>
 
