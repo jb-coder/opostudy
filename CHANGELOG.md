@@ -6,6 +6,37 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
+Rediseño visual y accesible de toda la app: paleta, tipografía e iconos propios, navegación con pestañas y las 17 pantallas migradas. Además, una auditoría WCAG 2.2 AA completa en el emulador.
+
+### Añadido
+
+- Fundamentos del rediseño: paleta clara y oscura con contraste comprobado, fuentes, iconos y componentes compartidos (#142).
+- Inicio rediseñado con anillo del objetivo diario, chip de racha y filas de estudio (#143).
+- Exámenes, temas y pregunta del test rediseñados (#144).
+- Simulacro rediseñado, con índice de preguntas (#145).
+- Supuestos prácticos y correcciones rediseñados (#146).
+- Estadísticas rediseñadas (#147).
+- Ajustes rediseñados (#148).
+- Navegación con pestañas (#149).
+- Pantallas de acceso rediseñadas (#153).
+- TalkBack anuncia los errores, las listas vacías y el aviso de que hace falta conexión (#155).
+
+### Corregido
+
+- La contraseña ya no aparece en claro en el árbol de accesibilidad (#155).
+- Cada fila de una lista es una sola parada de foco, sin el contenedor vacío (#155).
+- Los días del calendario de Progreso funcionan con TalkBack y con el teclado (#155).
+- Cada texto se lee una sola vez y el nombre accesible incluye el texto visible (#155).
+- La letra de cada opción de respuesta queda en un círculo con la fuente al 200 % (#155).
+- Las notificaciones de recordatorio ya no llevan emojis (#155).
+
+### Mantenimiento
+
+- Specs 0042 (rediseño visual) y 0043 (auditoría de accesibilidad) cerradas; el sistema de diseño documenta los criterios WCAG y sus excepciones (#141, #154, #155).
+- La herramienta `AuditUiDump` lista el orden de lectura y comprueba que el nombre accesible incluya el texto visible (#155).
+
 ## [0.6.0] - 2026-12-01
 
 Más material para practicar: supuestos prácticos tipo test corregidos sin LLM, seis supuestos nuevos y las dos primeras tandas de la segunda ronda de preguntas. El Bloque I ya tiene 25 preguntas por tema.
@@ -142,7 +173,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/jb-coder/opostudy/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/jb-coder/opostudy/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jb-coder/opostudy/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jb-coder/opostudy/compare/v0.3.0...v0.4.0
