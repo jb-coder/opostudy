@@ -8,7 +8,7 @@ public sealed record ReminderMessage(string Title, string Text);
 /// <summary>Chooses the notification text from the last progress snapshot.</summary>
 public static class ReminderMessages
 {
-    private const string GoalTitle = "🎯 Objetivo diario";
+    private const string GoalTitle = "Objetivo diario";
 
     /// <summary>The message to show, or <c>null</c> when today's goal is already met.</summary>
     public static ReminderMessage? For(ReminderSnapshot? snapshot, DateOnly today)
@@ -35,7 +35,7 @@ public static class ReminderMessages
     }
 
     private static string AtRiskTitle(int streak) =>
-        string.Create(CultureInfo.InvariantCulture, $"🔥 Tu racha de {streak} {(streak == 1 ? "día" : "días")} está en riesgo");
+        string.Create(CultureInfo.InvariantCulture, $"Tu racha de {streak} {(streak == 1 ? "día" : "días")} está en riesgo");
 
     private static string Questions(int count) =>
         string.Create(CultureInfo.InvariantCulture, $"{count} {(count == 1 ? "pregunta" : "preguntas")}");
