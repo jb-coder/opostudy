@@ -2,7 +2,7 @@
 
 - **Issue:** #101 (sub-issues #132–#140)
 - **Milestone:** v0.7.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Dar a la app una identidad visual propia y coherente, y que cada pantalla rediseñada cumpla ya WCAG 2.2 AA. Se adopta la dirección **A · Claridad**, que es sobria y muy legible y apenas cambia los tokens actuales, y se le añade el **Inicio de la dirección B**, con el anillo del objetivo diario y el chip de racha. El trabajo se reparte en sub-issues: una de fundamentos y después una por grupo de pantallas, como las tandas de contenido.
@@ -257,16 +257,16 @@ Si un grupo se queda grande, se puede partir. Por ejemplo, G4 en «Supuestos» y
 - Las capturas y los volcados de `uiautomator` pueden contener datos del usuario de prueba. Se guardan en el scratchpad y **nunca en el repo**.
 
 ## Criterios de aceptación
-- [ ] `ContrastCheck.cs` termina con código 0 con la paleta nueva y los pares nuevos, y sus tablas están pegadas en `sistema-diseno.md`.
-- [ ] La app solo usa Atkinson Hyperlegible Next e `Icons`, y no queda ninguna referencia a OpenSans.
-- [ ] `MaterialSymbolsRounded.ttf` pesa menos de 100 KB y contiene los glifos de `tools/fonts/icons.txt` y ninguno más, salvo `.notdef`.
-- [ ] `LICENSES.md`, `OFL.txt` y `Apache-2.0.txt` están en `Resources/Fonts`.
-- [ ] En las vistas no quedan emojis de estado (✓ ✗ 🔥 🛡️), hex sueltos ni `FontSize` sueltos.
-- [ ] `StyleGuidePage` muestra los tokens y componentes nuevos en claro y oscuro.
-- [ ] Las 17 pantallas están migradas. Cada sub-issue cierra con capturas en claro, en oscuro y al 200 %, sin cortes ni solapes, y con `AuditUiDump.cs` sin hallazgos no justificados.
-- [ ] Con «Quitar animaciones» activo, nada se anima y no se pierde información.
-- [ ] La barra de pestañas navega entre Inicio, Progreso y Ajustes. El botón atrás de Android, en una pestaña que no sea Inicio, vuelve a Inicio, y desde Inicio sale de la app.
-- [ ] `dotnet build OpoStudy.Backend.slnf` y `dotnet build src/OpoStudy.Mobile -f net10.0-android` compilan sin warnings, y los tests siguen en verde.
+- [x] `ContrastCheck.cs` termina con código 0 con la paleta nueva y los pares nuevos, y sus tablas están pegadas en `sistema-diseno.md`.
+- [x] La app solo usa Atkinson Hyperlegible Next e `Icons`, y no queda ninguna referencia a OpenSans.
+- [x] `MaterialSymbolsRounded.ttf` pesa menos de 100 KB y contiene los glifos de `tools/fonts/icons.txt` y ninguno más, salvo `.notdef`.
+- [x] `LICENSES.md`, `OFL.txt` y `Apache-2.0.txt` están en `Resources/Fonts`.
+- [x] En las vistas no quedan emojis de estado (✓ ✗ 🔥 🛡️), hex sueltos ni `FontSize` sueltos.
+- [x] `StyleGuidePage` muestra los tokens y componentes nuevos en claro y oscuro.
+- [x] Las 17 pantallas están migradas. Cada sub-issue cierra con capturas en claro, en oscuro y al 200 %, sin cortes ni solapes, y con `AuditUiDump.cs` sin hallazgos no justificados.
+- [x] Con «Quitar animaciones» activo, nada se anima y no se pierde información.
+- [x] La barra de pestañas navega entre Inicio, Progreso y Ajustes. El botón atrás de Android, en una pestaña que no sea Inicio, vuelve a Inicio, y desde Inicio sale de la app.
+- [x] `dotnet build OpoStudy.Backend.slnf` y `dotnet build src/OpoStudy.Mobile -f net10.0-android` compilan sin warnings, y los tests siguen en verde.
 
 ## Plan de tests
 - **Unitarios (Core):**

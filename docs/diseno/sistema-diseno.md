@@ -213,7 +213,7 @@ Con clave:
 | `CardBorder` | Tarjeta (`Surface` + trazo `Outline`, base del `Border` implícito) |
 | `DayDotBorder` | Punto de día (círculo de 32 dp): contorno si no se cumplió, relleno con `Success` si sí |
 | `CalendarCell`, `CalendarWeekdayCell` | `Grid` de una celda del calendario mensual (`FlexLayout.Basis` de un séptimo del ancho; 48 dp de alto en `CalendarCell`) |
-| `CalendarDayBorder` | Día del calendario: borde redondeado de 8 dp, sin relleno; los triggers pintan el estado (objetivo cumplido, actividad, hoy), siempre junto a una marca de texto (✓, •, 🛡️; pendiente de pasar a `Icons` en la sub-issue de Progreso) |
+| `CalendarDayBorder` | Día del calendario: borde redondeado de 8 dp, sin relleno; los triggers pintan el estado (objetivo cumplido, actividad, hoy), siempre junto a una marca (`CalendarMarkIcon` con `Correct` o `Freeze`, o el punto de texto «•») |
 | `ErrorLabel`, `SuccessLabel`, `WarningLabel` | Mensajes de estado (`WarningLabel` también para avisos de límite, borrador o conexión: siempre acompañado de texto) |
 | `AnswerEditorStyle` | `Editor` multilínea de respuesta (supuestos): fondo `Surface`, texto `OnSurface`, alto mínimo `AnswerEditorMinHeight` (160 dp, ~6 líneas); se envuelve en un `Border` y crece con `AutoSize="TextChanges"` |
 | `AnswerEditorBorder` | Marco del `Editor` de respuesta: tarjeta con trazo de 1 dp en `OnSurfaceVariant` (3:1, es un control; nunca `Outline`) y relleno `SpaceM` |
