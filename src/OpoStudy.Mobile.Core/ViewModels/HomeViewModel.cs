@@ -18,7 +18,7 @@ using OpoStudy.Mobile.Core.Services;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
-/// <summary>Home screen: API connection status and the user account card.</summary>
+/// <summary>Home screen: daily goal, streak, level, unfinished quiz and spaced review cards.</summary>
 public sealed partial class HomeViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
@@ -30,16 +30,16 @@ public sealed partial class HomeViewModel(
     IOfflineQuizService offlineQuizzes,
     IOfflineSynchronizer synchronizer,
     OfflineState offlineState,
-    ILogger<HomeViewModel> logger) : OfflineAwareViewModel(offlineState)
+    IScreenReaderAnnouncer announcer,
+    ILogger<HomeViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
     private const string NoDueReviewsCode = "quiz.no_due_reviews";
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ConnectionText))]
-    public partial string? ApiVersion { get; set; }
+    /// <summary>Account the displayed state was loaded for.</summary>
+    private string? _loadedUserId;
 
     [ObservableProperty]
-    public partial bool IsConnected { get; set; }
+    public partial string? ApiVersion { get; set; }
 
     /// <summary>Non-blocking notice shown when a quiz made offline was discarded by the server; it goes away on the next refresh.</summary>
     [ObservableProperty]
@@ -48,8 +48,17 @@ public sealed partial class HomeViewModel(
 
     public bool HasDiscardedNotice => DiscardedNotice is not null;
 
+    partial void OnDiscardedNoticeChanged(string? value) => Announce(value);
+
+    partial void OnLevelErrorMessageChanged(string? value) => Announce(value);
+
+    partial void OnBuyFreezeErrorMessageChanged(string? value) => Announce(value);
+
+    partial void OnDueReviewErrorMessageChanged(string? value) => Announce(value);
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasStreak))]
+    [NotifyPropertyChangedFor(nameof(StreakDescription))]
     public partial StreakResponse? Streak { get; set; }
 
     [ObservableProperty]
@@ -124,13 +133,35 @@ public sealed partial class HomeViewModel(
     /// <summary>Whether the daily goal card has data to show.</summary>
     public bool HasStreak => Streak is not null;
 
-    public bool HasKeepStreakText => KeepStreakText.Length > 0;
+    /// <summary>Full description of the streak chip for the screen reader, e.g. "Racha de 5 días". Empty until the streak loads.</summary>
+    public string StreakDescription => Streak is { } streak ? DailyGoalCard.StreakDescription(streak.CurrentStreak) : string.Empty;
 
-    public string ConnectionText => ApiVersion is null ? string.Empty : $"Conectado · API {StripBuildMetadata(ApiVersion)}";
+    /// <summary>Text of the main button: continue the unfinished quiz, or start a new one.</summary>
+    public string PrimaryActionText => HasUnfinishedQuiz ? "Continuar test" : "Hacer un test";
+
+    /// <summary>Name of the exam the user picked (header caption); null until one is picked.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSelectedExam))]
+    public partial string? SelectedExamName { get; set; }
+
+    public bool HasSelectedExam => SelectedExamName is not null;
+
+    public bool HasKeepStreakText => KeepStreakText.Length > 0;
 
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+
+        // The page is cached by Shell: another account must not see the previous one's data while loading.
+        if (auth.UserId != _loadedUserId)
+        {
+            ResetForNewUser();
+        }
+
+        _loadedUserId = auth.UserId;
+
+        // Read on every appearance: the exam can change in Settings.
+        SelectedExamName = auth.UserId is { } userId ? selectedExams.Find(userId)?.ExamName : null;
         synchronizer.ReconnectSynced -= OnReconnectSynced;
         synchronizer.ReconnectSynced += OnReconnectSynced;
 
@@ -155,6 +186,49 @@ public sealed partial class HomeViewModel(
         {
             await RefreshCommand.ExecuteAsync(null);
         }
+    }
+
+    /// <summary>Drops everything loaded for the previous account, so the next load starts from the first-load state.</summary>
+    private void ResetForNewUser()
+    {
+        // Responses still in flight for the previous account are discarded.
+        _streakVersion++;
+        _levelVersion++;
+        _quizVersion++;
+        _dueReviewsVersion++;
+
+        ApiVersion = null;
+        ErrorMessage = null;
+        DiscardedNotice = null;
+
+        Streak = null;
+        GoalProgressText = string.Empty;
+        GoalProgress = 0;
+        StreakText = string.Empty;
+        LongestStreakText = string.Empty;
+        KeepStreakText = string.Empty;
+        FreezesText = string.Empty;
+        BuyFreezeText = string.Empty;
+        FreezesNotice = string.Empty;
+        BuyFreezeErrorMessage = null;
+        Dots = [];
+
+        Level = null;
+        LevelTitleText = string.Empty;
+        LevelProgress = 0;
+        LevelDetailText = string.Empty;
+        XpTodayText = string.Empty;
+        SpendableXpText = string.Empty;
+        LevelErrorMessage = null;
+
+        _unfinishedQuizId = Guid.Empty;
+        HasUnfinishedQuiz = false;
+        UnfinishedQuizTitle = string.Empty;
+        UnfinishedQuizProgressText = string.Empty;
+
+        ApplyDueReviews(null);
+        DueReviewErrorMessage = null;
+        BuyStreakFreezeCommand.NotifyCanExecuteChanged();
     }
 
     public override void OnDisappearing()
@@ -188,13 +262,6 @@ public sealed partial class HomeViewModel(
     /// <summary>Shows the quizzes discarded since the last refresh (none clears the notice).</summary>
     private void ShowDiscardedNotice() => DiscardedNotice = OfflineState.DiscardedNotice(OfflineState.TakeDiscardedQuizzes());
 
-    /// <summary>Drops the SemVer build metadata (everything from '+'), e.g. "1.0.0+abc123" becomes "1.0.0".</summary>
-    private static string StripBuildMetadata(string version)
-    {
-        var index = version.IndexOf('+', StringComparison.Ordinal);
-        return index < 0 ? version : version[..index];
-    }
-
     protected override void OnBusyChanged()
     {
         RefreshCommand.NotifyCanExecuteChanged();
@@ -211,7 +278,6 @@ public sealed partial class HomeViewModel(
         {
             var response = await api.GetVersionAsync(cancellationToken);
             ApiVersion = response.Version;
-            IsConnected = true;
             OfflineState.ReportSuccess();
 
             var me = await api.GetMeAsync(cancellationToken);
@@ -227,7 +293,6 @@ public sealed partial class HomeViewModel(
         catch (Exception ex)
         {
             LogLoadFailed(ex, ex.GetType().FullName);
-            IsConnected = false;
             ErrorMessage = ApiErrorMessages.From(ex);
             if (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
             {
@@ -327,8 +392,9 @@ public sealed partial class HomeViewModel(
 
     private Guid _unfinishedQuizId;
 
-    /// <summary>Whether the "unfinished quiz" card is shown.</summary>
+    /// <summary>Whether there is an unfinished quiz to continue (the main button changes).</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PrimaryActionText))]
     public partial bool HasUnfinishedQuiz { get; set; }
 
     [ObservableProperty]
@@ -604,6 +670,10 @@ public sealed partial class HomeViewModel(
         }
     }
 
+    /// <summary>Main button of the hero card: continues the unfinished quiz if there is one, otherwise starts a new one.</summary>
+    [RelayCommand]
+    private Task PrimaryActionAsync() => HasUnfinishedQuiz ? ContinueQuizAsync() : StartQuizAsync();
+
     [RelayCommand]
     private Task StartQuizAsync()
     {
@@ -616,12 +686,6 @@ public sealed partial class HomeViewModel(
 
         return navigation.GoToAsync(Routes.Exams);
     }
-
-    [RelayCommand]
-    private Task OpenStatsAsync() => navigation.GoToAsync(Routes.Stats);
-
-    [RelayCommand]
-    private Task OpenSettingsAsync() => navigation.GoToAsync(Routes.Settings);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not sync the time zone ({ExceptionType})")]
     private partial void LogTimeZoneSyncFailed(Exception exception, string? exceptionType);

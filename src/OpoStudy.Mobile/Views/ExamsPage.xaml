@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:ExamsViewModel"
     Title="Elige oposición">
@@ -16,7 +17,7 @@
             ItemsSource="{Binding Exams}"
             Margin="{StaticResource PagePadding}">
             <CollectionView.Header>
-                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="0,0,0,12">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="{StaticResource ListHeaderPadding}">
                     <Label
                         Style="{StaticResource TitleLabel}"
                         Text="Elige oposición"
@@ -31,12 +32,16 @@
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
                         <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Reintentar"
+                            Command="{Binding RefreshCommand}"
+                            SemanticProperties.Hint="Vuelve a cargar las oposiciones" />
                     </VerticalStackLayout>
 
                     <Label
                         Style="{StaticResource CaptionLabel}"
-                        Text="No hay oposiciones disponibles todavía."
+                        Text="{x:Static vm:ExamsViewModel.EmptyText}"
                         IsVisible="{Binding IsEmpty}" />
                 </VerticalStackLayout>
             </CollectionView.Header>
@@ -45,19 +50,12 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:ExamItem">
-                    <Border
-                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                        SemanticProperties.Description="{Binding Name}">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer
-                                Command="{Binding SelectExamCommand, Source={RelativeSource AncestorType={x:Type vm:ExamsViewModel}}}"
-                                CommandParameter="{Binding Exam}" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                            <Label Style="{StaticResource SubtitleLabel}" Text="{Binding Name}" />
-                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding Subtitle}" />
-                        </VerticalStackLayout>
-                    </Border>
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Quiz}"
+                        Title="{Binding Name}"
+                        Detail="{Binding Subtitle}"
+                        Command="{Binding SelectExamCommand, Source={RelativeSource AncestorType={x:Type vm:ExamsViewModel}}}"
+                        CommandParameter="{Binding Exam}" />
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

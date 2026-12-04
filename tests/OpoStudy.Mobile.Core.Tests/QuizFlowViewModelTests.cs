@@ -35,7 +35,42 @@ public sealed class ExamsViewModelTests
 
     private readonly IAuthService _auth = Substitute.For<IAuthService>();
 
-    private ExamsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
+    private ExamsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _offline.Content, _offline.State, _announcer, NullLogger<ExamsViewModel>.Instance);
+
+    [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesTheErrorOnce()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoExams_AnnouncesTheEmptyStateOnce()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(ExamsViewModel.EmptyText);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Success_AnnouncesNothing()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([new ExamResponse(Guid.NewGuid(), "c1", "Programador C1", "Diputación", "C1")]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+    }
 
     [Fact]
     public async Task OnAppearingAsync_ApiReturnsExams_LoadsList()
@@ -156,11 +191,46 @@ public sealed class TopicsViewModelTests
 
     private readonly Guid _examId = Guid.NewGuid();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, _announcer, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesTheErrorOnce()
+    {
+        _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoTopics_AnnouncesTheEmptyStateOnce()
+    {
+        GivenTopics();
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(TopicsViewModel.EmptyText);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Success_AnnouncesNothing()
+    {
+        GivenTopics(Topic(1, 10));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
     }
 
     private void GivenTopics(params TopicResponse[] topics) =>
@@ -366,7 +436,7 @@ public sealed class TopicsViewModelTests
     [Fact]
     public async Task OnAppearingAsync_MissingExamId_SetsErrorWithoutCallingApi()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
 
         await sut.OnAppearingAsync();
 
@@ -385,6 +455,7 @@ public sealed class QuizViewModelTests
     private readonly OfflineDoubles _offline = new();
 
     private readonly IDialogService _dialogs = Substitute.For<IDialogService>();
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
 
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
 
@@ -394,7 +465,7 @@ public sealed class QuizViewModelTests
 
     private QuizViewModel CreateSut()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, _announcer, ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test aleatorio" });
         return sut;
     }
@@ -455,7 +526,7 @@ public sealed class QuizViewModelTests
         await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
 
         sut.HasGoalNotice.ShouldBeTrue();
-        sut.GoalNotice.ShouldBe("🎯 ¡Objetivo diario cumplido! Racha: 3 días · +55 XP");
+        sut.GoalNotice.ShouldBe("¡Objetivo diario cumplido! Racha: 3 días · +55 XP");
     }
 
     [Fact]
@@ -511,7 +582,40 @@ public sealed class QuizViewModelTests
 
         await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
 
-        sut.GoalNotice.ShouldBe("🎯 ¡Objetivo diario cumplido! Racha: 1 día · +55 XP\n⭐ ¡Has subido al nivel 2!");
+        sut.GoalNotice.ShouldBe("¡Objetivo diario cumplido! Racha: 1 día · +55 XP\n¡Has subido al nivel 2!");
+        sut.GoalMetText.ShouldBe("¡Objetivo diario cumplido! Racha: 1 día · +55 XP");
+        sut.LevelUpText.ShouldBe("¡Has subido al nivel 2!");
+        sut.HasGoalMetText.ShouldBeTrue();
+        sut.HasLevelUpText.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task AnswerCommand_OnlyLevelUp_ShowsOnlyLevelUpLine()
+    {
+        var question = Question(1);
+        var correct = question.Options[0].Id;
+        GivenQuiz(Quiz(0, 0, question));
+        GivenAnswerWithXp(question, correct, correct, true, 1, 0, 1, new OpoStudy.Contracts.Progress.XpGainResponse(10, 0, 120, 2, true));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        sut.HasGoalMetText.ShouldBeFalse();
+        sut.HasLevelUpText.ShouldBeTrue();
+        sut.GoalNotice.ShouldBe("¡Has subido al nivel 2!");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NotBookmarked_HeaderDetailIsProgressOnly()
+    {
+        GivenQuiz(Quiz(0, 0, Question(1), Question(2)));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HeaderDetailText.ShouldBe("Pregunta 1 de 2");
+        sut.BookmarkDescription.ShouldBe("Marcar pregunta");
     }
 
     private void GivenAnswerWithXp(QuizQuestionResponse question, Guid selected, Guid correct, bool finished, int ok, int ko, int total, OpoStudy.Contracts.Progress.XpGainResponse xp) =>
@@ -592,6 +696,18 @@ public sealed class QuizViewModelTests
     }
 
     [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesErrorOnce()
+    {
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(ApiErrorMessages.Unreachable);
+        _announcer.ReceivedCalls().Count().ShouldBe(1);
+    }
+
+    [Fact]
     public async Task AnswerCommand_CorrectOption_MarksCorrectAndDimsRest()
     {
         var q = Question(1);
@@ -624,9 +740,131 @@ public sealed class QuizViewModelTests
         await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
 
         sut.Options.Select(o => o.State).ShouldBe([OptionState.Incorrect, OptionState.Dimmed, OptionState.Correct]);
-        sut.Options[0].StateText.ShouldBe("Tu respuesta: incorrecta");
+        sut.Options[0].StateText.ShouldBe("Tu respuesta");
         sut.FeedbackTitle.ShouldBe("Incorrecto");
         sut.ScoreText.ShouldBe("0 aciertos · 1 fallo");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_WrongOption_SetsStateFlagsAndAccessibilityText()
+    {
+        var q = Question(1);
+        GivenQuiz(Quiz(0, 0, q, Question(2)));
+        GivenAnswer(q, q.Options[0].Id, q.Options[2].Id, false, 0, 1, 2);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var before = sut.Options[0].AccessibilityText;
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        before.ShouldNotContain("Correcta");
+        sut.Options[0].IsIncorrectState.ShouldBeTrue();
+        sut.Options[0].AccessibilityText.ShouldEndWith("Tu respuesta, incorrecta");
+        sut.Options[1].IsIncorrectState.ShouldBeFalse();
+        sut.Options[1].IsCorrectState.ShouldBeFalse();
+        sut.Options[2].IsCorrectState.ShouldBeTrue();
+        sut.Options[2].AccessibilityText.ShouldStartWith("Opción C: ");
+        sut.Options[2].AccessibilityText.ShouldEndWith(". Correcta");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_CorrectOption_AnnouncesResult()
+    {
+        var q = Question(1);
+        GivenQuiz(Quiz(0, 0, q, Question(2)));
+        GivenAnswer(q, q.Options[1].Id, q.Options[1].Id, false, 1, 0, 2);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[1]);
+
+        _announcer.Received(1).Announce("¡Correcto!");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_WrongOption_AnnouncesCorrectLetter()
+    {
+        var q = Question(1);
+        GivenQuiz(Quiz(0, 0, q, Question(2)));
+        GivenAnswer(q, q.Options[0].Id, q.Options[2].Id, false, 0, 1, 2);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("Incorrecto. La respuesta correcta es la opción C");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_GoalMetAndLevelUp_AnnouncesNoticesAfterResult()
+    {
+        var question = Question(1);
+        var correct = question.Options[0].Id;
+        GivenQuiz(Quiz(0, 0, question));
+        _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
+            .Returns(new AnswerFeedbackResponse(question.QuestionId, Feedback(correct, correct), true, 1, 0, 1, 1, new OpoStudy.Contracts.Progress.DailyProgressResponse(10, 10, true, 1), new OpoStudy.Contracts.Progress.XpGainResponse(65, 55, 120, 2, true)));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("¡Correcto! ¡Objetivo diario cumplido! Racha: 1 día · +55 XP. ¡Has subido al nivel 2!");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_WrongOptionWithLevelUp_JoinsPartsWithoutDoublePunctuation()
+    {
+        var question = Question(1);
+        GivenQuiz(Quiz(0, 0, question, Question(2)));
+        GivenAnswerWithXp(question, question.Options[0].Id, question.Options[2].Id, false, 0, 1, 2, new OpoStudy.Contracts.Progress.XpGainResponse(10, 0, 120, 2, true));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("Incorrecto. La respuesta correcta es la opción C. ¡Has subido al nivel 2!");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_OnlyLevelUp_AnnouncesLevelUpAfterResult()
+    {
+        var question = Question(1);
+        var correct = question.Options[0].Id;
+        GivenQuiz(Quiz(0, 0, question));
+        GivenAnswerWithXp(question, correct, correct, true, 1, 0, 1, new OpoStudy.Contracts.Progress.XpGainResponse(10, 0, 120, 2, true));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("¡Correcto! ¡Has subido al nivel 2!");
+    }
+
+    [Fact]
+    public async Task NextCommand_LastQuestionAnswered_AnnouncesQuizFinished()
+    {
+        var q = Question(1);
+        GivenQuiz(Quiz(0, 0, q));
+        GivenAnswer(q, q.Options[0].Id, q.Options[0].Id, true, 1, 0, 1);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await sut.NextCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce("Test terminado. 1 de 1 correctas");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_AnsweredQuestionAlreadyShown_DoesNotAnnounce()
+    {
+        var q = Question(1);
+        GivenQuiz(Quiz(1, 0, q with { Feedback = Feedback(q.Options[0].Id, q.Options[0].Id) }, Question(2)));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
     }
 
     [Fact]
@@ -774,7 +1012,7 @@ public sealed class QuizViewModelTests
     [Fact]
     public async Task OnAppearingAsync_MissingQuizId_SetsErrorWithoutCallingApi()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
 
         await sut.OnAppearingAsync();
 

@@ -10,6 +10,7 @@ using OpoStudy.Contracts.PracticalCases;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.PracticalCases;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
 
 using Shouldly;
@@ -26,6 +27,8 @@ public sealed class PracticalCasesViewModelTests
 
     private readonly OfflineDoubles _offline = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     public PracticalCasesViewModelTests()
@@ -37,9 +40,18 @@ public sealed class PracticalCasesViewModelTests
 
     private PracticalCasesViewModel CreateSut()
     {
-        var sut = new PracticalCasesViewModel(_api, _navigation, _drafts, _offline.State, NullLogger<PracticalCasesViewModel>.Instance);
+        var sut = new PracticalCasesViewModel(_api, _navigation, _drafts, _offline.State, _announcer, NullLogger<PracticalCasesViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
+    }
+
+    [Fact]
+    public void Item_DetailText_AddsTheDraftMarkOnlyWhenThereIsADraft()
+    {
+        var summary = PracticalCaseTestData.Summary("S1", "A");
+
+        new PracticalCaseItem(summary, false).DetailText.ShouldBe(new PracticalCaseItem(summary, false).Details);
+        new PracticalCaseItem(summary, true).DetailText.ShouldBe($"{new PracticalCaseItem(summary, true).Details} · Borrador");
     }
 
     private void GivenCases(params PracticalCaseSummaryResponse[] cases) =>
@@ -85,6 +97,49 @@ public sealed class PracticalCasesViewModelTests
         sut.QuotaText.ShouldBe("Te quedan 3 de 5 correcciones este mes");
         sut.QuotaResetText.ShouldBe("Se renuevan el 1 de diciembre");
         sut.IsQuotaExhausted.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoCases_AnnouncesTheEmptyStateOnce()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(PracticalCaseTexts.NoCases);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Cases_AnnouncesNothing()
+    {
+        GivenCases(PracticalCaseTestData.Summary("S1", "A"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesTheErrorOnce()
+    {
+        _api.GetPracticalCasesAsync(_examId, Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ConnectivityError_AnnouncesTheNeedsConnectionMessageOnce()
+    {
+        _api.GetPracticalCasesAsync(_examId, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(PracticalCaseTexts.NeedsConnection);
     }
 
     [Fact]

@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:texts="clr-namespace:OpoStudy.Mobile.Core.PracticalCases;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:GradingsViewModel"
@@ -17,7 +18,7 @@
             ItemsSource="{Binding Items}"
             Margin="{StaticResource PagePadding}">
             <CollectionView.Header>
-                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="0,0,0,12">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="{StaticResource ListHeaderPadding}">
                     <Label
                         Style="{StaticResource TitleLabel}"
                         Text="{x:Static texts:PracticalCaseTexts.MyGradings}"
@@ -32,12 +33,23 @@
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
                         <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Reintentar"
+                            Command="{Binding RefreshCommand}"
+                            SemanticProperties.Hint="Vuelve a cargar las correcciones" />
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding NeedsConnection}">
-                        <Label Style="{StaticResource WarningLabel}" Text="{x:Static texts:PracticalCaseTexts.NeedsConnection}" />
-                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                            <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Offline}" VerticalOptions="Start" />
+                            <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{x:Static texts:PracticalCaseTexts.NeedsConnection}" VerticalOptions="Center" />
+                        </Grid>
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Reintentar"
+                            Command="{Binding RefreshCommand}"
+                            SemanticProperties.Hint="Vuelve a cargar las correcciones" />
                     </VerticalStackLayout>
 
                     <Label
@@ -51,33 +63,22 @@
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:GradingHistoryItem">
-                    <Border
-                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                        SemanticProperties.Description="{Binding AccessibilityText}">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer
-                                Command="{Binding OpenGradingCommand, Source={RelativeSource AncestorType={x:Type vm:GradingsViewModel}}}"
-                                CommandParameter="{Binding .}" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                            <Label Style="{StaticResource SubtitleLabel}" Text="{Binding CaseTitle}" />
-                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding Section}" IsVisible="{Binding HasSection}" />
-                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding DateText}" />
-                            <!-- The status is icon plus text, never only colour. -->
-                            <HorizontalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding IsCompleted}">
-                                <Label Style="{StaticResource SuccessLabel}" Text="{Binding StatusIcon}" />
-                                <Label Style="{StaticResource SuccessLabel}" Text="{Binding StatusText}" />
-                            </HorizontalStackLayout>
-                            <HorizontalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding IsInProgress}">
-                                <Label Style="{StaticResource WarningLabel}" Text="{Binding StatusIcon}" />
-                                <Label Style="{StaticResource WarningLabel}" Text="{Binding StatusText}" />
-                            </HorizontalStackLayout>
-                            <HorizontalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding IsFailed}">
-                                <Label Style="{StaticResource ErrorLabel}" Text="{Binding StatusIcon}" />
-                                <Label Style="{StaticResource ErrorLabel}" Text="{Binding StatusText}" />
-                            </HorizontalStackLayout>
-                        </VerticalStackLayout>
-                    </Border>
+                    <!-- The status is icon plus text (in the detail line), never only colour. In progress is the default icon. -->
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Review}"
+                        Title="{Binding CaseTitle}"
+                        Detail="{Binding DetailText}"
+                        Command="{Binding OpenGradingCommand, Source={RelativeSource AncestorType={x:Type vm:GradingsViewModel}}}"
+                        CommandParameter="{Binding .}">
+                        <controls:ListRow.Triggers>
+                            <DataTrigger TargetType="controls:ListRow" Binding="{Binding IsCompleted}" Value="True">
+                                <Setter Property="Icon" Value="{x:Static res:Icons.PracticalCase}" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="controls:ListRow" Binding="{Binding IsFailed}" Value="True">
+                                <Setter Property="Icon" Value="{x:Static res:Icons.Wrong}" />
+                            </DataTrigger>
+                        </controls:ListRow.Triggers>
+                    </controls:ListRow>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.Footer>
@@ -86,7 +87,7 @@
                     Text="{x:Static texts:PracticalCaseTexts.LoadMore}"
                     Command="{Binding LoadMoreCommand}"
                     IsVisible="{Binding CanLoadMore}"
-                    Margin="0,12,0,0" />
+                    Margin="{StaticResource ListFooterPadding}" />
             </CollectionView.Footer>
         </CollectionView>
     </RefreshView>

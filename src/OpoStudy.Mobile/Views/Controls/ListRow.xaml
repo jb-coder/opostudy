@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="OpoStudy.Mobile.Views.Controls.ListRow"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    x:DataType="controls:ListRow"
+    x:Name="Root">
+
+    <!-- A row whose command cannot run is disabled (not clickable) and dimmed. -->
+    <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup x:Name="CommonStates">
+            <VisualState x:Name="Normal" />
+            <VisualState x:Name="Disabled">
+                <VisualState.Setters>
+                    <Setter Property="Opacity" Value="{StaticResource DimmedOpacity}" />
+                </VisualState.Setters>
+            </VisualState>
+        </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+
+    <!-- The whole row is the touch target (the native view is clickable, see ListRow.xaml.cs). The Outline stroke is decorative: the chevron (OnSurfaceVariant, 3:1) says the row is interactive. -->
+    <Border
+        x:Name="RowBorder"
+        Padding="{StaticResource ListRowPadding}"
+        MinimumHeightRequest="{StaticResource ListRowMinHeight}">
+
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpaceM}">
+            <Border
+                Grid.Column="0"
+                Padding="0"
+                Stroke="Transparent"
+                StrokeThickness="0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}"
+                MinimumWidthRequest="{StaticResource IconContainerSize}"
+                MinimumHeightRequest="{StaticResource IconContainerSize}"
+                VerticalOptions="Center"
+                AutomationProperties.IsInAccessibleTree="False">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="{StaticResource CornerRadiusPillShape}" />
+                </Border.StrokeShape>
+                <Label
+                    Style="{StaticResource IconLabel}"
+                    Text="{Binding Icon, Source={x:Reference Root}}"
+                    TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+            </Border>
+
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False">
+                <Label
+                    FontFamily="AppBold"
+                    Text="{Binding Title, Source={x:Reference Root}}" />
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{Binding Detail, Source={x:Reference Root}}"
+                    IsVisible="{Binding HasDetail, Source={x:Reference Root}}" />
+            </VerticalStackLayout>
+
+            <Label
+                Grid.Column="2"
+                Style="{StaticResource IconLabel}"
+                Text="{x:Static res:Icons.Chevron}"
+                TextColor="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}"
+                VerticalOptions="Center" />
+        </Grid>
+    </Border>
+</ContentView>

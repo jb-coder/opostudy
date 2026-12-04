@@ -13,6 +13,7 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.Stats;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
@@ -28,11 +29,15 @@ public sealed partial class StatsViewModel(
     ISelectedExamStore selectedExams,
     TimeProvider time,
     OfflineState offlineState,
-    ILogger<StatsViewModel> logger) : OfflineAwareViewModel(offlineState)
+    IScreenReaderAnnouncer announcer,
+    ILogger<StatsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
     private readonly List<TopicStatItem> _allTopics = [];
 
     private Guid _examId;
+
+    /// <summary>Account the displayed state was loaded for.</summary>
+    private string? _loadedUserId;
 
     private string _examName = string.Empty;
 
@@ -95,6 +100,14 @@ public sealed partial class StatsViewModel(
 
     [ObservableProperty]
     public partial string AccuracyText { get; set; } = string.Empty;
+
+    /// <summary>Whether any question was answered: without answers the ring is hidden and the dash of <see cref="AccuracyText"/> shows instead.</summary>
+    [ObservableProperty]
+    public partial bool HasAccuracy { get; set; }
+
+    /// <summary>Share of correct answers (0 to 1) for the ring of the summary, from the same counts as <see cref="AccuracyText"/>.</summary>
+    [ObservableProperty]
+    public partial double AccuracyProgress { get; set; }
 
     [ObservableProperty]
     public partial string QuizzesText { get; set; } = string.Empty;
@@ -175,6 +188,14 @@ public sealed partial class StatsViewModel(
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+
+        // The page is cached by Shell: another account must not see the previous one's numbers while loading.
+        if (auth.UserId != _loadedUserId)
+        {
+            ResetForNewUser();
+        }
+
+        _loadedUserId = auth.UserId;
         RebuildCalendar();
 
         // Reloaded every time: the user may be back from a quiz.
@@ -205,7 +226,21 @@ public sealed partial class StatsViewModel(
         OnPropertyChanged(nameof(ShowStatsBlocks));
         OnPropertyChanged(nameof(ShowNoAnswers));
         OnPropertyChanged(nameof(ShowNoGradings));
+        if (value)
+        {
+            Announce(StatsTexts.NoData);
+        }
     }
+
+    partial void OnNoExamsChanged(bool value)
+    {
+        if (value)
+        {
+            Announce(StatsTexts.NoExams);
+        }
+    }
+
+    partial void OnActivityErrorChanged(string? value) => Announce(value);
 
     partial void OnHasTopicsChanged(bool value) => OnPropertyChanged(nameof(ShowNoAnswers));
 
@@ -215,6 +250,10 @@ public sealed partial class StatsViewModel(
     {
         OnPropertyChanged(nameof(ShowInitialLoading));
         OnPropertyChanged(nameof(ShowActivity));
+        if (value)
+        {
+            Announce(StatsTexts.NeedsConnection);
+        }
     }
 
     partial void OnSelectedExamChanged(ExamItem? value)
@@ -414,6 +453,8 @@ public sealed partial class StatsViewModel(
 
         AnsweredText = quizzes.AnsweredCount.ToString(StatsTexts.Culture);
         AccuracyText = StatsTexts.Percent(quizzes.CorrectCount, quizzes.AnsweredCount);
+        HasAccuracy = quizzes.AnsweredCount > 0;
+        AccuracyProgress = StatsTexts.Fraction(quizzes.CorrectCount, quizzes.AnsweredCount);
         QuizzesText = quizzes.FinishedQuizCount.ToString(StatsTexts.Culture);
         TopicsText = StatsTexts.TopicsPracticed(quizzes.Topics.Count, quizzes.AvailableTopicCount);
 
@@ -430,6 +471,53 @@ public sealed partial class StatsViewModel(
         IsEmptyStats = quizzes.AnsweredCount == 0 && gradings.CompletedCount == 0;
         HasStats = true;
         OnPropertyChanged(nameof(ShowStatsBlocks));
+    }
+
+    /// <summary>Drops everything that belongs to the previous account, back to the first-load state.</summary>
+    private void ResetForNewUser()
+    {
+        // Responses still in flight for the previous account are discarded.
+        _statsVersion++;
+        _activityVersion++;
+
+        ClearStats();
+        ErrorMessage = null;
+        _showAllTopics = false;
+        AnsweredText = string.Empty;
+        AccuracyText = string.Empty;
+        HasAccuracy = false;
+        AccuracyProgress = 0;
+        QuizzesText = string.Empty;
+        TopicsText = string.Empty;
+        ToggleTopicsText = string.Empty;
+        GradingsSummaryText = string.Empty;
+
+        _suppressExamChange = true;
+        try
+        {
+            Exams.Clear();
+            SelectedExam = null;
+        }
+        finally
+        {
+            _suppressExamChange = false;
+        }
+
+        OnPropertyChanged(nameof(ShowExamPicker));
+        _examId = Guid.Empty;
+        _examName = string.Empty;
+        NoExams = false;
+
+        _today = DateOnly.FromDateTime(time.GetLocalNow().DateTime);
+        _todayKnown = false;
+        _month = ActivityCalendar.MonthOf(_today);
+        _userNavigated = false;
+        _activityMonth = null;
+        _activityDays = [];
+        _selectedDate = null;
+        SelectedDayText = null;
+        ActivityError = null;
+        IsActivityLoading = false;
     }
 
     private void ClearStats()
@@ -480,6 +568,7 @@ public sealed partial class StatsViewModel(
         if (!OfflineState.HasInternet)
         {
             topic.Message = StatsTexts.PracticeOffline;
+            Announce(topic.Message);
             return;
         }
 
@@ -503,6 +592,7 @@ public sealed partial class StatsViewModel(
             LogPracticeFailed(ex, ex.GetType().FullName);
             OfflineState.ReportConnectivityFailure();
             topic.Message = StatsTexts.PracticeOffline;
+            Announce(topic.Message);
         }
         catch (OperationCanceledException)
         {
@@ -512,6 +602,7 @@ public sealed partial class StatsViewModel(
         {
             LogPracticeFailed(ex, ex.GetType().FullName);
             topic.Message = ApiErrorMessages.From(ex);
+            Announce(topic.Message);
         }
         finally
         {

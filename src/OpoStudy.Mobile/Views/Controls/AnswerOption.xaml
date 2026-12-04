@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="OpoStudy.Mobile.Views.Controls.AnswerOption"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="controls:AnswerOption"
+    x:Name="Root">
+
+    <!-- The whole option is the touch target (the native view is clickable, see NativeButton). Its children are hidden from the reader:
+         the control's description already says letter, text and state. -->
+    <Border Style="{StaticResource AnswerOptionBorder}">
+        <Border.Triggers>
+            <DataTrigger TargetType="Border" Binding="{Binding State, Source={x:Reference Root}}" Value="{x:Static vm:OptionState.Correct}">
+                <Setter Property="Style" Value="{StaticResource AnswerOptionCorrect}" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding State, Source={x:Reference Root}}" Value="{x:Static vm:OptionState.Incorrect}">
+                <Setter Property="Style" Value="{StaticResource AnswerOptionWrong}" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding State, Source={x:Reference Root}}" Value="{x:Static vm:OptionState.Selected}">
+                <Setter Property="Style" Value="{StaticResource AnswerOptionSelected}" />
+            </DataTrigger>
+            <DataTrigger TargetType="Border" Binding="{Binding State, Source={x:Reference Root}}" Value="{x:Static vm:OptionState.Dimmed}">
+                <Setter Property="Opacity" Value="{StaticResource DimmedOpacity}" />
+            </DataTrigger>
+        </Border.Triggers>
+        <Grid
+            ColumnDefinitions="Auto,*"
+            ColumnSpacing="{StaticResource SpaceM}"
+            AutomationProperties.IsInAccessibleTree="False">
+            <!-- Letter in a circle -->
+            <Border
+                x:Name="LetterCircle"
+                Padding="0"
+                Stroke="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}"
+                StrokeThickness="{StaticResource AnswerOptionStroke}"
+                BackgroundColor="Transparent"
+                MinimumWidthRequest="{StaticResource AnswerLetterSize}"
+                MinimumHeightRequest="{StaticResource AnswerLetterSize}"
+                VerticalOptions="Start">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="{StaticResource CornerRadiusPillShape}" />
+                </Border.StrokeShape>
+                <Label
+                    x:Name="LetterLabel"
+                    Style="{StaticResource ChipLabel}"
+                    SizeChanged="OnLetterSizeChanged"
+                    TextColor="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}"
+                    Text="{Binding Letter, Source={x:Reference Root}}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceXs}">
+                <Label Text="{Binding Text, Source={x:Reference Root}}" VerticalOptions="Center" />
+                <!-- State: icon and text, so it does not depend on colour -->
+                <HorizontalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding IsCorrectState, Source={x:Reference Root}}">
+                    <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
+                    <Label Style="{StaticResource AnswerCorrectLabel}" Text="{Binding StateText, Source={x:Reference Root}}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding IsIncorrectState, Source={x:Reference Root}}">
+                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" />
+                    <Label Style="{StaticResource AnswerWrongLabel}" Text="{Binding StateText, Source={x:Reference Root}}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <!-- Chosen, not corrected yet: text only (there is no "selected" icon); Primary on PrimaryContainer is a validated pair -->
+                <Label
+                    Style="{StaticResource AnswerSelectedLabel}"
+                    Text="{Binding StateText, Source={x:Reference Root}}"
+                    IsVisible="{Binding IsSelectedState, Source={x:Reference Root}}" />
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

@@ -25,6 +25,8 @@ public static class PracticalCaseTexts
 
     public const string StatusRetrying = "El corrector no respondía. Lo reintentaremos en unos minutos.";
 
+    public const string SubmittedForGrading = "Supuesto enviado a corrección.";
+
     public const string StatusCompleted = "¡Corrección lista!";
 
     public const string GoalMet = "¡Objetivo del día cumplido!";
@@ -50,6 +52,10 @@ public static class PracticalCaseTexts
     public const string NoGradings = "Aún no has enviado ningún supuesto";
 
     public const string LoadingGradings = "Cargando correcciones…";
+
+    public const string MyGradingsDetail = "Historial de supuestos corregidos";
+
+    public const string PendingGradingDetail = "Toca para ver el estado";
 
     public const string LoadMore = "Cargar más";
 

@@ -57,7 +57,7 @@ public sealed class GradingResultTests
     private GradingViewModel CreateSut(GradingResponse grading)
     {
         _api.GetGradingAsync(PracticalCaseTestData.GradingId, Arg.Any<CancellationToken>()).Returns(grading);
-        var sut = new GradingViewModel(_api, _navigation, _dialogs, new FakeDraftStore(), _time, NullLogger<GradingViewModel>.Instance);
+        var sut = new GradingViewModel(_api, _navigation, _dialogs, new FakeDraftStore(), _time, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<GradingViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.GradingId] = PracticalCaseTestData.GradingId });
         return sut;
     }
@@ -91,12 +91,33 @@ public sealed class GradingResultTests
         block.ToggleCommand.Execute(null);
         block.IsExpanded.ShouldBeTrue();
         block.StateText.ShouldBe("Respuesta modelo, desplegado");
-        block.Indicator.ShouldBe("▾");
         sut.Parts[0].Statement.IsExpanded.ShouldBeFalse();
 
         block.ToggleCommand.Execute(null);
         block.IsExpanded.ShouldBeFalse();
         block.StateText.ShouldBe("Respuesta modelo, plegado");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Completed_ExposesScoreProgressAsFractionOfTheMaximum()
+    {
+        var sut = CreateSut(Completed());
+
+        sut.ScoreProgress.ShouldBe(0d);
+
+        await sut.OnAppearingAsync();
+
+        sut.ScoreProgress.ShouldBe(18.5d / 25d, 0.0001d);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Failed_ScoreProgressIsZero()
+    {
+        var sut = CreateSut(PracticalCaseTestData.Grading("Failed"));
+
+        await sut.OnAppearingAsync();
+
+        sut.ScoreProgress.ShouldBe(0d);
     }
 
     [Fact]
@@ -161,7 +182,7 @@ public sealed class GradingResultTests
     {
         var inProgress = PracticalCaseTestData.Grading("Processing", 1);
         _api.GetGradingAsync(PracticalCaseTestData.GradingId, Arg.Any<CancellationToken>()).Returns(inProgress, Completed());
-        var sut = new GradingViewModel(_api, _navigation, _dialogs, new FakeDraftStore(), _time, NullLogger<GradingViewModel>.Instance);
+        var sut = new GradingViewModel(_api, _navigation, _dialogs, new FakeDraftStore(), _time, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<GradingViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.GradingId] = PracticalCaseTestData.GradingId });
 
         await sut.OnAppearingAsync();

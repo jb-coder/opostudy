@@ -81,8 +81,10 @@ public static class MockExamTexts
     public static string Announcement(int minutesLeft) =>
         minutesLeft == 1 ? "Queda 1 minuto" : $"Quedan {minutesLeft} minutos";
 
-    public static string Progress(int number, int total, int answered) =>
-        $"Pregunta {number} de {total} · {answered} {(answered == 1 ? "respondida" : "respondidas")}";
+    public static string Position(int number, int total) => $"Pregunta {number} de {total}";
+
+    public static string Answered(int answered, int total) =>
+        answered == 1 ? $"1 de {total} respondida" : $"{answered} de {total} respondidas";
 
     public static string SubmitConfirmation(int blanks) => blanks switch
     {

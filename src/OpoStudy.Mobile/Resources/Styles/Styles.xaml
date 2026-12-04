@@ -16,13 +16,13 @@
     </Style>
 
     <Style TargetType="Label" ApplyToDerivedTypes="True">
-        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontFamily" Value="AppRegular" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
     </Style>
 
     <Style x:Key="PrimaryButton" TargetType="Button">
-        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontFamily" Value="AppBold" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
@@ -91,6 +91,19 @@
 
     <Style TargetType="Border" BasedOn="{StaticResource CardBorder}" />
 
+    <!-- Visible label above a form field: the Entry carries the same text in SemanticProperties.Description, so the label is hidden from the reader to avoid reading it twice. -->
+    <Style x:Key="FieldLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="AppBold" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
+    <!-- Decorative horizontal rule (e.g. the "o" separator): Outline is fine here because it is not a control. -->
+    <Style x:Key="DividerLine" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="{StaticResource DividerThickness}" />
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
     <!-- Dot of a day on the daily goal card: outline by default, filled by a trigger when the goal was met. -->
     <Style x:Key="DayDotBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
         <Setter Property="WidthRequest" Value="32" />
@@ -134,8 +147,155 @@
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
     </Style>
 
+    <!-- Icons (font Icons, Material Symbols Rounded): hidden from the reader by default. A meaningful icon needs a visible
+         label next to it, or SemanticProperties.Description plus AutomationProperties.IsInAccessibleTree="True". -->
+    <Style x:Key="IconLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="Icons" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeIcon}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
+    <Style x:Key="SuccessIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
+    </Style>
+
+    <Style x:Key="WarningIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
+    </Style>
+
+    <Style x:Key="ErrorIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
+    </Style>
+
+    <!-- Mark of a calendar day and of its legend (Correct, Freeze): small icon so it fits a 48 dp cell next to the day number. -->
+    <Style x:Key="CalendarMarkIcon" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="FontSize" Value="{StaticResource FontSizeIconSmall}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+    </Style>
+
+    <!-- Icon button, 48 x 48 dp minimum (grows with the font size), no background. Always needs SemanticProperties.Description. -->
+    <Style x:Key="IconButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="Icons" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeIcon}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource MinTouchTarget}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="{StaticResource DimmedOpacity}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <!-- Featured card: PrimaryContainer, large corner, no stroke. Text inside uses HeroLabel (OnPrimaryContainer). -->
+    <Style x:Key="HeroCard" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+        <Setter Property="Stroke" Value="Transparent" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape">
+            <RoundRectangle CornerRadius="{StaticResource CornerRadiusLargeShape}" />
+        </Setter>
+    </Style>
+
+    <Style x:Key="HeroLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+    </Style>
+
+    <!-- Status icon inside a HeroCard: OnPrimaryContainer (the Success/Error pairs are not validated on PrimaryContainer); the text next to it says the state. -->
+    <Style x:Key="HeroIcon" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+    </Style>
+
+    <!-- Chip: pill on PrimaryContainer with an icon (ChipIcon) and a Bold text (ChipLabel). -->
+    <Style x:Key="Chip" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+        <Setter Property="Stroke" Value="Transparent" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Padding" Value="{StaticResource ChipPadding}" />
+        <Setter Property="StrokeShape">
+            <RoundRectangle CornerRadius="{StaticResource CornerRadiusPillShape}" />
+        </Setter>
+    </Style>
+
+    <Style x:Key="ChipLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="AppBold" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="ChipIcon" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="FontSize" Value="{StaticResource FontSizeIconSmall}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+    </Style>
+
+    <!-- Answer options. Neutral: the stroke is OnSurfaceVariant (3:1, the option is a control), never Outline.
+         Correct / wrong: container + 2 dp stroke, always with an icon mark and a text label ("Correcta", "Tu respuesta"). -->
+    <Style x:Key="AnswerOptionBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStroke}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
+    </Style>
+
+    <Style x:Key="AnswerOptionCorrect" TargetType="Border" BasedOn="{StaticResource AnswerOptionBorder}">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SuccessContainerLight}, Dark={StaticResource SuccessContainerDark}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStateStroke}" />
+    </Style>
+
+    <Style x:Key="AnswerOptionWrong" TargetType="Border" BasedOn="{StaticResource AnswerOptionBorder}">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ErrorContainerLight}, Dark={StaticResource ErrorContainerDark}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStateStroke}" />
+    </Style>
+
+    <!-- Chosen in a mock exam, not corrected yet: PrimaryContainer fill and a Primary 2 dp stroke (the state also has a text label). -->
+    <Style x:Key="AnswerOptionSelected" TargetType="Border" BasedOn="{StaticResource AnswerOptionBorder}">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStateStroke}" />
+    </Style>
+
+    <Style x:Key="AnswerSelectedLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="AppBold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+    </Style>
+
+    <!-- Cell of the mock exam question index: outlined, filled with Primary once answered (DataTrigger in the view). -->
+    <Style x:Key="IndexCellButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="AppBold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="BorderWidth" Value="{StaticResource AnswerOptionStroke}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource CornerRadius}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource MinTouchTarget}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
+    </Style>
+
+    <Style x:Key="AnswerCorrectLabel" TargetType="Label" BasedOn="{StaticResource SuccessLabel}">
+        <Setter Property="FontFamily" Value="AppBold" />
+    </Style>
+
+    <Style x:Key="AnswerWrongLabel" TargetType="Label" BasedOn="{StaticResource ErrorLabel}">
+        <Setter Property="FontFamily" Value="AppBold" />
+    </Style>
+
     <Style TargetType="Entry">
-        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontFamily" Value="AppRegular" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
         <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
@@ -145,7 +305,7 @@
 
     <!-- Multi-line answer field of the practical cases: about six lines tall, grows with the text (AutoSize on the control). -->
     <Style x:Key="AnswerEditorStyle" TargetType="Editor">
-        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontFamily" Value="AppRegular" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
         <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
@@ -153,8 +313,15 @@
         <Setter Property="MinimumHeightRequest" Value="{StaticResource AnswerEditorMinHeight}" />
     </Style>
 
+    <!-- Frame of the answer editor: the Editor is an interactive control, so the stroke is OnSurfaceVariant (3:1), never Outline. -->
+    <Style x:Key="AnswerEditorBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStroke}" />
+        <Setter Property="Padding" Value="{StaticResource SpaceM}" />
+    </Style>
+
     <Style TargetType="Picker">
-        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontFamily" Value="AppRegular" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
         <Setter Property="TitleColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
@@ -163,7 +330,7 @@
     </Style>
 
     <Style TargetType="TimePicker">
-        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontFamily" Value="AppRegular" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />

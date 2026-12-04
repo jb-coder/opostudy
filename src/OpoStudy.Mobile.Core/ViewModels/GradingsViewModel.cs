@@ -9,6 +9,7 @@ using OpoStudy.Contracts.Gradings;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.PracticalCases;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
@@ -21,8 +22,6 @@ public sealed record GradingHistoryItem(GradingSummaryResponse Grading)
     public string CaseTitle => Grading.CaseTitle;
 
     public string? Section => string.IsNullOrWhiteSpace(Grading.Section) ? null : Grading.Section;
-
-    public bool HasSection => Section is not null;
 
     public string DateText => PracticalCaseTexts.HistoryDate(Grading.SubmittedAt);
 
@@ -40,10 +39,8 @@ public sealed record GradingHistoryItem(GradingSummaryResponse Grading)
         _ => PracticalCaseTexts.HistoryInProgress,
     };
 
-    public string StatusIcon => IsCompleted ? "✓" : IsFailed ? "✕" : "…";
-
-    public string AccessibilityText =>
-        $"{CaseTitle}. {(Section is null ? string.Empty : Section + ". ")}{DateText}. {StatusText}";
+    /// <summary>Section (if any), date and status joined with " · ": the detail line of the row.</summary>
+    public string DetailText => string.Join(" · ", new[] { Section, DateText, StatusText }.OfType<string>());
 }
 
 /// <summary>History of the user's corrections (newest first), paginated.</summary>
@@ -51,7 +48,8 @@ public sealed partial class GradingsViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
     OfflineState offlineState,
-    ILogger<GradingsViewModel> logger) : OfflineAwareViewModel(offlineState)
+    IScreenReaderAnnouncer announcer,
+    ILogger<GradingsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
     internal const int PageSize = 20;
 
@@ -178,6 +176,10 @@ public sealed partial class GradingsViewModel(
 
         CanLoadMore = page.Count >= PageSize;
         IsEmpty = Items.Count == 0;
+        if (IsEmpty)
+        {
+            Announce(PracticalCaseTexts.NoGradings);
+        }
     }
 
     private void ShowNeedsConnection()
@@ -186,6 +188,7 @@ public sealed partial class GradingsViewModel(
         IsEmpty = false;
         CanLoadMore = false;
         NeedsConnection = true;
+        Announce(PracticalCaseTexts.NeedsConnection);
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the grading history ({ExceptionType})")]

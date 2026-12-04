@@ -30,7 +30,7 @@ public sealed class ExamsOfflineViewModelTests
     private readonly OfflineDoubles _offline = new();
 
     private ExamsViewModel CreateSut() =>
-        new(_api, Substitute.For<INavigationService>(), Substitute.For<IAuthService>(), Substitute.For<ISelectedExamStore>(), _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
+        new(_api, Substitute.For<INavigationService>(), Substitute.For<IAuthService>(), Substitute.For<ISelectedExamStore>(), _offline.Content, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<ExamsViewModel>.Instance);
 
     private static ExamResponse Exam() => new(Guid.NewGuid(), "c1", "Programador C1", "Diputación de Málaga", "C1");
 
@@ -111,7 +111,7 @@ public sealed class TopicsOfflineViewModelTests
 
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -230,6 +230,8 @@ public sealed class QuizOfflineViewModelTests
 
     private readonly OfflineDoubles _offline = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private readonly Guid _quizId = Guid.NewGuid();
 
     private readonly Guid _examId = Guid.NewGuid();
@@ -240,6 +242,7 @@ public sealed class QuizOfflineViewModelTests
             _api,
             Substitute.For<INavigationService>(),
             Substitute.For<IDialogService>(),
+            _announcer,
             ReminderTestSupport.CreateService(),
             _offline.Quizzes,
             _offline.Synchronizer,
@@ -282,6 +285,22 @@ public sealed class QuizOfflineViewModelTests
         var answered = ok + ko;
         _offline.Quizzes.AnswerAsync(_quizId, question.QuestionId, Arg.Any<Guid>(), Arg.Any<CancellationToken>())
             .Returns(new OfflineAnswerResult(Feedback(question), finished, ok, ko, answered, 3));
+    }
+
+    [Fact]
+    public async Task AnswerCommand_Offline_AnnouncesResult()
+    {
+        var q1 = Question(1);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
+        _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new HttpRequestException());
+        GivenOfflineAnswer(q1, finished: true, ok: 1, ko: 0);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        _announcer.Received(1).Announce("¡Correcto!");
     }
 
     [Fact]
@@ -477,7 +496,7 @@ public sealed class HomeOfflineViewModelTests
     private static StreakResponse Streak() => new(10, new DateOnly(2026, 11, 20), 0, false, 0, 0, [], 0, 2, 200, 0);
 
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<HomeViewModel>.Instance);
 
     private static QuizSummaryResponse ServerQuiz(DateTimeOffset startedAt) =>
         new(Guid.NewGuid(), Guid.NewGuid(), null, null, "Random", startedAt, null, 10, 3, 1);

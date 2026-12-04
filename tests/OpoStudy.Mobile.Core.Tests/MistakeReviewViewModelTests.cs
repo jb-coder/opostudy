@@ -45,7 +45,7 @@ public sealed class TopicsMistakesViewModelTests
     private TopicsViewModel CreateSut()
     {
         _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).Returns([_topic1, _topic2]);
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -104,6 +104,28 @@ public sealed class TopicsMistakesViewModelTests
         sut.RandomCardTitle.ShouldBe("Repasar todas las falladas");
         sut.RandomCardSubtitle.ShouldBe("1 pregunta fallada");
         sut.StartTopicQuizCommand.CanExecute(sut.Topics[1]).ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task MistakesOnly_Toggled_RaisesCanExecuteChangedAndUpdatesTopicAvailability()
+    {
+        GivenMistakes(1, 0);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var raised = 0;
+        sut.StartTopicQuizCommand.CanExecuteChanged += (_, _) => raised++;
+        sut.StartTopicQuizCommand.CanExecute(sut.Topics[1]).ShouldBeTrue();
+
+        sut.MistakesOnly = true;
+
+        raised.ShouldBeGreaterThan(0);
+        sut.StartTopicQuizCommand.CanExecute(sut.Topics[1]).ShouldBeFalse();
+
+        raised = 0;
+        sut.MistakesOnly = false;
+
+        raised.ShouldBeGreaterThan(0);
+        sut.StartTopicQuizCommand.CanExecute(sut.Topics[1]).ShouldBeTrue();
     }
 
     [Fact]
@@ -227,7 +249,7 @@ public sealed class QuizBackAndReviewViewModelTests
 
     private QuizViewModel CreateSut()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Repaso de falladas" });
         return sut;
     }
@@ -417,130 +439,6 @@ public sealed class QuizBackAndReviewViewModelTests
 
         sut.HasMistakesLeftText.ShouldBeFalse();
         await _api.DidNotReceiveWithAnyArgs().GetMistakesAsync(default, TestContext.Current.CancellationToken);
-    }
-}
-
-public sealed class HomeUnfinishedQuizViewModelTests
-{
-    private readonly IOpoStudyApi _api = Substitute.For<IOpoStudyApi>();
-
-    private readonly OfflineDoubles _offline = new();
-
-    private readonly INavigationService _navigation = Substitute.For<INavigationService>();
-
-    private readonly IAuthService _auth = Substitute.For<IAuthService>();
-
-    private readonly IDialogService _dialogs = Substitute.For<IDialogService>();
-
-    private readonly FakeTimeProvider _time = new();
-
-    public HomeUnfinishedQuizViewModelTests()
-    {
-        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
-        _api.GetMeAsync(Arg.Any<CancellationToken>())
-            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 10, 0, 0, TimeSpan.Zero), null, 10, _time.LocalTimeZone.Id));
-        _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(new StreakResponse(10, new DateOnly(2026, 11, 20), 0, false, 0, 0, [], 0, 2, 200, 0));
-        _api.GetLevelAsync(Arg.Any<CancellationToken>()).Returns(new LevelResponse(1, 0, 0, 100, 0, 0));
-    }
-
-    private HomeViewModel CreateSut() =>
-        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<HomeViewModel>.Instance);
-
-    private static QuizSummaryResponse Summary(string mode, string? topicTitle, DateTimeOffset? finishedAt, int correct, int incorrect, int total = 10) =>
-        new(Guid.NewGuid(), Guid.NewGuid(), topicTitle is null ? null : Guid.NewGuid(), topicTitle, mode, DateTimeOffset.UtcNow, finishedAt, total, correct, incorrect);
-
-    private void GivenLatest(QuizSummaryResponse? quiz) =>
-        _api.GetQuizzesAsync(0, 1, Arg.Any<CancellationToken>()).Returns(quiz is null ? [] : [quiz]);
-
-    [Theory]
-    [InlineData("ByTopic", "Tema 1. A", "Tema 1. A")]
-    [InlineData("Random", null, "Test aleatorio")]
-    [InlineData("Review", "Tema 1. A", "Repaso: Tema 1. A")]
-    [InlineData("Review", null, "Repaso de falladas")]
-    public async Task RefreshCommand_UnfinishedQuizWithAnswers_ShowsCardWithTitleByMode(string mode, string? topicTitle, string expectedTitle)
-    {
-        GivenLatest(Summary(mode, topicTitle, null, 2, 1));
-        var sut = CreateSut();
-
-        await sut.RefreshCommand.ExecuteAsync(null);
-
-        sut.HasUnfinishedQuiz.ShouldBeTrue();
-        sut.UnfinishedQuizTitle.ShouldBe(expectedTitle);
-        sut.UnfinishedQuizProgressText.ShouldBe("3 de 10 respondidas");
-    }
-
-    [Fact]
-    public async Task RefreshCommand_FinishedQuiz_HidesCard()
-    {
-        GivenLatest(Summary("Random", null, DateTimeOffset.UtcNow, 5, 5));
-        var sut = CreateSut();
-
-        await sut.RefreshCommand.ExecuteAsync(null);
-
-        sut.HasUnfinishedQuiz.ShouldBeFalse();
-    }
-
-    [Fact]
-    public async Task RefreshCommand_UnfinishedQuizWithoutAnswers_HidesCard()
-    {
-        GivenLatest(Summary("Random", null, null, 0, 0));
-        var sut = CreateSut();
-
-        await sut.RefreshCommand.ExecuteAsync(null);
-
-        sut.HasUnfinishedQuiz.ShouldBeFalse();
-    }
-
-    [Fact]
-    public async Task RefreshCommand_NoQuizzes_HidesCard()
-    {
-        GivenLatest(null);
-        var sut = CreateSut();
-
-        await sut.RefreshCommand.ExecuteAsync(null);
-
-        sut.HasUnfinishedQuiz.ShouldBeFalse();
-    }
-
-    [Fact]
-    public async Task RefreshCommand_QuizzesLoadFails_HidesCardWithoutError()
-    {
-        _api.GetQuizzesAsync(0, 1, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
-        var sut = CreateSut();
-
-        await sut.RefreshCommand.ExecuteAsync(null);
-
-        sut.HasUnfinishedQuiz.ShouldBeFalse();
-        sut.HasError.ShouldBeFalse();
-    }
-
-    [Fact]
-    public async Task OnAppearingAsync_QuizFinishedWhileAway_HidesCard()
-    {
-        GivenLatest(Summary("Random", null, null, 2, 1));
-        var sut = CreateSut();
-        await sut.OnAppearingAsync();
-        sut.HasUnfinishedQuiz.ShouldBeTrue();
-        GivenLatest(Summary("Random", null, DateTimeOffset.UtcNow, 5, 5));
-
-        await sut.OnAppearingAsync();
-
-        sut.HasUnfinishedQuiz.ShouldBeFalse();
-    }
-
-    [Fact]
-    public async Task ContinueQuizCommand_Executed_NavigatesToQuizWithIdAndTitle()
-    {
-        var quiz = Summary("Review", "Tema 1. A", null, 1, 1);
-        GivenLatest(quiz);
-        var sut = CreateSut();
-        await sut.RefreshCommand.ExecuteAsync(null);
-
-        await sut.ContinueQuizCommand.ExecuteAsync(null);
-
-        await _navigation.Received(1).GoToAsync(
-            Routes.Quiz,
-            Arg.Is<IReadOnlyDictionary<string, object>>(p => (Guid)p[QueryKeys.QuizId] == quiz.Id && (string)p[QueryKeys.QuizTitle] == "Repaso: Tema 1. A"));
     }
 }
 

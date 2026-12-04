@@ -28,8 +28,11 @@ public sealed partial class SettingsViewModel(
     IOfflineQuizService offlineQuizzes,
     IAppInfoProvider appInfo,
     TimeProvider time,
-    ILogger<SettingsViewModel> logger) : ViewModelBase
+    IScreenReaderAnnouncer announcer,
+    ILogger<SettingsViewModel> logger) : ViewModelBase(announcer)
 {
+    public const string NoExamsText = "Todavía no hay oposiciones disponibles. Desliza hacia abajo para volver a cargar.";
+
     private const string ReminderDeniedNotice = "Activa las notificaciones de OpoStudy en los ajustes de Android para recibir el recordatorio.";
 
     /// <summary>Set while the switch is changed from code, so it does not trigger the toggle command.</summary>
@@ -41,13 +44,27 @@ public sealed partial class SettingsViewModel(
     /// <summary>Set while the exam picker is changed from code, so it does not save the selection.</summary>
     private bool _suppressExamChange;
 
+    /// <summary>Token and number of the latest load, to tell a live load from a cancelled one still finishing.</summary>
+    private CancellationToken _loadToken;
+
+    private int _loadVersion;
+
+    /// <summary>Account the displayed state was loaded for.</summary>
+    private string? _loadedUserId;
+
     public ObservableCollection<ExamItem> Exams { get; } = [];
 
     [ObservableProperty]
     public partial ExamItem? SelectedExam { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDailyGoal), nameof(DailyGoalDescription), nameof(ShowInitialLoading), nameof(ShowRefreshIndicator))]
     public partial string DailyGoalText { get; set; } = string.Empty;
+
+    public bool HasDailyGoal => DailyGoalText.Length > 0;
+
+    /// <summary>What the screen reader says for the goal row; without a loaded goal it says only the label.</summary>
+    public string DailyGoalDescription => HasDailyGoal ? $"Objetivo diario: {DailyGoalText}" : "Objetivo diario";
 
     /// <summary>Whether the reminder section is shown (only on platforms with a scheduler).</summary>
     public bool IsReminderSupported => reminders.IsSupported;
@@ -65,6 +82,16 @@ public sealed partial class SettingsViewModel(
 
     public bool HasReminderNotice => ReminderNotice.Length > 0;
 
+    partial void OnReminderNoticeChanged(string value) => Announce(value);
+
+    partial void OnHasNoExamsChanged(bool value)
+    {
+        if (value)
+        {
+            Announce(NoExamsText);
+        }
+    }
+
     /// <summary>False while the toggle command runs, so the switch cannot be flipped again meanwhile.</summary>
     [ObservableProperty]
     public partial bool IsReminderToggleEnabled { get; set; } = true;
@@ -81,18 +108,121 @@ public sealed partial class SettingsViewModel(
 
     public string VersionText => $"Versión {appInfo.Version} ({appInfo.Build})";
 
+    /// <summary>True while the exams, daily goal and profile are loading (separate from <c>IsBusy</c>, which guards sign-out and delete).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowInitialLoading), nameof(ShowRefreshIndicator))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
+    public partial bool IsLoading { get; set; }
+
+    /// <summary>True when the exams or the daily goal failed to load; shows the retry button.</summary>
+    [ObservableProperty]
+    public partial bool HasLoadError { get; set; }
+
+    /// <summary>True when the exams loaded without error and the list is empty.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowExamPicker))]
+    public partial bool HasNoExams { get; set; }
+
+    /// <summary>The exam picker is hidden while the empty state is shown.</summary>
+    public bool ShowExamPicker => !HasNoExams;
+
+    /// <summary>Loading and nothing loaded yet (no exams and no daily goal).</summary>
+    public bool ShowInitialLoading => IsLoading && Exams.Count == 0 && DailyGoalText.Length == 0;
+
+    /// <summary>The pull-to-refresh spinner, only when there is data on screen: the first load shows its own indicator and text.</summary>
+    public bool ShowRefreshIndicator => IsLoading && !ShowInitialLoading;
+
     public override async Task OnAppearingAsync()
     {
+        // The page is cached by Shell: another account must not see the previous one's data while loading.
+        if (auth.UserId != _loadedUserId)
+        {
+            ResetForNewUser();
+        }
+
+        _loadedUserId = auth.UserId;
         LoadReminder();
         OnPropertyChanged(nameof(Email));
-        ErrorMessage = null;
+        await LoadAllAsync(PageToken);
+    }
 
-        // Two independent loads: one failing must not hide what the other brought.
-        await Task.WhenAll(LoadExamsAsync(PageToken), LoadDailyGoalAsync(PageToken), LoadMemberSinceAsync(PageToken));
+    /// <summary>Drops everything loaded for the previous account, back to the first-load state.</summary>
+    private void ResetForNewUser()
+    {
+        // A load still running for the previous account no longer counts as live: the next one starts anew.
+        _loadVersion++;
+        IsLoading = false;
+
+        _suppressExamChange = true;
+        try
+        {
+            Exams.Clear();
+            SelectedExam = null;
+        }
+        finally
+        {
+            _suppressExamChange = false;
+        }
+
+        DailyGoalText = string.Empty;
+        MemberSinceText = string.Empty;
+        ReminderNotice = string.Empty;
+        ErrorMessage = null;
+        HasLoadError = false;
+        HasNoExams = false;
+    }
+
+    /// <summary>No refresh while another load runs (RefreshView also runs the command when IsRefreshing turns true) or while signing out or deleting.</summary>
+    private bool CanRefresh => IsNotBusy && !IsLoading;
+
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
+    private async Task RefreshAsync(CancellationToken cancellationToken)
+    {
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, PageToken);
+        await LoadAllAsync(linked.Token);
+    }
+
+    private async Task LoadAllAsync(CancellationToken cancellationToken)
+    {
+        if (IsLoading && !_loadToken.IsCancellationRequested)
+        {
+            // A live load is already running (appearing again, or a refresh): it brings the same data.
+            // A cancelled one (the page went away and came back) does not, so a new load starts.
+            return;
+        }
+
+        var version = ++_loadVersion;
+        _loadToken = cancellationToken;
+        ErrorMessage = null;
+        HasLoadError = false;
+        HasNoExams = false;
+        IsLoading = true;
+        try
+        {
+            // Independent loads: one failing must not hide what the others brought.
+            await Task.WhenAll(
+                LoadExamsAsync(cancellationToken),
+                LoadDailyGoalAsync(cancellationToken),
+                LoadMemberSinceAsync(cancellationToken));
+            HasNoExams = !HasLoadError && Exams.Count == 0;
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // The page went away: nothing to show. A command must not rethrow it (it would crash the app).
+        }
+        finally
+        {
+            // A cancelled load that ends after a newer one started must not hide the newer one's indicator.
+            if (version == _loadVersion)
+            {
+                IsLoading = false;
+            }
+        }
     }
 
     protected override void OnBusyChanged()
     {
+        RefreshCommand.NotifyCanExecuteChanged();
         ChangeDailyGoalCommand.NotifyCanExecuteChanged();
         SignOutCommand.NotifyCanExecuteChanged();
         DeleteAccountCommand.NotifyCanExecuteChanged();
@@ -115,6 +245,8 @@ public sealed partial class SettingsViewModel(
                 }
 
                 SelectedExam = Exams.FirstOrDefault(e => saved is not null && e.Exam.Id == saved.ExamId);
+                OnPropertyChanged(nameof(ShowInitialLoading));
+                OnPropertyChanged(nameof(ShowRefreshIndicator));
             }
             finally
             {
@@ -127,9 +259,10 @@ public sealed partial class SettingsViewModel(
                 selectedExams.Clear();
             }
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
             LogExamsFailed(ex, ex.GetType().FullName);
+            HasLoadError = true;
             ErrorMessage = ApiErrorMessages.From(ex);
         }
     }
@@ -141,9 +274,10 @@ public sealed partial class SettingsViewModel(
             var streak = await api.GetStreakAsync(cancellationToken);
             DailyGoalText = DailyGoalLabel(streak.DailyGoal);
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
             LogStreakFailed(ex, ex.GetType().FullName);
+            HasLoadError = true;
             ErrorMessage = ApiErrorMessages.From(ex);
         }
     }
@@ -157,7 +291,7 @@ public sealed partial class SettingsViewModel(
             var since = TimeZoneInfo.ConvertTime(me.CreatedAt, time.LocalTimeZone).ToString("d 'de' MMMM 'de' yyyy", SpanishCulture);
             MemberSinceText = $"Miembro desde {since}";
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
             LogMemberSinceFailed(ex, ex.GetType().FullName);
         }

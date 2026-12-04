@@ -37,9 +37,6 @@ public sealed partial class ExerciseItem(ExamExerciseResponse exercise, string p
 
     public bool HasAvailabilityText => !IsAvailable;
 
-    public string AccessibilityText =>
-        $"{Title}. {Details}. {PenaltyText}" + (IsAvailable ? string.Empty : $". {AvailabilityText}");
-
     [ObservableProperty]
     public partial string PassScoreText { get; set; } = passScoreText;
 
@@ -84,7 +81,8 @@ public sealed partial class MockExamsViewModel(
     IDialogService dialogs,
     IPreferencesStore preferences,
     OfflineState offlineState,
-    ILogger<MockExamsViewModel> logger) : OfflineAwareViewModel(offlineState), IQueryReceiver
+    IScreenReaderAnnouncer announcer,
+    ILogger<MockExamsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
     private const string MissingExamMessage = "No se ha podido abrir la oposición. Vuelve atrás e inténtalo de nuevo.";
 
@@ -145,6 +143,7 @@ public sealed partial class MockExamsViewModel(
         IsEmpty = false;
         ErrorMessage = null;
         Exercises.Clear();
+        Announce(MockExamTexts.NeedsConnection);
     }
 
     [RelayCommand(CanExecute = nameof(IsNotBusy))]
@@ -170,6 +169,10 @@ public sealed partial class MockExamsViewModel(
             }
 
             IsEmpty = Exercises.Count == 0;
+            if (IsEmpty)
+            {
+                Announce(MockExamTexts.Empty);
+            }
         }
         catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
         {

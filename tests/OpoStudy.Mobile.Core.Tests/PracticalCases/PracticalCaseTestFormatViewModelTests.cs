@@ -40,14 +40,14 @@ public sealed class PracticalCaseTestFormatViewModelTests
     {
         _api.GetGradingQuotaAsync(Arg.Any<CancellationToken>()).Returns(PracticalCaseTestData.Quota());
         _api.GetGradingsAsync(0, 1, Arg.Any<CancellationToken>()).Returns(Array.Empty<GradingSummaryResponse>());
-        var sut = new PracticalCasesViewModel(_api, _navigation, new FakeDraftStore(), _offline.State, NullLogger<PracticalCasesViewModel>.Instance);
+        var sut = new PracticalCasesViewModel(_api, _navigation, new FakeDraftStore(), _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<PracticalCasesViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
 
     private QuizViewModel CreateQuizSut()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Supuesto padrón" });
         return sut;
     }
@@ -286,7 +286,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
     public async Task OnAppearingAsync_ResumedQuizWithoutTitle_UsesTheTitleOfTheCase()
     {
         _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(CaseQuiz(Question(0)));
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId });
 
         await sut.OnAppearingAsync();

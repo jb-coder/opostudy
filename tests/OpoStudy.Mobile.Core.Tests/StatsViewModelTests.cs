@@ -13,6 +13,7 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Stats;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
 
 using Shouldly;
@@ -33,6 +34,8 @@ public sealed class StatsViewModelTests
 
     private readonly OfflineDoubles _offline = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 24, 10, 0, 0, TimeSpan.Zero));
 
     public StatsViewModelTests()
@@ -46,7 +49,7 @@ public sealed class StatsViewModelTests
 
     private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
 
-    private StatsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _time, _offline.State, NullLogger<StatsViewModel>.Instance);
+    private StatsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _time, _offline.State, _announcer, NullLogger<StatsViewModel>.Instance);
 
     [Fact]
     public async Task OnAppearingAsync_SavedExamInList_SelectsItWithoutSaving()
@@ -125,6 +128,8 @@ public sealed class StatsViewModelTests
         sut.HasError.ShouldBeFalse();
         sut.AnsweredText.ShouldBe("100");
         sut.AccuracyText.ShouldBe("72 %");
+        sut.AccuracyProgress.ShouldBe(0.72);
+        sut.HasAccuracy.ShouldBeTrue();
         sut.QuizzesText.ShouldBe("9");
         sut.TopicsText.ShouldBe("7 de 12");
         sut.GradingsSummaryText.ShouldBe("3 correcciones · media 74,5 %");
@@ -194,6 +199,8 @@ public sealed class StatsViewModelTests
         await sut.OnAppearingAsync();
 
         sut.AccuracyText.ShouldBe("—");
+        sut.AccuracyProgress.ShouldBe(0);
+        sut.HasAccuracy.ShouldBeFalse();
         sut.ShowNoAnswers.ShouldBeTrue();
         sut.ShowNoGradings.ShouldBeFalse();
         sut.IsEmptyStats.ShouldBeFalse();
@@ -229,6 +236,76 @@ public sealed class StatsViewModelTests
         sut.ShowStatsBlocks.ShouldBeFalse();
         sut.ShowActivity.ShouldBeTrue();
         sut.Cells.Single(c => c.Date == new DateOnly(2026, 11, 3)).IsGoalMet.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoDataAtAll_AnnouncesTheEmptyStateOnce()
+    {
+        _api.GetStatsAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(EmptyStats());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(StatsTexts.NoData);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoExams_AnnouncesTheMessageOnce()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(StatsTexts.NoExams);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_StatsLoad_AnnouncesNothing()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_StatsFail_AnnouncesTheErrorOnce()
+    {
+        var error = new HttpRequestException("boom", null, System.Net.HttpStatusCode.InternalServerError);
+        _api.GetStatsAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).ThrowsAsync(error);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(ApiErrorMessages.From(error));
+    }
+
+    [Fact]
+    public async Task PreviousMonthCommand_CalendarFails_AnnouncesTheCalendarErrorOnce()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _api.GetActivityAsync(new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 31), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new InvalidOperationException("boom"));
+
+        await sut.PreviousMonthCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce(StatsTexts.ActivityFailed);
+    }
+
+    [Fact]
+    public async Task PracticeTopicCommand_ServerError_AnnouncesTheTopicMessageOnce()
+    {
+        var error = new HttpRequestException("boom", null, System.Net.HttpStatusCode.InternalServerError);
+        _api.CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>()).ThrowsAsync(error);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.PracticeTopicCommand.ExecuteAsync(sut.VisibleTopics[0]);
+
+        _announcer.Received(1).Announce(ApiErrorMessages.From(error));
     }
 
     [Fact]
@@ -648,7 +725,7 @@ public sealed class StatsViewModelTests
 
         sut.IsActivityLoading.ShouldBeTrue();
         sut.HasActivitySummary.ShouldBeFalse();
-        sut.Cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.Mark.Length == 0);
+        sut.Cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.State == CalendarDayState.Empty);
         gate.SetResult(Activity());
         await running;
     }
@@ -691,7 +768,7 @@ public sealed class StatsViewModelTests
         sut.HasActivityError.ShouldBeTrue();
         sut.MonthTitle.ShouldBe("Octubre de 2026");
         sut.HasActivitySummary.ShouldBeFalse();
-        sut.Cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.Mark.Length == 0);
+        sut.Cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.State == CalendarDayState.Empty);
     }
 
     [Fact]
@@ -916,14 +993,6 @@ public sealed class StatsViewModelTests
     }
 
     [Fact]
-    public void BuildCells_EveryCell_ReservesTheMarkLine()
-    {
-        var cells = ActivityCalendar.BuildCells(new DateOnly(2026, 11, 1), Today, []);
-
-        cells.Where(c => !c.IsPlaceholder).ShouldAllBe(c => c.MarkLine.Length > 0);
-    }
-
-    [Fact]
     public async Task PracticeTopicCommand_Online_CreatesTenQuestionsQuizAndOpensIt()
     {
         var quizId = Guid.NewGuid();
@@ -1044,5 +1113,46 @@ public sealed class StatsViewModelTests
 
         _offline.State.IsOffline.ShouldBeFalse();
         sut.ShowOfflineBanner.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_OtherUserSignedIn_ClearsPreviousUserData()
+    {
+        _auth.UserId.Returns("u1");
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.HasStats.ShouldBeTrue();
+        sut.VisibleTopics.ShouldNotBeEmpty();
+        sut.Exams.ShouldNotBeEmpty();
+
+        _auth.UserId.Returns("u2");
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _api.GetActivityAsync(Arg.Any<DateOnly>(), Arg.Any<DateOnly>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        await sut.OnAppearingAsync();
+
+        sut.HasStats.ShouldBeFalse();
+        sut.VisibleTopics.ShouldBeEmpty();
+        sut.Exams.ShouldBeEmpty();
+        sut.AnsweredText.ShouldBeEmpty();
+        sut.GradingsSummaryText.ShouldBeEmpty();
+        sut.BestScores.ShouldBeEmpty();
+        sut.HasActivitySummary.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_SameUserAppearsAgain_KeepsDataWhileReloading()
+    {
+        _auth.UserId.Returns("u1");
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var pending = new TaskCompletionSource<StatsResponse>();
+        _api.GetStatsAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(pending.Task);
+
+        var reload = sut.OnAppearingAsync();
+
+        sut.HasStats.ShouldBeTrue();
+        sut.VisibleTopics.ShouldNotBeEmpty();
+        pending.SetResult(FullStats());
+        await reload;
     }
 }

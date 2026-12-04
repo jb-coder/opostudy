@@ -30,6 +30,8 @@ public sealed class PracticalCaseViewModelTests
 
     private readonly OfflineDoubles _offline = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 23, 9, 0, 0, TimeSpan.Zero));
 
     public PracticalCaseViewModelTests()
@@ -42,7 +44,7 @@ public sealed class PracticalCaseViewModelTests
     private PracticalCaseViewModel CreateSut()
     {
         var sut = new PracticalCaseViewModel(
-            _api, _navigation, _dialogs, _drafts, _offline.State, _time, NullLogger<PracticalCaseViewModel>.Instance);
+            _api, _navigation, _dialogs, _drafts, _offline.State, _time, _announcer, NullLogger<PracticalCaseViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = PracticalCaseTestData.CaseId });
         return sut;
     }
@@ -396,6 +398,55 @@ public sealed class PracticalCaseViewModelTests
 
         sut.ErrorMessage.ShouldBe(PracticalCaseTexts.SubmitOffline);
         _drafts.Drafts[PracticalCaseTestData.CaseId].Answers.ShouldBe(["algo", ""]);
+    }
+
+    [Fact]
+    public async Task SubmitCommand_Accepted_AnnouncesTheSubmissionOnce()
+    {
+        _api.SubmitGradingAsync(PracticalCaseTestData.CaseId, Arg.Any<SubmitGradingRequest>(), Arg.Any<CancellationToken>())
+            .Returns(PracticalCaseTestData.Grading("Pending"));
+        var sut = await LoadedAsync();
+        sut.Parts[0].Answer = "algo";
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce(PracticalCaseTexts.SubmittedForGrading);
+        _announcer.ReceivedWithAnyArgs(1).Announce(default!);
+    }
+
+    [Fact]
+    public async Task SubmitCommand_ConnectivityError_AnnouncesTheErrorOnce()
+    {
+        _api.SubmitGradingAsync(default, default!, Arg.Any<CancellationToken>()).ThrowsAsyncForAnyArgs(new HttpRequestException());
+        var sut = await LoadedAsync();
+        sut.Parts[0].Answer = "algo";
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce(PracticalCaseTexts.SubmitOffline);
+    }
+
+    [Fact]
+    public async Task SubmitCommand_QuotaExceeded_AnnouncesTheErrorAndTheQuotaMessage()
+    {
+        _api.SubmitGradingAsync(default, default!, Arg.Any<CancellationToken>()).ReturnsForAnyArgs(
+            Task.FromException<GradingResponse>(await PracticalCaseTestData.ApiExceptionAsync(HttpStatusCode.UnprocessableEntity, "grading.quota_exceeded", "Sin cuota")));
+        var sut = await LoadedAsync();
+        sut.Parts[0].Answer = "algo";
+        _api.GetGradingQuotaAsync(Arg.Any<CancellationToken>()).Returns(PracticalCaseTestData.Quota(0));
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce("Sin cuota");
+        _announcer.Received(1).Announce(sut.QuotaMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Loads_AnnouncesNothing()
+    {
+        await LoadedAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
     }
 
     [Fact]

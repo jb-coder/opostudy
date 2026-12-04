@@ -4,6 +4,7 @@ using NSubstitute;
 
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
 
 namespace OpoStudy.Mobile.Core.Tests.PracticalCases;
@@ -19,7 +20,7 @@ public sealed class PracticalCasesGradingsLinkTests
             navigation,
             new FakeDraftStore(),
             new OfflineDoubles().State,
-            NullLogger<PracticalCasesViewModel>.Instance);
+            Substitute.For<IScreenReaderAnnouncer>(), NullLogger<PracticalCasesViewModel>.Instance);
 
         await sut.OpenGradingsCommand.ExecuteAsync(null);
 

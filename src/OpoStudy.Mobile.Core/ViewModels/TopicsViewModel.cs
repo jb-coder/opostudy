@@ -13,6 +13,7 @@ using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.Services;
 
 using Refit;
 
@@ -28,12 +29,14 @@ public sealed partial class TopicItem(TopicResponse topic) : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAvailable))]
     [NotifyPropertyChangedFor(nameof(QuestionCountText))]
+    [NotifyPropertyChangedFor(nameof(DetailText))]
     public partial int MistakeCount { get; set; }
 
     /// <summary>Whether the list shows the mistakes to review instead of the questions available.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAvailable))]
     [NotifyPropertyChangedFor(nameof(QuestionCountText))]
+    [NotifyPropertyChangedFor(nameof(DetailText))]
     public partial bool MistakesMode { get; set; }
 
     public Guid Id => Topic.Id;
@@ -47,6 +50,9 @@ public sealed partial class TopicItem(TopicResponse topic) : ObservableObject
     public string? Section => Topic.Section;
 
     public bool HasSection => !string.IsNullOrWhiteSpace(Topic.Section);
+
+    /// <summary>Second line of the topic row: the section (when it has one) and the question or mistake count.</summary>
+    public string DetailText => HasSection ? $"{Section} · {QuestionCountText}" : QuestionCountText;
 
     public bool IsAvailable => MistakesMode ? MistakeCount > 0 : Topic.QuestionCount > 0;
 
@@ -68,8 +74,11 @@ public sealed partial class TopicsViewModel(
     IOfflineContentStore offlineContent,
     IOfflineQuizService offlineQuizzes,
     OfflineState offlineState,
-    ILogger<TopicsViewModel> logger) : OfflineAwareViewModel(offlineState), IQueryReceiver
+    IScreenReaderAnnouncer announcer,
+    ILogger<TopicsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
+    public const string EmptyText = "Esta oposición aún no tiene temas.";
+
     private const string MistakesNeedConnectionMessage = "El repaso de falladas necesita conexión.";
 
     private const string MissingExamMessage = "No se ha podido abrir la oposición. Vuelve atrás e inténtalo de nuevo.";
@@ -276,6 +285,7 @@ public sealed partial class TopicsViewModel(
             OfflineState.ReportSuccess();
             _loaded = true;
             IsEmpty = _topics.Count == 0;
+            AnnounceIfEmpty();
             HasAnyQuestions = _topics.Any(t => t.QuestionCount > 0);
             RebuildTopics();
             _ = DownloadContentAsync(_examId);
@@ -303,6 +313,14 @@ public sealed partial class TopicsViewModel(
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    private void AnnounceIfEmpty()
+    {
+        if (IsEmpty)
+        {
+            Announce(EmptyText);
         }
     }
 
@@ -344,6 +362,7 @@ public sealed partial class TopicsViewModel(
 
         _topics = [.. content.Topics.Select(t => new TopicResponse(t.Id, t.Number, t.Title, t.Section, t.Questions.Count))];
         IsEmpty = _topics.Count == 0;
+        AnnounceIfEmpty();
         HasAnyQuestions = _topics.Any(t => t.QuestionCount > 0);
         RebuildTopics();
     }
@@ -447,6 +466,9 @@ public sealed partial class TopicsViewModel(
             item.MistakeCount = _mistakesByTopic.GetValueOrDefault(item.Id);
             item.MistakesMode = MistakesOnly;
         }
+
+        // A topic row is enabled by its availability, which depends on the mode and the mistake counts.
+        StartTopicQuizCommand.NotifyCanExecuteChanged();
     }
 
     [RelayCommand(CanExecute = nameof(CanStartTopicQuiz))]

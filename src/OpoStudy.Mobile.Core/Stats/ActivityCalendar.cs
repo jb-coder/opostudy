@@ -4,7 +4,7 @@ using OpoStudy.Contracts.Progress;
 
 namespace OpoStudy.Mobile.Core.Stats;
 
-/// <summary>State of a calendar cell. The mark and the colour always go together.</summary>
+/// <summary>State of a calendar cell. The mark (icon or dot, chosen by the view) and the colour always go together.</summary>
 public enum CalendarDayState
 {
     /// <summary>Blank cell before the first day of the month.</summary>
@@ -26,7 +26,6 @@ public enum CalendarDayState
 /// <summary>A cell of the month grid.</summary>
 /// <param name="Date">The day, or <c>null</c> for a blank cell.</param>
 /// <param name="DayText">The day number, empty for a blank cell.</param>
-/// <param name="Mark">A check, a dot, a shield or empty.</param>
 /// <param name="State">What the day looked like.</param>
 /// <param name="IsToday">It is today.</param>
 /// <param name="IsFuture">It is after today: dimmed and not selectable.</param>
@@ -34,7 +33,6 @@ public enum CalendarDayState
 public sealed record CalendarCell(
     DateOnly? Date,
     string DayText,
-    string Mark,
     CalendarDayState State,
     bool IsToday,
     bool IsFuture,
@@ -48,22 +46,16 @@ public sealed record CalendarCell(
 
     public bool IsActivityOnly => State == CalendarDayState.Activity;
 
+    public bool IsProtected => State == CalendarDayState.Protected;
+
     public bool IsSelectable => !IsPlaceholder && !IsFuture;
-
-    public bool HasMark => Mark.Length > 0;
-
-    /// <summary>The mark, or a non-breaking space so every cell reserves the same two lines and the grid rows are even.</summary>
-    public string MarkLine => HasMark ? Mark : " ";
 }
 
 /// <summary>Pure calculations of the month calendar of the statistics screen. Weeks go from Monday to Sunday.</summary>
 public static class ActivityCalendar
 {
-    public const string GoalMetMark = "✓";
-
+    /// <summary>Text mark of a day with activity; the goal-met and protected marks are icons, which the view owns.</summary>
     public const string ActivityMark = "•";
-
-    public const string ProtectedMark = "🛡️";
 
     public const string NoActivity = "sin actividad";
 
@@ -104,7 +96,7 @@ public static class ActivityCalendar
         var offset = ((int)month.DayOfWeek + 6) % 7;
         for (var i = 0; i < offset; i++)
         {
-            cells.Add(new CalendarCell(null, string.Empty, string.Empty, CalendarDayState.Placeholder, false, false, string.Empty));
+            cells.Add(new CalendarCell(null, string.Empty, CalendarDayState.Placeholder, false, false, string.Empty));
         }
 
         var last = LastDayOf(month);
@@ -116,7 +108,6 @@ public static class ActivityCalendar
             cells.Add(new CalendarCell(
                 date,
                 date.Day.ToString(CultureInfo.InvariantCulture),
-                MarkOf(state),
                 state,
                 date == today,
                 isFuture,
@@ -180,11 +171,4 @@ public static class ActivityCalendar
         _ => CalendarDayState.Empty,
     };
 
-    private static string MarkOf(CalendarDayState state) => state switch
-    {
-        CalendarDayState.GoalMet => GoalMetMark,
-        CalendarDayState.Protected => ProtectedMark,
-        CalendarDayState.Activity => ActivityMark,
-        _ => string.Empty,
-    };
 }

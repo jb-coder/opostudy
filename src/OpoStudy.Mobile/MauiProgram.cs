@@ -33,13 +33,16 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
             {
-                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                fonts.AddFont("AtkinsonHyperlegibleNext-Regular.ttf", "AppRegular");
+                fonts.AddFont("AtkinsonHyperlegibleNext-Bold.ttf", "AppBold");
+                fonts.AddFont("MaterialSymbolsRounded.ttf", "Icons");
             });
 
 #if ANDROID
         ProgressBarTrack.Register();
         ButtonInsets.Register();
+        CollectionItemFocus.Register();
+        PasswordEntrySemantics.Register();
         SelectableLabelSupport.Register();
 #endif
 
@@ -111,7 +114,9 @@ public static class MauiProgram
         services.AddSingleton<INavigationService, ShellNavigationService>();
 
         services.AddSingleton<SessionExpiredHandler>();
-        services.AddSingleton<AppShell>();
+        // Transient: Android recreates the activity (e.g. back on Home closes it) and every new Window needs a
+        // fresh Shell. Reusing one keeps its tab pages bound to the disposed scope of the previous activity.
+        services.AddTransient<AppShell>();
 
         services.AddTransient<StartupViewModel>();
         services.AddTransient<StartupPage>();

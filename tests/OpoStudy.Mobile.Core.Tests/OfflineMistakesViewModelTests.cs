@@ -37,7 +37,7 @@ public sealed class TopicsOfflineMistakesViewModelTests
 
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, Substitute.For<ISelectedExamStore>(), _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, Substitute.For<ISelectedExamStore>(), _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -231,6 +231,7 @@ public sealed class QuizOfflineMistakesViewModelTests
             _api,
             Substitute.For<INavigationService>(),
             Substitute.For<IDialogService>(),
+            Substitute.For<IScreenReaderAnnouncer>(),
             ReminderTestSupport.CreateService(),
             _offline.Quizzes,
             _offline.Synchronizer,

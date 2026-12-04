@@ -5,10 +5,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:stats="clr-namespace:OpoStudy.Mobile.Core.Stats;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:StatsViewModel"
-    Title="Estadísticas">
+    Title="Progreso"
+    Shell.TabBarIsVisible="True">
 
     <RefreshView
         Command="{Binding RefreshCommand}"
@@ -39,13 +41,27 @@
                     </HorizontalStackLayout>
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
-                        <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-                        <Button Text="{x:Static stats:StatsTexts.Retry}" Command="{Binding RefreshCommand}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                            <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                            <Label Grid.Column="1" Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" VerticalOptions="Center" />
+                        </Grid>
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static stats:StatsTexts.Retry}"
+                            Command="{Binding RefreshCommand}"
+                            SemanticProperties.Hint="Vuelve a cargar las estadísticas" />
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding NeedsConnection}">
-                        <Label Style="{StaticResource WarningLabel}" Text="{x:Static stats:StatsTexts.NeedsConnection}" />
-                        <Button Text="{x:Static stats:StatsTexts.Retry}" Command="{Binding RefreshCommand}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                            <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Offline}" VerticalOptions="Start" />
+                            <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{x:Static stats:StatsTexts.NeedsConnection}" VerticalOptions="Center" />
+                        </Grid>
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static stats:StatsTexts.Retry}"
+                            Command="{Binding RefreshCommand}"
+                            SemanticProperties.Hint="Vuelve a cargar las estadísticas" />
                     </VerticalStackLayout>
 
                     <Label Text="{x:Static stats:StatsTexts.NoExams}" IsVisible="{Binding NoExams}" />
@@ -54,41 +70,74 @@
                     <Border IsVisible="{Binding IsEmptyStats}">
                         <VerticalStackLayout Spacing="{StaticResource SpaceM}">
                             <Label Text="{x:Static stats:StatsTexts.NoData}" />
-                            <Button Text="{x:Static stats:StatsTexts.TakeQuiz}" Command="{Binding StartQuizCommand}" />
+                            <Button
+                                Style="{StaticResource PrimaryButton}"
+                                Text="{x:Static stats:StatsTexts.TakeQuiz}"
+                                Command="{Binding StartQuizCommand}" />
                         </VerticalStackLayout>
                     </Border>
 
-                    <Grid
-                        ColumnDefinitions="*,*"
-                        RowDefinitions="Auto,Auto"
-                        ColumnSpacing="{StaticResource SpaceM}"
-                        RowSpacing="{StaticResource SpaceM}"
-                        IsVisible="{Binding ShowStatsBlocks}">
-                        <Border SemanticProperties.Description="{Binding AnsweredText, StringFormat='Respondidas: {0}'}">
-                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                <Label Style="{StaticResource TitleLabel}" Text="{Binding AnsweredText}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{x:Static stats:StatsTexts.AnsweredLabel}" />
+                    <!-- Summary: the accuracy ring and the three counts. The flex layout wraps (ring above the counts) at large font sizes. -->
+                    <Border Style="{StaticResource HeroCard}" IsVisible="{Binding ShowStatsBlocks}">
+                        <FlexLayout Wrap="Wrap" JustifyContent="Center" AlignItems="Center">
+                            <!-- Without answers the ring would say "0 %" while the text says "—": the dash replaces it (same footprint). -->
+                            <VerticalStackLayout
+                                Margin="{StaticResource CatalogItemMargin}"
+                                Spacing="{StaticResource SpaceXs}">
+                                <controls:ProgressRing
+                                    IsVisible="{Binding HasAccuracy}"
+                                    Progress="{Binding AccuracyProgress}"
+                                    Label="{x:Static stats:StatsTexts.AccuracyLabel}" />
+                                <Label
+                                    Style="{StaticResource DisplayLabel}"
+                                    Text="{Binding AccuracyText}"
+                                    TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                    IsVisible="False"
+                                    MinimumWidthRequest="{StaticResource ProgressRingSize}"
+                                    MinimumHeightRequest="{StaticResource ProgressRingSize}"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    SemanticProperties.Description="{Binding AccuracyText, StringFormat='Aciertos: {0}'}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding HasAccuracy}" Value="False">
+                                            <Setter Property="IsVisible" Value="True" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Label
+                                    Style="{StaticResource HeroLabel}"
+                                    Text="{x:Static stats:StatsTexts.AccuracyLabel}"
+                                    HorizontalOptions="Center"
+                                    AutomationProperties.IsInAccessibleTree="False" />
                             </VerticalStackLayout>
-                        </Border>
-                        <Border Grid.Column="1" SemanticProperties.Description="{Binding AccuracyText, StringFormat='Aciertos: {0}'}">
-                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                <Label Style="{StaticResource TitleLabel}" Text="{Binding AccuracyText}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{x:Static stats:StatsTexts.AccuracyLabel}" />
+                            <VerticalStackLayout
+                                Margin="{StaticResource CatalogItemMargin}"
+                                Spacing="{StaticResource SpaceM}"
+                                VerticalOptions="Center">
+                                <VerticalStackLayout SemanticProperties.Description="{Binding AnsweredText, StringFormat='Respondidas: {0}'}">
+                                    <Label AutomationProperties.IsInAccessibleTree="False"
+                                        Style="{StaticResource SubtitleLabel}"
+                                        Text="{Binding AnsweredText}"
+                                        TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                                    <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.AnsweredLabel}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout SemanticProperties.Description="{Binding QuizzesText, StringFormat='Tests completados: {0}'}">
+                                    <Label AutomationProperties.IsInAccessibleTree="False"
+                                        Style="{StaticResource SubtitleLabel}"
+                                        Text="{Binding QuizzesText}"
+                                        TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                                    <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.QuizzesLabel}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout SemanticProperties.Description="{Binding TopicsText, StringFormat='Temas practicados: {0}'}">
+                                    <Label AutomationProperties.IsInAccessibleTree="False"
+                                        Style="{StaticResource SubtitleLabel}"
+                                        Text="{Binding TopicsText}"
+                                        TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                                    <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.TopicsLabel}" />
+                                </VerticalStackLayout>
                             </VerticalStackLayout>
-                        </Border>
-                        <Border Grid.Row="1" SemanticProperties.Description="{Binding QuizzesText, StringFormat='Tests completados: {0}'}">
-                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                <Label Style="{StaticResource TitleLabel}" Text="{Binding QuizzesText}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{x:Static stats:StatsTexts.QuizzesLabel}" />
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Grid.Row="1" Grid.Column="1" SemanticProperties.Description="{Binding TopicsText, StringFormat='Temas practicados: {0}'}">
-                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                <Label Style="{StaticResource TitleLabel}" Text="{Binding TopicsText}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{x:Static stats:StatsTexts.TopicsLabel}" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </Grid>
+                        </FlexLayout>
+                    </Border>
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowStatsBlocks}">
                         <Label
@@ -103,22 +152,25 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:TopicStatItem">
                     <Border>
-                        <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceM}">
                             <!-- The description is on the text only: the button stays a separate element for TalkBack. -->
                             <VerticalStackLayout Spacing="{StaticResource SpaceS}" SemanticProperties.Description="{Binding AccessibilityText}">
-                                <Label Style="{StaticResource SubtitleLabel}" Text="{Binding Title}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{Binding Section}" IsVisible="{Binding HasSection}" />
-                                <ProgressBar Progress="{Binding Progress}" />
-                                <Label Text="{Binding ScoreText}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{Binding LastPracticeText}" />
+                                <Label AutomationProperties.IsInAccessibleTree="False" FontFamily="AppBold" Text="{Binding Title}" />
+                                <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource CaptionLabel}" Text="{Binding Section}" IsVisible="{Binding HasSection}" />
+                                <ProgressBar Progress="{Binding Progress}" AutomationProperties.IsInAccessibleTree="False" />
+                                <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource CaptionLabel}" Text="{Binding SummaryText}" />
                             </VerticalStackLayout>
-                            <Label
-                                Style="{StaticResource WarningLabel}"
-                                Text="{Binding Message}"
-                                IsVisible="{Binding HasMessage}" />
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="{StaticResource SpaceS}"
+                                IsVisible="{Binding HasMessage}">
+                                <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                                <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{Binding Message}" VerticalOptions="Center" />
+                            </Grid>
                             <Button
-                                Style="{StaticResource SecondaryButton}"
+                                Style="{StaticResource TextButton}"
                                 Text="{x:Static stats:StatsTexts.PracticeTopic}"
+                                HorizontalOptions="Start"
                                 SemanticProperties.Description="{Binding PracticeDescription}"
                                 Command="{Binding PracticeTopicCommand, Source={RelativeSource AncestorType={x:Type vm:StatsViewModel}}}"
                                 CommandParameter="{Binding .}" />
@@ -135,7 +187,7 @@
                         Command="{Binding ToggleTopicsCommand}"
                         IsVisible="{Binding CanToggleTopics}" />
 
-                    <!-- Activity: month calendar. Each state has a colour and a mark. -->
+                    <!-- Activity: month calendar. Each state has a colour and a mark (check, dot or shield). -->
                     <Border IsVisible="{Binding ShowActivity}">
                         <VerticalStackLayout Spacing="{StaticResource SpaceM}">
                             <Label
@@ -145,9 +197,8 @@
 
                             <Grid ColumnDefinitions="Auto,*,Auto">
                                 <Button
-                                    Style="{StaticResource TextButton}"
-                                    Text="{x:Static stats:StatsTexts.PreviousGlyph}"
-                                    FontSize="{StaticResource FontSizeTitle}"
+                                    Style="{StaticResource IconButton}"
+                                    Text="{x:Static res:Icons.Back}"
                                     Command="{Binding PreviousMonthCommand}"
                                     SemanticProperties.Description="{x:Static stats:StatsTexts.PreviousMonth}" />
                                 <Label
@@ -158,9 +209,8 @@
                                     VerticalOptions="Center" />
                                 <Button
                                     Grid.Column="2"
-                                    Style="{StaticResource TextButton}"
-                                    Text="{x:Static stats:StatsTexts.NextGlyph}"
-                                    FontSize="{StaticResource FontSizeTitle}"
+                                    Style="{StaticResource IconButton}"
+                                    Text="{x:Static res:Icons.Next}"
                                     Command="{Binding NextMonthCommand}"
                                     SemanticProperties.Description="{x:Static stats:StatsTexts.NextMonth}" />
                             </Grid>
@@ -173,7 +223,7 @@
                                                 Style="{StaticResource CaptionLabel}"
                                                 Text="{Binding .}"
                                                 HorizontalOptions="Center"
-                                                SemanticProperties.Description="{Binding .}" />
+                                                AutomationProperties.IsInAccessibleTree="False" />
                                         </Grid>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
@@ -188,6 +238,9 @@
                                                 IsVisible="{Binding HasDate}"
                                                 InputTransparent="{Binding IsFuture}"
                                                 SemanticProperties.Description="{Binding Description}">
+                                                <Border.Behaviors>
+                                                    <controls:TapButtonBehavior />
+                                                </Border.Behaviors>
                                                 <Border.GestureRecognizers>
                                                     <TapGestureRecognizer
                                                         Command="{Binding SelectDayCommand, Source={RelativeSource AncestorType={x:Type vm:StatsViewModel}}}"
@@ -210,26 +263,36 @@
                                                     </DataTrigger>
                                                 </Border.Triggers>
                                                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-                                                    <Label Text="{Binding DayText}" HorizontalOptions="Center">
+                                                    <Label Text="{Binding DayText}" HorizontalOptions="Center" AutomationProperties.IsInAccessibleTree="False">
                                                         <Label.Triggers>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsToday}" Value="True">
-                                                                <Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                                                <Setter Property="FontFamily" Value="AppBold" />
                                                             </DataTrigger>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsGoalMet}" Value="True">
                                                                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
                                                             </DataTrigger>
                                                         </Label.Triggers>
                                                     </Label>
-                                                    <Label
-                                                        Style="{StaticResource CaptionLabel}"
-                                                        Text="{Binding MarkLine}"
-                                                        HorizontalOptions="Center">
-                                                        <Label.Triggers>
-                                                            <DataTrigger TargetType="Label" Binding="{Binding IsGoalMet}" Value="True">
-                                                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
-                                                            </DataTrigger>
-                                                        </Label.Triggers>
-                                                    </Label>
+                                                    <!-- Mark row: an invisible icon reserves the height so every row of the grid is even; one mark shows on top of it. -->
+                                                    <Grid HorizontalOptions="Center">
+                                                        <Label Style="{StaticResource CalendarMarkIcon}" Text="{x:Static res:Icons.Correct}" Opacity="0" AutomationProperties.IsInAccessibleTree="False" />
+                                                        <Label
+                                                            Style="{StaticResource CalendarMarkIcon}"
+                                                            Text="{x:Static res:Icons.Correct}"
+                                                            TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"
+                                                            IsVisible="{Binding IsGoalMet}" />
+                                                        <Label
+                                                            Style="{StaticResource CalendarMarkIcon}"
+                                                            Text="{x:Static res:Icons.Freeze}"
+                                                            IsVisible="{Binding IsProtected}" />
+                                                        <Label
+                                                            Style="{StaticResource CaptionLabel}"
+                                                            Text="{x:Static stats:ActivityCalendar.ActivityMark}"
+                                                            HorizontalOptions="Center"
+                                                            VerticalOptions="Center"
+                                                            AutomationProperties.IsInAccessibleTree="False"
+                                                            IsVisible="{Binding IsActivityOnly}" />
+                                                    </Grid>
                                                 </VerticalStackLayout>
                                             </Border>
                                         </Grid>
@@ -243,12 +306,39 @@
                             </HorizontalStackLayout>
 
                             <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasActivityError}">
-                                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ActivityError}" />
-                                <Button Text="{x:Static stats:StatsTexts.Retry}" Command="{Binding RetryActivityCommand}" />
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                                    <Label Grid.Column="1" Style="{StaticResource ErrorLabel}" Text="{Binding ActivityError}" VerticalOptions="Center" />
+                                </Grid>
+                                <Button
+                                    Style="{StaticResource SecondaryButton}"
+                                    Text="{x:Static stats:StatsTexts.Retry}"
+                                    Command="{Binding RetryActivityCommand}"
+                                    SemanticProperties.Hint="Vuelve a cargar la actividad" />
                             </VerticalStackLayout>
 
                             <Label Text="{Binding ActivitySummaryText}" IsVisible="{Binding HasActivitySummary}" />
-                            <Label Style="{StaticResource CaptionLabel}" Text="{x:Static stats:StatsTexts.Legend}" />
+
+                            <!-- Legend: icon or dot plus text. The marks are decorative (IconLabel hides them); the text is read. -->
+                            <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                                <HorizontalStackLayout Spacing="{StaticResource SpaceXs}">
+                                    <Label Style="{StaticResource CalendarMarkIcon}" Text="{x:Static res:Icons.Correct}" />
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{x:Static stats:StatsTexts.LegendGoalMet}" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="{StaticResource SpaceXs}">
+                                    <Label
+                                        Style="{StaticResource CaptionLabel}"
+                                        Text="{x:Static stats:ActivityCalendar.ActivityMark}"
+                                        VerticalOptions="Center"
+                                        AutomationProperties.IsInAccessibleTree="False" />
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{x:Static stats:StatsTexts.LegendActivity}" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Spacing="{StaticResource SpaceXs}">
+                                    <Label Style="{StaticResource CalendarMarkIcon}" Text="{x:Static res:Icons.Freeze}" />
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{x:Static stats:StatsTexts.LegendProtected}" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
                             <Label
                                 Style="{StaticResource SubtitleLabel}"
                                 Text="{Binding SelectedDayText}"
@@ -269,14 +359,14 @@
                                 <Label Text="{Binding GradingsSummaryText}" />
 
                                 <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding ScoreBars}">
+                                    <HorizontalStackLayout Spacing="{StaticResource SpaceS}" BindableLayout.ItemsSource="{Binding ScoreBars}">
                                         <BindableLayout.ItemTemplate>
                                             <DataTemplate x:DataType="vm:ScoreBarItem">
                                                 <VerticalStackLayout
-                                                    WidthRequest="{StaticResource ChartBarSlotWidth}"
+                                                    MinimumWidthRequest="{StaticResource ChartBarSlotWidth}"
                                                     Spacing="{StaticResource SpaceXs}"
                                                     SemanticProperties.Description="{Binding AccessibilityText}">
-                                                    <Label
+                                                    <Label AutomationProperties.IsInAccessibleTree="False"
                                                         Style="{StaticResource CaptionLabel}"
                                                         Text="{Binding PercentText}"
                                                         LineBreakMode="NoWrap"
@@ -288,7 +378,7 @@
                                                             AnchorY="1"
                                                             ScaleY="{Binding Fraction}" />
                                                     </Grid>
-                                                    <Label
+                                                    <Label AutomationProperties.IsInAccessibleTree="False"
                                                         Style="{StaticResource CaptionLabel}"
                                                         Text="{Binding DateText}"
                                                         LineBreakMode="NoWrap"
@@ -306,21 +396,12 @@
                                 <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding BestScores}">
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="vm:BestScoreItem">
-                                            <Border
-                                                MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                                                SemanticProperties.Description="{Binding AccessibilityText}">
-                                                <Border.GestureRecognizers>
-                                                    <TapGestureRecognizer
-                                                        Command="{Binding OpenGradingCommand, Source={RelativeSource AncestorType={x:Type vm:StatsViewModel}}}"
-                                                        CommandParameter="{Binding .}" />
-                                                </Border.GestureRecognizers>
-                                                <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                                    <Label Style="{StaticResource SubtitleLabel}" Text="{Binding Title}" />
-                                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding Section}" IsVisible="{Binding HasSection}" />
-                                                    <Label Text="{Binding ScoreText}" />
-                                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding AttemptsText}" />
-                                                </VerticalStackLayout>
-                                            </Border>
+                                            <controls:ListRow
+                                                Icon="{x:Static res:Icons.PracticalCase}"
+                                                Title="{Binding Title}"
+                                                Detail="{Binding DetailText}"
+                                                Command="{Binding OpenGradingCommand, Source={RelativeSource AncestorType={x:Type vm:StatsViewModel}}}"
+                                                CommandParameter="{Binding .}" />
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>
                                 </VerticalStackLayout>

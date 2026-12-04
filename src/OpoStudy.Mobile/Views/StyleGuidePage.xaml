@@ -4,6 +4,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     x:DataType="views:StyleGuidePage"
     Title="Catálogo de estilos">
 
@@ -11,15 +13,15 @@
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceXl}">
 
             <Label Style="{StaticResource TitleLabel}" Text="Colores" SemanticProperties.HeadingLevel="Level1" />
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="8">
                 <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}">
-                    <Label Text="Primary" TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                    <Label Text="Primary / OnPrimary" TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
                 </Border>
-                <Border Grid.Row="0" Grid.Column="1">
-                    <Label Text="Surface" />
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
+                    <Label Text="PrimaryContainer" TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
                 </Border>
                 <Border Grid.Row="1" Grid.Column="0">
-                    <Label Text="OnSurface" />
+                    <Label Text="Surface / OnSurface" />
                 </Border>
                 <Border Grid.Row="1" Grid.Column="1">
                     <Label Style="{StaticResource CaptionLabel}" Text="OnSurfaceVariant" />
@@ -30,11 +32,20 @@
                 <Border Grid.Row="2" Grid.Column="1">
                     <Label Style="{StaticResource ErrorLabel}" Text="Error" />
                 </Border>
-                <Border Grid.Row="3" Grid.Column="0">
+                <Border Grid.Row="3" Grid.Column="0" BackgroundColor="{AppThemeBinding Light={StaticResource SuccessContainerLight}, Dark={StaticResource SuccessContainerDark}}">
+                    <Label Text="SuccessContainer" />
+                </Border>
+                <Border Grid.Row="3" Grid.Column="1" BackgroundColor="{AppThemeBinding Light={StaticResource ErrorContainerLight}, Dark={StaticResource ErrorContainerDark}}">
+                    <Label Text="ErrorContainer" />
+                </Border>
+                <Border Grid.Row="4" Grid.Column="0">
                     <Label Style="{StaticResource WarningLabel}" Text="Warning" />
                 </Border>
-                <Border Grid.Row="3" Grid.Column="1" Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" StrokeThickness="4">
+                <Border Grid.Row="4" Grid.Column="1" Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" StrokeThickness="4">
                     <Label Text="Outline" />
+                </Border>
+                <Border Grid.Row="5" Grid.Column="0" BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+                    <Label Text="Background" />
                 </Border>
             </Grid>
 
@@ -44,7 +55,7 @@
                 <Label Style="{StaticResource TitleLabel}" Text="Title 22" />
                 <Label Style="{StaticResource SubtitleLabel}" Text="Subtitle 18" />
                 <Label Text="Body 16" />
-                <Label Style="{StaticResource CaptionLabel}" Text="Caption 13" />
+                <Label Style="{StaticResource CaptionLabel}" Text="Caption 14" />
             </VerticalStackLayout>
 
             <Label Style="{StaticResource TitleLabel}" Text="Botones" SemanticProperties.HeadingLevel="Level1" />
@@ -53,6 +64,11 @@
                 <Button Style="{StaticResource SecondaryButton}" Text="Secundario" />
                 <Button Style="{StaticResource TextButton}" Text="Texto" />
                 <Button Text="Deshabilitado" IsEnabled="False" />
+                <HorizontalStackLayout Spacing="{StaticResource SpaceS}">
+                    <Button Style="{StaticResource IconButton}" Text="{x:Static res:Icons.Back}" SemanticProperties.Description="Volver" />
+                    <Button Style="{StaticResource IconButton}" Text="{x:Static res:Icons.Bookmark}" SemanticProperties.Description="Marcar pregunta" />
+                    <Button Style="{StaticResource IconButton}" Text="{x:Static res:Icons.Close}" SemanticProperties.Description="Salir" IsEnabled="False" />
+                </HorizontalStackLayout>
             </VerticalStackLayout>
 
             <Label Style="{StaticResource TitleLabel}" Text="Tarjeta y estados" SemanticProperties.HeadingLevel="Level1" />
@@ -65,6 +81,122 @@
                     <Label Style="{StaticResource WarningLabel}" Text="Aviso: revisa este tema" />
                 </VerticalStackLayout>
             </Border>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Tarjeta destacada y chip" SemanticProperties.HeadingLevel="Level1" />
+            <Border Style="{StaticResource HeroCard}">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                    <Label Style="{StaticResource HeroLabel}" Text="Texto sobre PrimaryContainer" />
+                    <Border Style="{StaticResource Chip}" HorizontalOptions="Start" SemanticProperties.Description="Racha de 5 días">
+                        <HorizontalStackLayout Spacing="{StaticResource SpaceXs}">
+                            <Label Style="{StaticResource ChipIcon}" Text="{x:Static res:Icons.Streak}" />
+                            <Label Style="{StaticResource ChipLabel}" Text="5 días" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Button Text="Hacer un test" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Anillo de progreso" SemanticProperties.HeadingLevel="Level1" />
+            <Border Style="{StaticResource HeroCard}">
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                    <FlexLayout Wrap="Wrap" JustifyContent="Center">
+                        <controls:ProgressRing Margin="{StaticResource CatalogItemMargin}" Progress="0" Label="Objetivo diario" />
+                        <controls:ProgressRing Margin="{StaticResource CatalogItemMargin}" Progress="0.4" Label="Objetivo diario" />
+                        <controls:ProgressRing Margin="{StaticResource CatalogItemMargin}" Progress="1" Label="Objetivo diario" />
+                    </FlexLayout>
+                    <controls:ProgressRing x:Name="AnimatedRing" Progress="0.1" Label="Anillo animado" />
+                    <Button Style="{StaticResource SecondaryButton}" Text="Cambiar valor" Clicked="OnToggleRingClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Filas de lista" SemanticProperties.HeadingLevel="Level1" />
+            <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                <controls:ListRow Icon="{x:Static res:Icons.Quiz}" Title="Test por tema" Detail="8 preguntas para hoy" />
+                <controls:ListRow Icon="{x:Static res:Icons.MockExam}" Title="Simulacro" />
+                <controls:ListRow Icon="{x:Static res:Icons.PracticalCase}" Title="Supuestos prácticos con un título largo que ocupa varias líneas" Detail="3 pendientes de corregir" />
+            </VerticalStackLayout>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Opciones de respuesta" SemanticProperties.HeadingLevel="Level1" />
+            <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                <Border Style="{StaticResource AnswerOptionBorder}">
+                    <Label Text="Opción neutra" />
+                </Border>
+                <Border Style="{StaticResource AnswerOptionSelected}">
+                    <VerticalStackLayout>
+                        <Label Text="Opción seleccionada" />
+                        <Label Style="{StaticResource AnswerSelectedLabel}" Text="Seleccionada" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource AnswerOptionCorrect}">
+                    <HorizontalStackLayout Spacing="{StaticResource SpaceS}">
+                        <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
+                        <VerticalStackLayout>
+                            <Label Text="Opción correcta" />
+                            <Label Style="{StaticResource AnswerCorrectLabel}" Text="Correcta" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Style="{StaticResource AnswerOptionWrong}">
+                    <HorizontalStackLayout Spacing="{StaticResource SpaceS}">
+                        <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" />
+                        <VerticalStackLayout>
+                            <Label Text="Opción incorrecta" />
+                            <Label Style="{StaticResource AnswerWrongLabel}" Text="Tu respuesta" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Estados y aviso" SemanticProperties.HeadingLevel="Level1" />
+            <HorizontalStackLayout Spacing="{StaticResource SpaceM}">
+                <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Correct}" />
+                <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" />
+                <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" />
+            </HorizontalStackLayout>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Índice del simulacro" SemanticProperties.HeadingLevel="Level1" />
+            <Label Style="{StaticResource CaptionLabel}" Text="En blanco, respondida y pregunta actual." />
+            <HorizontalStackLayout>
+                <Grid>
+                    <Button Style="{StaticResource IndexCellButton}" Margin="{StaticResource IndexCellMargin}" Text="1" SemanticProperties.Description="Pregunta 1, sin responder" />
+                </Grid>
+                <Grid>
+                    <Button
+                        Style="{StaticResource IndexCellButton}"
+                        Margin="{StaticResource IndexCellMargin}"
+                        Text="2"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                        BorderColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"
+                        SemanticProperties.Description="Pregunta 2, respondida" />
+                </Grid>
+                <Grid>
+                    <Border
+                        BackgroundColor="Transparent"
+                        Padding="0"
+                        StrokeThickness="{StaticResource AnswerOptionStateStroke}"
+                        InputTransparent="True"
+                        AutomationProperties.IsInAccessibleTree="False"
+                        Stroke="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="{StaticResource IndexFrameCornerRadius}" />
+                        </Border.StrokeShape>
+                    </Border>
+                    <Button Style="{StaticResource IndexCellButton}" Margin="{StaticResource IndexCellMargin}" Text="3" SemanticProperties.Description="Pregunta 3, actual" />
+                </Grid>
+            </HorizontalStackLayout>
+
+            <Label Style="{StaticResource TitleLabel}" Text="Iconos" SemanticProperties.HeadingLevel="Level1" />
+            <FlexLayout BindableLayout.ItemsSource="{Binding IconItems}" Wrap="Wrap" Direction="Row" JustifyContent="Start">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="views:IconItem">
+                        <VerticalStackLayout WidthRequest="{StaticResource IconCatalogCellWidth}" Padding="{StaticResource SpaceXs}">
+                            <Label Style="{StaticResource IconLabel}" Text="{Binding Glyph}" />
+                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding Name}" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

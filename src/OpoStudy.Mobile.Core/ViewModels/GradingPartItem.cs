@@ -6,15 +6,10 @@ using OpoStudy.Mobile.Core.PracticalCases;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
-/// <summary>A criterion of the rubric with the points awarded. The mark is text plus icon, never only colour.</summary>
-public sealed record CriterionItem(string Description, string PointsText, string MarkText, string MarkIcon, bool IsComplete, bool IsNone)
+/// <summary>A criterion of the rubric with the points awarded. The mark is text plus icon (chosen by the view), never only colour.</summary>
+public sealed record CriterionItem(string Description, string PointsText, string MarkText, bool IsComplete, bool IsNone)
 {
     public bool IsPartial => !IsComplete && !IsNone;
-
-    /// <summary>Icon and text together, e.g. "✓ Completo".</summary>
-    public string MarkLabel => $"{MarkIcon} {MarkText}";
-
-    public string AccessibilityText => $"{Description}. {PointsText}. {MarkText}";
 
     public static CriterionItem From(CriterionScoreResponse criterion)
     {
@@ -22,14 +17,13 @@ public sealed record CriterionItem(string Description, string PointsText, string
 
         var complete = criterion.Awarded == criterion.Points;
         var none = !complete && criterion.Awarded == 0;
-        var (text, icon) = complete
-            ? (PracticalCaseTexts.CriterionComplete, "✓")
-            : none ? (PracticalCaseTexts.CriterionNone, "✕") : (PracticalCaseTexts.CriterionPartial, "◐");
+        var text = complete
+            ? PracticalCaseTexts.CriterionComplete
+            : none ? PracticalCaseTexts.CriterionNone : PracticalCaseTexts.CriterionPartial;
         return new CriterionItem(
             criterion.Description,
             PracticalCaseTexts.Ratio(criterion.Awarded, criterion.Points),
             text,
-            icon,
             complete,
             none);
     }
@@ -43,11 +37,8 @@ public sealed partial class GradingBlock(string title, string content) : Observa
     public string Content { get; } = content;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Indicator))]
     [NotifyPropertyChangedFor(nameof(StateText))]
     public partial bool IsExpanded { get; set; }
-
-    public string Indicator => IsExpanded ? "▾" : "▸";
 
     /// <summary>What a screen reader announces: the title and whether the block is open.</summary>
     public string StateText => $"{Title}, {(IsExpanded ? "desplegado" : "plegado")}";
