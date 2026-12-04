@@ -129,7 +129,7 @@ public sealed partial class MockExamViewModel(
     IDialogService dialogs,
     IScreenReaderAnnouncer announcer,
     TimeProvider timeProvider,
-    ILogger<MockExamViewModel> logger) : ViewModelBase, IQueryReceiver, IDisposable
+    ILogger<MockExamViewModel> logger) : ViewModelBase(announcer), IQueryReceiver, IDisposable
 {
     private const string MissingExerciseMessage = "No se ha podido abrir el ejercicio. Vuelve atrás e inténtalo de nuevo.";
 
@@ -488,7 +488,7 @@ public sealed partial class MockExamViewModel(
 
         if (toAnnounce is { } value)
         {
-            announcer.Announce(MockExamTexts.Announcement(value));
+            Announce(MockExamTexts.Announcement(value));
         }
     }
 
@@ -504,7 +504,7 @@ public sealed partial class MockExamViewModel(
         RemainingDescription = MockExamTexts.RemainingDescription(TimeSpan.Zero);
         IsTimeLow = true;
         IsLocked = true;
-        announcer.Announce(MockExamTexts.TimeUp);
+        Announce(MockExamTexts.TimeUp);
         _ = SubmitCoreAsync();
     }
 
@@ -632,7 +632,6 @@ public sealed partial class MockExamViewModel(
             LogSubmitFailed(ex, ex.GetType().FullName);
             ErrorMessage = ApiErrorMessages.From(ex);
             SubmitFailed = true;
-            announcer.Announce(ErrorMessage);
         }
         finally
         {
@@ -666,7 +665,7 @@ public sealed partial class MockExamViewModel(
 
         IsRunning = false;
         IsFinished = true;
-        announcer.Announce($"Simulacro entregado. Nota {ScoreText}. {PassedText}.");
+        Announce($"Simulacro entregado. Nota {ScoreText}. {PassedText}.");
     }
 
     private static MockExamResultLine ToLine(MockExamResultItem item)

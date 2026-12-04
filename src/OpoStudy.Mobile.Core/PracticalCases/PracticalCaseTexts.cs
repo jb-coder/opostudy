@@ -25,6 +25,8 @@ public static class PracticalCaseTexts
 
     public const string StatusRetrying = "El corrector no respondía. Lo reintentaremos en unos minutos.";
 
+    public const string SubmittedForGrading = "Supuesto enviado a corrección.";
+
     public const string StatusCompleted = "¡Corrección lista!";
 
     public const string GoalMet = "¡Objetivo del día cumplido!";

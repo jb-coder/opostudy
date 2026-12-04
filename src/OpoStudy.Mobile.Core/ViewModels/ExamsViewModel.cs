@@ -11,6 +11,7 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.Services;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
@@ -30,8 +31,11 @@ public sealed partial class ExamsViewModel(
     ISelectedExamStore selectedExams,
     IOfflineContentStore offlineContent,
     OfflineState offlineState,
-    ILogger<ExamsViewModel> logger) : OfflineAwareViewModel(offlineState)
+    IScreenReaderAnnouncer announcer,
+    ILogger<ExamsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
+    public const string EmptyText = "No hay oposiciones disponibles todavía.";
+
     private bool _loaded;
 
     public ObservableCollection<ExamItem> Exams { get; } = [];
@@ -72,6 +76,10 @@ public sealed partial class ExamsViewModel(
 
             _loaded = true;
             IsEmpty = Exams.Count == 0;
+            if (IsEmpty)
+            {
+                Announce(EmptyText);
+            }
         }
         catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
         {

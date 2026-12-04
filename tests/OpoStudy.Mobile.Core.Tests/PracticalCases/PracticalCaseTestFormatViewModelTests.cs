@@ -40,7 +40,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
     {
         _api.GetGradingQuotaAsync(Arg.Any<CancellationToken>()).Returns(PracticalCaseTestData.Quota());
         _api.GetGradingsAsync(0, 1, Arg.Any<CancellationToken>()).Returns(Array.Empty<GradingSummaryResponse>());
-        var sut = new PracticalCasesViewModel(_api, _navigation, new FakeDraftStore(), _offline.State, NullLogger<PracticalCasesViewModel>.Instance);
+        var sut = new PracticalCasesViewModel(_api, _navigation, new FakeDraftStore(), _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<PracticalCasesViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }

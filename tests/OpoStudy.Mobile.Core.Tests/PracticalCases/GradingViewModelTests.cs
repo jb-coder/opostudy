@@ -27,11 +27,13 @@ public sealed class GradingViewModelTests
 
     private readonly FakeDraftStore _drafts = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 23, 9, 0, 0, TimeSpan.Zero));
 
     private GradingViewModel CreateSut()
     {
-        var sut = new GradingViewModel(_api, _navigation, _dialogs, _drafts, _time, NullLogger<GradingViewModel>.Instance);
+        var sut = new GradingViewModel(_api, _navigation, _dialogs, _drafts, _time, _announcer, NullLogger<GradingViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.GradingId] = PracticalCaseTestData.GradingId });
         return sut;
     }
@@ -112,6 +114,53 @@ public sealed class GradingViewModelTests
 
         _time.Advance(TimeSpan.FromMinutes(1));
         Calls().ShouldBe(3);
+    }
+
+    [Fact]
+    public async Task Polling_ProcessingThenCompleted_AnnouncesTheCompletionOnce()
+    {
+        GivenResponses(
+            PracticalCaseTestData.Grading("Processing"),
+            PracticalCaseTestData.Grading("Processing"),
+            PracticalCaseTestData.Grading("Completed", score: 20m));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await AdvanceAndWaitForPollAsync(TimeSpan.FromSeconds(3));
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+
+        await AdvanceAndWaitForPollAsync(TimeSpan.FromSeconds(5));
+        await PracticalCaseTestData.EventuallyAsync(() => sut.IsCompleted);
+
+        _announcer.Received(1).Announce("¡Corrección lista!");
+        _announcer.ReceivedWithAnyArgs(1).Announce(default!);
+    }
+
+    [Fact]
+    public async Task Polling_ProcessingThenFailed_AnnouncesTheFailureOnce()
+    {
+        GivenResponses(
+            PracticalCaseTestData.Grading("Processing"),
+            PracticalCaseTestData.Grading("Failed", failureCode: "grading.provider_unavailable"));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await AdvanceAndWaitForPollAsync(TimeSpan.FromSeconds(3));
+        await PracticalCaseTestData.EventuallyAsync(() => sut.IsFailed);
+
+        _announcer.Received(1).Announce("El corrector no está disponible ahora mismo.");
+        _announcer.ReceivedWithAnyArgs(1).Announce(default!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_AlreadyCompleted_AnnouncesNothing()
+    {
+        GivenResponses(PracticalCaseTestData.Grading("Completed", score: 18.5m));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
     }
 
     [Fact]

@@ -9,6 +9,7 @@ using OpoStudy.Contracts.Gradings;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.PracticalCases;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
@@ -47,7 +48,8 @@ public sealed partial class GradingsViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
     OfflineState offlineState,
-    ILogger<GradingsViewModel> logger) : OfflineAwareViewModel(offlineState)
+    IScreenReaderAnnouncer announcer,
+    ILogger<GradingsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
     internal const int PageSize = 20;
 
@@ -174,6 +176,10 @@ public sealed partial class GradingsViewModel(
 
         CanLoadMore = page.Count >= PageSize;
         IsEmpty = Items.Count == 0;
+        if (IsEmpty)
+        {
+            Announce(PracticalCaseTexts.NoGradings);
+        }
     }
 
     private void ShowNeedsConnection()
@@ -182,6 +188,7 @@ public sealed partial class GradingsViewModel(
         IsEmpty = false;
         CanLoadMore = false;
         NeedsConnection = true;
+        Announce(PracticalCaseTexts.NeedsConnection);
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the grading history ({ExceptionType})")]

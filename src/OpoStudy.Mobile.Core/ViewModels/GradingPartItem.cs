@@ -11,8 +11,6 @@ public sealed record CriterionItem(string Description, string PointsText, string
 {
     public bool IsPartial => !IsComplete && !IsNone;
 
-    public string AccessibilityText => $"{Description}. {PointsText}. {MarkText}";
-
     public static CriterionItem From(CriterionScoreResponse criterion)
     {
         ArgumentNullException.ThrowIfNull(criterion);

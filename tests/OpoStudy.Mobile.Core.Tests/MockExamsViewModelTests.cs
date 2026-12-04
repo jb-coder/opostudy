@@ -28,6 +28,8 @@ public sealed class MockExamsViewModelTests
 
     private readonly OfflineDoubles _offline = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     private static ExamExerciseResponse Exercise(int number = 1, int questionCount = 55, int available = 100, decimal penalty = 0.5m) =>
@@ -37,7 +39,7 @@ public sealed class MockExamsViewModelTests
     {
         _api.GetExercisesAsync(_examId, Arg.Any<CancellationToken>()).Returns(exercises);
         _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
-        var sut = new MockExamsViewModel(_api, _navigation, _dialogs, _preferences, _offline.State, NullLogger<MockExamsViewModel>.Instance);
+        var sut = new MockExamsViewModel(_api, _navigation, _dialogs, _preferences, _offline.State, _announcer, NullLogger<MockExamsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador" });
         return sut;
     }
@@ -85,6 +87,48 @@ public sealed class MockExamsViewModelTests
         await sut.OnAppearingAsync();
 
         sut.IsEmpty.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_WithoutExercises_AnnouncesTheEmptyStateOnce()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(MockExamTexts.Empty);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Success_AnnouncesNothing()
+    {
+        var sut = CreateSut(Exercise());
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesTheErrorOnce()
+    {
+        var sut = CreateSut();
+        _api.GetExercisesAsync(_examId, Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_WhenOffline_AnnouncesTheNeedsConnectionMessageOnce()
+    {
+        _offline.Network.HasInternet.Returns(false);
+        var sut = CreateSut(Exercise());
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(MockExamTexts.NeedsConnection);
     }
 
     [Fact]

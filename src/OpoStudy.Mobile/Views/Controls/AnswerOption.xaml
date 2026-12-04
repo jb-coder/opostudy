@@ -32,6 +32,7 @@
             AutomationProperties.IsInAccessibleTree="False">
             <!-- Letter in a circle -->
             <Border
+                x:Name="LetterCircle"
                 Padding="0"
                 Stroke="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}"
                 StrokeThickness="{StaticResource AnswerOptionStroke}"
@@ -43,7 +44,9 @@
                     <RoundRectangle CornerRadius="{StaticResource CornerRadiusPillShape}" />
                 </Border.StrokeShape>
                 <Label
+                    x:Name="LetterLabel"
                     Style="{StaticResource ChipLabel}"
+                    SizeChanged="OnLetterSizeChanged"
                     TextColor="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}"
                     Text="{Binding Letter, Source={x:Reference Root}}"
                     HorizontalOptions="Center"

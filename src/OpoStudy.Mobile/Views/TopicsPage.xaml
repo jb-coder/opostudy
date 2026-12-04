@@ -26,7 +26,7 @@
                     <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                        <Label Text="Preguntas por test" />
+                        <Label Text="Preguntas por test" AutomationProperties.IsInAccessibleTree="False" />
                         <Picker
                             Title="Preguntas por test"
                             ItemsSource="{Binding QuestionCountOptions}"
@@ -51,7 +51,7 @@
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
                         <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
-                            <Label Text="Solo preguntas falladas" VerticalOptions="Center" />
+                            <Label Text="Solo preguntas falladas" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False" />
                             <Switch
                                 Grid.Column="1"
                                 IsToggled="{Binding MistakesOnly}"
@@ -66,7 +66,7 @@
                     </VerticalStackLayout>
 
                     <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
-                        <Label Text="Solo preguntas marcadas" VerticalOptions="Center" />
+                        <Label Text="Solo preguntas marcadas" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False" />
                         <Switch
                             Grid.Column="1"
                             IsToggled="{Binding BookmarkedOnly}"
@@ -95,7 +95,7 @@
 
                     <Label
                         Style="{StaticResource CaptionLabel}"
-                        Text="Esta oposición aún no tiene temas."
+                        Text="{x:Static vm:TopicsViewModel.EmptyText}"
                         IsVisible="{Binding IsEmpty}" />
                 </VerticalStackLayout>
             </CollectionView.Header>

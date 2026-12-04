@@ -41,6 +41,8 @@ public sealed class SettingsViewModelTests
 
     private readonly OfflineDoubles _offline = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private readonly FakeReminderStore _reminderStore = new();
 
     private readonly IReminderScheduler _scheduler = ReminderTestSupport.SupportedScheduler();
@@ -73,6 +75,7 @@ public sealed class SettingsViewModelTests
             _offline.Quizzes,
             _appInfo,
             _time,
+            _announcer,
             NullLogger<SettingsViewModel>.Instance);
 
     [Fact]
@@ -243,6 +246,62 @@ public sealed class SettingsViewModelTests
         _reminderStore.Settings.Enabled.ShouldBeFalse();
         sut.ReminderNotice.ShouldBe("Activa las notificaciones de OpoStudy en los ajustes de Android para recibir el recordatorio.");
         sut.HasReminderNotice.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task ChangeDailyGoalCommand_ApiFails_AnnouncesTheErrorOnce()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("30");
+        _api.UpdateDailyGoalAsync(Arg.Any<UpdateDailyGoalRequest>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.ChangeDailyGoalCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task ReminderEnabled_SwitchedOnWithPermissionDenied_AnnouncesTheNoticeOnce()
+    {
+        _scheduler.RequestPermissionAsync().Returns(false);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.ReminderEnabled = true;
+
+        _announcer.Received(1).Announce(sut.ReminderNotice);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ExamsFail_AnnouncesTheLoadErrorOnce()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoExams_AnnouncesTheEmptyStateOnce()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(SettingsViewModel.NoExamsText);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Success_AnnouncesNothing()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
     }
 
     [Fact]

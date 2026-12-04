@@ -115,25 +115,25 @@
                                 Spacing="{StaticResource SpaceM}"
                                 VerticalOptions="Center">
                                 <VerticalStackLayout SemanticProperties.Description="{Binding AnsweredText, StringFormat='Respondidas: {0}'}">
-                                    <Label
+                                    <Label AutomationProperties.IsInAccessibleTree="False"
                                         Style="{StaticResource SubtitleLabel}"
                                         Text="{Binding AnsweredText}"
                                         TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
-                                    <Label Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.AnsweredLabel}" />
+                                    <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.AnsweredLabel}" />
                                 </VerticalStackLayout>
                                 <VerticalStackLayout SemanticProperties.Description="{Binding QuizzesText, StringFormat='Tests completados: {0}'}">
-                                    <Label
+                                    <Label AutomationProperties.IsInAccessibleTree="False"
                                         Style="{StaticResource SubtitleLabel}"
                                         Text="{Binding QuizzesText}"
                                         TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
-                                    <Label Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.QuizzesLabel}" />
+                                    <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.QuizzesLabel}" />
                                 </VerticalStackLayout>
                                 <VerticalStackLayout SemanticProperties.Description="{Binding TopicsText, StringFormat='Temas practicados: {0}'}">
-                                    <Label
+                                    <Label AutomationProperties.IsInAccessibleTree="False"
                                         Style="{StaticResource SubtitleLabel}"
                                         Text="{Binding TopicsText}"
                                         TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
-                                    <Label Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.TopicsLabel}" />
+                                    <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource HeroLabel}" Text="{x:Static stats:StatsTexts.TopicsLabel}" />
                                 </VerticalStackLayout>
                             </VerticalStackLayout>
                         </FlexLayout>
@@ -155,10 +155,10 @@
                         <VerticalStackLayout Spacing="{StaticResource SpaceM}">
                             <!-- The description is on the text only: the button stays a separate element for TalkBack. -->
                             <VerticalStackLayout Spacing="{StaticResource SpaceS}" SemanticProperties.Description="{Binding AccessibilityText}">
-                                <Label FontFamily="AppBold" Text="{Binding Title}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{Binding Section}" IsVisible="{Binding HasSection}" />
-                                <ProgressBar Progress="{Binding Progress}" />
-                                <Label Style="{StaticResource CaptionLabel}" Text="{Binding SummaryText}" />
+                                <Label AutomationProperties.IsInAccessibleTree="False" FontFamily="AppBold" Text="{Binding Title}" />
+                                <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource CaptionLabel}" Text="{Binding Section}" IsVisible="{Binding HasSection}" />
+                                <ProgressBar Progress="{Binding Progress}" AutomationProperties.IsInAccessibleTree="False" />
+                                <Label AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource CaptionLabel}" Text="{Binding SummaryText}" />
                             </VerticalStackLayout>
                             <Grid
                                 ColumnDefinitions="Auto,*"
@@ -223,7 +223,7 @@
                                                 Style="{StaticResource CaptionLabel}"
                                                 Text="{Binding .}"
                                                 HorizontalOptions="Center"
-                                                SemanticProperties.Description="{Binding .}" />
+                                                AutomationProperties.IsInAccessibleTree="False" />
                                         </Grid>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
@@ -238,6 +238,9 @@
                                                 IsVisible="{Binding HasDate}"
                                                 InputTransparent="{Binding IsFuture}"
                                                 SemanticProperties.Description="{Binding Description}">
+                                                <Border.Behaviors>
+                                                    <controls:TapButtonBehavior />
+                                                </Border.Behaviors>
                                                 <Border.GestureRecognizers>
                                                     <TapGestureRecognizer
                                                         Command="{Binding SelectDayCommand, Source={RelativeSource AncestorType={x:Type vm:StatsViewModel}}}"
@@ -260,7 +263,7 @@
                                                     </DataTrigger>
                                                 </Border.Triggers>
                                                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-                                                    <Label Text="{Binding DayText}" HorizontalOptions="Center">
+                                                    <Label Text="{Binding DayText}" HorizontalOptions="Center" AutomationProperties.IsInAccessibleTree="False">
                                                         <Label.Triggers>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsToday}" Value="True">
                                                                 <Setter Property="FontFamily" Value="AppBold" />
@@ -363,7 +366,7 @@
                                                     MinimumWidthRequest="{StaticResource ChartBarSlotWidth}"
                                                     Spacing="{StaticResource SpaceXs}"
                                                     SemanticProperties.Description="{Binding AccessibilityText}">
-                                                    <Label
+                                                    <Label AutomationProperties.IsInAccessibleTree="False"
                                                         Style="{StaticResource CaptionLabel}"
                                                         Text="{Binding PercentText}"
                                                         LineBreakMode="NoWrap"
@@ -375,7 +378,7 @@
                                                             AnchorY="1"
                                                             ScaleY="{Binding Fraction}" />
                                                     </Grid>
-                                                    <Label
+                                                    <Label AutomationProperties.IsInAccessibleTree="False"
                                                         Style="{StaticResource CaptionLabel}"
                                                         Text="{Binding DateText}"
                                                         LineBreakMode="NoWrap"
