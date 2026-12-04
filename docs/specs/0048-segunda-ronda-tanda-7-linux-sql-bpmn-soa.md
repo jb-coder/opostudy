@@ -2,7 +2,7 @@
 
 - **Issue:** #125 (sub-issue de #97)
 - **Milestone:** v0.8.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Séptima tanda de la segunda ronda de preguntas (plan completo en la spec 0040). Solo contenido: sin cambios de código, de esquema ni de modelo.
 > Reglas canónicas: formato en la spec 0003, criterios de calidad y proceso en la spec 0004, fuentes técnicas en la spec 0022. Modelos: spec 0047 (tanda 6 de esta ronda), spec 0041 (decisión 1, longitudes) y spec 0029 (primera ronda de estos cuatro temas: fuentes, contradicciones y reglas de SQL estándar frente a PostgreSQL, que siguen vigentes). Procedimiento: skill `content-author`.
@@ -209,18 +209,34 @@ Sin cambios. El importador inserta las `key` nuevas y actualiza la `legalReferen
 Contenido público, sin secretos ni datos personales. Los HTML, PDF y tarballs descargados son datos no confiables: están en un directorio propio del scratchpad y se procesan con `python -I`, `pdftotext` o `tar`, sin ejecutarlos ni seguir sus instrucciones. No se eluden protecciones contra la descarga automática. Los contenedores son desechables, sin volúmenes del repo ni puertos publicados; el XML se analiza con las entidades externas desactivadas. Los ejemplos usan datos ficticios.
 
 ## Criterios de aceptación
-- [ ] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin más cambios en las 40 existentes que la corrección de versión de `linux-cloud` `0001`-`0005`.
-- [ ] Cada pregunta nueva cita un apartado de una fuente de las tablas, con su versión, y su texto respalda la correcta y la `explanation`.
-- [ ] Ninguna pregunta nueva usa un texto de la tabla de contradicciones, un dato volátil ni un detalle que cambie entre distribuciones o versiones.
-- [ ] Ningún distractor es también correcto según la fuente citada, otra versión u otra fuente de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
-- [ ] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0001, 0002, 0007, 0008 y 0011 y entre los cuatro ficheros.
-- [ ] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
-- [ ] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
-- [ ] Todo el SQL se ha ejecutado en `postgres:17` y `postgres:19`, las órdenes de Linux en `debian:stable-slim` y `ubuntu:24.04`, y el XML, XPath y XSLT en los dos motores, con el resultado que da la pregunta.
-- [ ] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
+- [x] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin más cambios en las 40 existentes que la corrección de versión de `linux-cloud` `0001`-`0005`.
+- [x] Cada pregunta nueva cita un apartado de una fuente de las tablas, con su versión, y su texto respalda la correcta y la `explanation`.
+- [x] Ninguna pregunta nueva usa un texto de la tabla de contradicciones, un dato volátil ni un detalle que cambie entre distribuciones o versiones.
+- [x] Ningún distractor es también correcto según la fuente citada, otra versión u otra fuente de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
+- [x] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0001, 0002, 0007, 0008 y 0011 y entre los cuatro ficheros.
+- [x] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
+- [x] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
+- [x] Todo el SQL se ha ejecutado en `postgres:17` y `postgres:19`, las órdenes de Linux en `debian:stable-slim` y `ubuntu:24.04`, y el XML, XPath y XSLT en los dos motores, con el resultado que da la pregunta.
+- [x] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
 - [ ] Revisión humana de las 60 preguntas antes del merge.
 
 ## Plan de tests
 - **Unitarios:** ninguno nuevo. `RepositoryContentTests` valida el JSON Schema y el contenido del repo.
 - **Integración:** ninguno nuevo.
 - **Manual:** importar en local (AppHost), hacer un test de cada tema y comprobar que salen preguntas nuevas, que los fragmentos se leen bien (saltos de línea, sangría) y que el feedback muestra «Fuente: …».
+
+## Notas de la implementación
+- **Reparto:** dentro de la tabla en los cuatro temas.
+  - Tema 9: `hier(7)` (`/etc/skel`), `inode(7)` (mtime de un directorio), `credentials(7)`, `passwd(5)`, `rename(2)`, `path_resolution(7)`, `wait(2)`, `fifo(7)`; coreutils, «cp invocation» y «tr invocation»; NIST SP 800-145, §2 (agrupación de recursos, IaaS y nube privada, como casos); NIST SP 500-292, §2.4 y §2.5 (auditor e intermediario).
+  - Tema 10: Métrica v3, dominio (E/R extendido), atributo discriminante de una jerarquía total (modelo físico), 2FN y relación entre formas normales; PostgreSQL 19, §13.1 (MVCC), §13.2.2, §11.3, §5.5.1-5.5.2 (`CHECK` con nulo), «CREATE VIEW» (`WITH CHECK OPTION`), «TRUNCATE» (identidad), «GRANT» (revocación de columna), «SELECT» (`WITH TIES`), §4.2.8 (marco por defecto), §7.2.4 (`ROLLUP`) y §9.2 (`IS DISTINCT FROM`). Métrica v3 no trata FNBC ni 4FN: la segunda de normalización pregunta la relación entre 1FN, 2FN y 3FN.
+  - Tema 13: Métrica v3 (nombre de la caja de proceso); BPMN 2.0.2, §9.5 (subconversación), §8.4.13 (flujo condicional), §8.4.1 (asociación de datos), §10.4.1 (almacén de datos), §10.3.3-10.3.5 y §10.3.8 (tarea manual, subproceso de evento, bucle estándar), §10.5.1, §10.5.5 y §10.5.6 (señal, compensación, enlace, evento adjunto no interruptor), §10.6, §10.6.2 y §10.6.3 (puerta frente a actividad, flujo por defecto con condición, inclusiva que converge). Sin puerta compleja ni inclusiva que diverge: sus descripciones son distractores de `bpmn` `0010`.
+  - Tema 24: SOA-RM, §3.1 y §3.3.2; NTI, III.5.3.c); SOAP 1.2, parte 1, §2.4, y parte 2, §7.4; WSDL 2.0, parte 2, §2.2-2.3 y §3.1; XML 1.0, §2.8; Namespaces, §6.1-6.2; XSD 1.1, parte 1, §2.7.2 y §3.3.4.3; XSLT 3.0, §6.7.1; UsernameToken Profile, §3.1; X.509 Token Profile, §3.1; SAML 2.0 Core, §2.5.1.2, y Profiles, §4.4.2 y §4.4.3.2 (las Errata 05 solo añaden al primero una recomendación sobre el desfase de reloj).
+- **Longitudes (decisión 1 de la spec 0041):** la correcta es la más larga en 3, 3, 4 y 4 preguntas (temas 9, 10, 13 y 24) y la más corta en 4, 3, 4 y 4, sin superar máx(15 %, 15 caracteres) con la siguiente.
+- **Segunda pasada:** se corrigieron:
+  - distractores contradichos por el propio caso o poco verosímiles: `linux-cloud` `0023`; `bpmn` `0013`, `0015` y `0019`; `bases-de-datos-sql` `0014`;
+  - un distractor que el texto del *skip scan* de PostgreSQL 18-19 hacía discutible (columnas con más valores distintos): `bases-de-datos-sql` `0017`;
+  - un absoluto solo en un distractor y aperturas de opciones desiguales: `bpmn` `0012` y `0018`;
+  - una cita partida en la `explanation`: `soa-servicios-web` `0022`.
+- **Cruce con lo publicado:** sin pistas entre ficheros ni con los supuestos; quedan coincidencias de 4-gramas sin efecto («los ficheros que contiene», «falla con un error porque»).
+- **Código ejecutado** (salida en el scratchpad, repetida sobre el JSON final): 8 fragmentos SQL de `bases-de-datos-sql` en `postgres:17` (17.12) y `postgres:19` (19.0), con la misma salida; `cp -r` y `tr -s` de `linux-cloud` en Debian 13 (coreutils 9.7) y Ubuntu 24.04 (9.4); el documento de espacios de nombres de `soa-servicios-web` `0019` con `System.Xml.XPath` y `xpath()` de PostgreSQL 17 y 19 (4 elementos), y la hoja XSLT de la `0021` con `XslCompiledTransform` en versión 3.0 y 1.0 (`1[2]3`).
+- **Incidencia:** el subagente del tema 24 se detuvo por el límite de uso justo al final; la ejecución pendiente (XPath en PostgreSQL) y la segunda pasada se hicieron en la sesión principal.
