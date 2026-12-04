@@ -1,5 +1,6 @@
 // Audits a `uiautomator dump` file: finds interactive nodes without an accessible name
-// ("unlabeled") and touch targets smaller than 48 dp ("small-target").
+// ("unlabeled"), touch targets smaller than 48 dp ("small-target") and controls whose content-desc does not contain their visible text
+// ("label-in-name", WCAG 2.5.3).
 // With --reading-order it also prints, after the findings, what TalkBack should read, in tree order: interactive nodes
 // ("clickable", named after their own text/content-desc or, if none, their descendants') and nodes with text or content-desc that
 // are not inside an interactive node ("text"). One line per node: index, kind, name, size and position in dp.
@@ -96,6 +97,11 @@ foreach (var node in nodes.Where(n => package is null || (string?)n.Attribute("p
     {
         findings.Add(Describe("small-target", node, density.Value));
     }
+
+    if (!LabelInName(node))
+    {
+        findings.Add(Describe("label-in-name", node, density.Value));
+    }
 }
 
 foreach (var line in findings)
@@ -151,6 +157,20 @@ static (double Width, double Height)? SizeDp(XElement node, double density)
 
     int V(int g) => int.Parse(m.Groups[g].Value, CultureInfo.InvariantCulture);
     return ((V(3) - V(1)) * 160.0 / density, (V(4) - V(2)) * 160.0 / density);
+}
+
+// WCAG 2.5.3: when a control has both visible text and a content-desc, the content-desc (what TalkBack and voice control use)
+// must contain the visible text. Icon glyphs (private use area) are not visible words and are ignored.
+static bool LabelInName(XElement node)
+{
+    var text = ((string?)node.Attribute("text"))?.Trim();
+    var description = (string?)node.Attribute("content-desc");
+    if (string.IsNullOrEmpty(text) || string.IsNullOrWhiteSpace(description) || text.All(c => c is >= '' and <= ''))
+    {
+        return true;
+    }
+
+    return description.Contains(text, StringComparison.CurrentCultureIgnoreCase);
 }
 
 static bool IsSmall(XElement node, double density) =>
@@ -216,10 +236,11 @@ static void PrintReadingOrder(XDocument doc, string? package, double density)
     }
 }
 
+// TalkBack reads content-desc instead of text when both are set (an icon button has a glyph as text and its name as content-desc).
 static string? OwnName(XElement node)
 {
-    var text = (string?)node.Attribute("text");
-    return !string.IsNullOrWhiteSpace(text) ? text : (string?)node.Attribute("content-desc") is { } d && !string.IsNullOrWhiteSpace(d) ? d : null;
+    var description = (string?)node.Attribute("content-desc");
+    return !string.IsNullOrWhiteSpace(description) ? description : (string?)node.Attribute("text") is { } t && !string.IsNullOrWhiteSpace(t) ? t : null;
 }
 
 // Own text or content-desc; otherwise the names of the descendants, in tree order.

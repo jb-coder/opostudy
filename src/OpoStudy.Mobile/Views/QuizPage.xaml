@@ -60,13 +60,13 @@
             </VerticalStackLayout>
         </Grid>
 
-        <!-- Progress (animated from the code-behind only when animations are on) -->
+        <!-- Progress (animated from the code-behind only when animations are on). Hidden from the reader: the header already says «Pregunta N de M». -->
         <ProgressBar
             x:Name="QuizProgress"
             Grid.Row="1"
             Margin="{StaticResource ProgressBarMargin}"
             IsVisible="{Binding IsQuestionVisible}"
-            SemanticProperties.Description="{Binding ProgressText}" />
+            AutomationProperties.IsInAccessibleTree="False" />
 
         <ScrollView Grid.Row="2">
             <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceL}">
@@ -184,8 +184,7 @@
                         Style="{StaticResource TextButton}"
                         Text="Reportar error en la pregunta"
                         Command="{Binding ReportCommand}"
-                        IsVisible="{Binding ShowQuestionActions}"
-                        SemanticProperties.Description="Reportar un error en la pregunta" />
+                        IsVisible="{Binding ShowQuestionActions}" />
                 </VerticalStackLayout>
 
                 <!-- Summary -->

@@ -37,9 +37,6 @@ public sealed partial class ExerciseItem(ExamExerciseResponse exercise, string p
 
     public bool HasAvailabilityText => !IsAvailable;
 
-    public string AccessibilityText =>
-        $"{Title}. {Details}. {PenaltyText}" + (IsAvailable ? string.Empty : $". {AvailabilityText}");
-
     [ObservableProperty]
     public partial string PassScoreText { get; set; } = passScoreText;
 

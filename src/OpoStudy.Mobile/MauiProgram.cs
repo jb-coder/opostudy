@@ -41,6 +41,7 @@ public static class MauiProgram
 #if ANDROID
         ProgressBarTrack.Register();
         ButtonInsets.Register();
+        CollectionItemFocus.Register();
         SelectableLabelSupport.Register();
 #endif
 

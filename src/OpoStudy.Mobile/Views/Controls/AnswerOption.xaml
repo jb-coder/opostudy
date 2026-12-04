@@ -39,13 +39,14 @@
                 BackgroundColor="Transparent"
                 MinimumWidthRequest="{StaticResource AnswerLetterSize}"
                 MinimumHeightRequest="{StaticResource AnswerLetterSize}"
-                SizeChanged="OnLetterCircleSizeChanged"
                 VerticalOptions="Start">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="{StaticResource CornerRadiusPillShape}" />
                 </Border.StrokeShape>
                 <Label
+                    x:Name="LetterLabel"
                     Style="{StaticResource ChipLabel}"
+                    SizeChanged="OnLetterSizeChanged"
                     TextColor="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}"
                     Text="{Binding Letter, Source={x:Reference Root}}"
                     HorizontalOptions="Center"

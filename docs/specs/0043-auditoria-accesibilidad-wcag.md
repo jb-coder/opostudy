@@ -150,3 +150,31 @@ Sin cambios de API ni de datos. Los volcados, capturas y logs de TalkBack se que
 - **Integración:** no aplica.
 - **Manual (emulador):** inventario completo con las comprobaciones por estado, «Quitar animaciones» y contraste una vez, y los 7 recorridos con TalkBack (persona). Resultado en el registro.
 - **Herramienta:** `AuditUiDump.cs --reading-order` sobre un volcado de Inicio y de Ajustes; la lista coincide con lo que lee TalkBack en esas pantallas.
+
+## Registro
+Emulador Pixel (1080x2340, 440 dpi, API 35), entorno local de Aspire, 4 de diciembre de 2026. Volcados con `uiautomator dump --compressed` y `AuditUiDump.cs --reading-order`. Leyenda: ✔ hecho sin hallazgos pendientes; ⚠ hallazgo corregido en esta rama; ✱ excepción justificada; — no aplica; ⏳ pendiente (motivo en notas).
+
+| Pantalla | Estado | 200 % | Auditoría | Grises | Apaisado | Teclado | TalkBack | Notas |
+|---|---|---|---|---|---|---|---|---|
+| Inicio | éxito, objetivo cumplido, sin conexión | ✔ | ⚠ | ✔ | ✔ | — | ⏳ | Los días de la racha se leían «X: …» (TalkBack dice «equis») y repetían la letra: ahora nombre completo del día y la letra, oculta al lector. Barra de nivel leída dos veces: oculta (la etiqueta ya lo dice). |
+| Inicio | carga | — | — | — | — | — | — | No se pudo ver: con red GPRS (`adb emu network delay gprs`) la API local responde al instante y la app muestra lo guardado. Cubierto por los tests de los avisos. |
+| Exámenes, Temas | éxito, sin conexión | ✔ | ⚠ | — | ✔ | ⚠ | ⏳ | Cada fila de `CollectionView` tenía dos paradas de foco (contenedor sin nombre + `ListRow`): corregido de forma global con `CollectionItemFocus`. Etiquetas de «Preguntas por test» y de los interruptores leídas dos veces: ocultas. ✱ La última fila sale `small-target` porque la corta el scroll. |
+| Test | pregunta, incorrecta, correcta, resumen | ✔ | ⚠ | ✔ | ✔ | ✔ | ⏳ | «Reportar error en la pregunta» se anunciaba «Reportar un error…» (2.5.3): se quita la descripción. Barra de progreso leída dos veces («Pregunta N de M»): oculta. Círculo de la letra al 200 % y al volver al 100 %: ahora se mide sin restricciones y queda redondo. ✱ El título del tema se trunca a dos líneas en la cabecera; TalkBack lo lee entero y está completo en Temas. |
+| Simulacros | lista, sin conexión | — | ⚠ | — | — | — | ⏳ | La tarjeta del ejercicio leía su descripción y luego cada etiqueta: se quita la descripción (el título sigue siendo encabezado). |
+| Simulacro | en marcha, opción elegida, diálogo de salir | — | ✔ | ✔ | — | — | ⏳ | El volcado comprimido sí funciona con el contador en marcha. ✱ «Dejar en blanco» sale `small-target` porque la corta el scroll. Avisos de 10/5/1 min y entrega: ya en #135 y en tests. |
+| Supuestos | lista, sin conexión, supuesto, campos | — | ✔ | — | — | ✔ | ⏳ | «Enviar a corregir» desactivado sin respuestas: el teclado lo salta, correcto. ✱ Campo cortado por el scroll. |
+| Correcciones | lista, completada, fallida, en curso | — | ⚠ | — | — | — | ⏳ | Estados fallida y en curso forzados con `psql` y restaurados. Cada criterio de la rúbrica se leía tres veces (descripción del bloque + etiquetas): se quita la descripción del bloque. |
+| Progreso | éxito, sin conexión, calendario, día elegido | — | ⚠ | ✔ | ✔ | ⚠ | ⏳ | Mosaicos y tarjetas de tema repetían cada texto: etiquetas internas ocultas. Cabecera L-M-X… oculta (cada día ya dice su fecha). Los días solo respondían al toque: ahora `TapButtonBehavior` los hace botón (TalkBack y Intro). ✱ Días de unos 43x45 dp (2.5.8 se cumple; 48 dp no caben en 7 columnas). |
+| Ajustes | éxito, error sin conexión | ✔ | ⚠ | — | ✔ | — | ⏳ | «Oposición», «Avisarme cada día» y «Hora del aviso» se leían dos veces: la etiqueta se oculta (y la del selector de hora ahora coincide). ✱ «Cerrar sesión» cortado por el scroll. |
+| Aviso «Sin conexión» (`OfflineBanner`) | todas las pantallas | — | ⚠ | — | — | — | ⏳ | Se leía dos veces (descripción del borde + etiqueta): se quita la descripción. |
+| Barra de pestañas | pestaña activa | — | ✔ | — | ✔ | — | ⏳ | La pestaña activa no es pulsable y lee su nombre. |
+| Arranque y acceso | carga, errores, confirmación | ⏳ | ⏳ | — | ⏳ | ⏳ | ⏳ | Requiere cerrar sesión y volver a entrar con credenciales: se hace en los recorridos 1 y 7. |
+| Estados vacíos (usuario nuevo) | Exámenes, Temas, Simulacros, Supuestos, Correcciones, Progreso | ⏳ | ⏳ | — | — | — | ⏳ | Requiere registrar un usuario de prueba. Los avisos están cubiertos por tests. |
+| Notificaciones | recordatorio, racha en riesgo | — | — | — | — | — | — | Sin emojis (tests de `ReminderMessages`). |
+
+Una vez para toda la app:
+- **«Quitar animaciones»:** Inicio, Progreso y test con `animator_duration_scale 0`: el anillo y las barras aparecen ya con su valor; no se pierde información. ✔
+- **Contraste:** `ContrastCheck.cs` termina con código 0. ✔
+- **Foco de teclado:** visible (resaltado gris del sistema sobre filas, opciones y días), sin trampas. ✔
+
+Pendiente de decidir: el título de cada página apilada se lee dos veces (título de la barra de navegación y encabezado de la página). No incumple WCAG; quitar uno de los dos es un cambio visual.

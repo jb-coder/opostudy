@@ -60,8 +60,7 @@
                         <VerticalStackLayout Spacing="{StaticResource SpaceM}">
                             <Grid
                                 ColumnDefinitions="Auto,*"
-                                ColumnSpacing="{StaticResource SpaceM}"
-                                SemanticProperties.Description="{Binding AccessibilityText}">
+                                ColumnSpacing="{StaticResource SpaceM}">
                                 <Border
                                     Padding="0"
                                     Stroke="Transparent"
@@ -104,7 +103,7 @@
                             </Grid>
 
                             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                                <Label Text="Nota para aprobar" />
+                                <Label Text="Nota para aprobar" AutomationProperties.IsInAccessibleTree="False" />
                                 <Entry
                                     Keyboard="Numeric"
                                     Text="{Binding PassScoreText}"

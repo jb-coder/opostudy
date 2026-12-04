@@ -61,9 +61,9 @@ public sealed class DailyGoalCardTests
 
         dots[0].IsProtected.ShouldBeTrue();
         dots[0].IsMet.ShouldBeFalse();
-        dots[0].AccessibilityText.ShouldBe("X: día protegido");
+        dots[0].AccessibilityText.ShouldBe("Miércoles: día protegido");
         dots[1].IsProtected.ShouldBeFalse();
-        dots[2].AccessibilityText.ShouldBe("V: objetivo no cumplido");
+        dots[2].AccessibilityText.ShouldBe("Viernes: objetivo no cumplido");
     }
 
     [Theory]
@@ -120,7 +120,7 @@ public sealed class DailyGoalCardTests
 
         dots.Select(d => d.Initial).ShouldBe(["S", "D", "L", "M", "X", "J", "V"]);
         dots.Select(d => d.IsMet).ShouldBe([true, false, true, false, true, false, true]);
-        dots[0].AccessibilityText.ShouldBe("S: objetivo cumplido");
+        dots[0].AccessibilityText.ShouldBe("Sábado: objetivo cumplido");
     }
 
     [Theory]

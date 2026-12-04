@@ -70,19 +70,24 @@ public partial class AnswerOption : ContentView
         _watcher = new CommandWatcher(() => Dispatcher, UpdateEnabled);
         InitializeComponent();
         UpdateEnabled();
+        SizeChanged += OnLetterSizeChanged;
         Loaded += (_, _) => _watcher.Load();
         Unloaded += (_, _) => _watcher.Unload();
     }
 
     /// <summary>
-    /// The circle grows with the letter (large font sizes): its height follows the text, so the width minimum follows the height and
-    /// the shape stays a circle instead of turning into a narrow pill.
+    /// The circle grows and shrinks with the letter (font scale): its diameter is the larger side of the letter measured without limits
+    /// (the circle would otherwise clip the measure), never below the minimum size, so it stays a circle at any scale. It runs whenever the
+    /// option or the letter changes size, which a font scale change always causes.
     /// </summary>
-    private void OnLetterCircleSizeChanged(object? sender, EventArgs e)
+    private void OnLetterSizeChanged(object? sender, EventArgs e)
     {
-        if (LetterCircle.Height > LetterCircle.MinimumWidthRequest + 0.5)
+        var letter = LetterLabel.Measure(double.PositiveInfinity, double.PositiveInfinity);
+        var diameter = Math.Max(LetterCircle.MinimumHeightRequest, Math.Max(letter.Width, letter.Height) + (2 * LetterCircle.StrokeThickness));
+        if (Math.Abs(LetterCircle.WidthRequest - diameter) > 0.5)
         {
-            LetterCircle.MinimumWidthRequest = LetterCircle.Height;
+            LetterCircle.WidthRequest = diameter;
+            LetterCircle.HeightRequest = diameter;
         }
     }
 

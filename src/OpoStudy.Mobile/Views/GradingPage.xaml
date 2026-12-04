@@ -142,8 +142,7 @@
                                             <!-- Description at full width and the mark plus points below it: a side column
                                                  squeezed the description into a narrow strip at 200 % font scale. -->
                                             <VerticalStackLayout
-                                                Spacing="{StaticResource SpaceXs}"
-                                                SemanticProperties.Description="{Binding AccessibilityText}">
+                                                Spacing="{StaticResource SpaceXs}">
                                                 <Label Text="{Binding Description}" />
                                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceM}">
                                                     <!-- The mark is icon plus text, never only colour. -->

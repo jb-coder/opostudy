@@ -5,11 +5,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Name="Root">
 
-    <!-- Warning-coloured card; the state is in the text, never only in the colour. -->
+    <!-- Warning-coloured card; the state is in the text, never only in the colour. The label alone is read (no card description: it was read twice). -->
     <Border
         Style="{StaticResource CardBorder}"
-        Stroke="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}"
-        SemanticProperties.Description="{Binding Text, Source={x:Reference Root}}">
+        Stroke="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}">
         <Label
             Style="{StaticResource WarningLabel}"
             Text="{Binding Text, Source={x:Reference Root}}"

@@ -12,6 +12,9 @@ public static class DailyGoalCard
 {
     private const string Initials = "LMXJVSD";
 
+    // Full names for the reader: TalkBack reads the initial "X" as the letter, not as "miércoles".
+    private static readonly string[] DayNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
     public static string ProgressText(StreakResponse streak)
     {
         ArgumentNullException.ThrowIfNull(streak);
@@ -70,9 +73,9 @@ public static class DailyGoalCard
         [
             .. streak.LastDays.Select(day =>
             {
-                var initial = Initials[((int)day.Date.DayOfWeek + 6) % 7].ToString();
+                var index = ((int)day.Date.DayOfWeek + 6) % 7;
                 var state = day.GoalMet ? "objetivo cumplido" : day.Protected ? "día protegido" : "objetivo no cumplido";
-                return new DayDot(initial, day.GoalMet, day.Protected && !day.GoalMet, $"{initial}: {state}");
+                return new DayDot(Initials[index].ToString(), day.GoalMet, day.Protected && !day.GoalMet, $"{DayNames[index]}: {state}");
             }),
         ];
     }

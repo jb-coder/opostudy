@@ -132,7 +132,8 @@
                                         <Label
                                             Style="{StaticResource CaptionLabel}"
                                             Text="{Binding Initial}"
-                                            HorizontalOptions="Center" />
+                                            HorizontalOptions="Center"
+                                            AutomationProperties.IsInAccessibleTree="False" />
                                     </VerticalStackLayout>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
@@ -179,7 +180,7 @@
                         <VerticalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding HasLevel}">
                             <ProgressBar
                                 Progress="{Binding LevelProgress}"
-                                SemanticProperties.Description="{Binding LevelDetailText}" />
+                                AutomationProperties.IsInAccessibleTree="False" />
                             <Label Text="{Binding LevelDetailText}" />
                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding XpTodayText}" />
                             <Label
