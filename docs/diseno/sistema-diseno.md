@@ -266,18 +266,23 @@ Objetivo: WCAG 2.2 AA en todas las pantallas. Cada requisito indica cómo se cum
 | El estado nunca se comunica solo con color | 1.4.1 | Texto o marca (icono `Correct`, `Wrong`, •) junto al color | Captura en escala de grises (`adb shell settings put secure accessibility_display_daltonizer_enabled 1` y `accessibility_display_daltonizer 0`) |
 | Controles con nombre accesible | 4.1.2 | Texto visible o `SemanticProperties.Description`; en controles con texto, el nombre empieza por ese texto | `AuditUiDump.cs` y TalkBack |
 | Encabezados | 1.3.1 | `SemanticProperties.HeadingLevel`: `Level1` en el título de página y `Level2` en las secciones | TalkBack, navegación por encabezados |
-| Avisos dinámicos | 4.1.3 | Los resultados y errores que aparecen sin cambiar de pantalla (corrección de una respuesta, error al enviar, tiempo agotado) se anuncian con `IScreenReaderAnnouncer` | TalkBack |
+| Avisos dinámicos | 4.1.3 | Los resultados y errores que aparecen sin cambiar de pantalla (corrección de una respuesta, error al enviar, tiempo agotado, error de carga y estado vacío que sustituyen al indicador de carga) se anuncian una vez con `IScreenReaderAnnouncer` | TalkBack |
 | Orden de foco lógico | 2.4.3 | El orden del XAML sigue el orden visual; no se usa `TabIndex` salvo justificación | TalkBack, deslizar por la pantalla |
+| Teclado y foco visible | 2.1.1, 2.1.2, 2.4.7, 2.4.11 | Todos los controles se alcanzan y se activan con teclado; el foco no queda atrapado, se ve y no lo tapan la cabecera ni el pie fijos | `adb shell input keyevent KEYCODE_TAB`, `KEYCODE_DPAD_*` y `KEYCODE_ENTER` |
+| Orientación | 1.3.4 | La app no bloquea la orientación; el contenido se adapta al apaisado | Captura apaisada de cada pantalla |
+| Alternativa al arrastre | 2.5.7 | Toda pantalla con `RefreshView` también recarga al volver a ella y ofrece «Reintentar» si hay error | Entrar de nuevo en la pantalla y forzar un error de red |
+| Acceso sin pruebas cognitivas | 3.3.8 | En email y contraseña se puede pegar y el autorrelleno de Android ofrece las credenciales guardadas | Pegar en los campos y comprobar el autorrelleno |
 
 ### Auditoría del volcado de `uiautomator`
 
 ```bash
 adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml "$SCRATCH/ui.xml"
-dotnet run tools/a11y/AuditUiDump.cs -- "$SCRATCH/ui.xml" --density <dpi> [--package <applicationId>]
+dotnet run tools/a11y/AuditUiDump.cs -- "$SCRATCH/ui.xml" --density <dpi> [--package <applicationId>] [--reading-order]
 ```
 
 - `<dpi>` sale de `adb shell wm density`. `--package` vale por defecto el `ApplicationId` de la app; los nodos de otros paquetes (p. ej. `com.android.systemui`) se ignoran.
 - Reglas: `unlabeled` (control interactivo sin `text` ni `content-desc` en él ni en sus descendientes) y `small-target` (ancho o alto menor de 48 dp, con 0,5 dp de tolerancia). Los nodos cortados por el borde de la pantalla o de un scroll también salen; el PR justifica cada excepción.
+- `--reading-order` añade, tras los hallazgos, la lista de lo que TalkBack debería leer, en el orden del árbol: los nodos interactivos (`clickable`; su nombre es su `text` o `content-desc` y, si no tiene, el de sus descendientes) y los textos que no están dentro de uno (`text`). Una línea por nodo: posición, tipo, nombre, límites y tamaño en dp. Sirve de lista esperada para recorrer la pantalla con TalkBack y marcar lo que no coincide.
 - Código de salida: `0` sin hallazgos, `1` con hallazgos, `2` si el fichero no es válido.
 - Los volcados y las capturas pueden contener datos del usuario de prueba: se guardan fuera del repo.
 
@@ -305,4 +310,4 @@ Se repasa en cada pantalla nueva o modificada; el PR la incluye marcada.
 5. **Mensajes de error.** Siempre en español y sin detalles internos: salen de `ApiErrorMessages.From(exception)`.
 6. **Navegación.** Rutas en `Routes` (Core) y navegación mediante `INavigationService`; los ViewModels no conocen `Shell`.
 7. **Pantallas nuevas.** Registra ViewModel y página como `Transient` en `MauiProgram` y la ruta en `AppShell`.
-8. **Avisos al lector de pantalla.** Los ViewModels reciben `IScreenReaderAnnouncer` (Core) por constructor y anuncian los resultados y errores que aparecen sin navegar (corrección de una respuesta, error al enviar, tiempo agotado). La implementación MAUI llama a `SemanticScreenReader.Default.Announce` y no hace nada con un mensaje vacío; está registrada como `Singleton`. En los tests se sustituye por un fake.
+8. **Avisos al lector de pantalla.** Los ViewModels reciben `IScreenReaderAnnouncer` (Core) por constructor y anuncian los resultados y errores que aparecen sin navegar (corrección de una respuesta, error al enviar, tiempo agotado) y también el error de carga o el estado vacío que sustituyen al indicador de carga. `ViewModelBase` anuncia cada `ErrorMessage` nuevo si recibe el anunciador; los demás avisos se anuncian con `Announce`. La implementación MAUI llama a `SemanticScreenReader.Default.Announce` y no hace nada con un mensaje vacío; está registrada como `Singleton`. En los tests se sustituye por un fake.
