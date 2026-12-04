@@ -241,6 +241,366 @@
       ],
       "explanation": "La página explica que la Red NEREA surge del mismo modelo de interconexión que la Red SARA y «permite interconectar de forma jerárquica las distintas entidades locales con la RCJA, y a su vez, interconectarlas con la Red SARA». Además, cualquier Administración local puede acceder a servicios de la Junta, de la Administración General del Estado o de la Unión Europea, de modo que las demás opciones contradicen la página.",
       "legalReference": "Junta de Andalucía (Agencia Digital de Andalucía), «La red NEREA»"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0011",
+      "statement": "Según el artículo 8.2 del Real Decreto 4/2010, las Administraciones públicas publicarán los servicios que pongan a disposición de las demás Administraciones a través de la Red de comunicaciones de las Administraciones públicas españolas o a través de:",
+      "options": [
+        {
+          "text": "Cualquier otra red privada de la Administración que garantice la disponibilidad de los servicios publicados",
+          "isCorrect": false
+        },
+        {
+          "text": "Cualquier otra red equivalente o conectada a la misma que garantice el acceso seguro al resto de administraciones",
+          "isCorrect": true
+        },
+        {
+          "text": "Cualquier otra red de comunicaciones que cuente con la autorización previa de la Administración receptora",
+          "isCorrect": false
+        },
+        {
+          "text": "Cualquier otra red cifrada que establezca cada Administración con el resto de administraciones del Estado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 8.2 establece que las Administraciones públicas publicarán los servicios que pongan a disposición de las demás «a través de la Red de comunicaciones de las Administraciones públicas españolas, o de cualquier otra red equivalente o conectada a la misma que garantice el acceso seguro al resto de administraciones». El precepto no exige que la otra red sea privada de la Administración, que la autorice la Administración receptora ni que esté cifrada.",
+      "legalReference": "RD 4/2010 (ENI), art. 8.2"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0012",
+      "statement": "Según el artículo 12 del Real Decreto 4/2010, las Administraciones públicas enlazarán las infraestructuras y servicios que puedan implantar en su ámbito de actuación con las infraestructuras y servicios comunes que proporcione la Administración General del Estado para facilitar:",
+      "options": [
+        {
+          "text": "La reutilización de las aplicaciones y la reducción de costes de las Administraciones públicas",
+          "isCorrect": false
+        },
+        {
+          "text": "La unificación de los sistemas y la gestión centralizada de los servicios de cada Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "La seguridad de los sistemas y la continuidad de los servicios de cada Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "La interoperabilidad y la relación multilateral en el intercambio de información y de servicios",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 12 dispone que el enlace con las infraestructuras y servicios comunes de la Administración General del Estado se hace «para facilitar la interoperabilidad y la relación multilateral en el intercambio de información y de servicios entre todas las Administraciones públicas». La finalidad no es la reutilización de aplicaciones, la gestión centralizada ni la continuidad de los servicios, que el artículo no menciona.",
+      "legalReference": "RD 4/2010 (ENI), art. 12"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0013",
+      "statement": "Según el artículo 15.2 del Real Decreto 4/2010, la sincronización de la fecha y la hora de los sistemas implicados en la provisión de un servicio público por vía electrónica se realizará con:",
+      "options": [
+        {
+          "text": "El Real Instituto y Observatorio de la Armada",
+          "isCorrect": true
+        },
+        {
+          "text": "El Instituto Geográfico Nacional",
+          "isCorrect": false
+        },
+        {
+          "text": "La Agencia Estatal de Meteorología",
+          "isCorrect": false
+        },
+        {
+          "text": "El Instituto Nacional de Estadística",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 15.2 establece que «la sincronización de la fecha y la hora se realizará con el Real Instituto y Observatorio de la Armada, de conformidad con lo previsto sobre la hora legal en el Real Decreto 1308/1992, de 23 de octubre». Ninguno de los otros organismos propuestos es el que designa el precepto.",
+      "legalReference": "RD 4/2010 (ENI), art. 15.2"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0014",
+      "statement": "Según la Norma Técnica de Interoperabilidad de Requisitos de conexión a la Red de comunicaciones de las Administraciones públicas españolas, las Administraciones Locales, en la conexión a la Red SARA, quedan asignadas al Proveedor de Acceso a la Red SARA (PAS) de:",
+      "options": [
+        {
+          "text": "La Administración General del Estado",
+          "isCorrect": false
+        },
+        {
+          "text": "El Centro de Soporte de la Red SARA",
+          "isCorrect": false
+        },
+        {
+          "text": "La Comunidad Autónoma correspondiente",
+          "isCorrect": true
+        },
+        {
+          "text": "El operador de servicios de telecomunicaciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado II.3.2 dispone que las organizaciones no adscritas a ningún organismo superior funcionarán como PAS, «a excepción de las Administraciones Locales que quedarán asignadas al PAS de la Comunidad Autónoma correspondiente». Es coherente con el apartado II.3.1, según el cual la Administración que aloja el Área de Conexión se convierte en PAS y, «en el caso de las Comunidades Autónomas, también para las Administraciones Locales de su ámbito territorial». Ni la Administración General del Estado, ni el Centro de Soporte, ni el operador de telecomunicaciones ejercen esa función para ellas.",
+      "legalReference": "NTI de Requisitos de conexión (Resolución de 19-07-2011), apartado II.3.2"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0015",
+      "statement": "Según la Norma Técnica de Interoperabilidad de Requisitos de conexión a la Red de comunicaciones de las Administraciones públicas españolas, todos los servicios que se publiquen en la Red SARA a través de un PAS serán comunicados al Centro de Soporte de la Red SARA con el fin de:",
+      "options": [
+        {
+          "text": "Mantener el catálogo de servicios correctamente actualizado",
+          "isCorrect": true
+        },
+        {
+          "text": "Autorizar su utilización por las organizaciones interesadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Distribuir entre los PAS la gestión de incidentes de cada servicio",
+          "isCorrect": false
+        },
+        {
+          "text": "Comprobar sus condiciones de seguridad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado IV.2.2 establece que «todos los servicios que se publiquen en la Red SARA, a través de un PAS, serán comunicados al Centro de Soporte de la Red SARA con el fin de mantener el catálogo de servicios correctamente actualizado». La comunicación no tiene por finalidad autorizar la utilización del servicio, repartir la gestión de incidentes ni comprobar su seguridad.",
+      "legalReference": "NTI de Requisitos de conexión (Resolución de 19-07-2011), apartado IV.2.2"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0016",
+      "statement": "Según la Norma Técnica de Interoperabilidad de Requisitos de conexión a la Red de comunicaciones de las Administraciones públicas españolas, todas las partes pondrán todos los medios a su alcance para adaptarse a los planes de direccionamiento, de tal manera que un determinado rango o espacio de direcciones IP será reservado para:",
+      "options": [
+        {
+          "text": "Asignar un espacio propio a cada organización",
+          "isCorrect": false
+        },
+        {
+          "text": "Evitar la saturación de los enlaces de la red troncal",
+          "isCorrect": false
+        },
+        {
+          "text": "Separar el tráfico de gestión del tráfico de los usuarios",
+          "isCorrect": false
+        },
+        {
+          "text": "Preservar la compatibilidad e interoperabilidad",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado III.3.2 indica que todas las partes se adaptarán a los planes de direccionamiento «de tal manera que un determinado rango o espacio de direcciones IP será reservado para preservar la compatibilidad e interoperabilidad». La reserva no persigue asignar un espacio a cada organización, evitar la saturación de enlaces ni separar tipos de tráfico.",
+      "legalReference": "NTI de Requisitos de conexión (Resolución de 19-07-2011), apartado III.3.2"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0017",
+      "statement": "Según la Norma Técnica de Interoperabilidad de Requisitos de conexión a la Red de comunicaciones de las Administraciones públicas españolas, los elementos del Área de Conexión (AC) de un PAS, además de proporcionar seguridad perimetral, albergarán los servicios telemáticos básicos prestados por la Red SARA. ¿Cuál de los siguientes es uno de ellos?",
+      "options": [
+        {
+          "text": "Directorio LDAP",
+          "isCorrect": false
+        },
+        {
+          "text": "Proxy inverso",
+          "isCorrect": true
+        },
+        {
+          "text": "Servidor de ficheros FTP",
+          "isCorrect": false
+        },
+        {
+          "text": "Base de datos compartida",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado III.1.3 dispone que los elementos del AC, además de proporcionar seguridad perimetral, «albergarán los servicios telemáticos básicos prestados por la Red SARA: DNS, SMTP, NTP, Proxy y Proxy inverso». El directorio LDAP, el servidor de ficheros FTP y la base de datos compartida no figuran entre ellos.",
+      "legalReference": "NTI de Requisitos de conexión (Resolución de 19-07-2011), apartado III.1.3"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0018",
+      "statement": "Según la medida mp.com.2 del anexo II del Real Decreto 311/2022, cuando la comunicación discurra por redes fuera del propio dominio de seguridad se emplearán:",
+      "options": [
+        {
+          "text": "Pasarelas de aplicación con inspección",
+          "isCorrect": false
+        },
+        {
+          "text": "Líneas dedicadas contratadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Redes privadas virtuales cifradas",
+          "isCorrect": true
+        },
+        {
+          "text": "Servidores proxy autenticados",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La medida mp.com.2 (protección de la confidencialidad) establece, en su requisito mp.com.2.1: «Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad». Las pasarelas con inspección, las líneas dedicadas y los servidores proxy autenticados no son lo que exige la medida.",
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.com.2"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0019",
+      "statement": "Según la medida mp.com.3 del anexo II del Real Decreto 311/2022, ¿cuál de los siguientes se considera un ataque activo que debe prevenirse?",
+      "options": [
+        {
+          "text": "El secuestro de la sesión por una tercera parte",
+          "isCorrect": true
+        },
+        {
+          "text": "La escucha del tráfico en tránsito",
+          "isCorrect": false
+        },
+        {
+          "text": "La lectura de datos almacenados en los equipos",
+          "isCorrect": false
+        },
+        {
+          "text": "El análisis del volumen de tráfico",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El requisito mp.com.3.2 dispone: «Se prevendrán ataques activos garantizando que al ser detectados se activarán los procedimientos previstos de tratamiento del incidente». Considera ataques activos «La alteración de la información en tránsito», «La inyección de información espuria» y «El secuestro de la sesión por una tercera parte». Las otras opciones describen accesos o análisis que no modifican ni suplantan la comunicación y no figuran en esa relación.",
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.com.3"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0020",
+      "statement": "Según el artículo 6.7 de la Ley 11/2022, General de Telecomunicaciones, las Administraciones públicas deben comunicar toda instalación o explotación de redes de comunicaciones electrónicas en régimen de autoprestación que:",
+      "options": [
+        {
+          "text": "Haga uso del dominio público",
+          "isCorrect": true
+        },
+        {
+          "text": "Conecte sedes situadas en distintos municipios",
+          "isCorrect": false
+        },
+        {
+          "text": "Se interconecte con la Red SARA",
+          "isCorrect": false
+        },
+        {
+          "text": "Dé servicio a más de una Administración pública",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 6.7 obliga a las Administraciones públicas a comunicar «toda instalación o explotación de redes de comunicaciones electrónicas en régimen de autoprestación que haga uso del dominio público», tanto si la realizan de manera directa como a través de entidades o sociedades dependientes o habilitadas. El precepto no vincula la comunicación a que la red una sedes de distintos municipios, se conecte a la Red SARA o preste servicio a varias Administraciones.",
+      "legalReference": "Ley 11/2022, art. 6.7"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0021",
+      "statement": "Según la RFC 4193, ¿qué prefijo identifica las direcciones IPv6 unicast locales (Local IPv6 unicast addresses)?",
+      "options": [
+        {
+          "text": "FE80::/10",
+          "isCorrect": false
+        },
+        {
+          "text": "FC00::/7",
+          "isCorrect": true
+        },
+        {
+          "text": "FF00::/8",
+          "isCorrect": false
+        },
+        {
+          "text": "2000::/3",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.1 de la RFC 4193 define el formato de las direcciones IPv6 locales: el prefijo FC00::/7 las identifica. Los otros bloques corresponden a otros usos del espacio IPv6 (enlace local, multidifusión y unicast global).",
+      "legalReference": "RFC 4193, §3.1"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0022",
+      "statement": "Según la RFC 3022, a diferencia del Basic NAT, que limita la traducción a las direcciones IP, el NAPT extiende la traducción a la dirección IP y a:",
+      "options": [
+        {
+          "text": "Un identificador de enlace, como la dirección MAC",
+          "isCorrect": false
+        },
+        {
+          "text": "Un identificador de aplicación, como el nombre de dominio",
+          "isCorrect": false
+        },
+        {
+          "text": "Un identificador de transporte, como el puerto TCP o UDP",
+          "isCorrect": true
+        },
+        {
+          "text": "Un identificador de usuario, como la cuenta de acceso",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2 de la RFC 3022 explica que el Basic NAT y el NAPT son dos variantes de la traducción tradicional: en el primero la traducción se limita a las direcciones IP, mientras que en el NAPT se extiende a la dirección IP y al identificador de transporte (Transport identifier), como el puerto TCP/UDP o el identificador de consulta ICMP. No se traducen direcciones de enlace, nombres de dominio ni cuentas de usuario.",
+      "legalReference": "RFC 3022, §2"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0023",
+      "statement": "Según la página «Cómo conectarse a la red NEREA» de la Junta de Andalucía, cuando la red provincial no tiene presencia, el Ayuntamiento puede solicitar una conexión provisional a través del Centro de Accesos Remotos, para lo que es necesario:",
+      "options": [
+        {
+          "text": "Una línea dedicada de la Junta",
+          "isCorrect": false
+        },
+        {
+          "text": "Una firma electrónica de la entidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Una conexión a la Red SARA",
+          "isCorrect": false
+        },
+        {
+          "text": "Una conexión a Internet",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La página explica que, para los casos donde la red provincial no tiene presencia, «el Ayuntamiento puede solicitar una conexión provisional a través del Centro de Accesos Remotos, para lo que sólo es necesario una conexión a Internet». No hacen falta una línea dedicada, una firma electrónica ni una conexión previa a la Red SARA.",
+      "legalReference": "Junta de Andalucía (Agencia Digital de Andalucía), «Cómo conectarse a la red NEREA»"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0024",
+      "statement": "Según la página «Topología red Nerea» de la Junta de Andalucía, el punto de acceso instalado en cada Diputación Provincial, denominado Área de Conexión (AC), canaliza el tráfico provincial hacia un nodo central denominado:",
+      "options": [
+        {
+          "text": "Centro de Gestión de Redes Provinciales",
+          "isCorrect": false
+        },
+        {
+          "text": "Centro de Servicios Comunes",
+          "isCorrect": true
+        },
+        {
+          "text": "Centro de Datos de la Junta de Andalucía",
+          "isCorrect": false
+        },
+        {
+          "text": "Centro de Operaciones de la Red NEREA",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La página indica que «se ha instalado en cada Diputación Provincial un punto de acceso, denominado Área de Conexión (AC), que canaliza el tráfico provincial hacia un nodo central, denominado Centro de Servicios Comunes (CSC)». Los otros centros propuestos no figuran en la topología.",
+      "legalReference": "Junta de Andalucía (Agencia Digital de Andalucía), «Topología red Nerea»"
+    },
+    {
+      "key": "malaga-programador-c1/redes-sara-nerea/0025",
+      "statement": "Según la página «¿Qué servicios ofrece la red NEREA?» de la Junta de Andalucía, el catálogo de servicios que se oferta de forma pública está orientado principalmente a:",
+      "options": [
+        {
+          "text": "La Administración Autonómica (Consejerías y agencias de la Junta de Andalucía)",
+          "isCorrect": false
+        },
+        {
+          "text": "La Administración General del Estado (organismos y entidades estatales)",
+          "isCorrect": false
+        },
+        {
+          "text": "La Administración Local (Diputaciones Provinciales y Ayuntamientos)",
+          "isCorrect": true
+        },
+        {
+          "text": "La Administración de Justicia (juzgados y registros civiles)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La página señala que la Administración Local es la que más servicios de la red consume y que, por tanto, «el catálogo de Servicios que se oferta de forma pública está orientado principalmente a la Administración Local (Diputaciones Provinciales y Ayuntamientos)». El catálogo no se orienta principalmente a la Administración autonómica, a la estatal ni a la de Justicia.",
+      "legalReference": "Junta de Andalucía (Agencia Digital de Andalucía), «¿Qué servicios ofrece la red NEREA?»"
     }
   ]
 }

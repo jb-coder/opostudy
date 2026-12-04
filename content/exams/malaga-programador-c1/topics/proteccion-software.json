@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 103 permite al titular «instar las acciones y procedimientos que, con carácter general, se disponen en el Título I, Libro III de la presente Ley y las medidas cautelares procedentes, conforme a lo dispuesto en la Ley de Enjuiciamiento Civil». Las demás normas no son la remisión que hace el precepto para las medidas cautelares.",
       "legalReference": "TRLPI, art. 103"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0011",
+      "statement": "Según el artículo 96.1 del TRLPI, a los efectos de dicha Ley se entiende por programa de ordenador:",
+      "options": [
+        {
+          "text": "Toda secuencia de instrucciones o indicaciones expresada en un lenguaje de programación y fijada en un soporte tangible para su ejecución en un equipo",
+          "isCorrect": false
+        },
+        {
+          "text": "Toda secuencia de instrucciones o indicaciones destinadas a ser utilizadas, directa o indirectamente, en un sistema informático para realizar una función o una tarea o para obtener un resultado determinado",
+          "isCorrect": true
+        },
+        {
+          "text": "Toda secuencia de instrucciones o indicaciones destinadas a ser utilizadas directamente por el usuario final de un sistema informático, y no por otros programas, para obtener un resultado determinado",
+          "isCorrect": false
+        },
+        {
+          "text": "Toda secuencia de instrucciones o indicaciones destinadas a ser ejecutadas en un sistema informático sin intervención humana para realizar una función o una tarea automatizada",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 96.1 define el programa de ordenador como «toda secuencia de instrucciones o indicaciones destinadas a ser utilizadas, directa o indirectamente, en un sistema informático para realizar una función o una tarea o para obtener un resultado determinado, cualquiera que fuere su forma de expresión y fijación». Las demás opciones restringen la definición: la forma de expresión y de fijación es indiferente, el uso puede ser directo o indirecto y no se limita a la ejecución automatizada sin intervención humana.",
+      "legalReference": "TRLPI, art. 96.1"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0012",
+      "statement": "Según el artículo 96.3 del TRLPI, la protección de los programas de ordenador se extiende a sus versiones sucesivas y a los programas derivados, salvo aquellos creados con el fin de:",
+      "options": [
+        {
+          "text": "Sustituir al programa original en el mercado",
+          "isCorrect": false
+        },
+        {
+          "text": "Ampliar las funcionalidades del programa original",
+          "isCorrect": false
+        },
+        {
+          "text": "Facilitar la distribución gratuita del programa entre los usuarios",
+          "isCorrect": false
+        },
+        {
+          "text": "Ocasionar efectos nocivos a un sistema informático",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 96.3 dispone que la protección «se extiende a cualesquiera versiones sucesivas del programa así como a los programas derivados, salvo aquellas creadas con el fin de ocasionar efectos nocivos a un sistema informático». Sustituir al programa original, ampliar sus funcionalidades o distribuirlo gratuitamente no excluyen la protección de la versión o del programa derivado.",
+      "legalReference": "TRLPI, art. 96.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0013",
+      "statement": "Según el artículo 97.1 del TRLPI, será considerado autor del programa de ordenador:",
+      "options": [
+        {
+          "text": "La persona o grupo de personas naturales que lo hayan creado, o la persona jurídica que sea contemplada como titular de los derechos de autor en los casos expresamente previstos por la Ley",
+          "isCorrect": true
+        },
+        {
+          "text": "La persona natural o jurídica que haya encargado y financiado la creación del programa, aunque no haya participado en su diseño ni en su desarrollo técnico ni en su documentación",
+          "isCorrect": false
+        },
+        {
+          "text": "La persona jurídica que explote económicamente el programa en el mercado, aunque lo hayan creado personas naturales que no trabajen para ella",
+          "isCorrect": false
+        },
+        {
+          "text": "La persona natural que figure como primer titular del programa en el Registro de la Propiedad Intelectual, aunque otras personas lo hayan creado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 97.1 considera autor del programa a «la persona o grupo de personas naturales que lo hayan creado, o la persona jurídica que sea contemplada como titular de los derechos de autor en los casos expresamente previstos por esta Ley». La autoría no se atribuye a quien encarga o financia el programa, a quien lo explota ni a quien figura inscrito en el Registro.",
+      "legalReference": "TRLPI, art. 97.1"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0014",
+      "statement": "Según el artículo 97.3 del TRLPI, los derechos de autor sobre un programa de ordenador que sea resultado unitario de la colaboración entre varios autores serán:",
+      "options": [
+        {
+          "text": "Propiedad del autor que coordine la colaboración, con derecho de los demás a una remuneración equitativa",
+          "isCorrect": false
+        },
+        {
+          "text": "Propiedad del autor que aporte la mayor parte del código, que cederá su uso a los demás",
+          "isCorrect": false
+        },
+        {
+          "text": "Propiedad común y corresponderán a todos éstos en la proporción que determinen",
+          "isCorrect": true
+        },
+        {
+          "text": "Propiedad de cada autor sobre la parte que haya creado, sin que exista titularidad compartida",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 97.3 establece que los derechos de autor sobre un programa que sea resultado unitario de la colaboración entre varios autores «serán propiedad común y corresponderán a todos éstos en la proporción que determinen». No pertenecen a un único autor, ya coordine la colaboración o aporte la mayor parte del código, ni se atribuyen a cada uno por separado sobre su parte.",
+      "legalReference": "TRLPI, art. 97.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0015",
+      "statement": "Según el artículo 99 del TRLPI, la primera venta en la Unión Europea de una copia de un programa de ordenador por el titular de los derechos o con su consentimiento agota el derecho de distribución de dicha copia, salvo el derecho de controlar:",
+      "options": [
+        {
+          "text": "La subsiguiente reventa de la copia a otro usuario",
+          "isCorrect": false
+        },
+        {
+          "text": "El subsiguiente alquiler del programa o de una copia del mismo",
+          "isCorrect": true
+        },
+        {
+          "text": "La subsiguiente donación de la copia a una entidad sin ánimo de lucro",
+          "isCorrect": false
+        },
+        {
+          "text": "La subsiguiente exportación de la copia a otro Estado miembro",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 99 dispone que la primera venta en la Unión Europea de una copia «agotará el derecho de distribución de dicha copia, salvo el derecho de controlar el subsiguiente alquiler del programa o de una copia del mismo». La reventa, la donación y la exportación a otro Estado miembro de esa copia quedan, por tanto, fuera del control del titular.",
+      "legalReference": "TRLPI, art. 99"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0016",
+      "statement": "Según el artículo 100.4 del TRLPI, el autor de un programa de ordenador, salvo pacto en contrario, no podrá oponerse a que el cesionario titular de derechos de explotación:",
+      "options": [
+        {
+          "text": "Realice o autorice la realización de versiones sucesivas de su programa o de programas derivados del mismo",
+          "isCorrect": true
+        },
+        {
+          "text": "Inscriba el programa a su nombre en el Registro de la Propiedad Intelectual sin mencionar al autor",
+          "isCorrect": false
+        },
+        {
+          "text": "Divulgue el programa bajo una denominación distinta de la del autor",
+          "isCorrect": false
+        },
+        {
+          "text": "Ceda el programa en exclusiva a un tercero para su explotación comercial sin el consentimiento del autor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 100.4 dispone que «El autor, salvo pacto en contrario, no podrá oponerse a que el cesionario titular de derechos de explotación realice o autorice la realización de versiones sucesivas de su programa ni de programas derivados del mismo». Inscribir el programa a nombre del cesionario, divulgarlo con otra denominación o cederlo en exclusiva sin consentimiento no están amparados por este precepto.",
+      "legalReference": "TRLPI, art. 100.4"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0017",
+      "statement": "Según el artículo 100.6 del TRLPI, la excepción que permite reproducir el código y traducir su forma para obtener la información necesaria para la interoperabilidad será aplicable siempre que la información así obtenida:",
+      "options": [
+        {
+          "text": "Se comunique a terceros sólo cuando estos hayan obtenido previamente una licencia de uso sobre el programa original",
+          "isCorrect": false
+        },
+        {
+          "text": "Se ponga en conocimiento del titular del programa original antes de su utilización",
+          "isCorrect": false
+        },
+        {
+          "text": "Se comunique a terceros sólo cuando sea necesario para la interoperabilidad del programa creado de forma independiente",
+          "isCorrect": true
+        },
+        {
+          "text": "Se conserve en un registro a disposición del titular del programa original durante todo el tiempo de utilización de la información",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 100.6.b) exige que la información obtenida «Sólo se comunique a terceros cuando sea necesario para la interoperabilidad del programa creado de forma independiente». El precepto no condiciona la comunicación a que los terceros tengan licencia sobre el programa original ni exige poner la información en conocimiento del titular o conservarla en un registro a su disposición.",
+      "legalReference": "TRLPI, art. 100.6.b)"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0018",
+      "statement": "Según el artículo 100.7 del TRLPI, los apartados 5 y 6 de ese mismo artículo no podrán interpretarse de manera que permitan que su aplicación perjudique de forma injustificada los legítimos intereses del titular de los derechos o sea contraria a:",
+      "options": [
+        {
+          "text": "Una actualización periódica del programa informático",
+          "isCorrect": false
+        },
+        {
+          "text": "Una inscripción registral del programa informático",
+          "isCorrect": false
+        },
+        {
+          "text": "Una comercialización exclusiva del programa informático",
+          "isCorrect": false
+        },
+        {
+          "text": "Una explotación normal del programa informático",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 100.7 dispone que los apartados 5 y 6 no podrán interpretarse «de manera que permitan que su aplicación perjudique de forma injustificada los legítimos intereses del titular de los derechos o sea contraria a una explotación normal del programa informático». Las demás opciones no son el límite que fija el precepto.",
+      "legalReference": "TRLPI, art. 100.7"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0019",
+      "statement": "Según el artículo 102.a) del TRLPI, quienes, sin autorización del titular de los derechos, pongan en circulación una o más copias de un programa de ordenador tienen la consideración de infractores cuando actúen:",
+      "options": [
+        {
+          "text": "Habiendo sido advertidos previamente por el titular de la naturaleza ilegítima de las copias",
+          "isCorrect": false
+        },
+        {
+          "text": "Conociendo o pudiendo presumir la naturaleza ilegítima de las copias",
+          "isCorrect": true
+        },
+        {
+          "text": "Con ánimo de lucro y conociendo la naturaleza ilegítima de las copias",
+          "isCorrect": false
+        },
+        {
+          "text": "Habiendo obtenido las copias mediante una licencia de uso resuelta por el titular",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 102.a) considera infractores a «Quienes pongan en circulación una o más copias de un programa de ordenador conociendo o pudiendo presumir su naturaleza ilegítima». Basta, por tanto, con conocer o poder presumir esa naturaleza: el precepto no exige una advertencia previa del titular, ni ánimo de lucro, ni que las copias procedan de una licencia resuelta.",
+      "legalReference": "TRLPI, art. 102.a)"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0020",
+      "statement": "Según el artículo 14.j) del Real Decreto 611/2023, la solicitud de inscripción de un programa de ordenador en el Registro de la Propiedad Intelectual aportará, en cuanto al código fuente:",
+      "options": [
+        {
+          "text": "Un extracto con las rutinas principales, en formato digital cuyo contenido pueda ser examinado por el registro",
+          "isCorrect": false
+        },
+        {
+          "text": "Las partes desarrolladas por el solicitante, excluidos los componentes de terceros",
+          "isCorrect": false
+        },
+        {
+          "text": "La totalidad, en formato digital cuyo contenido pueda ser examinado por el registro",
+          "isCorrect": true
+        },
+        {
+          "text": "Un resumen de la estructura de sus módulos y de sus funciones principales",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 14.j).1.º exige aportar «La totalidad del código fuente en formato digital cuyo contenido pueda ser examinado por el registro». No bastan un extracto, solo las partes propias ni un resumen de la estructura. El mismo apartado j) pide además el ejecutable del programa y una memoria descriptiva, que no son el objeto de esta pregunta.",
+      "legalReference": "RD 611/2023, art. 14.j)"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0021",
+      "statement": "Según el artículo 31.3 del Real Decreto 611/2023, cuando un programa de ordenador tiene varios titulares de los derechos de explotación, el acceso a su ejemplar identificativo requiere que la expedición de copia certificada sea solicitada:",
+      "options": [
+        {
+          "text": "Por todos los titulares de los derechos de explotación de la obra, de forma conjunta",
+          "isCorrect": true
+        },
+        {
+          "text": "Por cualquiera de los titulares, que accederá a la parte de la obra de la que sea titular",
+          "isCorrect": false
+        },
+        {
+          "text": "Por los titulares que representen la mayoría de los derechos según el asiento registral",
+          "isCorrect": false
+        },
+        {
+          "text": "Por el titular con mayor porcentaje de participación, en nombre de todos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 31.3 dispone que «El acceso al ejemplar identificativo de los programas de ordenador requerirá que la expedición de copia certificada sea solicitada de forma conjunta por todos los titulares de los derechos de explotación de la obra». La regla de que cualquiera de los cotitulares puede acceder a la parte de la obra de la que es titular rige para las demás obras, no para los programas de ordenador.",
+      "legalReference": "RD 611/2023, art. 31.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0022",
+      "statement": "Según el artículo 4.5 de la Ley de Patentes, la exclusión de los programas de ordenador del concepto de invención opera en la medida en que la solicitud de patente o la patente se refiera:",
+      "options": [
+        {
+          "text": "A programas de ordenador que no hayan sido inscritos en el Registro de la Propiedad Intelectual",
+          "isCorrect": false
+        },
+        {
+          "text": "A programas de ordenador que carezcan de actividad inventiva",
+          "isCorrect": false
+        },
+        {
+          "text": "A programas de ordenador cuyo código fuente se haya divulgado antes de la solicitud",
+          "isCorrect": false
+        },
+        {
+          "text": "A programas de ordenador considerados como tales, de forma exclusiva",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 4.4.c) no considera invenciones, entre otros, «los programas de ordenadores», y el 4.5 precisa que esa exclusión de la patentabilidad opera «solamente en la medida en que la solicitud de patente o la patente se refiera exclusivamente a una de ellas considerada como tal». La falta de inscripción, de actividad inventiva o la divulgación previa del código fuente no son el criterio del apartado 4.5.",
+      "legalReference": "Ley 24/2015, art. 4.4.c) y 4.5"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0023",
+      "statement": "Según el artículo 270.1 del Código Penal, comete delito contra la propiedad intelectual quien reproduzca, plagie, distribuya o comunique públicamente una obra sin autorización de los titulares de los derechos, con ánimo de obtener:",
+      "options": [
+        {
+          "text": "Un beneficio económico directo y de notoria importancia para quien explota la obra",
+          "isCorrect": false
+        },
+        {
+          "text": "Un beneficio económico directo o indirecto y en perjuicio de tercero",
+          "isCorrect": true
+        },
+        {
+          "text": "Un lucro obtenido de forma habitual y organizada",
+          "isCorrect": false
+        },
+        {
+          "text": "Un beneficio económico directo o indirecto obtenido a escala industrial",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 270.1 castiga a quien, «con ánimo de obtener un beneficio económico directo o indirecto y en perjuicio de tercero», reproduzca, plagie, distribuya, comunique públicamente o explote económicamente una obra sin la autorización de los titulares de los derechos. El tipo no exige que el beneficio sea directo ni de notoria importancia, ni habitualidad, organización o escala industrial.",
+      "legalReference": "Código Penal, art. 270.1"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0024",
+      "statement": "Según el artículo 17.4 del ENI, cuando se hayan realizado cambios sobre una aplicación obtenida desde un directorio de aplicaciones reutilizables, las Administraciones:",
+      "options": [
+        {
+          "text": "Inscribirán las modificaciones como aplicación nueva en el directorio",
+          "isCorrect": false
+        },
+        {
+          "text": "Licenciarán las modificaciones aparte, con condiciones distintas a las originales",
+          "isCorrect": false
+        },
+        {
+          "text": "Procurarán incorporar las modificaciones o adaptaciones a la aplicación original",
+          "isCorrect": true
+        },
+        {
+          "text": "Solicitarán autorización a la Administración titular de la aplicación original antes de utilizar las modificaciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 17.4 establece que «Las Administraciones procurarán la incorporación a la aplicación original de aquellas modificaciones o adaptaciones realizadas sobre cualquier aplicación que se haya obtenido desde un directorio de aplicaciones reutilizables». Registrarlas como aplicación nueva, licenciarlas aparte o pedir autorización previa a la Administración titular no son las previsiones del precepto.",
+      "legalReference": "RD 4/2010 (ENI), art. 17.4"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-software/0025",
+      "statement": "Según el refuerzo R5 de la medida mp.sw.1 del anexo II del Real Decreto 311/2022, además de elaborar y mantener actualizada una relación formal de los componentes software de terceros empleados en la aplicación o producto, el desarrollador mantendrá:",
+      "options": [
+        {
+          "text": "Un inventario de las licencias adquiridas para cada componente de terceros",
+          "isCorrect": false
+        },
+        {
+          "text": "Un registro de las vulnerabilidades corregidas en cada versión del software",
+          "isCorrect": false
+        },
+        {
+          "text": "Un informe de pruebas de seguridad de cada componente de terceros",
+          "isCorrect": false
+        },
+        {
+          "text": "Un histórico de los componentes utilizados en las diferentes versiones del software",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La medida mp.sw.1.r5.1 dispone que el desarrollador elaborará y mantendrá actualizada la relación formal de componentes software de terceros y añade: «Se mantendrá un histórico de los componentes utilizados en las diferentes versiones del software». El inventario de licencias, el registro de vulnerabilidades y los informes de pruebas de cada componente no figuran en esta medida.",
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.sw.1.r5"
     }
   ]
 }

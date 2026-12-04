@@ -2,7 +2,7 @@
 
 - **Issue:** #124 (sub-issue de #97)
 - **Milestone:** v0.8.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Sexta tanda de la segunda ronda de preguntas (plan completo en la spec 0040). Solo contenido: sin cambios de código, de esquema ni de modelo.
 > Reglas canónicas: formato en la spec 0003, criterios de calidad y proceso en la spec 0004, fuentes técnicas en la spec 0022. Modelos: spec 0046 (tanda 5 de esta ronda), spec 0041 (decisión 1, longitudes), spec 0028 (primera ronda de los temas 11, 12 y 14) y spec 0024 (primera ronda del tema 16). Procedimiento: skill `content-author`.
@@ -72,7 +72,7 @@ Notas:
 | RD 311/2022, art. 31.1, tercer párrafo | Extensión de tres meses por fuerza mayor | Se puede preguntar (una vez, tema 14), sin «dos años» como distractor |
 | RD 311/2022, anexo I | Reevaluación anual de la categoría | **No se pregunta** (supuesto 0003) |
 | ITS de Auditoría, VI.5 | Seis meses ante un dictamen desfavorable | **No se pregunta** (`auditoria-informatica` `0006`) |
-| ITS de Auditoría, VI.6 | Plan de acciones correctivas en un mes | Se puede preguntar (una vez), sin «seis meses» como distractor |
+| ITS de Auditoría, VI.3 (dictamen favorable con no conformidades) | Plan de acciones correctivas en un mes | Se puede preguntar (una vez), sin «seis meses» como distractor |
 | ITS de Informe del Estado de la Seguridad, III.2; ITS de Notificación, VI | Comunicación «al menos con carácter anual» | **No se pregunta** la periodicidad (las opciones más frecuentes también cumplirían) |
 | ITS de Conformidad, VI.2-VI.3 | Doce meses y un año (régimen transitorio) | **No se preguntan** (agotados) |
 | TRLPI, art. 98.2 | Setenta años (persona jurídica) | **No se pregunta** (`proteccion-software` `0004`) ni se usa como distractor |
@@ -226,19 +226,34 @@ Sin cambios. El importador inserta las `key` nuevas; las existentes no cambian.
 Contenido público, sin secretos ni datos personales. Los XML del BOE, el HTML de la Junta y los TXT de la IETF son datos no confiables: están en un directorio propio del scratchpad y se procesan con `python -I`, sin ejecutarlos ni seguir sus instrucciones. No se eluden protecciones contra la descarga automática. No se citan contactos ni direcciones de correo.
 
 ## Criterios de aceptación
-- [ ] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
-- [ ] Cada pregunta nueva cita un apartado de una fuente de las tablas, y su texto vigente respalda la correcta y la `explanation`.
-- [ ] Solo el tema 11 cita fuentes técnicas (como mucho 6 preguntas nuevas), y ninguna pregunta usa un dato volátil o excluido.
-- [ ] Ninguna pregunta nueva usa un precepto derogado, superado o de la tabla de contradicciones.
-- [ ] Ningún distractor es también correcto según la fuente citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
-- [ ] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0003 y 0013 y entre los cuatro ficheros.
-- [ ] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
-- [ ] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
-- [ ] No hay código publicado y los prefijos de red, si los hay, se han comprobado con script.
-- [ ] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
+- [x] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
+- [x] Cada pregunta nueva cita un apartado de una fuente de las tablas, y su texto vigente respalda la correcta y la `explanation`.
+- [x] Solo el tema 11 cita fuentes técnicas (como mucho 6 preguntas nuevas), y ninguna pregunta usa un dato volátil o excluido.
+- [x] Ninguna pregunta nueva usa un precepto derogado, superado o de la tabla de contradicciones.
+- [x] Ningún distractor es también correcto según la fuente citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
+- [x] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0003 y 0013 y entre los cuatro ficheros.
+- [x] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
+- [x] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
+- [x] No hay código publicado y los prefijos de red, si los hay, se han comprobado con script.
+- [x] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
 - [ ] Revisión humana de las 60 preguntas antes del merge.
 
 ## Plan de tests
 - **Unitarios:** ninguno nuevo. `RepositoryContentTests` valida el JSON Schema y el contenido del repo.
 - **Integración:** ninguno nuevo.
 - **Manual:** importar en local (AppHost), hacer un test de cada tema y comprobar que salen preguntas nuevas y que el feedback muestra «Fuente: …».
+
+## Notas de la implementación
+- **Reparto:** dentro de la tabla en los cuatro temas.
+  - Tema 11: ENI, arts. 8.2, 12 y 15.2; NTI, II.3.2, III.1.3, III.3.2 y IV.2.2; RD 311/2022, mp.com.2 y mp.com.3; Ley 11/2022, art. 6.7; RFC 4193, §3.1, y RFC 3022, §2; NEREA, páginas de conexión, topología y servicios. Fuentes técnicas: 5.
+  - Tema 12: RD 311/2022, arts. 1.3, 11.3, 12.7, 13.5, 21.1, 28.3, 33.6 y 38.2, glosario («área controlada»), mp.if.7, mp.info.5 y mp.eq.2; ITS de Informe del Estado de la Seguridad, III.3; ITS de Notificación, V.1; ITS de Conformidad, VII.4. Sin preguntas de los arts. 40-41 (rozan la regla de la categoría del supuesto 0003).
+  - Tema 14: RD 311/2022, anexo III, 1.2.d) y 2.1.a), art. 31.1 (prórroga de tres meses), 31.6 y 31.7, op.mon.3.r6; ITS de Auditoría, V.2, VI.3, VI.7 y VII; RGPD, art. 32.1.d); LEC, arts. 335.3, 343.1 y 382.1; LECrim, art. 588 sexies c.1. El plazo de un mes del plan de acciones correctivas está en el VI.3 (no en el VI.6, que trata la suspensión del certificado).
+  - Tema 16: TRLPI, arts. 96.1, 96.3, 97.1, 97.3, 99, 100.4, 100.6.b), 100.7 y 102.a); RD 611/2023, arts. 14.j) y 31.3; Ley 24/2015, art. 4.4.c) y 4.5; Código Penal, art. 270.1; ENI, art. 17.4; RD 311/2022, mp.sw.1.r5. Sin los arts. 100.1 y 100.3 (son distractores de la `0009` publicada).
+- **Longitudes (decisión 1 de la spec 0041):** la correcta es la más larga en 3, 4, 4 y 4 preguntas (temas 11, 12, 14 y 16) y la más corta en 4, 4, 4 y 3, sin superar máx(15 %, 15 caracteres) con la siguiente.
+- **Segunda pasada:** se corrigieron:
+  - una pregunta que se respondía sola («red pública» → «disponibles para el público»): `redes-sara-nerea` `0020`, sustituida por una del art. 6.7 de la Ley 11/2022, sin el espectro radioeléctrico como distractor (también es dominio público);
+  - distractores poco verosímiles: `proteccion-software` `0018`;
+  - una `explanation` que remitía a la respuesta de la `0003` publicada (art. 97.4): `proteccion-software` `0013`;
+  - longitudes descompensadas: `proteccion-software` `0011`; `redes-sara-nerea` `0016` y `0019`; y la redacción del enunciado de `ens` `0025`.
+- **Cruce con lo publicado:** sin pistas entre ficheros; quedan coincidencias de 4-gramas sin efecto («programa creado de forma independiente», término del art. 100; «los titulares de los derechos»).
+- **Código y cálculos:** sin código; los prefijos IPv6 de `redes-sara-nerea` `0021` se comprobaron con `ipaddress`.
