@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 77.1.c) incluye a las entidades que integran la Administración Local, y el apartado 2 dispone que la autoridad «dictará resolución declarando la infracción y estableciendo, en su caso, las medidas que proceda adoptar para que cese la conducta o se corrijan los efectos de la infracción», con excepción de la prevista en el artículo 58.2.i del RGPD (la multa administrativa). Se notifica al responsable, al órgano del que dependa y a los afectados, y además se comunica al Defensor del Pueblo o a la institución autonómica análoga (apartado 5), pero este no resuelve. Apartado 2 en la redacción dada por la Ley 11/2023.",
       "legalReference": "LO 3/2018, art. 77.2"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0011",
+      "statement": "Según el artículo 3 de la Ley 19/2013, las disposiciones del capítulo II del título I, sobre publicidad activa, serán también aplicables a:",
+      "options": [
+        {
+          "text": "Los partidos políticos, organizaciones sindicales y organizaciones empresariales",
+          "isCorrect": true
+        },
+        {
+          "text": "Las asociaciones de vecinos, asociaciones de consumidores y comunidades de propietarios",
+          "isCorrect": false
+        },
+        {
+          "text": "Las grandes empresas, cooperativas y sociedades civiles",
+          "isCorrect": false
+        },
+        {
+          "text": "Los bancos, compañías aseguradoras y sociedades de inversión",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 3.a) extiende las obligaciones de publicidad activa del capítulo II a los «partidos políticos, organizaciones sindicales y organizaciones empresariales». El artículo 3.b) añade las entidades privadas que perciban ayudas o subvenciones públicas por encima de los umbrales que fija, pero ni las asociaciones ni las empresas de las otras opciones figuran en la lista por sí solas.",
+      "legalReference": "Ley 19/2013, art. 3.a)"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0012",
+      "statement": "Según el artículo 4 de la Ley 19/2013, las personas físicas y jurídicas distintas de los sujetos obligados que presten servicios públicos o ejerzan potestades administrativas deben suministrar, previo requerimiento, la información necesaria para cumplir las obligaciones de transparencia a:",
+      "options": [
+        {
+          "text": "La Administración General del Estado, que la publicará en el Portal de la Transparencia",
+          "isCorrect": false
+        },
+        {
+          "text": "La Administración, organismo o entidad de las previstas en el artículo 2.1 a la que estén vinculadas",
+          "isCorrect": true
+        },
+        {
+          "text": "El Consejo de Transparencia y Buen Gobierno, que la publicará en su sede electrónica",
+          "isCorrect": false
+        },
+        {
+          "text": "Cualquier persona o entidad que la solicite por escrito, previa acreditación de su interés",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 4 obliga a esas personas a suministrar «toda la información necesaria para el cumplimiento por aquéllos de las obligaciones previstas en este título» a la Administración, organismo o entidad de las previstas en el artículo 2.1 «a la que se encuentren vinculadas». La obligación se extiende a los adjudicatarios de contratos del sector público en los términos del contrato. La información no se suministra al Consejo de Transparencia y Buen Gobierno, a la Administración General del Estado en general ni a cualquier persona que la solicite.",
+      "legalReference": "Ley 19/2013, art. 4"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0013",
+      "statement": "Según el artículo 6.1 de la Ley 19/2013, los sujetos comprendidos en su ámbito de aplicación publicarán información sobre sus funciones, la normativa aplicable y su estructura organizativa, para lo que incluirán un organigrama actualizado que identifique:",
+      "options": [
+        {
+          "text": "A los responsables de los diferentes órganos y las personas que integran sus equipos de apoyo",
+          "isCorrect": false
+        },
+        {
+          "text": "A los responsables de los diferentes órganos y su domicilio y datos de contacto personales",
+          "isCorrect": false
+        },
+        {
+          "text": "A los responsables de los diferentes órganos y su perfil y trayectoria profesional",
+          "isCorrect": true
+        },
+        {
+          "text": "A los responsables de los diferentes órganos y su historial disciplinario",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 6.1 exige «un organigrama actualizado que identifique a los responsables de los diferentes órganos y su perfil y trayectoria profesional». La norma no pide identificar a los equipos de apoyo, ni los datos personales de contacto, ni el historial disciplinario de los responsables.",
+      "legalReference": "Ley 19/2013, art. 6.1"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0014",
+      "statement": "Según el artículo 13 de la Ley 19/2013, se entiende por información pública los contenidos o documentos, cualquiera que sea su formato o soporte, que obren en poder de alguno de los sujetos incluidos en el ámbito de aplicación del título I y que hayan sido:",
+      "options": [
+        {
+          "text": "Elaborados en el ejercicio de sus funciones y ya publicados",
+          "isCorrect": false
+        },
+        {
+          "text": "Calificados como públicos por resolución motivada del órgano",
+          "isCorrect": false
+        },
+        {
+          "text": "Elaborados por el propio sujeto, excluidos los recibidos de terceros",
+          "isCorrect": false
+        },
+        {
+          "text": "Elaborados o adquiridos en el ejercicio de sus funciones",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 13 define la información pública como los contenidos o documentos, «cualquiera que sea su formato o soporte», que obren en poder de los sujetos del título I «y que hayan sido elaborados o adquiridos en el ejercicio de sus funciones». No se exige que estén publicados ni que una resolución los califique de públicos, y no se limita a lo que el sujeto haya elaborado: también es información pública lo que haya adquirido.",
+      "legalReference": "Ley 19/2013, art. 13"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0015",
+      "statement": "Según el artículo 17.2 de la Ley 19/2013, la solicitud de acceso a la información pública podrá presentarse por cualquier medio que permita tener constancia de la identidad del solicitante, de la información que se solicita, de la modalidad que se prefiera para acceder a ella y de:",
+      "options": [
+        {
+          "text": "Un domicilio postal, preferentemente propio, a efectos de notificaciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Una firma electrónica, preferentemente avanzada, a efectos de autenticación",
+          "isCorrect": false
+        },
+        {
+          "text": "Una dirección de contacto, preferentemente electrónica, a efectos de comunicaciones",
+          "isCorrect": true
+        },
+        {
+          "text": "Un número de teléfono, preferentemente móvil, a efectos de avisos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 17.2.c) incluye entre los datos que deben constar «una dirección de contacto, preferentemente electrónica, a efectos de comunicaciones». La norma no exige un domicilio postal, una firma electrónica ni un número de teléfono.",
+      "legalReference": "Ley 19/2013, art. 17.2.c)"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0016",
+      "statement": "Según el artículo 20.3 de la Ley 19/2013, cuando la mera indicación de la existencia o no de la información supusiera la vulneración de alguno de los límites al acceso, el órgano competente:",
+      "options": [
+        {
+          "text": "Indicará esta circunstancia al desestimar la solicitud",
+          "isCorrect": true
+        },
+        {
+          "text": "Inadmitirá la solicitud sin necesidad de indicar la causa en la resolución",
+          "isCorrect": false
+        },
+        {
+          "text": "Concederá el acceso parcial a la información, omitiendo la parte afectada por el límite",
+          "isCorrect": false
+        },
+        {
+          "text": "Archivará la solicitud sin notificar resolución alguna al solicitante",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 20.3 establece que, en ese caso, «se indicará esta circunstancia al desestimarse la solicitud», de modo que el solicitante conoce la causa sin que se revele la existencia de la información. La solicitud no se archiva sin resolución y las resoluciones que deniegan el acceso deben ser motivadas (art. 20.2).",
+      "legalReference": "Ley 19/2013, art. 20.3"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0017",
+      "statement": "Según el artículo 22.3 de la Ley 19/2013, si la información solicitada ya ha sido publicada, la resolución podrá limitarse a:",
+      "options": [
+        {
+          "text": "Denegar el acceso, al ser información ya conocida",
+          "isCorrect": false
+        },
+        {
+          "text": "Entregar copia de la información, previo pago de la tasa",
+          "isCorrect": false
+        },
+        {
+          "text": "Requerir al solicitante que concrete la información",
+          "isCorrect": false
+        },
+        {
+          "text": "Indicar al solicitante cómo puede acceder a ella",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 22.3 dispone que, si la información ya ha sido publicada, «la resolución podrá limitarse a indicar al solicitante cómo puede acceder a ella». No procede denegar el acceso por ese motivo ni exigir el pago de una tasa para entregar copia, y el requerimiento para concretar la solicitud corresponde a la información insuficientemente identificada (art. 19.2).",
+      "legalReference": "Ley 19/2013, art. 22.3"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0018",
+      "statement": "Según el artículo 20 de la Ley 1/2014 de Transparencia Pública de Andalucía, los municipios de menor población o con insuficiente capacidad económica y de gestión podrán cumplir las obligaciones de publicidad activa acudiendo a la asistencia técnica:",
+      "options": [
+        {
+          "text": "De la Comunidad Autónoma al municipio",
+          "isCorrect": false
+        },
+        {
+          "text": "De la provincia al municipio",
+          "isCorrect": true
+        },
+        {
+          "text": "De la mancomunidad al municipio",
+          "isCorrect": false
+        },
+        {
+          "text": "Del Estado al municipio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 20 permite a esos municipios cumplir la publicidad activa «acudiendo a la asistencia técnica de la provincia al municipio», prevista en el artículo 12 de la Ley 5/2010. Es un auxilio de la provincia, no de la Comunidad Autónoma, de una mancomunidad ni del Estado.",
+      "legalReference": "Ley 1/2014 de Andalucía, art. 20"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0019",
+      "statement": "Según el artículo 30.a) de la Ley 1/2014 de Transparencia Pública de Andalucía, cuando se inadmita la solicitud de acceso porque la información esté en curso de elaboración o publicación general, la denegación deberá especificar:",
+      "options": [
+        {
+          "text": "Los motivos del retraso en la elaboración de la información y la unidad a la que puede dirigirse el solicitante",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha en que se solicitó la información y el plazo para presentar una nueva solicitud",
+          "isCorrect": false
+        },
+        {
+          "text": "El procedimiento de elaboración de la información y las fases pendientes hasta su aprobación",
+          "isCorrect": false
+        },
+        {
+          "text": "El órgano que elabora la información y el tiempo previsto para su conclusión y puesta a disposición",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 30.a) añade a la causa de inadmisión de la legislación básica que la denegación «deberá especificar el órgano que elabora dicha información y el tiempo previsto para su conclusión y puesta a disposición». La norma no exige indicar los motivos del retraso, la fecha de la solicitud ni las fases del procedimiento.",
+      "legalReference": "Ley 1/2014 de Andalucía, art. 30.a)"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0020",
+      "statement": "Según el artículo 34.2 de la Ley 1/2014 de Transparencia Pública de Andalucía, en el acceso a la información pública será gratuito:",
+      "options": [
+        {
+          "text": "El examen de la información solicitada en el sitio en que se encuentre, así como la entrega de información por medios electrónicos",
+          "isCorrect": true
+        },
+        {
+          "text": "La expedición de copias de la información solicitada, así como la entrega de información en soportes físicos o en otros formatos",
+          "isCorrect": false
+        },
+        {
+          "text": "La reproducción de la información en papel, así como su remisión por correo certificado",
+          "isCorrect": false
+        },
+        {
+          "text": "La entrega de la información por correo postal, así como la expedición de copias compulsadas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 34.2 dispone que «será gratuito el examen de la información solicitada en el sitio en que se encuentre, así como la entrega de información por medios electrónicos». El artículo 6.g) prevé exacciones por la expedición de copias o soportes o por la transposición de la información a un formato diferente al original, por lo que esas operaciones no son las que el artículo 34.2 declara gratuitas.",
+      "legalReference": "Ley 1/2014 de Andalucía, art. 34.2"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0021",
+      "statement": "Según el artículo 48.1 de la Ley 1/2014 de Transparencia Pública de Andalucía, la Dirección del Consejo de Transparencia y Protección de Datos de Andalucía presentará un informe anual de actuación ante:",
+      "options": [
+        {
+          "text": "El Consejo de Gobierno de la Junta de Andalucía",
+          "isCorrect": false
+        },
+        {
+          "text": "La Cámara de Cuentas de Andalucía",
+          "isCorrect": false
+        },
+        {
+          "text": "El Parlamento de Andalucía",
+          "isCorrect": true
+        },
+        {
+          "text": "El Defensor del Pueblo Andaluz",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Entre las funciones de la Dirección, el artículo 48.1.d) enumera «presentar ante el Parlamento de Andalucía un informe anual de actuación». Ni el Consejo de Gobierno, ni la Cámara de Cuentas de Andalucía ni el Defensor del Pueblo Andaluz son el destinatario de ese informe.",
+      "legalReference": "Ley 1/2014 de Andalucía, art. 48.1.d)"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0022",
+      "statement": "Según la disposición adicional séptima de la Ley Orgánica 3/2018, cuando sea necesaria la publicación de un acto administrativo que contenga datos personales del afectado, este se identificará mediante su nombre y apellidos, añadiendo:",
+      "options": [
+        {
+          "text": "Las cuatro últimas cifras numéricas de su documento nacional de identidad o de otro documento equivalente",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuatro cifras numéricas aleatorias de su documento nacional de identidad o de otro documento equivalente",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuatro cifras numéricas aleatorias de su número de afiliación a la Seguridad Social",
+          "isCorrect": false
+        },
+        {
+          "text": "Las dos primeras y las dos últimas cifras de su documento nacional de identidad o de otro documento equivalente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La disposición adicional séptima, apartado 1, ordena identificar al afectado «mediante su nombre y apellidos, añadiendo cuatro cifras numéricas aleatorias del documento nacional de identidad, número de identidad de extranjero, pasaporte o documento equivalente», y dispone que, si se publica sobre varios afectados, esas cifras aleatorias «deberán alternarse». Ni son las últimas o las primeras cifras ni se toman de un número de afiliación.",
+      "legalReference": "LO 3/2018, disposición adicional séptima, apdo. 1"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0023",
+      "statement": "Según la disposición adicional octava de la Ley Orgánica 3/2018, cuando se formulen solicitudes en las que el interesado declare datos personales que obren en poder de las Administraciones Públicas, el órgano destinatario de la solicitud:",
+      "options": [
+        {
+          "text": "Podrá efectuar, en el ejercicio de sus competencias, las verificaciones necesarias para comprobar la exactitud de los datos",
+          "isCorrect": true
+        },
+        {
+          "text": "Deberá recabar el consentimiento expreso del interesado antes de consultar los datos en otras Administraciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Deberá trasladarlas a la autoridad de control, que comprobará la exactitud de los datos declarados",
+          "isCorrect": false
+        },
+        {
+          "text": "Deberá requerir al interesado los documentos que acrediten la exactitud de los datos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La disposición adicional octava establece que el órgano destinatario «podrá efectuar en el ejercicio de sus competencias las verificaciones necesarias para comprobar la exactitud de los datos». Es una potestad del propio órgano: la disposición no le obliga a recabar el consentimiento expreso del interesado, a trasladar la solicitud a la autoridad de control ni a pedir documentos al interesado.",
+      "legalReference": "LO 3/2018, disposición adicional octava"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0024",
+      "statement": "Según el artículo 15.4 de la Ley 19/2013, no serán aplicables las reglas de los apartados anteriores sobre el acceso a información con datos personales si el acceso se efectúa:",
+      "options": [
+        {
+          "text": "Previa seudonimización de los datos de carácter personal, de modo que se dificulte la identificación de las personas afectadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Previa notificación a las personas afectadas, de modo que puedan oponerse al acceso",
+          "isCorrect": false
+        },
+        {
+          "text": "Previa declaración del solicitante de que usará los datos para fines históricos, científicos o estadísticos",
+          "isCorrect": false
+        },
+        {
+          "text": "Previa disociación de los datos de carácter personal, de modo que se impida la identificación de las personas afectadas",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 15.4 excluye las reglas de los apartados anteriores «si el acceso se efectúa previa disociación de los datos de carácter personal de modo que se impida la identificación de las personas afectadas». La seudonimización, la notificación a los afectados o la declaración de fines del solicitante no bastan por sí solas; el fin histórico, científico o estadístico es solo uno de los criterios de ponderación del artículo 15.3.b).",
+      "legalReference": "Ley 19/2013, art. 15.4"
+    },
+    {
+      "key": "malaga-programador-c1/transparencia-proteccion-datos/0025",
+      "statement": "Según el artículo 86 del RGPD, los datos personales de documentos oficiales en posesión de una autoridad pública podrán ser comunicados por ella, a fin de conciliar el acceso del público a esos documentos con la protección de los datos personales, de conformidad con:",
+      "options": [
+        {
+          "text": "Las directrices que adopte el Comité Europeo de Protección de Datos al respecto",
+          "isCorrect": false
+        },
+        {
+          "text": "Los códigos de conducta aprobados por la autoridad de control competente",
+          "isCorrect": false
+        },
+        {
+          "text": "El Derecho de la Unión o de los Estados miembros que se les aplique",
+          "isCorrect": true
+        },
+        {
+          "text": "Las cláusulas contractuales tipo adoptadas por la Comisión Europea",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 86 permite la comunicación de esos datos «de conformidad con el Derecho de la Unión o de los Estados miembros que se les aplique a fin de conciliar el acceso del público a documentos oficiales con el derecho a la protección de los datos personales». No remite a directrices del Comité, a códigos de conducta ni a cláusulas contractuales tipo.",
+      "legalReference": "RGPD, art. 86"
     }
   ]
 }

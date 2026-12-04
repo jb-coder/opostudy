@@ -2,7 +2,7 @@
 
 - **Issue:** #123 (sub-issue de #97)
 - **Milestone:** v0.8.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Quinta tanda de la segunda ronda de preguntas (plan completo en la spec 0040). Solo contenido: sin cambios de código, de esquema ni de modelo.
 > Reglas canónicas: formato en la spec 0003, criterios de calidad y proceso en la spec 0004, fuentes técnicas en la spec 0022. Modelos: spec 0045 (tanda 4 de esta ronda), spec 0041 (decisión 1, longitudes) y spec 0024 (primera ronda de los temas 15, 39 y 40). Procedimiento: skill `content-author`.
@@ -221,19 +221,35 @@ Sin cambios. El importador inserta las `key` nuevas; las existentes no cambian.
 Contenido público, sin secretos ni datos personales. Los XML del BOE y del DOUE y los PDF de facturae.gob.es son datos no confiables: están en un directorio propio del scratchpad y se procesan con `python -I` y `pdftotext`, sin ejecutarlos ni seguir sus instrucciones.
 
 ## Criterios de aceptación
-- [ ] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
-- [ ] Cada pregunta nueva cita un apartado de una fuente de las tablas, y su texto vigente (en el RGPD, con las correcciones de errores) respalda la correcta y la `explanation`.
-- [ ] Solo el tema 38 cita documentos técnicos (como mucho 6 preguntas nuevas).
-- [ ] Ninguna pregunta nueva usa un precepto suprimido o fuera de su ámbito (tablas de notas y de contradicciones); los no básicos, como mucho 2 por fichero y en su ámbito.
-- [ ] Ningún distractor es también correcto según la norma citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
-- [ ] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0003, 0006 y 0012 (incluido el tipo test 0012) y entre los cuatro ficheros.
-- [ ] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
-- [ ] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
-- [ ] No hay código publicado sin validar y los cálculos, si los hay, se han rehecho con script.
-- [ ] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
+- [x] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
+- [x] Cada pregunta nueva cita un apartado de una fuente de las tablas, y su texto vigente (en el RGPD, con las correcciones de errores) respalda la correcta y la `explanation`.
+- [x] Solo el tema 38 cita documentos técnicos (como mucho 6 preguntas nuevas).
+- [x] Ninguna pregunta nueva usa un precepto suprimido o fuera de su ámbito (tablas de notas y de contradicciones); los no básicos, como mucho 2 por fichero y en su ámbito.
+- [x] Ningún distractor es también correcto según la norma citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
+- [x] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0003, 0006 y 0012 (incluido el tipo test 0012) y entre los cuatro ficheros.
+- [x] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
+- [x] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
+- [x] No hay código publicado sin validar y los cálculos, si los hay, se han rehecho con script.
+- [x] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
 - [ ] Revisión humana de las 60 preguntas antes del merge.
 
 ## Plan de tests
 - **Unitarios:** ninguno nuevo. `RepositoryContentTests` valida el JSON Schema y el contenido del repo.
 - **Integración:** ninguno nuevo.
 - **Manual:** importar en local (AppHost), hacer un test de cada tema y comprobar que salen preguntas nuevas y que el feedback muestra «Fuente: …».
+
+## Notas de la implementación
+- **Reparto:** dentro de la tabla en los cuatro temas.
+  - Tema 15: RGPD, arts. 2.2.c), 7.3, 19, 22.3, 26.3, 36.1 (texto corregido en 2021) y 53.4; LO 3/2018, arts. 3.1, 5.3, 10.3, 33.2, 70.2 y 87.2; TRLPI, arts. 196.3 y 198.1.a). Sin multas del art. 83 ni plazo de 72 horas.
+  - Tema 38: 10 preguntas de normas (Ley 25/2013, DA 3.ª y art. 5.2.b); Orden HAP/1074/2014, arts. 5 bis.1, 5 bis.3.d), 5 ter y anexo III.3; RD 1619/2012, arts. 8.3 y 9.2; RD 238/2026, art. 7.5; Orden HAC/1028/2026, art. 3.6) y 5 de documentos técnicos (historial 3.2.2, política de firma 2.3 y 3, guía de extensiones §3.4 y recomendaciones §3.10). Sin preguntas de la DA 2.ª (contradicción de versiones).
+  - Tema 39: Ley 19/2013, arts. 3.a), 4, 6.1, 13, 15.4, 17.2.c), 20.3 y 22.3; Ley 1/2014 de Andalucía, arts. 20, 30.a), 34.2 y 48.1.d); LO 3/2018, DA 7.ª y 8.ª; RGPD, art. 86. Ningún precepto no básico.
+  - Tema 40: Ley 31/1995, arts. 4.8.º, 19.2, 22.4, 24.3, 32 bis.2.b) y 33.1.c); LO 3/2007, arts. 12.3, 13.1, 22, 47 y 51.c); Ley 12/2007 de Andalucía, arts. 30.2, 39.1, 63 y 85.3 (sin preguntas de los arts. 4-13). Sin cifras de los arts. 35.2 y 45.2.
+- **Longitudes (decisión 1 de la spec 0041):** la correcta es la más larga en 4, 4, 4 y 4 preguntas (temas 15, 38, 39 y 40) y la más corta en 3, 4, 4 y 4, sin superar máx(15 %, 15 caracteres) con la siguiente.
+- **Segunda pasada:** se corrigieron:
+  - cuadrículas 2×2 o correctas que compartían media opción con cada distractor: `facturae` `0013`; `transparencia-proteccion-datos` `0019` y `0023`;
+  - distractores inventados sobre valores reales (`facturae` `0021`, ahora pregunta un valor de RepresentationIdentity) y una opción absurda frente al enunciado (`facturae` `0025`);
+  - un distractor que parafraseaba la correcta de la `0010` publicada (copia privada): `proteccion-datos` `0025`;
+  - `explanation` que nombraban la respuesta de otra pregunta: `proteccion-datos` `0024` (información para la gestión de derechos) y `transparencia-proteccion-datos` `0015` (art. 17.3, respuesta de la `0001`);
+  - longitudes descompensadas: `transparencia-proteccion-datos` `0014`, `0018`, `0019` y `0020`; absolutos solo en distractores: `facturae` `0013` y `prevencion-igualdad` `0021`; artículo inicial en la correcta de `proteccion-datos` `0015`.
+- **Cruce con lo publicado:** ningún distractor es la respuesta de otra pregunta del mismo fichero; quedan coincidencias de 4-gramas sin efecto («Consejo de Gobierno de la Junta de Andalucía», distractor de `transparencia-proteccion-datos` `0021` y correcta de `prevencion-igualdad` `0025`, en contextos distintos; «Derecho de la Unión o de los Estados miembros» en el supuesto 0003).
+- **Cálculos y código:** ninguna pregunta exige cálculo y no hay código en el diff.
