@@ -30,7 +30,7 @@ public sealed class ExamsOfflineViewModelTests
     private readonly OfflineDoubles _offline = new();
 
     private ExamsViewModel CreateSut() =>
-        new(_api, Substitute.For<INavigationService>(), Substitute.For<IAuthService>(), Substitute.For<ISelectedExamStore>(), _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
+        new(_api, Substitute.For<INavigationService>(), Substitute.For<IAuthService>(), Substitute.For<ISelectedExamStore>(), _offline.Content, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<ExamsViewModel>.Instance);
 
     private static ExamResponse Exam() => new(Guid.NewGuid(), "c1", "Programador C1", "Diputación de Málaga", "C1");
 
@@ -111,7 +111,7 @@ public sealed class TopicsOfflineViewModelTests
 
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -496,7 +496,7 @@ public sealed class HomeOfflineViewModelTests
     private static StreakResponse Streak() => new(10, new DateOnly(2026, 11, 20), 0, false, 0, 0, [], 0, 2, 200, 0);
 
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<HomeViewModel>.Instance);
 
     private static QuizSummaryResponse ServerQuiz(DateTimeOffset startedAt) =>
         new(Guid.NewGuid(), Guid.NewGuid(), null, null, "Random", startedAt, null, 10, 3, 1);

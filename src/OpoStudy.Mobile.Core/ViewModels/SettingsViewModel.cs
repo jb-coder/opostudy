@@ -28,8 +28,11 @@ public sealed partial class SettingsViewModel(
     IOfflineQuizService offlineQuizzes,
     IAppInfoProvider appInfo,
     TimeProvider time,
-    ILogger<SettingsViewModel> logger) : ViewModelBase
+    IScreenReaderAnnouncer announcer,
+    ILogger<SettingsViewModel> logger) : ViewModelBase(announcer)
 {
+    public const string NoExamsText = "Todavía no hay oposiciones disponibles. Desliza hacia abajo para volver a cargar.";
+
     private const string ReminderDeniedNotice = "Activa las notificaciones de OpoStudy en los ajustes de Android para recibir el recordatorio.";
 
     /// <summary>Set while the switch is changed from code, so it does not trigger the toggle command.</summary>
@@ -78,6 +81,16 @@ public sealed partial class SettingsViewModel(
     public partial string ReminderNotice { get; set; } = string.Empty;
 
     public bool HasReminderNotice => ReminderNotice.Length > 0;
+
+    partial void OnReminderNoticeChanged(string value) => Announce(value);
+
+    partial void OnHasNoExamsChanged(bool value)
+    {
+        if (value)
+        {
+            Announce(NoExamsText);
+        }
+    }
 
     /// <summary>False while the toggle command runs, so the switch cannot be flipped again meanwhile.</summary>
     [ObservableProperty]

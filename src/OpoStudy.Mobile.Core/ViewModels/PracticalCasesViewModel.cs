@@ -11,6 +11,7 @@ using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
+using OpoStudy.Mobile.Core.Services;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
@@ -46,7 +47,8 @@ public sealed partial class PracticalCasesViewModel(
     INavigationService navigation,
     IPracticalCaseDraftStore drafts,
     OfflineState offlineState,
-    ILogger<PracticalCasesViewModel> logger) : OfflineAwareViewModel(offlineState), IQueryReceiver
+    IScreenReaderAnnouncer announcer,
+    ILogger<PracticalCasesViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
     private const string MissingExamMessage = "No se ha podido abrir la oposición. Vuelve atrás e inténtalo de nuevo.";
 
@@ -241,12 +243,17 @@ public sealed partial class PracticalCasesViewModel(
         HasPendingGrading = false;
         _pendingGradingId = null;
         NeedsConnection = true;
+        Announce(PracticalCaseTexts.NeedsConnection);
     }
 
     private void Rebuild(IReadOnlyList<PracticalCaseSummaryResponse> cases)
     {
         Groups.Clear();
         IsEmpty = cases.Count == 0;
+        if (IsEmpty)
+        {
+            Announce(PracticalCaseTexts.NoCases);
+        }
 
         // Blocks keep the order of their first appearance in the API response; cases without block go last.
         var named = new List<(string Title, List<PracticalCaseItem> Items)>();

@@ -35,7 +35,42 @@ public sealed class ExamsViewModelTests
 
     private readonly IAuthService _auth = Substitute.For<IAuthService>();
 
-    private ExamsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _offline.Content, _offline.State, NullLogger<ExamsViewModel>.Instance);
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
+    private ExamsViewModel CreateSut() => new(_api, _navigation, _auth, _selectedExams, _offline.Content, _offline.State, _announcer, NullLogger<ExamsViewModel>.Instance);
+
+    [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesTheErrorOnce()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoExams_AnnouncesTheEmptyStateOnce()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(ExamsViewModel.EmptyText);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Success_AnnouncesNothing()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([new ExamResponse(Guid.NewGuid(), "c1", "Programador C1", "Diputación", "C1")]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+    }
 
     [Fact]
     public async Task OnAppearingAsync_ApiReturnsExams_LoadsList()
@@ -156,11 +191,46 @@ public sealed class TopicsViewModelTests
 
     private readonly Guid _examId = Guid.NewGuid();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, _announcer, NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesTheErrorOnce()
+    {
+        _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoTopics_AnnouncesTheEmptyStateOnce()
+    {
+        GivenTopics();
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(TopicsViewModel.EmptyText);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Success_AnnouncesNothing()
+    {
+        GivenTopics(Topic(1, 10));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
     }
 
     private void GivenTopics(params TopicResponse[] topics) =>
@@ -366,7 +436,7 @@ public sealed class TopicsViewModelTests
     [Fact]
     public async Task OnAppearingAsync_MissingExamId_SetsErrorWithoutCallingApi()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
 
         await sut.OnAppearingAsync();
 

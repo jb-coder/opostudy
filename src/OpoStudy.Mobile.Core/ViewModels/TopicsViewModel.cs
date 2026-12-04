@@ -13,6 +13,7 @@ using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.Services;
 
 using Refit;
 
@@ -73,8 +74,11 @@ public sealed partial class TopicsViewModel(
     IOfflineContentStore offlineContent,
     IOfflineQuizService offlineQuizzes,
     OfflineState offlineState,
-    ILogger<TopicsViewModel> logger) : OfflineAwareViewModel(offlineState), IQueryReceiver
+    IScreenReaderAnnouncer announcer,
+    ILogger<TopicsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
+    public const string EmptyText = "Esta oposición aún no tiene temas.";
+
     private const string MistakesNeedConnectionMessage = "El repaso de falladas necesita conexión.";
 
     private const string MissingExamMessage = "No se ha podido abrir la oposición. Vuelve atrás e inténtalo de nuevo.";
@@ -281,6 +285,7 @@ public sealed partial class TopicsViewModel(
             OfflineState.ReportSuccess();
             _loaded = true;
             IsEmpty = _topics.Count == 0;
+            AnnounceIfEmpty();
             HasAnyQuestions = _topics.Any(t => t.QuestionCount > 0);
             RebuildTopics();
             _ = DownloadContentAsync(_examId);
@@ -308,6 +313,14 @@ public sealed partial class TopicsViewModel(
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    private void AnnounceIfEmpty()
+    {
+        if (IsEmpty)
+        {
+            Announce(EmptyText);
         }
     }
 
@@ -349,6 +362,7 @@ public sealed partial class TopicsViewModel(
 
         _topics = [.. content.Topics.Select(t => new TopicResponse(t.Id, t.Number, t.Title, t.Section, t.Questions.Count))];
         IsEmpty = _topics.Count == 0;
+        AnnounceIfEmpty();
         HasAnyQuestions = _topics.Any(t => t.QuestionCount > 0);
         RebuildTopics();
     }

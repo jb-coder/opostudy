@@ -95,7 +95,7 @@
 
                     <Label
                         Style="{StaticResource CaptionLabel}"
-                        Text="Esta oposición aún no tiene temas."
+                        Text="{x:Static vm:TopicsViewModel.EmptyText}"
                         IsVisible="{Binding IsEmpty}" />
                 </VerticalStackLayout>
             </CollectionView.Header>

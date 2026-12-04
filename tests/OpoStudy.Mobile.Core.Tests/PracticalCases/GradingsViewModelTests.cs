@@ -9,6 +9,7 @@ using OpoStudy.Contracts.Gradings;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.PracticalCases;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
 
 using Shouldly;
@@ -23,8 +24,10 @@ public sealed class GradingsViewModelTests
 
     private readonly OfflineDoubles _offline = new();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private GradingsViewModel CreateSut() =>
-        new(_api, _navigation, _offline.State, NullLogger<GradingsViewModel>.Instance);
+        new(_api, _navigation, _offline.State, _announcer, NullLogger<GradingsViewModel>.Instance);
 
     private static GradingSummaryResponse Summary(string status, string title = "Supuesto", string? section = "Bloque A", decimal? score = null) =>
         new(Guid.NewGuid(), Guid.NewGuid(), title, section, status, new DateTimeOffset(2026, 11, 23, 9, 30, 0, TimeSpan.Zero), 25, score);
@@ -44,6 +47,50 @@ public sealed class GradingsViewModelTests
         sut.Items.Select(i => i.CaseTitle).ShouldBe(["Nuevo", "Viejo"]);
         sut.IsEmpty.ShouldBeFalse();
         sut.CanLoadMore.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoGradings_AnnouncesTheEmptyStateOnce()
+    {
+        _api.GetGradingsAsync(0, 20, Arg.Any<CancellationToken>()).Returns([]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(PracticalCaseTexts.NoGradings);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_Gradings_AnnouncesNothing()
+    {
+        _api.GetGradingsAsync(0, 20, Arg.Any<CancellationToken>()).Returns([Summary("Completed", score: 10m)]);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ApiFails_AnnouncesTheErrorOnce()
+    {
+        _api.GetGradingsAsync(0, 20, Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ConnectivityError_AnnouncesTheNeedsConnectionMessageOnce()
+    {
+        _api.GetGradingsAsync(0, 20, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _announcer.Received(1).Announce(PracticalCaseTexts.NeedsConnection);
     }
 
     [Fact]

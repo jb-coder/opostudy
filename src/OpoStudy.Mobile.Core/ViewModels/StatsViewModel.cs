@@ -13,6 +13,7 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.Stats;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
@@ -28,7 +29,8 @@ public sealed partial class StatsViewModel(
     ISelectedExamStore selectedExams,
     TimeProvider time,
     OfflineState offlineState,
-    ILogger<StatsViewModel> logger) : OfflineAwareViewModel(offlineState)
+    IScreenReaderAnnouncer announcer,
+    ILogger<StatsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
     private readonly List<TopicStatItem> _allTopics = [];
 
@@ -224,7 +226,21 @@ public sealed partial class StatsViewModel(
         OnPropertyChanged(nameof(ShowStatsBlocks));
         OnPropertyChanged(nameof(ShowNoAnswers));
         OnPropertyChanged(nameof(ShowNoGradings));
+        if (value)
+        {
+            Announce(StatsTexts.NoData);
+        }
     }
+
+    partial void OnNoExamsChanged(bool value)
+    {
+        if (value)
+        {
+            Announce(StatsTexts.NoExams);
+        }
+    }
+
+    partial void OnActivityErrorChanged(string? value) => Announce(value);
 
     partial void OnHasTopicsChanged(bool value) => OnPropertyChanged(nameof(ShowNoAnswers));
 
@@ -234,6 +250,10 @@ public sealed partial class StatsViewModel(
     {
         OnPropertyChanged(nameof(ShowInitialLoading));
         OnPropertyChanged(nameof(ShowActivity));
+        if (value)
+        {
+            Announce(StatsTexts.NeedsConnection);
+        }
     }
 
     partial void OnSelectedExamChanged(ExamItem? value)
@@ -548,6 +568,7 @@ public sealed partial class StatsViewModel(
         if (!OfflineState.HasInternet)
         {
             topic.Message = StatsTexts.PracticeOffline;
+            Announce(topic.Message);
             return;
         }
 
@@ -571,6 +592,7 @@ public sealed partial class StatsViewModel(
             LogPracticeFailed(ex, ex.GetType().FullName);
             OfflineState.ReportConnectivityFailure();
             topic.Message = StatsTexts.PracticeOffline;
+            Announce(topic.Message);
         }
         catch (OperationCanceledException)
         {
@@ -580,6 +602,7 @@ public sealed partial class StatsViewModel(
         {
             LogPracticeFailed(ex, ex.GetType().FullName);
             topic.Message = ApiErrorMessages.From(ex);
+            Announce(topic.Message);
         }
         finally
         {

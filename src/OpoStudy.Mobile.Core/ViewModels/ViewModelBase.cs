@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
+using OpoStudy.Mobile.Core.Services;
+
 namespace OpoStudy.Mobile.Core.ViewModels;
 
 /// <summary>Base class with the busy and error state shared by every screen.</summary>
@@ -12,6 +14,15 @@ public abstract partial class ViewModelBase : ObservableObject, IPageLifecycleAw
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasError))]
     public partial string? ErrorMessage { get; set; }
+
+    private readonly IScreenReaderAnnouncer? _announcer;
+
+    protected ViewModelBase()
+    {
+    }
+
+    /// <summary>Screens that pass an announcer read every new <see cref="ErrorMessage"/> aloud once.</summary>
+    protected ViewModelBase(IScreenReaderAnnouncer? announcer) => _announcer = announcer;
 
     public bool IsNotBusy => !IsBusy;
 
@@ -35,6 +46,15 @@ public abstract partial class ViewModelBase : ObservableObject, IPageLifecycleAw
         }
     }
 
+    /// <summary>Announces a message that appears without navigation. Does nothing for an empty message or without an announcer.</summary>
+    protected void Announce(string? message)
+    {
+        if (!string.IsNullOrEmpty(message))
+        {
+            _announcer?.Announce(message);
+        }
+    }
+
     /// <summary>Called whenever <see cref="IsBusy"/> changes, e.g. to refresh command availability.</summary>
     protected virtual void OnBusyChanged()
     {
@@ -47,5 +67,9 @@ public abstract partial class ViewModelBase : ObservableObject, IPageLifecycleAw
 
     partial void OnIsBusyChanged(bool value) => OnBusyChanged();
 
-    partial void OnErrorMessageChanged(string? value) => OnErrorMessageChanged();
+    partial void OnErrorMessageChanged(string? value)
+    {
+        Announce(value);
+        OnErrorMessageChanged();
+    }
 }

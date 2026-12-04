@@ -49,7 +49,7 @@
                             IsVisible="{Binding ShowExamPicker}"
                             SemanticProperties.Description="Oposición" />
                         <Label
-                            Text="Todavía no hay oposiciones disponibles. Desliza hacia abajo para volver a cargar."
+                            Text="{x:Static vm:SettingsViewModel.NoExamsText}"
                             IsVisible="{Binding HasNoExams}" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceM}" MinimumHeightRequest="{StaticResource MinTouchTarget}">
                             <VerticalStackLayout

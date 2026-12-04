@@ -30,7 +30,8 @@ public sealed partial class HomeViewModel(
     IOfflineQuizService offlineQuizzes,
     IOfflineSynchronizer synchronizer,
     OfflineState offlineState,
-    ILogger<HomeViewModel> logger) : OfflineAwareViewModel(offlineState)
+    IScreenReaderAnnouncer announcer,
+    ILogger<HomeViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
     private const string NoDueReviewsCode = "quiz.no_due_reviews";
 
@@ -46,6 +47,14 @@ public sealed partial class HomeViewModel(
     public partial string? DiscardedNotice { get; set; }
 
     public bool HasDiscardedNotice => DiscardedNotice is not null;
+
+    partial void OnDiscardedNoticeChanged(string? value) => Announce(value);
+
+    partial void OnLevelErrorMessageChanged(string? value) => Announce(value);
+
+    partial void OnBuyFreezeErrorMessageChanged(string? value) => Announce(value);
+
+    partial void OnDueReviewErrorMessageChanged(string? value) => Announce(value);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasStreak))]

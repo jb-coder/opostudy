@@ -41,7 +41,7 @@
 
                     <Label
                         Style="{StaticResource CaptionLabel}"
-                        Text="No hay oposiciones disponibles todavía."
+                        Text="{x:Static vm:ExamsViewModel.EmptyText}"
                         IsVisible="{Binding IsEmpty}" />
                 </VerticalStackLayout>
             </CollectionView.Header>

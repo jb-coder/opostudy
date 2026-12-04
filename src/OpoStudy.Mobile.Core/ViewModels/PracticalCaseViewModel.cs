@@ -56,7 +56,8 @@ public sealed partial class PracticalCaseViewModel(
     IPracticalCaseDraftStore drafts,
     OfflineState offlineState,
     TimeProvider timeProvider,
-    ILogger<PracticalCaseViewModel> logger) : OfflineAwareViewModel(offlineState), IQueryReceiver
+    IScreenReaderAnnouncer announcer,
+    ILogger<PracticalCaseViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
     private const string AlreadyPendingCode = "grading.already_pending";
 
@@ -169,7 +170,11 @@ public sealed partial class PracticalCaseViewModel(
 
     partial void OnSavedNoticeChanged(string? value) => OnPropertyChanged(nameof(HasSavedNotice));
 
-    partial void OnQuotaMessageChanged(string? value) => OnPropertyChanged(nameof(HasQuotaMessage));
+    partial void OnQuotaMessageChanged(string? value)
+    {
+        OnPropertyChanged(nameof(HasQuotaMessage));
+        Announce(value);
+    }
 
     protected override void OnBusyChanged()
     {
@@ -414,6 +419,7 @@ public sealed partial class PracticalCaseViewModel(
             var request = new SubmitGradingRequest([.. Parts.Select(p => p.Answer)]);
             var grading = await api.SubmitGradingAsync(_practicalCaseId, request, cancellationToken);
             OfflineState.ReportSuccess();
+            Announce(PracticalCaseTexts.SubmittedForGrading);
 
             // Replaces this page in the stack so "Back" from the status goes to the list.
             await navigation.GoToAsync(

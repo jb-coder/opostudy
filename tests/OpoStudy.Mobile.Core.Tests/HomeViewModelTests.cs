@@ -214,6 +214,53 @@ public sealed class HomeViewModelTests
     }
 
     [Fact]
+    public async Task BuyStreakFreezeCommand_Rejected_AnnouncesTheMessageOnce()
+    {
+        var sut = await LoadedSutAsync();
+        _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
+        _api.BuyStreakFreezeAsync(Arg.Any<CancellationToken>())
+            .ThrowsAsync(await ProblemAsync("""{"title":"Ya tienes el máximo de 2 protectores.","code":"streak.freezes_full"}"""));
+
+        await sut.BuyStreakFreezeCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce("Ya tienes el máximo de 2 protectores.");
+    }
+
+    [Fact]
+    public async Task RefreshCommand_LevelFails_AnnouncesTheLevelErrorOnce()
+    {
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        _api.GetLevelAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce(sut.LevelErrorMessage!);
+    }
+
+    [Fact]
+    public async Task RefreshCommand_ApiFails_AnnouncesTheLoadErrorOnce()
+    {
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        _announcer.Received(1).Announce(sut.ErrorMessage!);
+    }
+
+    [Fact]
+    public async Task RefreshCommand_Success_AnnouncesNothing()
+    {
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        _announcer.DidNotReceiveWithAnyArgs().Announce(default!);
+    }
+
+    [Fact]
     public async Task BuyStreakFreezeCommand_AfterRejection_SuccessfulPurchaseClearsError()
     {
         var sut = await LoadedSutAsync();
@@ -315,8 +362,10 @@ public sealed class HomeViewModelTests
 
     private readonly ISelectedExamStore _selectedExams = Substitute.For<ISelectedExamStore>();
 
+    private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
+
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, _auth, _selectedExams, _dialogs, _time, new ReminderService(_reminderStore, _scheduler, _time), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, _selectedExams, _dialogs, _time, new ReminderService(_reminderStore, _scheduler, _time), _offline.Quizzes, _offline.Synchronizer, _offline.State, _announcer, NullLogger<HomeViewModel>.Instance);
 
     [Fact]
     public async Task RefreshCommand_StreakLoaded_SavesSnapshotAndEnsuresSchedule()

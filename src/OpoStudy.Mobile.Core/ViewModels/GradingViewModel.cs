@@ -23,7 +23,8 @@ public sealed partial class GradingViewModel(
     IDialogService dialogs,
     IPracticalCaseDraftStore drafts,
     TimeProvider timeProvider,
-    ILogger<GradingViewModel> logger) : ViewModelBase, IQueryReceiver
+    IScreenReaderAnnouncer announcer,
+    ILogger<GradingViewModel> logger) : ViewModelBase(announcer), IQueryReceiver
 {
     /// <summary>Wait before the second query.</summary>
     internal static readonly TimeSpan FirstDelay = TimeSpan.FromSeconds(3);
@@ -250,6 +251,7 @@ public sealed partial class GradingViewModel(
 
     private void Apply(GradingResponse grading)
     {
+        var previousStatus = _grading?.Status;
         _grading = grading;
         CaseTitle = grading.CaseTitle;
         SubmittedText = PracticalCaseTexts.Submitted(grading.SubmittedAt);
@@ -276,6 +278,12 @@ public sealed partial class GradingViewModel(
             _ => PracticalCaseTexts.StatusProcessing,
         };
         RecoverAnswersCommand.NotifyCanExecuteChanged();
+
+        // Only a change seen while the page is open is announced, not the status of a grading that was already finished.
+        if (previousStatus is { } before && before != grading.Status && grading.Status is GradingStatus.Completed or GradingStatus.Failed)
+        {
+            Announce(StatusText);
+        }
     }
 
     private Task AlertFinishedAsync(GradingResponse grading) =>
