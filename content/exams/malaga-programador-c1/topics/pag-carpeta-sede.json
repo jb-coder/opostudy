@@ -268,26 +268,26 @@
     },
     {
       "key": "malaga-programador-c1/pag-carpeta-sede/0012",
-      "statement": "Según el artículo 5.2 del RD 203/2021, cada Administración podrá determinar, en relación con sus portales de internet:",
+      "statement": "Según el artículo 5.2 del RD 203/2021, además de criterios obligatorios de imagen institucional, cada Administración podrá determinar, en relación con sus portales de internet:",
       "options": [
         {
-          "text": "Los medios de identificación admitidos para acceder a ellos, así como criterios obligatorios de actualización",
+          "text": "Los medios de identificación que se admitirán para acceder a sus contenidos",
           "isCorrect": false
         },
         {
-          "text": "Los formatos de los documentos que publiquen, así como criterios facultativos de imagen institucional",
+          "text": "Los formatos de los documentos que se publicarán en ellos",
           "isCorrect": false
         },
         {
-          "text": "Los canales de comunicación con otras Administraciones, así como criterios obligatorios de interoperabilidad",
+          "text": "Los canales de comunicación que mantendrán con otras Administraciones",
           "isCorrect": false
         },
         {
-          "text": "Los contenidos y canales mínimos de atención a los interesados, así como criterios obligatorios de imagen institucional",
+          "text": "Los contenidos y canales mínimos de atención, difusión y prestación de servicios",
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 5.2 dispone que «Cada Administración podrá determinar los contenidos y canales mínimos de atención a las personas interesadas y de difusión y prestación de servicios que deban tener sus portales, así como criterios obligatorios de imagen institucional.» Las demás opciones atribuyen a cada Administración materias que ese apartado no menciona, o rebajan a facultativos los criterios de imagen institucional.",
+      "explanation": "El artículo 5.2 dispone que «Cada Administración podrá determinar los contenidos y canales mínimos de atención a las personas interesadas y de difusión y prestación de servicios que deban tener sus portales, así como criterios obligatorios de imagen institucional.» El apartado no menciona los medios de identificación, los formatos de los documentos ni los canales de comunicación con otras Administraciones.",
       "legalReference": "RD 203/2021, art. 5.2"
     },
     {
