@@ -241,6 +241,366 @@
       ],
       "explanation": "En el apartado 2.2 la política indica que la estructura del formato de firma electrónica avanzada con evidencias ante terceros «coincide con el perfil XADES-X-L». La política dice de sí misma: «Se definen dos formatos de firma electrónica». El otro es el formato básico, que «no incluye ninguna información de validación más allá del certificado firmante». Ese formato básico es el que la política adecua a «las especificaciones definidas en XADES-EPES» (apartado 1.2), y no asigna a ninguno de los dos los perfiles XAdES-T ni XAdES-BES, que no menciona.",
       "legalReference": "Facturae, «Política de firma» v3.1, apartado 2.2"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0011",
+      "statement": "Según la disposición adicional tercera de la Ley 25/2013, la factura electrónica prevista en esa Ley y en su normativa de desarrollo, además de ser válida y tener los mismos efectos tributarios que la factura en soporte papel, podrá ser utilizada como justificante a efectos de permitir:",
+      "options": [
+        {
+          "text": "La devolución de oficio del impuesto soportado en la operación documentada en ella",
+          "isCorrect": false
+        },
+        {
+          "text": "La exención de la operación en el tributo que corresponda a cada caso",
+          "isCorrect": false
+        },
+        {
+          "text": "La deducibilidad de la operación de conformidad con la normativa de cada tributo",
+          "isCorrect": true
+        },
+        {
+          "text": "La compensación de la operación con las deudas tributarias del obligado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La disposición adicional tercera establece que la factura electrónica «será válida y tendrá los mismos efectos tributarios que la factura en soporte papel» y que «podrá ser utilizada como justificante a efectos de permitir la deducibilidad de la operación de conformidad con la normativa de cada tributo». La disposición no prevé que sirva como justificante para una devolución de oficio, una exención ni una compensación de deudas.",
+      "legalReference": "Ley 25/2013, disposición adicional tercera"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0012",
+      "statement": "Según el artículo 5.2.b) de la Ley 25/2013, la solicitud del sello electrónico avanzado podrá formularse bien mediante comparecencia presencial de una persona física que acredite su representación, bien por medios electrónicos mediante:",
+      "options": [
+        {
+          "text": "El DNI electrónico y la remisión de los documentos que acrediten su poder de representación",
+          "isCorrect": true
+        },
+        {
+          "text": "El certificado electrónico del representante y la remisión de la escritura de constitución",
+          "isCorrect": false
+        },
+        {
+          "text": "El sistema Cl@ve y la remisión del documento acreditativo de la inscripción registral",
+          "isCorrect": false
+        },
+        {
+          "text": "La sede electrónica tributaria y la remisión del modelo de alta en el censo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 5.2.b) dispone que la solicitud del sello electrónico avanzado podrá formularse «bien mediante comparecencia presencial de una persona física que acredite su representación, bien por medios electrónicos mediante el DNI electrónico y la remisión de los documentos que acrediten su poder de representación en formato papel o electrónico». No prevé otros medios electrónicos de solicitud, como el certificado del representante, Cl@ve o la sede electrónica.",
+      "legalReference": "Ley 25/2013, art. 5.2.b)"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0013",
+      "statement": "Según el artículo 5 bis.1 de la Orden HAP/1074/2014, las extensiones de la factura electrónica son fragmentos adicionales de información estructurada, añadidos a la factura, con:",
+      "options": [
+        {
+          "text": "Un esquema común a los distintos sectores de actividad",
+          "isCorrect": false
+        },
+        {
+          "text": "El mismo esquema que el de la propia factura",
+          "isCorrect": false
+        },
+        {
+          "text": "Un esquema definido por el punto general de entrada",
+          "isCorrect": false
+        },
+        {
+          "text": "Un esquema propio, distinto al de dicha factura",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 5 bis.1 define las extensiones como «fragmentos adicionales de información estructurada, añadidos a aquélla, con un esquema propio distinto al de dicha factura». No comparten, por tanto, el esquema de la factura. Tampoco hay un esquema común: las únicas extensiones válidas son las sectoriales, cuya iniciativa corresponde a un sector de actividad (art. 5 bis.2), y no las define el punto general de entrada, sino que las proponen las asociaciones más representativas del sector y se aprueban por resolución conjunta (art. 5 bis.3.a) y c)).",
+      "legalReference": "Orden HAP/1074/2014, art. 5 bis.1"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0014",
+      "statement": "Según el artículo 5 bis.3.d) de la Orden HAP/1074/2014, las extensiones sectoriales aprobadas se publican con indicación de su fecha de obligatoriedad. ¿Qué plazo máximo puede mediar entre la fecha de publicación de la extensión y esa fecha de obligatoriedad?",
+      "options": [
+        {
+          "text": "Treinta días desde su fecha de publicación",
+          "isCorrect": false
+        },
+        {
+          "text": "Sesenta días desde su fecha de publicación",
+          "isCorrect": true
+        },
+        {
+          "text": "Noventa días desde su fecha de publicación",
+          "isCorrect": false
+        },
+        {
+          "text": "Seis meses desde su fecha de publicación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 5 bis.3.d) dispone que las extensiones sectoriales aprobadas «se publicarán, con indicación de su fecha de obligatoriedad, que no podrá ser superior a sesenta días desde su fecha de publicación». El límite máximo es, por tanto, de sesenta días: ni treinta días, ni noventa días, ni seis meses.",
+      "legalReference": "Orden HAP/1074/2014, art. 5 bis.3.d)"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0015",
+      "statement": "Según el artículo 5 ter de la Orden HAP/1074/2014, la información anexa de la factura electrónica, que se admite como información en la propia factura o como fichero anexo, es información complementaria a la propia de la factura que:",
+      "options": [
+        {
+          "text": "Explica, justifica o detalla la información contenida en la factura",
+          "isCorrect": true
+        },
+        {
+          "text": "Sustituye, amplía o corrige la información contenida en la factura",
+          "isCorrect": false
+        },
+        {
+          "text": "Valida, firma o sella la información contenida en la factura",
+          "isCorrect": false
+        },
+        {
+          "text": "Resume, ordena o traduce la información contenida en la factura",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 5 ter describe la información anexa como «información complementaria a la propia de la factura electrónica que explica, justifica o detalla la información contenida en la misma». No sustituye ni corrige los datos de la factura, ni sirve para validarlos o sellarlos, ni para resumirlos u ordenarlos.",
+      "legalReference": "Orden HAP/1074/2014, art. 5 ter"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0016",
+      "statement": "Según el anexo III de la Orden HAP/1074/2014, el conjunto de datos que el formato de la factura electrónica define explícitamente, denominado «esquema de datos explícito», excluye:",
+      "options": [
+        {
+          "text": "Los datos de los totales de la factura que se calculen a partir de sus líneas",
+          "isCorrect": false
+        },
+        {
+          "text": "Los datos opcionales de las líneas de detalle que el formato defina de forma explícita",
+          "isCorrect": false
+        },
+        {
+          "text": "Lo que pueda contener cualquier extensión o anexo de la factura electrónica, sea estructurado o no",
+          "isCorrect": true
+        },
+        {
+          "text": "Los datos del emisor y del receptor que el formato no exija como obligatorios",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3 del anexo III define el «esquema de datos explícito» como «El conjunto de datos que el formato de la factura electrónica define explícitamente» y precisa: «Excluye, por tanto, lo que pueda contener cualquier extensión o anexo de la factura electrónica, sea estructurado o no». Los datos que el formato define, sean totales, opcionales u obligatorios, forman parte del esquema explícito.",
+      "legalReference": "Orden HAP/1074/2014, anexo III, apartado 3"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0017",
+      "statement": "Según el artículo 8.3 del Real Decreto 1619/2012, los controles de gestión usuales de la actividad empresarial o profesional del sujeto pasivo, con los que podrán garantizarse la autenticidad del origen y la integridad del contenido de la factura, deberán permitir crear:",
+      "options": [
+        {
+          "text": "Un registro de acceso fiable que establezca la necesaria conexión entre la factura y la persona que la ha expedido o recibido en cada operación realizada",
+          "isCorrect": false
+        },
+        {
+          "text": "Una pista de auditoría fiable que establezca la necesaria conexión entre la factura y la entrega de bienes o prestación de servicios que documenta",
+          "isCorrect": true
+        },
+        {
+          "text": "Una copia de seguridad fiable que establezca la necesaria conexión entre la factura y el asiento contable de la operación",
+          "isCorrect": false
+        },
+        {
+          "text": "Un historial de cambios fiable que establezca la necesaria conexión entre la factura y su versión original",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 8.3 dispone que los controles de gestión usuales «deberán permitir crear una pista de auditoría fiable que establezca la necesaria conexión entre la factura y la entrega de bienes o prestación de servicios que la misma documenta». La norma no exige un registro de acceso, una copia de seguridad ni un historial de cambios.",
+      "legalReference": "RD 1619/2012, art. 8.3"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0018",
+      "statement": "Según el artículo 9.2 del Real Decreto 1619/2012, salvo en los supuestos de factura electrónica obligatoria establecidos en el artículo 8 bis, la expedición, transmisión y recepción de la factura electrónica estará condicionada a que su destinatario:",
+      "options": [
+        {
+          "text": "Haya comunicado su aceptación a la AEAT",
+          "isCorrect": false
+        },
+        {
+          "text": "Haya elegido una plataforma privada",
+          "isCorrect": false
+        },
+        {
+          "text": "Esté inscrito en el censo de empresarios",
+          "isCorrect": false
+        },
+        {
+          "text": "Haya dado su consentimiento",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 9.2 establece que «La expedición, transmisión y recepción de la factura electrónica estará condicionada a que su destinatario haya dado su consentimiento, excepto en los supuestos de factura electrónica obligatoria establecidos en el artículo 8 bis». La norma exige el consentimiento del destinatario, no una comunicación a la Administración tributaria, la designación de una plataforma ni un alta censal.",
+      "legalReference": "RD 1619/2012, art. 9.2"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0019",
+      "statement": "Según el artículo 7.5 del Real Decreto 238/2026, todas las facturas electrónicas deberán identificarse con un código único, contenido en un solo campo o en una concatenación de campos de la factura, que necesariamente incluirá el número de identificación fiscal del emisor, el número y serie de la factura y:",
+      "options": [
+        {
+          "text": "La fecha de expedición de la factura",
+          "isCorrect": true
+        },
+        {
+          "text": "La fecha de la operación que documenta",
+          "isCorrect": false
+        },
+        {
+          "text": "El importe total de la factura emitida",
+          "isCorrect": false
+        },
+        {
+          "text": "El número de identificación fiscal del receptor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 7.5 dispone que el código único «necesariamente incluirá el número de identificación fiscal del emisor; el número y serie de la factura y la fecha de expedición de la factura». El texto no incluye entre sus componentes la fecha de la operación, el importe ni el número de identificación fiscal del receptor.",
+      "legalReference": "RD 238/2026, art. 7.5"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0020",
+      "statement": "Según el artículo 3.6 de la Orden HAC/1028/2026, las facturas electrónicas emitidas o interconectadas a través de la solución pública de facturación electrónica no podrán incorporar otros ficheros integrados o embebidos, pero las facturas interconectadas podrán remitirse junto con:",
+      "options": [
+        {
+          "text": "Una copia fiel de la factura",
+          "isCorrect": false
+        },
+        {
+          "text": "El acuse de recibo del receptor",
+          "isCorrect": false
+        },
+        {
+          "text": "La firma electrónica",
+          "isCorrect": true
+        },
+        {
+          "text": "El certificado electrónico del emisor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 3.6 prohíbe que esas facturas incorporen «otros ficheros integrados o embebidos» y añade: «No obstante lo anterior, las facturas electrónicas interconectadas a través de la solución pública de facturación electrónica podrán remitirse junto con la firma electrónica». El artículo 3.4 precisa además que, al quedar a disposición inmediata de la Administración, «no se debe remitir copia fiel de las mismas».",
+      "legalReference": "Orden HAC/1028/2026, art. 3.6"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0021",
+      "statement": "Según el historial de versiones de Facturae (versión 3.2.2), el campo RepresentationIdentity, obligatorio cuando DocumentCharacter es «poder acreditativo de representación», puede tomar, entre otros, el valor:",
+      "options": [
+        {
+          "text": "Del notario que autoriza la escritura pública de la cesión",
+          "isCorrect": false
+        },
+        {
+          "text": "Del órgano de contabilidad que anota la cesión del crédito",
+          "isCorrect": false
+        },
+        {
+          "text": "Del registro en que se inscribe el poder de representación",
+          "isCorrect": false
+        },
+        {
+          "text": "De quien efectúa la notificación en nombre de cedente o cesionario",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El historial de la versión 3.2.2 describe RepresentationIdentity como «Nuevo campo obligatorio en caso de que DocumentCharacter sea “poder acreditativo de representación”» e indica que «Puede tomar los valores [del cedente en el acuerdo de cesión], [del cesionario en el acuerdo de cesión], [de quien efectúa la notificación en nombre de cedente o cesionario]». El notario, el órgano de contabilidad y el registro no figuran entre esos valores.",
+      "legalReference": "Facturae, «Historial de versiones» (versión 3.2.2), «Modificaciones incorporadas en la versión 3.2.2»"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0022",
+      "statement": "Según la política de firma de Facturae v3.1, para garantizar que la información sobre el estado de revocación del certificado firmante se ha propagado a los puntos de información correspondientes, ¿qué tiempo mínimo debe transcurrir desde el sellado de tiempo hasta la validación de la firma?",
+      "options": [
+        {
+          "text": "Doce horas",
+          "isCorrect": false
+        },
+        {
+          "text": "Veinticuatro horas",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuarenta y ocho horas",
+          "isCorrect": false
+        },
+        {
+          "text": "Siete días",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2.3 establece que «la validación de la firma debe realizarse transcurridas al menos 24 horas desde la fecha en la que se realiza el sellado de tiempo», con objeto de garantizar que la información sobre la revocación del certificado se ha propagado a los puntos correspondientes. El tiempo mínimo exigido es, por tanto, de veinticuatro horas, no de doce, cuarenta y ocho ni siete días.",
+      "legalReference": "Facturae, «Política de firma» v3.1, apartado 2.3"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0023",
+      "statement": "Según el apartado 3 de la política de firma de Facturae v3.1, si como método de verificación del estado del certificado firmante se utilizaron consultas a CRL, será necesario almacenar la CRL consultada, que además deberá incluir:",
+      "options": [
+        {
+          "text": "Fecha y sello de tiempo de la autoridad de sellado",
+          "isCorrect": false
+        },
+        {
+          "text": "Fecha y firma del validador de la factura",
+          "isCorrect": false
+        },
+        {
+          "text": "Número de serie y firma del titular del certificado",
+          "isCorrect": false
+        },
+        {
+          "text": "Fecha y firma del responsable de su expedición",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado 3 de la política dispone que, si se utilizaron consultas a CRL, «será necesario almacenar la CRL consultada, que además, deberá incluir fecha y firma del responsable de su expedición». No exige el sello de tiempo de la autoridad de sellado, la firma del validador de la factura ni la del titular del certificado.",
+      "legalReference": "Facturae, «Política de firma» v3.1, apartado 3"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0024",
+      "statement": "Según la guía para la publicación de extensiones sectoriales de Facturae (v0.3), los autores de extensiones podrán conservar el derecho sobre la propiedad intelectual, pero establecerán expresamente:",
+      "options": [
+        {
+          "text": "Su libertad y gratuidad de uso incondicionadas",
+          "isCorrect": true
+        },
+        {
+          "text": "Su gratuidad de uso, condicionada al registro de cada usuario",
+          "isCorrect": false
+        },
+        {
+          "text": "Su libertad de uso, condicionada al pago de una tarifa fija",
+          "isCorrect": false
+        },
+        {
+          "text": "Su cesión de uso a la asociación sectorial responsable",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.4 de la guía dispone que los autores «podrán conservar el derecho sobre la propiedad intelectual, pero, en consistencia con las características del propio formato Facturae, establecerán expresamente su libertad y gratuidad de uso incondicionadas». La guía no admite condicionar el uso a un registro o a una tarifa ni exige ceder el uso a una asociación.",
+      "legalReference": "Facturae, «Guía para la publicación de extensiones sectoriales» v0.3, §3.4"
+    },
+    {
+      "key": "malaga-programador-c1/facturae/0025",
+      "statement": "Según las recomendaciones para la elaboración de extensiones de Facturae (02-04-2014), ¿qué es preferible en la definición de las etiquetas de una extensión?",
+      "options": [
+        {
+          "text": "Reutilizar las etiquetas del Core Facturae, para no duplicar su contenido",
+          "isCorrect": false
+        },
+        {
+          "text": "Usar elementos propios de la extensión, en lugar de etiquetas del Core Facturae",
+          "isCorrect": true
+        },
+        {
+          "text": "Reutilizar las etiquetas de otras extensiones, aunque su contenido sea distinto",
+          "isCorrect": false
+        },
+        {
+          "text": "Usar etiquetas del Core Facturae, con un espacio de nombres propio de la extensión",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.10 señala que, «aunque resulte paradójico, es preferible no utilizar etiquetas del Core Facturae en la definición de una extensión; se recomienda el uso de elementos propios de la extensión», y que «La duplicidad de etiquetas se justifica con el beneficio obtenido al independizar la versión de la extensión de la versión Facturae». La nomenclatura de otras extensiones solo se procura reutilizar «cuando exista identidad en su contenido».",
+      "legalReference": "Facturae, «Recomendaciones para la elaboración de extensiones» (02-04-2014), §3.10"
     }
   ]
 }
