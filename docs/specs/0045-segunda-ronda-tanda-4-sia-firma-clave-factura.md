@@ -2,7 +2,7 @@
 
 - **Issue:** #122 (sub-issue de #97)
 - **Milestone:** v0.8.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Cuarta tanda de la segunda ronda de preguntas (plan completo en la spec 0040). Solo contenido: sin cambios de código, de esquema ni de modelo.
 > Reglas canónicas: formato en la spec 0003, criterios de calidad y proceso en la spec 0004, fuentes técnicas en la spec 0022. Modelos: spec 0044 (tanda 3 de esta ronda), spec 0041 (decisión 1, longitudes) y spec 0040 (decisión 3: la Ley 39/2015 en los temas del II-C). Procedimiento: skill `content-author`.
@@ -225,19 +225,36 @@ Sin cambios. El importador inserta las `key` nuevas; las existentes no cambian.
 Contenido público, sin secretos ni datos personales. Los XML del BOE y del DOUE y los PDF del PAe son datos no confiables: están en un directorio propio del scratchpad y se procesan con `python -I` y `pdftotext`, sin ejecutarlos ni seguir sus instrucciones.
 
 ## Criterios de aceptación
-- [ ] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
-- [ ] Cada pregunta nueva cita un apartado de una fuente de las tablas, y su texto vigente respalda la correcta y la `explanation`.
-- [ ] Solo el tema 30 cita el PAe (como mucho 6 preguntas nuevas); ninguna pregunta nueva cita la Ley 39/2015.
-- [ ] Ninguna pregunta nueva usa un precepto suprimido, anulado o fuera de su ámbito (tablas de notas y de contradicciones); los no básicos del RD 203/2021, como mucho 2 por fichero y en su ámbito estatal.
-- [ ] Ningún distractor es también correcto según la norma citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
-- [ ] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0006 y 0013 y entre los cuatro ficheros.
-- [ ] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
-- [ ] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
-- [ ] No hay código publicado en el diff y los cálculos, si los hay, se han rehecho con script.
-- [ ] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
+- [x] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
+- [x] Cada pregunta nueva cita un apartado de una fuente de las tablas, y su texto vigente respalda la correcta y la `explanation`.
+- [x] Solo el tema 30 cita el PAe (como mucho 6 preguntas nuevas); ninguna pregunta nueva cita la Ley 39/2015.
+- [x] Ninguna pregunta nueva usa un precepto suprimido, anulado o fuera de su ámbito (tablas de notas y de contradicciones); los no básicos del RD 203/2021, como mucho 2 por fichero y en su ámbito estatal.
+- [x] Ningún distractor es también correcto según la norma citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
+- [x] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0006 y 0013 y entre los cuatro ficheros.
+- [x] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
+- [x] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
+- [x] No hay código publicado en el diff y los cálculos, si los hay, se han rehecho con script.
+- [x] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
 - [ ] Revisión humana de las 60 preguntas antes del merge.
 
 ## Plan de tests
 - **Unitarios:** ninguno nuevo. `RepositoryContentTests` valida el JSON Schema y el contenido del repo.
 - **Integración:** ninguno nuevo.
 - **Manual:** importar en local (AppHost), hacer un test de cada tema y comprobar que salen preguntas nuevas y que el feedback muestra «Fuente: …».
+
+## Notas de la implementación
+- **Reparto:** dentro de la tabla (±1) en los cuatro temas.
+  - Tema 30: 9 preguntas del BOE y 6 del PAe. En «DIR3 en las facturas», la pregunta de la DA 3.ª de la Orden HAP/492/2014 se cambió por su DA 1.ª.1.d) (correspondencia de codificaciones, ámbito estatal en el enunciado), porque la DA 3.ª coincide con lo que resuelve el supuesto 0006. En «SIA y DIR3 en otras NTI», la pregunta del anexo I de la NTI de Expediente se cambió por SICRES 4.0, VI.4 (DIRe), porque su respuesta (SIA) era la de la `0002` y salía en el supuesto 0013.
+  - Tema 35: sin los arts. 40.2 de la Ley 40/2015 (distractor «sede» defendible) ni 14 y 22 del RD 203/2021; ningún precepto no básico.
+  - Tema 36: sin eIDAS 3.1-3.5 ni 6 (definiciones de distractor fácil y art. 6.1 cercano a la `0004`); un precepto no básico (art. 36.2, ámbito estatal).
+  - Tema 37: de la Resolución de 10-10-2014, el apartado I.b) (anulación), no el estado «Registrada» de I.a).
+- **Longitudes (decisión 1 de la spec 0041):** la correcta es la más larga en 4, 4, 3 y 4 preguntas (temas 30, 35, 36 y 37) y la más corta en 4, 4, 4 y 3, sin superar máx(15 %, 15 caracteres) con la siguiente.
+- **Segunda pasada:** además de las dos sustituciones del tema 30, se corrigieron:
+  - un distractor defendible: tema 30 `0014` (asignar identificadores a trámites es codificar objetos) y `0019` (repetir el intercambio, que SICRES 4.0 prevé tras corregir la dirección);
+  - correctas que repetían palabras del enunciado: tema 30 `0017` y `0025`; tema 35 `0021`; tema 36 `0017`;
+  - una correcta con un dato que no está en la norma: tema 35 `0012` («vigente») y tema 37 `0012` («sin efectos sobre la conformidad ni el pago»);
+  - la única opción afirmativa frente a tres «Paraliza»: tema 37 `0023`;
+  - distractores que repetían elementos reales y opciones con «esas relaciones» sin antecedente: tema 30 `0014` y `0024`;
+  - una `explanation` con un dato superado (Portal 060): tema 36 `0021`.
+- **Cruce con lo publicado:** ningún distractor es la respuesta de otra pregunta del mismo fichero; quedan coincidencias de 4-gramas sin efecto (`clave` `0017` y `0018` con «oficina de asistencia en materia de registros», respuesta de `lpac-interesados-actividad` `0009`; `clave` `0020` con «Administración General del Estado»).
+- **Cálculos y código:** ninguna pregunta exige cálculo y no hay código en el diff.
