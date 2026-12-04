@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 33.2 dispone que las entidades del sector público notificarán al CCN «aquellos incidentes que tengan un impacto significativo en la seguridad de los sistemas de información concernidos», de acuerdo con la correspondiente Instrucción Técnica de Seguridad. El criterio es el impacto, no la categoría del sistema, quién detecte el incidente ni la afectación a datos personales.",
       "legalReference": "RD 311/2022 (ENS), art. 33.2"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0011",
+      "statement": "Según el artículo 1.3 del Real Decreto 311/2022, lo dispuesto en él, por cuanto afecta a los sistemas de información utilizados para la prestación de los servicios públicos, se considera comprendido en los recursos y procedimientos integrantes del:",
+      "options": [
+        {
+          "text": "Sistema Nacional de Protección Civil",
+          "isCorrect": false
+        },
+        {
+          "text": "Sistema de Protección de Infraestructuras Críticas",
+          "isCorrect": false
+        },
+        {
+          "text": "Sistema de Seguridad Nacional",
+          "isCorrect": true
+        },
+        {
+          "text": "Sistema Nacional de Gestión de Crisis",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 1.3 dispone que lo regulado en el real decreto, «por cuanto afecta a los sistemas de información utilizados para la prestación de los servicios públicos, deberá considerarse comprendido en los recursos y procedimientos integrantes del Sistema de Seguridad Nacional recogidos en la Ley 36/2015, de 28 de septiembre, de Seguridad Nacional». Las demás denominaciones no figuran en el precepto.",
+      "legalReference": "RD 311/2022 (ENS), art. 1.3"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0012",
+      "statement": "Según el artículo 11.3 del Real Decreto 311/2022, la política de seguridad de la organización detallará las atribuciones de cada responsable y:",
+      "options": [
+        {
+          "text": "Los criterios de sustitución en caso de ausencia",
+          "isCorrect": false
+        },
+        {
+          "text": "Los mecanismos de coordinación y resolución de conflictos",
+          "isCorrect": true
+        },
+        {
+          "text": "Los regímenes disciplinarios aplicables en caso de incumplimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Los medios presupuestarios asignados a cada responsable",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 11.3 establece que «La política de seguridad de la organización detallará las atribuciones de cada responsable y los mecanismos de coordinación y resolución de conflictos». El precepto no menciona criterios de sustitución, regímenes disciplinarios ni medios presupuestarios.",
+      "legalReference": "RD 311/2022 (ENS), art. 11.3"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0013",
+      "statement": "Según el glosario del anexo IV del Real Decreto 311/2022, un área controlada es la zona o área en la que una organización considera cumplidas, para la protección de la información y los sistemas de información ubicados en ella, las medidas de seguridad:",
+      "options": [
+        {
+          "text": "Electrónicas y criptográficas",
+          "isCorrect": false
+        },
+        {
+          "text": "Técnicas y jurídicas",
+          "isCorrect": false
+        },
+        {
+          "text": "Humanas y materiales",
+          "isCorrect": false
+        },
+        {
+          "text": "Físicas y procedimentales",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 4 remite al glosario del anexo IV para las definiciones, y este define el área controlada como la «zona o área en la que una organización considera cumplidas las medidas de seguridad físicas y procedimentales requeridas para la protección de la información y los sistemas de información ubicados en ella». Las demás parejas de adjetivos no figuran en la definición.",
+      "legalReference": "RD 311/2022 (ENS), art. 4 y anexo IV (glosario), «Área controlada»"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0014",
+      "statement": "Según el artículo 12.7 del Real Decreto 311/2022, algunos de los requisitos mínimos de seguridad podrán obviarse en:",
+      "options": [
+        {
+          "text": "Los sistemas sin riesgos significativos",
+          "isCorrect": true
+        },
+        {
+          "text": "Los sistemas que no traten datos personales",
+          "isCorrect": false
+        },
+        {
+          "text": "Los sistemas que no estén conectados a redes públicas",
+          "isCorrect": false
+        },
+        {
+          "text": "Los sistemas gestionados por entidades de pequeño tamaño",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 12.7 dispone que los requisitos mínimos «se exigirán en proporción a los riesgos identificados en cada sistema, de conformidad con lo dispuesto en el artículo 28, alguno de los cuales podrá obviarse en sistemas sin riesgos significativos». El precepto no vincula esa excepción al tratamiento de datos personales, a la conexión con redes públicas ni al tamaño de la entidad.",
+      "legalReference": "RD 311/2022 (ENS), art. 12.7"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0015",
+      "statement": "Según el artículo 21.1 del Real Decreto 311/2022, la inclusión de cualquier elemento físico o lógico en el catálogo actualizado de activos del sistema, o su modificación, requerirá:",
+      "options": [
+        {
+          "text": "Una autorización formal previa",
+          "isCorrect": true
+        },
+        {
+          "text": "Un informe previo del comité de seguridad",
+          "isCorrect": false
+        },
+        {
+          "text": "Una notificación posterior al responsable del sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "Una evaluación posterior por el auditor del sistema",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 21.1 establece que la inclusión de cualquier elemento físico o lógico en el catálogo actualizado de activos del sistema, o su modificación, «requerirá autorización formal previa». No bastan un informe previo del comité, una notificación posterior ni una evaluación posterior.",
+      "legalReference": "RD 311/2022 (ENS), art. 21.1"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0016",
+      "statement": "Según el artículo 13.5 del Real Decreto 311/2022, en el caso de servicios externalizados, salvo por causa justificada y documentada, la organización prestataria deberá designar:",
+      "options": [
+        {
+          "text": "Un auditor externo que verifique la seguridad del servicio prestado",
+          "isCorrect": false
+        },
+        {
+          "text": "Un delegado de protección de datos específico para ese servicio",
+          "isCorrect": false
+        },
+        {
+          "text": "Un comité de seguridad conjunto con la entidad contratante",
+          "isCorrect": false
+        },
+        {
+          "text": "Un punto o persona de contacto para la seguridad de la información tratada",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 13.5 dispone que, en el caso de servicios externalizados, «salvo por causa justificada y documentada, la organización prestataria de dichos servicios deberá designar un POC (Punto o Persona de Contacto) para la seguridad de la información tratada y el servicio prestado». El auditor externo, el delegado de protección de datos y el comité conjunto no figuran en ese apartado.",
+      "legalReference": "RD 311/2022 (ENS), art. 13.5"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0017",
+      "statement": "Según el artículo 28.3 del Real Decreto 311/2022, las medidas de seguridad del anexo II podrán ser reemplazadas por otras compensatorias siempre y cuando se justifique documentalmente que:",
+      "options": [
+        {
+          "text": "Cuentan con la validación previa del CCN",
+          "isCorrect": false
+        },
+        {
+          "text": "Han sido aprobadas por el responsable del sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "Protegen, igual o mejor, del riesgo sobre los activos",
+          "isCorrect": true
+        },
+        {
+          "text": "Reducen el coste de implantación respecto a las sustituidas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 28.3 admite medidas compensatorias «siempre y cuando se justifique documentalmente que protegen, igual o mejor, del riesgo sobre los activos (anexo I) y se satisfacen los principios básicos y los requisitos mínimos previstos en los capítulos II y III». No exige la validación previa del CCN ni un ahorro de costes, y el conjunto lo aprueba formalmente el responsable de la seguridad, no el del sistema.",
+      "legalReference": "RD 311/2022 (ENS), art. 28.3"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0018",
+      "statement": "Según la medida mp.if.7 (registro de entrada y salida de equipamiento) del anexo II del Real Decreto 311/2022, se llevará un registro pormenorizado de cualquier entrada y salida de equipamiento esencial, incluyendo la identificación de:",
+      "options": [
+        {
+          "text": "La persona que lo traslada",
+          "isCorrect": false
+        },
+        {
+          "text": "La persona que autoriza el movimiento",
+          "isCorrect": true
+        },
+        {
+          "text": "La persona que recibe el equipamiento en destino",
+          "isCorrect": false
+        },
+        {
+          "text": "La persona responsable del inventario del equipamiento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La medida mp.if.7.1 dispone que «Se llevará un registro pormenorizado de cualquier entrada y salida de equipamiento esencial, incluyendo la identificación de la persona que autoriza el movimiento». No exige identificar a quien lo traslada, a quien lo recibe ni a quien gestiona el inventario.",
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.if.7.1"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0019",
+      "statement": "Según la medida mp.info.5 (limpieza de documentos) del anexo II del Real Decreto 311/2022, en el proceso de limpieza de documentos se retirará de estos toda la información adicional contenida en:",
+      "options": [
+        {
+          "text": "Campos ocultos, metadatos, comentarios o revisiones anteriores",
+          "isCorrect": true
+        },
+        {
+          "text": "Encabezados, pies de página, numeración o índices automáticos",
+          "isCorrect": false
+        },
+        {
+          "text": "Estilos, fuentes, plantillas o formatos de página",
+          "isCorrect": false
+        },
+        {
+          "text": "Imágenes incrustadas, tablas, hipervínculos o notas al pie",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La medida mp.info.5.1 dispone que «se retirará de estos toda la información adicional contenida en campos ocultos, metadatos, comentarios o revisiones anteriores, salvo cuando dicha información sea pertinente para el receptor del documento». Los encabezados, los estilos, las imágenes y las tablas no figuran en la medida.",
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.info.5.1"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0020",
+      "statement": "Según la medida mp.eq.2 (bloqueo de puesto de trabajo) del anexo II del Real Decreto 311/2022, el puesto de trabajo se bloqueará al cabo de un tiempo prudencial de inactividad, y para reanudar la actividad en curso se requerirá:",
+      "options": [
+        {
+          "text": "Un permiso del superior jerárquico",
+          "isCorrect": false
+        },
+        {
+          "text": "Una confirmación del responsable del sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "Una nueva autenticación del usuario",
+          "isCorrect": true
+        },
+        {
+          "text": "Una autorización expresa del responsable de la seguridad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La medida mp.eq.2.1 dispone que «El puesto de trabajo se bloqueará al cabo de un tiempo prudencial de inactividad, requiriendo una nueva autenticación del usuario para reanudar la actividad en curso». El refuerzo R1 añade la cancelación de las sesiones abiertas pasado un tiempo superior, pero ninguna medida exige permiso ni confirmación de terceros.",
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.eq.2.1"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0021",
+      "statement": "Según el artículo 33.6 del Real Decreto 311/2022, tras un incidente de seguridad, el CCN-CERT determinará técnicamente:",
+      "options": [
+        {
+          "text": "La categoría de seguridad del sistema afectado",
+          "isCorrect": false
+        },
+        {
+          "text": "El riesgo de reconexión del sistema o sistemas afectados",
+          "isCorrect": true
+        },
+        {
+          "text": "El grado de responsabilidad de la entidad titular del sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "El plazo de conservación de los registros del incidente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 33.6 dispone que «Tras un incidente de seguridad, el CCN-CERT determinará técnicamente el riesgo de reconexión del sistema o sistemas afectados, indicando los procedimientos a seguir y las salvaguardas a implementar». La categoría del sistema, la responsabilidad de la entidad y el plazo de conservación de los registros no figuran entre esas determinaciones.",
+      "legalReference": "RD 311/2022 (ENS), art. 33.6"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0022",
+      "statement": "Según el apartado III.3 de la ITS de Informe del Estado de la Seguridad, la comunicación del estado de las principales variables se realiza mediante la herramienta INES, que utiliza:",
+      "options": [
+        {
+          "text": "El responsable del sistema de información afectado, o en quien este delegue",
+          "isCorrect": false
+        },
+        {
+          "text": "El delegado de protección de datos de la entidad, o en quien este delegue",
+          "isCorrect": false
+        },
+        {
+          "text": "El titular del órgano de dirección de la entidad, o en quien este delegue",
+          "isCorrect": false
+        },
+        {
+          "text": "El responsable de seguridad de los sistemas afectados, o en quien este delegue",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado III.3 señala que, para esa comunicación, «el Responsable de Seguridad de los sistemas de información afectados de la entidad pública, o en quien este delegue, utilizará la herramienta relativa al Informe Nacional del Estado de la Seguridad (INES)». No se atribuye al responsable del sistema, al delegado de protección de datos ni al órgano de dirección.",
+      "legalReference": "ITS de Informe del Estado de la Seguridad (Resolución de 07-10-2016), apartado III.3"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0023",
+      "statement": "Según el apartado V.1 de la ITS de Notificación de Incidentes, tras la detección de un incidente de seguridad se recopilarán con carácter inmediato evidencias, que serán documentadas y custodiadas de forma que se pueda determinar el modo de obtención y se garantice:",
+      "options": [
+        {
+          "text": "La cadena de custodia",
+          "isCorrect": true
+        },
+        {
+          "text": "La reversibilidad de los cambios",
+          "isCorrect": false
+        },
+        {
+          "text": "La anonimización de los datos personales",
+          "isCorrect": false
+        },
+        {
+          "text": "La notificación inmediata a las personas afectadas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado V.1 dispone que, tras la detección de un incidente de seguridad y con carácter inmediato, «se recopilarán evidencias del incidente, que serán documentadas y custodiadas de forma que se pueda determinar el modo de obtención, se garantice la cadena de custodia, y respetando el ordenamiento jurídico que resulte de aplicación». Las demás garantías no figuran en ese apartado.",
+      "legalReference": "ITS de Notificación de Incidentes (Resolución de 13-04-2018), apartado V.1"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0024",
+      "statement": "Según el artículo 38.2 del Real Decreto 311/2022, los sujetos responsables de los sistemas de información darán publicidad a las declaraciones y certificaciones de conformidad con el ENS en:",
+      "options": [
+        {
+          "text": "Los diarios oficiales de la Unión Europea y del Estado",
+          "isCorrect": false
+        },
+        {
+          "text": "Los correspondientes portales de internet o sedes electrónicas",
+          "isCorrect": true
+        },
+        {
+          "text": "Los boletines oficiales del Estado y de la provincia",
+          "isCorrect": false
+        },
+        {
+          "text": "Los registros electrónicos de la entidad titular",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 38.2 dispone que los sujetos responsables de los sistemas «darán publicidad, en los correspondientes portales de internet o sedes electrónicas a las declaraciones y certificaciones de conformidad con el ENS». El precepto no prevé su publicación en diarios o boletines oficiales ni en los registros electrónicos de la entidad.",
+      "legalReference": "RD 311/2022 (ENS), art. 38.2"
+    },
+    {
+      "key": "malaga-programador-c1/ens/0025",
+      "statement": "Según el apartado VII.4 de la ITS de Conformidad, además del CCN y de la ENAC, ¿quiénes pueden solicitar en todo momento sus Informes de Autoevaluación o Auditoría a los operadores del sector privado que exhiban una Declaración o Certificación de Conformidad con el ENS?",
+      "options": [
+        {
+          "text": "Los ciudadanos y las empresas que usen sus servicios",
+          "isCorrect": false
+        },
+        {
+          "text": "Los operadores privados que presten servicios análogos",
+          "isCorrect": false
+        },
+        {
+          "text": "Las entidades públicas usuarias de sus soluciones o servicios",
+          "isCorrect": true
+        },
+        {
+          "text": "Los órganos de control externo de la entidad pública contratante",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado VII.4 dispone que, además del CCN y de la ENAC, «las entidades públicas usuarias de soluciones o servicios provistos o prestados por organizaciones del sector privado» que exhiban una Declaración o Certificación de Conformidad «podrán solicitar en todo momento a tales operadores los Informes de Autoevaluación o Auditoría correspondientes». No se reconoce esa facultad a los ciudadanos, a otros operadores ni a los órganos de control externo.",
+      "legalReference": "ITS de Conformidad (Resolución de 13-10-2016), apartado VII.4"
     }
   ]
 }

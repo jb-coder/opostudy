@@ -241,6 +241,366 @@
       ],
       "explanation": "El requisito [op.exp.8.1] dispone que «Se generará un registro de auditoría, que incluirá, al menos, el identificador del usuario o entidad asociado al evento, fecha y hora, sobre qué información se realiza el evento, tipo de evento y el resultado del evento (fallo o éxito)». La ubicación física, la contraseña y la duración de la sesión no figuran en ese contenido mínimo.",
       "legalReference": "RD 311/2022 (ENS), anexo II, op.exp.8.1"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0011",
+      "statement": "Según el apartado 1.2 del anexo III del Real Decreto 311/2022, la auditoría se basará en la existencia de evidencias que permitan sustentar objetivamente el cumplimiento de varios puntos. ¿Qué se considerará evidencia suficiente para el punto relativo a la certificación?",
+      "options": [
+        {
+          "text": "el informe de un tercero sobre el soporte técnico de los productos",
+          "isCorrect": false
+        },
+        {
+          "text": "el empleo de productos que satisfagan lo establecido en el artículo 19",
+          "isCorrect": true
+        },
+        {
+          "text": "la existencia de un contrato de mantenimiento vigente con el fabricante de cada producto",
+          "isCorrect": false
+        },
+        {
+          "text": "la declaración del proveedor sobre la conformidad de cada producto con sus especificaciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 1.2.d) del anexo III incluye entre las evidencias los «Productos certificados» y añade: «Se considerará evidencia suficiente el empleo de productos que satisfagan lo establecido en artículo 19». Los demás supuestos (informe de un tercero, contrato de mantenimiento, declaración del proveedor) no figuran en el anexo como evidencia suficiente.",
+      "legalReference": "RD 311/2022 (ENS), anexo III, apartado 1.2.d)"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0012",
+      "statement": "Según el apartado 2.1 del anexo III del Real Decreto 311/2022, el resultado de la autoevaluación debe estar documentado, indicando si cada medida de seguridad está implantada y sujeta a revisión regular, así como:",
+      "options": [
+        {
+          "text": "las evidencias que sustentan la valoración",
+          "isCorrect": true
+        },
+        {
+          "text": "los costes de cada medida y su revisión",
+          "isCorrect": false
+        },
+        {
+          "text": "los responsables de cada medida y el plazo de su mejora",
+          "isCorrect": false
+        },
+        {
+          "text": "las acciones correctivas previstas y el calendario fijado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2.1.a) del anexo III dispone: «El resultado de la autoevaluación debe estar documentado, indicando si cada medida de seguridad está implantada y sujeta a revisión regular, así como las evidencias que sustentan la valoración anterior». Los responsables, los costes y las acciones correctivas no se exigen en ese apartado.",
+      "legalReference": "RD 311/2022 (ENS), anexo III, apartado 2.1.a)"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0013",
+      "statement": "Según el párrafo tercero del artículo 31.1 del Real Decreto 311/2022, el plazo señalado para la auditoría regular ordinaria podrá extenderse cuando concurran impedimentos de fuerza mayor no imputables a la entidad titular del sistema. ¿Durante cuánto tiempo?",
+      "options": [
+        {
+          "text": "Dos meses",
+          "isCorrect": false
+        },
+        {
+          "text": "Tres meses",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuatro meses",
+          "isCorrect": false
+        },
+        {
+          "text": "Cinco meses",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 31.1, en su párrafo tercero, establece que el plazo «podrá extenderse durante tres meses cuando concurran impedimentos de fuerza mayor no imputables a la entidad titular del sistema o sistemas de información concernidos».",
+      "legalReference": "RD 311/2022 (ENS), art. 31.1 (párrafo tercero)"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0014",
+      "statement": "Según el artículo 31.6 del Real Decreto 311/2022, en los sistemas de categoría ALTA, visto el dictamen de auditoría y atendiendo a una eventual gravedad de las deficiencias encontradas, el responsable del sistema podrá:",
+      "options": [
+        {
+          "text": "reclasificar el sistema en una categoría inferior hasta la corrección de las deficiencias encontradas",
+          "isCorrect": false
+        },
+        {
+          "text": "sustituir al equipo auditor por otro designado por el responsable de la seguridad para repetir la auditoría",
+          "isCorrect": false
+        },
+        {
+          "text": "ordenar la baja definitiva del sistema y su sustitución por otro de categoría equivalente o superior",
+          "isCorrect": false
+        },
+        {
+          "text": "suspender temporalmente el tratamiento de informaciones, la prestación de servicios o la total operación del sistema",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 31.6 dispone que, en los sistemas de categoría ALTA, «el responsable del sistema podrá suspender temporalmente el tratamiento de informaciones, la prestación de servicios o la total operación del sistema, hasta su adecuada subsanación o mitigación». El real decreto no prevé reclasificar el sistema, sustituir al equipo auditor ni darlo de baja como consecuencia del dictamen.",
+      "legalReference": "RD 311/2022 (ENS), art. 31.6"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0015",
+      "statement": "Según el artículo 31.7 del Real Decreto 311/2022, los informes de auditoría podrán ser requeridos por los responsables de cada organización, con competencias sobre seguridad de las tecnologías de la información, y por:",
+      "options": [
+        {
+          "text": "el CCN",
+          "isCorrect": true
+        },
+        {
+          "text": "el INCIBE",
+          "isCorrect": false
+        },
+        {
+          "text": "la AEPD",
+          "isCorrect": false
+        },
+        {
+          "text": "el CNPIC",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 31.7 establece: «Los informes de auditoría podrán ser requeridos por los responsables de cada organización, con competencias sobre seguridad de las tecnologías de la información, y por el CCN.» Los demás organismos no figuran en ese apartado.",
+      "legalReference": "RD 311/2022 (ENS), art. 31.7"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0016",
+      "statement": "Según la ITS de Auditoría de la Seguridad, cuando el dictamen final es «FAVORABLE CON NO CONFORMIDADES», la entidad titular responsable del sistema auditado deberá presentar un Plan de Acciones Correctivas sobre las no conformidades evidenciadas en el plazo máximo de:",
+      "options": [
+        {
+          "text": "diez días",
+          "isCorrect": false
+        },
+        {
+          "text": "quince días",
+          "isCorrect": false
+        },
+        {
+          "text": "un mes",
+          "isCorrect": true
+        },
+        {
+          "text": "dos meses",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado VI.3 de la ITS define el dictamen «FAVORABLE CON NO CONFORMIDADES» y añade que la entidad titular «deberá presentar, en el plazo máximo de un mes, un Plan de Acciones Correctivas». Es un plazo distinto de los que la ITS fija para otras situaciones.",
+      "legalReference": "ITS de Auditoría (Resolución de 27-03-2018), apartado VI.3"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0017",
+      "statement": "Según la ITS de Auditoría de la Seguridad, el Informe de Auditoría deberá contener, como mínimo, la información adecuada y suficiente para facilitar y justificar la decisión de certificación, entre ella:",
+      "options": [
+        {
+          "text": "el presupuesto de las medidas correctoras y el calendario previsto para su implantación",
+          "isCorrect": false
+        },
+        {
+          "text": "la identidad de cada persona entrevistada y el contenido literal de sus respuestas",
+          "isCorrect": false
+        },
+        {
+          "text": "la valoración económica del riesgo residual de cada incumplimiento detectado",
+          "isCorrect": false
+        },
+        {
+          "text": "la categoría del sistema, con detalle del nivel de seguridad en cada una de las dimensiones",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado VI.7 de la ITS enumera el contenido mínimo del informe y en él figura «La Categoría del Sistema, con detalle del nivel de seguridad en cada una de las dimensiones recogidas en el ENS». El presupuesto de las medidas correctoras, la identidad de las personas entrevistadas y la valoración económica del riesgo residual no figuran en esa lista.",
+      "legalReference": "ITS de Auditoría (Resolución de 27-03-2018), apartado VI.7"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0018",
+      "statement": "Según el apartado VII de la ITS de Auditoría de la Seguridad, la instrucción también se aplica a las auditorías realizadas por entidades, órganos, organismos y unidades vinculadas o dependientes de las Administraciones Públicas cuyas competencias se correspondan con el desarrollo de auditorías de sistemas de información, siempre que así conste en su normativa de creación o decretos de estructura y quede garantizada:",
+      "options": [
+        {
+          "text": "la debida confidencialidad",
+          "isCorrect": false
+        },
+        {
+          "text": "la debida publicidad de los resultados",
+          "isCorrect": false
+        },
+        {
+          "text": "la debida imparcialidad",
+          "isCorrect": true
+        },
+        {
+          "text": "la debida rotación de los equipos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado VII extiende la ITS a esas entidades cuando «así conste en su normativa de creación o decretos de estructura y quede garantizada la debida imparcialidad». La confidencialidad, la publicidad de los resultados y la rotación de los equipos no se mencionan como condición.",
+      "legalReference": "ITS de Auditoría (Resolución de 27-03-2018), apartado VII"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0019",
+      "statement": "Según el apartado V.2 de la ITS de Auditoría de la Seguridad, el Equipo Auditor está obligado a requerir y obtener las evidencias pertinentes para verificar los criterios de auditoría. La evaluación de esas evidencias constituirá:",
+      "options": [
+        {
+          "text": "los criterios de auditoría que se aplicarán en la siguiente revisión del sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "los hallazgos en que se basarán las conclusiones recogidas en el Informe de Auditoría",
+          "isCorrect": true
+        },
+        {
+          "text": "las medidas correctoras que deberá implantar la entidad titular en el plazo que se fije",
+          "isCorrect": false
+        },
+        {
+          "text": "las acciones de mejora que el Equipo Auditor ejecutará con la entidad titular del sistema",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado V.2 dispone que «El Equipo Auditor está obligado a requerir y obtener las evidencias pertinentes para verificar los criterios de auditoría, cuya evaluación constituirán los hallazgos en que se basarán las conclusiones recogidas en el Informe de Auditoría». Fijar medidas correctoras o ejecutar acciones de mejora no corresponde al equipo auditor.",
+      "legalReference": "ITS de Auditoría (Resolución de 27-03-2018), apartado V.2"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0020",
+      "statement": "Según el artículo 32.1.d) del RGPD, el responsable y el encargado del tratamiento aplicarán, entre otras posibles medidas apropiadas, un proceso de verificación, evaluación y valoración regulares de:",
+      "options": [
+        {
+          "text": "el cumplimiento de los plazos de conservación fijados para cada categoría de datos personales",
+          "isCorrect": false
+        },
+        {
+          "text": "la licitud de cada tratamiento realizado y de la base jurídica que lo legitima",
+          "isCorrect": false
+        },
+        {
+          "text": "la concordancia de las medidas aplicadas con los códigos de conducta aprobados para el sector",
+          "isCorrect": false
+        },
+        {
+          "text": "la eficacia de las medidas técnicas y organizativas para garantizar la seguridad del tratamiento",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 32.1.d) del RGPD incluye entre las medidas de seguridad «un proceso de verificación, evaluación y valoración regulares de la eficacia de las medidas técnicas y organizativas para garantizar la seguridad del tratamiento». Los plazos de conservación, la licitud y los códigos de conducta no son el objeto de ese proceso (el artículo 32.3 solo prevé que la adhesión a un código de conducta pueda servir para demostrar el cumplimiento). El texto no está afectado por las correcciones de errores del RGPD.",
+      "legalReference": "RGPD, art. 32.1.d)"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0021",
+      "statement": "Según el artículo 343.1 de la Ley de Enjuiciamiento Civil, solo podrán ser objeto de recusación:",
+      "options": [
+        {
+          "text": "los peritos designados judicialmente",
+          "isCorrect": true
+        },
+        {
+          "text": "los peritos designados por las partes",
+          "isCorrect": false
+        },
+        {
+          "text": "los peritos con título oficial de la materia",
+          "isCorrect": false
+        },
+        {
+          "text": "los peritos sin título oficial de la materia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 343.1 dispone: «Sólo podrán ser objeto de recusación los peritos designados judicialmente». Y añade que «los peritos no recusables podrán ser objeto de tacha» cuando concurra alguna de las circunstancias que enumera. Que el perito tenga o no título oficial no determina si es recusable.",
+      "legalReference": "Ley 1/2000 (LEC), art. 343.1"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0022",
+      "statement": "Según el artículo 335.3 de la Ley de Enjuiciamiento Civil, salvo acuerdo en contrario de las partes, no se podrá solicitar dictamen a un perito que hubiera intervenido en:",
+      "options": [
+        {
+          "text": "un procedimiento administrativo sobre el mismo asunto",
+          "isCorrect": false
+        },
+        {
+          "text": "una mediación o arbitraje relacionados con el mismo asunto",
+          "isCorrect": true
+        },
+        {
+          "text": "un proceso judicial anterior relacionado con el mismo asunto",
+          "isCorrect": false
+        },
+        {
+          "text": "una negociación o transacción entre las partes sobre el mismo asunto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 335.3 establece: «Salvo acuerdo en contrario de las partes, no se podrá solicitar dictamen a un perito que hubiera intervenido en una mediación o arbitraje relacionados con el mismo asunto». El precepto no extiende la prohibición a los procedimientos administrativos, a los procesos judiciales anteriores ni a las negociaciones entre las partes.",
+      "legalReference": "Ley 1/2000 (LEC), art. 335.3"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0023",
+      "statement": "Según el artículo 382.1 de la Ley de Enjuiciamiento Civil, al proponer como medio de prueba la reproducción ante el tribunal de palabras, imágenes y sonidos captados mediante instrumentos de filmación, grabación y otros semejantes, la parte deberá acompañar, en su caso:",
+      "options": [
+        {
+          "text": "una copia del soporte original para cada una de las demás partes del proceso judicial",
+          "isCorrect": false
+        },
+        {
+          "text": "la autorización escrita de las personas cuya imagen o voz se reproduzca en el soporte original",
+          "isCorrect": false
+        },
+        {
+          "text": "la transcripción escrita de las palabras contenidas en el soporte que resulten relevantes para el caso",
+          "isCorrect": true
+        },
+        {
+          "text": "un certificado del fabricante del instrumento sobre la fecha y la hora exactas de la grabación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 382.1 dispone que, al proponer esta prueba, «la parte deberá acompañar, en su caso, transcripción escrita de las palabras contenidas en el soporte de que se trate y que resulten relevantes para el caso». El apartado 2 solo permite aportar dictámenes y medios de prueba instrumentales, y la ley no exige copias para las demás partes, autorizaciones ni certificados del fabricante.",
+      "legalReference": "Ley 1/2000 (LEC), art. 382.1"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0024",
+      "statement": "Según el artículo 588 sexies c.1 de la Ley de Enjuiciamiento Criminal, la resolución del juez de instrucción que autorice el acceso a la información contenida en los dispositivos fijará las condiciones necesarias para asegurar la integridad de los datos y las garantías de su preservación para hacer posible, en su caso, la práctica de:",
+      "options": [
+        {
+          "text": "un dictamen pericial",
+          "isCorrect": true
+        },
+        {
+          "text": "un registro remoto",
+          "isCorrect": false
+        },
+        {
+          "text": "una entrada y registro",
+          "isCorrect": false
+        },
+        {
+          "text": "una intervención telefónica",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 588 sexies c.1 dispone que la resolución judicial «fijará también las condiciones necesarias para asegurar la integridad de los datos y las garantías de su preservación para hacer posible, en su caso, la práctica de un dictamen pericial». El registro remoto, la entrada y registro y la intervención telefónica son otras diligencias, reguladas en otros preceptos.",
+      "legalReference": "LECrim, art. 588 sexies c.1"
+    },
+    {
+      "key": "malaga-programador-c1/auditoria-informatica/0025",
+      "statement": "Según el refuerzo R6 de la medida de vigilancia [op.mon.3] del anexo II del Real Decreto 311/2022, periódicamente, o tras incidentes que hayan desvelado vulnerabilidades del sistema nuevas o subestimadas, se realizarán inspecciones como:",
+      "options": [
+        {
+          "text": "pruebas de carga",
+          "isCorrect": false
+        },
+        {
+          "text": "pruebas de redundancia de las comunicaciones",
+          "isCorrect": false
+        },
+        {
+          "text": "pruebas de penetración",
+          "isCorrect": true
+        },
+        {
+          "text": "pruebas de recuperación de las copias de seguridad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El refuerzo R6 de op.mon.3 («Inspecciones de seguridad») establece: «Periódicamente, o tras incidentes que hayan desvelado vulnerabilidades del sistema nuevas o subestimadas, se realizarán las siguientes inspecciones» y entre ellas figura «[op.mon.3.r6.3] Pruebas de penetración». Las pruebas de carga, de redundancia y de recuperación de copias no figuran en ese refuerzo.",
+      "legalReference": "RD 311/2022 (ENS), anexo II, op.mon.3.r6.3"
     }
   ]
 }
