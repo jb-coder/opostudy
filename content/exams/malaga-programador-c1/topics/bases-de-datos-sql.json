@@ -241,6 +241,366 @@
       ],
       "explanation": "UNION elimina las filas duplicadas del resultado, igual que DISTINCT, salvo que se indique ALL; por eso Ronda aparece una sola vez, aunque esté repetida en la primera consulta y presente en la segunda. Conservar todas las filas (tres Ronda) es el comportamiento de UNION ALL. Descartar las filas presentes en las dos consultas no es lo que hace UNION.",
       "legalReference": "PostgreSQL 19, §7.4"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0011",
+      "statement": "Según Métrica v3, en el modelo entidad/relación extendido, un dominio es:",
+      "options": [
+        {
+          "text": "un conjunto mínimo de atributos que identifican unívocamente cada ocurrencia de un tipo de entidad, a partir de sus valores",
+          "isCorrect": false
+        },
+        {
+          "text": "una estructura genérica de un conjunto de entidades que tienen las mismas características, a partir de sus atributos",
+          "isCorrect": false
+        },
+        {
+          "text": "un conjunto nominado de valores homogéneos que tiene existencia propia con independencia de cualquier entidad, relación o atributo",
+          "isCorrect": true
+        },
+        {
+          "text": "una propiedad o característica de un tipo de entidad, que sirve para identificar o describir cada entidad concreta",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 define el dominio así: «Es un conjunto nominado de valores homogéneos. El dominio tiene existencia propia con independencia de cualquier entidad, relación o atributo». El conjunto mínimo de atributos que identifican cada ocurrencia es el identificador principal, la estructura genérica de un conjunto de entidades con las mismas características es el tipo de entidad y la propiedad que sirve para identificar o describir la entidad es el atributo, que se define sobre un dominio.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Modelo Entidad/Relación Extendido», Descripción (Dominio)"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0012",
+      "statement": "Según Métrica v3, una jerarquía total de entidades se transforma en una sola tabla que agrupa los atributos del supertipo y de los subtipos, con un atributo que indica a qué subtipo pertenece cada ocurrencia. ¿Qué se dice de ese atributo?",
+      "options": [
+        {
+          "text": "No puede tomar valor nulo, porque toda ocurrencia pertenece a alguna de las entidades subtipo",
+          "isCorrect": true
+        },
+        {
+          "text": "Puede tomar valor nulo, porque algunas ocurrencias pertenecen al supertipo sin pertenecer a un subtipo",
+          "isCorrect": false
+        },
+        {
+          "text": "Forma parte de la clave primaria de la tabla, porque identifica el subtipo de cada ocurrencia",
+          "isCorrect": false
+        },
+        {
+          "text": "No se incluye en la tabla, porque cada subtipo se reconoce por sus atributos propios",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En la opción de agrupar todo en una tabla, Métrica v3 añade «un atributo que indique a qué subtipo pertenece cada ocurrencia (el atributo discriminante de la jerarquía)» y precisa: «Para el caso de que la jerarquía sea total, el atributo discriminante no podrá tomar valor nulo (ya que toda ocurrencia pertenece a alguna de las entidades subtipo)». La clave primaria de la tabla es el identificador de la entidad, no el discriminante, y el atributo sí se incluye, porque es lo que permite distinguir el subtipo.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Reglas de Obtención del Modelo Físico a partir del Lógico», Transformación de la jerarquía (opción c)"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0013",
+      "statement": "Según Métrica v3, una entidad está en segunda forma normal (2FN) si:",
+      "options": [
+        {
+          "text": "está en 1FN y ningún atributo que no forma parte de las claves candidatas depende funcionalmente de otro atributo que tampoco forma parte de ellas",
+          "isCorrect": false
+        },
+        {
+          "text": "está en 1FN y todos los atributos que no forman parte de las claves candidatas dependen funcionalmente de una parte de ellas",
+          "isCorrect": false
+        },
+        {
+          "text": "está en 1FN y todos los atributos que no forman parte de las claves candidatas toman un único valor de un dominio simple",
+          "isCorrect": false
+        },
+        {
+          "text": "está en 1FN y todos los atributos que no forman parte de las claves candidatas tienen dependencia funcional completa respecto de ellas",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Métrica v3 establece: «Una entidad está en 2FN si está en 1FN y todos los atributos que no forman parte de las claves candidatas (atributos no principales) tienen dependencia funcional completa respecto de éstas». Que ningún atributo no principal dependa de otro atributo no principal es la ausencia de dependencias transitivas, propia de la 3FN, depender solo de una parte de la clave es lo que la 2FN prohíbe y tomar un único valor de un dominio simple es la condición de la 1FN.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Normalización», Segunda forma normal (2FN)"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0014",
+      "statement": "Según Métrica v3, una relación que está en tercera forma normal (3FN):",
+      "options": [
+        {
+          "text": "está en primera forma normal, pero puede no estar en segunda",
+          "isCorrect": false
+        },
+        {
+          "text": "está también en segunda y en primera forma normal",
+          "isCorrect": true
+        },
+        {
+          "text": "está en segunda forma normal, pero puede no estar en primera",
+          "isCorrect": false
+        },
+        {
+          "text": "puede no estar en primera ni en segunda, porque cada forma normal se comprueba por separado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 explica que, cuantas más restricciones existan, menos relaciones las satisfacen: «una relación en tercera forma normal estará también en segunda y en primera forma normal». Cada forma normal añade condiciones a las de la anterior, así que incluye sus requisitos, y una relación en 3FN no puede incumplir la 1FN ni la 2FN.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Normalización», Descripción"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0015",
+      "statement": "En PostgreSQL, el control de concurrencia multiversión (MVCC) establece, para las consultas y las escrituras de datos, que:",
+      "options": [
+        {
+          "text": "leer no bloquea escribir ni escribir bloquea leer, porque los bloqueos de lectura no entran en conflicto con los de escritura",
+          "isCorrect": true
+        },
+        {
+          "text": "leer no bloquea escribir, pero escribir bloquea leer las filas modificadas hasta que se confirma la transacción",
+          "isCorrect": false
+        },
+        {
+          "text": "escribir no bloquea leer, pero leer bloquea escribir las filas consultadas hasta que termina la consulta",
+          "isCorrect": false
+        },
+        {
+          "text": "leer y escribir se bloquean entre sí cuando afectan a las mismas filas, hasta que se confirma la transacción",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "PostgreSQL explica que con MVCC «locks acquired for querying (reading) data do not conflict with locks acquired for writing data, and so reading never blocks writing and writing never blocks reading». Cada sentencia ve una instantánea de los datos, así que una consulta no espera a las escrituras ni las retiene. Las demás opciones describen un bloqueo en una o en las dos direcciones, que es propio de los sistemas de bloqueo tradicionales, a los que MVCC renuncia.",
+      "legalReference": "PostgreSQL 19, §13.1"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0016",
+      "statement": "En PostgreSQL, la transacción T1 se ejecuta en el nivel Repeatable Read y lee una fila. Después, otra transacción T2 modifica esa fila y confirma. ¿Qué ocurre si T1 intenta actualizar esa misma fila?",
+      "options": [
+        {
+          "text": "T1 actualiza la fila y es T2 la que se deshace con un error de serialización, aunque ya hubiera confirmado",
+          "isCorrect": false
+        },
+        {
+          "text": "T1 actualiza la fila y conserva los cambios de T2 en las columnas que no modifica",
+          "isCorrect": false
+        },
+        {
+          "text": "T1 se deshace con un error de serialización y la aplicación debe repetirla desde el principio",
+          "isCorrect": true
+        },
+        {
+          "text": "T1 omite la fila sin error y sigue con las demás sentencias de su transacción",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En Repeatable Read, si la primera transacción que actualizó la fila confirma, la segunda «will be rolled back with the message» «could not serialize access due to concurrent update», porque «a repeatable read transaction cannot modify or lock rows changed by other transactions after the repeatable read transaction began». La documentación añade: «When an application receives this error message, it should abort the current transaction and retry the whole transaction from the beginning». T2 ya había confirmado y no se deshace, y la fila no se omite ni se fusionan los cambios.",
+      "legalReference": "PostgreSQL 19, §13.2.2"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0017",
+      "statement": "En PostgreSQL, una tabla tiene un índice B-tree multicolumna sobre (major, minor). ¿Cuándo resulta más eficiente ese índice?",
+      "options": [
+        {
+          "text": "Cuando la consulta tiene condiciones sobre las columnas situadas más a la derecha del índice",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando la consulta tiene condiciones sobre las columnas situadas más a la izquierda del índice",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuando la consulta escribe las condiciones sobre sus columnas en el mismo orden que en el índice",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando la consulta tiene condiciones sobre cualquier columna, porque la efectividad de la búsqueda es la misma",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación dice que «A multicolumn B-tree index can be used with query conditions that involve any subset of the index's columns, but the index is most efficient when there are constraints on the leading (leftmost) columns». Por eso se puede usar con un subconjunto de columnas, pero lo que importa es la posición de la columna en el índice, no el orden en que se escriben las condiciones, y que la efectividad sea la misma con cualquier columna es propio de los índices GIN y BRIN, no de los B-tree.",
+      "legalReference": "PostgreSQL 19, §11.3"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0018",
+      "statement": "En PostgreSQL, se ejecutan estas sentencias:\n\nCREATE TABLE price_list (\n  item text PRIMARY KEY,\n  price numeric CHECK (price > 0)\n);\nINSERT INTO price_list VALUES ('pen', NULL);\n\n¿Qué ocurre con la inserción?",
+      "options": [
+        {
+          "text": "Falla, porque la expresión price > 0 da nulo y una restricción CHECK exige que dé verdadero",
+          "isCorrect": false
+        },
+        {
+          "text": "Se acepta, porque una restricción CHECK se evalúa en las actualizaciones, pero no en las inserciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Falla, porque una restricción CHECK no puede aplicarse a una columna que admite nulos",
+          "isCorrect": false
+        },
+        {
+          "text": "Se acepta, porque una restricción CHECK se cumple cuando la expresión da verdadero o nulo",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La documentación advierte: «a check constraint is satisfied if the check expression evaluates to true or the null value». Con price nulo, price > 0 da nulo y la restricción no se viola, así que la fila se inserta. Para impedir nulos hay que declarar la columna NOT NULL. Una restricción CHECK se comprueba también en las inserciones y puede aplicarse a columnas que admiten nulos.",
+      "legalReference": "PostgreSQL 19, §5.5.1; §5.5.2"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0019",
+      "statement": "En PostgreSQL, se ejecutan estas sentencias:\n\nCREATE TABLE room (id int PRIMARY KEY, floor int);\nCREATE VIEW ground_room AS\n  SELECT id, floor FROM room WHERE floor = 0\n  WITH CHECK OPTION;\nINSERT INTO ground_room VALUES (1, 2);\n\n¿Qué ocurre con la inserción?",
+      "options": [
+        {
+          "text": "Se acepta, y la fila queda en la tabla room aunque la vista no la muestre",
+          "isCorrect": false
+        },
+        {
+          "text": "Falla, porque la nueva fila no sería visible a través de la vista",
+          "isCorrect": true
+        },
+        {
+          "text": "Falla, porque una vista con condición WHERE no admite inserciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Se acepta, y la fila se guarda con floor igual a 0 para que la vista la muestre",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Con WITH CHECK OPTION, las sentencias INSERT, UPDATE y MERGE sobre la vista se comprueban «to ensure that new rows satisfy the view-defining condition (that is, the new rows are checked to ensure that they are visible through the view). If they are not, the update will be rejected». La fila (1, 2) no cumple floor = 0 y se rechaza. Sin esa opción, «INSERT, UPDATE, and MERGE commands on the view are allowed to create rows that are not visible through the view».",
+      "legalReference": "PostgreSQL 19, «CREATE VIEW»"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0020",
+      "statement": "En PostgreSQL, se ejecutan estas sentencias:\n\nCREATE TABLE ticket (\n  id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  note text\n);\nINSERT INTO ticket (note) VALUES ('a'), ('b');\nTRUNCATE ticket;\nINSERT INTO ticket (note) VALUES ('c') RETURNING id;\n\n¿Qué id devuelve la última sentencia?",
+      "options": [
+        {
+          "text": "3, porque TRUNCATE no cambia por defecto los valores de las secuencias",
+          "isCorrect": true
+        },
+        {
+          "text": "1, porque TRUNCATE reinicia por defecto las secuencias de las columnas de la tabla",
+          "isCorrect": false
+        },
+        {
+          "text": "2, porque TRUNCATE devuelve la secuencia al último valor asignado, que la inserción reutiliza",
+          "isCorrect": false
+        },
+        {
+          "text": "Un error, porque TRUNCATE exige indicar RESTART IDENTITY o CONTINUE IDENTITY en las tablas con identidad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "TRUNCATE tiene dos opciones sobre las secuencias: RESTART IDENTITY, que reinicia «sequences owned by columns of the truncated table(s)», y CONTINUE IDENTITY, que significa «Do not change the values of sequences. This is the default». Sin indicar ninguna, la secuencia sigue en 2 y la fila nueva recibe el 3. Para obtener el 1 habría que escribir TRUNCATE ticket RESTART IDENTITY. Ninguna de las dos opciones es obligatoria.",
+      "legalReference": "PostgreSQL 19, «TRUNCATE»"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0021",
+      "statement": "En PostgreSQL, el rol clerk existe y se ejecutan estas sentencias:\n\nCREATE TABLE employee (id int, salary numeric);\nGRANT SELECT ON employee TO clerk;\nREVOKE SELECT (salary) ON employee FROM clerk;\n\n¿Qué ocurre con la última sentencia y con el acceso de clerk a la columna salary?",
+      "options": [
+        {
+          "text": "Termina sin error y clerk deja de poder leer salary, porque la revocación sobre la columna prevalece sobre el privilegio de la tabla",
+          "isCorrect": false
+        },
+        {
+          "text": "Termina sin error y clerk deja de poder leer toda la tabla, porque revocar sobre una columna retira el privilegio de la tabla",
+          "isCorrect": false
+        },
+        {
+          "text": "Termina sin error y clerk sigue pudiendo leer salary, porque la revocación sobre la columna no afecta al privilegio de la tabla",
+          "isCorrect": true
+        },
+        {
+          "text": "Termina con un error, porque no se puede revocar sobre una columna un privilegio concedido sobre la tabla",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación de GRANT avisa: «Granting the privilege at the table level and then revoking it for one column will not do what one might wish: the table-level grant is unaffected by a column-level operation». Además, «A user may perform SELECT, INSERT, etc. on a column if they hold that privilege for either the specific column or its whole table», de modo que clerk conserva el acceso a salary y a id. La sentencia REVOKE se ejecuta sin error.",
+      "legalReference": "PostgreSQL 19, «GRANT» (Notes)"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0022",
+      "statement": "En PostgreSQL, la tabla score contiene las filas (player, points): ('Ana', 90), ('Bea', 80), ('Cris', 80) y ('Dani', 70). ¿Cuántas filas devuelve esta consulta?\n\nSELECT player FROM score\nORDER BY points DESC\nFETCH FIRST 2 ROWS WITH TIES;",
+      "options": [
+        {
+          "text": "Dos, porque FETCH FIRST 2 ROWS limita el resultado a dos filas, haya empates o no",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuatro, porque con un empate se devuelven todas las filas de la tabla",
+          "isCorrect": false
+        },
+        {
+          "text": "Un error, porque WITH TIES exige que los valores de ORDER BY sean distintos",
+          "isCorrect": false
+        },
+        {
+          "text": "Tres, porque se incluyen también las filas que empatan en el último puesto",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "WITH TIES devuelve, además de las filas pedidas, «any additional rows that tie for the last place in the result set according to the ORDER BY clause; ORDER BY is mandatory in this case». Ana ocupa el primer puesto, y Bea y Cris empatan en el segundo con 80 puntos, así que salen tres filas. Con ONLY saldrían dos. Dani, con 70, no empata con el último puesto.",
+      "legalReference": "PostgreSQL 19, «SELECT»"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0023",
+      "statement": "En PostgreSQL, la tabla sale tiene una columna amount con los valores 10, 20, 20 y 30. ¿Qué valores toma la columna total, fila a fila, en esta consulta?\n\nSELECT amount, sum(amount) OVER (ORDER BY amount) AS total\nFROM sale\nORDER BY amount;",
+      "options": [
+        {
+          "text": "10, 30, 50 y 80, porque el total acumula una fila cada vez, también entre filas iguales",
+          "isCorrect": false
+        },
+        {
+          "text": "10, 50, 50 y 80, porque las filas con el mismo valor forman un grupo y se suman juntas",
+          "isCorrect": true
+        },
+        {
+          "text": "80, 80, 80 y 80, porque la suma se calcula sobre todas las filas de la tabla",
+          "isCorrect": false
+        },
+        {
+          "text": "10, 20, 20 y 30, porque la suma se calcula por separado para cada valor distinto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Con ORDER BY y sin cláusula de marco, la ventana abarca «all rows from the partition start up through the current row's last ORDER BY peer». Las dos filas con 20 son pares entre sí: ambas ven la suma hasta la última de ellas, 10 + 20 + 20 = 50. Resultado: 10, 50, 50 y 80. Acumular fila a fila (10, 30, 50, 80) exigiría un marco ROWS, y sumar toda la tabla (80 en cada fila) es lo que ocurre sin ORDER BY.",
+      "legalReference": "PostgreSQL 19, §4.2.8; §3.5"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0024",
+      "statement": "En PostgreSQL, la tabla visit tiene las filas (region, town): ('N', 'a'), ('N', 'b') y ('S', 'a'). ¿Cuántas filas devuelve esta consulta?\n\nSELECT region, town, count(*)\nFROM visit\nGROUP BY ROLLUP (region, town);",
+      "options": [
+        {
+          "text": "Seis, porque ROLLUP añade a los grupos (region, town) los de region y el total general",
+          "isCorrect": true
+        },
+        {
+          "text": "Tres, porque ROLLUP devuelve las mismas filas que un GROUP BY ordinario",
+          "isCorrect": false
+        },
+        {
+          "text": "Cinco, porque ROLLUP añade los subtotales por region, pero no el total general",
+          "isCorrect": false
+        },
+        {
+          "text": "Ocho, porque ROLLUP añade todas las combinaciones posibles de las dos columnas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "ROLLUP (e1, e2) «represents the given list of expressions and all prefixes of the list including the empty list», es decir, los grupos (region, town), (region) y (). Salen tres filas por (region, town), dos subtotales por region (N y S) y una fila con el total general: seis. Tres sería un GROUP BY ordinario, cinco omitiría el total general y ocho es lo que da CUBE, que «represents the given list and all of its possible subsets».",
+      "legalReference": "PostgreSQL 19, §7.2.4"
+    },
+    {
+      "key": "malaga-programador-c1/bases-de-datos-sql/0025",
+      "statement": "En PostgreSQL, se ejecuta esta consulta. ¿Qué valores devuelven las columnas a y b?\n\nSELECT NULL IS DISTINCT FROM NULL AS a,\n       1 IS DISTINCT FROM NULL AS b;",
+      "options": [
+        {
+          "text": "a y b son NULL, porque cualquier comparación en la que interviene un nulo da como resultado nulo",
+          "isCorrect": false
+        },
+        {
+          "text": "a es true y b es false, porque dos nulos son distintos y un nulo y un valor no lo son",
+          "isCorrect": false
+        },
+        {
+          "text": "a es false y b es true, porque IS DISTINCT FROM trata el nulo como un valor más",
+          "isCorrect": true
+        },
+        {
+          "text": "a es NULL y b es true, porque comparar dos nulos da nulo, pero un nulo y un valor son distintos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según la documentación, con IS DISTINCT FROM «if both inputs are null it returns false, and if only one input is null it returns true». Por tanto a es false, porque los dos nulos se consideran iguales, y b es true, porque 1 y el nulo son distintos. Un operador ordinario como <> daría nulo en los dos casos.",
+      "legalReference": "PostgreSQL 19, §9.2"
     }
   ]
 }
