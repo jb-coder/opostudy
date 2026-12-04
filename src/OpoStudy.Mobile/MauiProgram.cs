@@ -42,6 +42,7 @@ public static class MauiProgram
         ProgressBarTrack.Register();
         ButtonInsets.Register();
         CollectionItemFocus.Register();
+        PasswordEntrySemantics.Register();
         SelectableLabelSupport.Register();
 #endif
 

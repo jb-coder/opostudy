@@ -168,8 +168,8 @@ Emulador Pixel (1080x2340, 440 dpi, API 35), entorno local de Aspire, 4 de dicie
 | Ajustes | éxito, error sin conexión | ✔ | ⚠ | — | ✔ | — | ⏳ | «Oposición», «Avisarme cada día» y «Hora del aviso» se leían dos veces: la etiqueta se oculta (y la del selector de hora ahora coincide). ✱ «Cerrar sesión» cortado por el scroll. |
 | Aviso «Sin conexión» (`OfflineBanner`) | todas las pantallas | — | ⚠ | — | — | — | ⏳ | Se leía dos veces (descripción del borde + etiqueta): se quita la descripción. |
 | Barra de pestañas | pestaña activa | — | ✔ | — | ✔ | — | ⏳ | La pestaña activa no es pulsable y lee su nombre. |
-| Arranque y acceso | carga, errores, confirmación | ⏳ | ⏳ | — | ⏳ | ⏳ | ⏳ | Requiere cerrar sesión y volver a entrar con credenciales: se hace en los recorridos 1 y 7. |
-| Estados vacíos (usuario nuevo) | Exámenes, Temas, Simulacros, Supuestos, Correcciones, Progreso | ⏳ | ⏳ | — | — | — | ⏳ | Requiere registrar un usuario de prueba. Los avisos están cubiertos por tests. |
+| Acceso: entrar, crear cuenta, recuperar contraseña | vacío, errores de validación, registro | — | ⚠ | — | — | ✔ | ⏳ | **Seguridad:** MAUI construía el texto de accesibilidad de un `Entry` con descripción como «descripción, texto», así que en los campos de contraseña la contraseña quedaba en claro en el árbol de accesibilidad. Corregido con `PasswordEntrySemantics` (texto oculto como en Android; la descripción va como pista). Los errores aparecen y se anuncian (#140). Al crear la cuenta, Android ofrece guardar la contraseña (3.3.8). ✱ Con el teclado abierto, la página se desplaza hacia arriba y oculta la barra de navegación (`AdjustPan` de MAUI); el campo con el foco sigue visible y el botón atrás del sistema funciona. |
+| Usuario nuevo | Inicio sin racha, Progreso sin respuestas, «Mis correcciones» vacía, Ajustes | — | ✔ | — | — | — | ⏳ | Usuario de prueba con correo `@example.com` en el proyecto de Firebase de desarrollo. Con una sola oposición, «Hacer un test» va directo a Temas, así que el selector de Exámenes vacío no se ve (cubierto por tests). ✱ Días del calendario, como arriba. |
 | Notificaciones | recordatorio, racha en riesgo | — | — | — | — | — | — | Sin emojis (tests de `ReminderMessages`). |
 
 Una vez para toda la app:
@@ -177,4 +177,4 @@ Una vez para toda la app:
 - **Contraste:** `ContrastCheck.cs` termina con código 0. ✔
 - **Foco de teclado:** visible (resaltado gris del sistema sobre filas, opciones y días), sin trampas. ✔
 
-Pendiente de decidir: el título de cada página apilada se lee dos veces (título de la barra de navegación y encabezado de la página). No incumple WCAG; quitar uno de los dos es un cambio visual.
+Decisión: el título de cada página apilada se lee dos veces (barra de navegación y encabezado de la página). No incumple WCAG y se deja así para no cambiar el diseño.
