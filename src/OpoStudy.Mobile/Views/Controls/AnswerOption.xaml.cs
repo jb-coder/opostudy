@@ -74,6 +74,18 @@ public partial class AnswerOption : ContentView
         Unloaded += (_, _) => _watcher.Unload();
     }
 
+    /// <summary>
+    /// The circle grows with the letter (large font sizes): its height follows the text, so the width minimum follows the height and
+    /// the shape stays a circle instead of turning into a narrow pill.
+    /// </summary>
+    private void OnLetterCircleSizeChanged(object? sender, EventArgs e)
+    {
+        if (LetterCircle.Height > LetterCircle.MinimumWidthRequest + 0.5)
+        {
+            LetterCircle.MinimumWidthRequest = LetterCircle.Height;
+        }
+    }
+
     public string Letter
     {
         get => (string)GetValue(LetterProperty);

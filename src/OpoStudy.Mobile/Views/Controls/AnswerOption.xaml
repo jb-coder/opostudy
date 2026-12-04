@@ -32,12 +32,14 @@
             AutomationProperties.IsInAccessibleTree="False">
             <!-- Letter in a circle -->
             <Border
+                x:Name="LetterCircle"
                 Padding="0"
                 Stroke="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}"
                 StrokeThickness="{StaticResource AnswerOptionStroke}"
                 BackgroundColor="Transparent"
                 MinimumWidthRequest="{StaticResource AnswerLetterSize}"
                 MinimumHeightRequest="{StaticResource AnswerLetterSize}"
+                SizeChanged="OnLetterCircleSizeChanged"
                 VerticalOptions="Start">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="{StaticResource CornerRadiusPillShape}" />
