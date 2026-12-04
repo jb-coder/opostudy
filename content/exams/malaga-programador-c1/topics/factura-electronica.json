@@ -471,7 +471,7 @@
           "isCorrect": false
         },
         {
-          "text": "La emisión del informe de conformidad por el órgano gestor",
+          "text": "La comunicación del pago al proveedor por la tesorería",
           "isCorrect": false
         },
         {
@@ -479,7 +479,7 @@
           "isCorrect": true
         }
       ],
-      "explanation": "El artículo 7 dispone que se anotará en el registro contable de facturas, «en caso de aprobación de la conformidad y reconocimiento de la obligación, la fecha de contabilización de la obligación reconocida correspondiente». La remisión de la propuesta de pago, la toma de razón y el informe de conformidad no son fechas que el precepto exija anotar.",
+      "explanation": "El artículo 7 dispone que se anotará en el registro contable de facturas, «en caso de aprobación de la conformidad y reconocimiento de la obligación, la fecha de contabilización de la obligación reconocida correspondiente». La remisión de la propuesta de pago, la toma de razón y la comunicación del pago al proveedor no son fechas que el precepto exija anotar; el mismo artículo sí manda anotar, además, la fecha de aceptación o rechazo de cada factura.",
       "legalReference": "Orden HAP/492/2014, art. 7"
     },
     {

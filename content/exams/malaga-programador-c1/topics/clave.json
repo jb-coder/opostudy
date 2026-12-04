@@ -563,7 +563,7 @@
           "isCorrect": true
         },
         {
-          "text": "Un identificador que asigna el sistema al registrarse, y una contraseña de un solo uso enviada por SMS",
+          "text": "Un identificador que asigna el sistema al registrarse, y una contraseña que elige el propio usuario",
           "isCorrect": false
         },
         {

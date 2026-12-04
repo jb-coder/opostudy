@@ -258,3 +258,8 @@ Contenido público, sin secretos ni datos personales. Los XML del BOE y del DOUE
   - una `explanation` con un dato superado (Portal 060): tema 36 `0021`.
 - **Cruce con lo publicado:** ningún distractor es la respuesta de otra pregunta del mismo fichero; quedan coincidencias de 4-gramas sin efecto (`clave` `0017` y `0018` con «oficina de asistencia en materia de registros», respuesta de `lpac-interesados-actividad` `0009`; `clave` `0020` con «Administración General del Estado»).
 - **Cálculos y código:** ninguna pregunta exige cálculo y no hay código en el diff.
+- **Revisión del PR #159 (ronda 1):** 2 importantes y 7 menores; se corrigen los 2 importantes y 5 menores:
+  - `sia-dir3` `0015` se rehace: su correcta (interfaces de la DA 1.ª.4.a)) era el distractor D de la `0003`, y la clasificación por funciones ya sale en el enunciado de la `0002`. Ahora pregunta la remisión del art. 9.2, último inciso, a los estándares del art. 11; el apartado «Instrumentos para la interoperabilidad» queda sin pregunta y «Inventarios y Normas Técnicas» pasa a 3.
+  - `factura-electronica` `0020`: el distractor «informe de conformidad» era defendible por el primer inciso del art. 7 (fecha de aceptación o rechazo).
+  - `firma-electronica` `0011` (correcta con «y no de forma ocasional», que no está en el art. 3.16) y `0023` (el enunciado delataba la `0020`); `clave` `0024` (distractor con el código por SMS, que la Resolución prevé como refuerzo); `sia-dir3` `0021` (distractor defendible por la excepción del volumen de tramitaciones) y `0013` (distractor poco verosímil).
+  - Se mantienen `factura-electronica` `0012` (la correcta no cita la Ley 30/1992) y `clave` `0021` (pregunta el contenido de las prescripciones, no el registro de usuarios).

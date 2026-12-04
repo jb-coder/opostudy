@@ -299,7 +299,7 @@
           "isCorrect": true
         },
         {
-          "text": "Sustituir sus inventarios por los centralizados, que dejan de ser obligatorios",
+          "text": "Integrar en ellos la tramitación electrónica de sus procedimientos y servicios",
           "isCorrect": false
         },
         {
@@ -311,7 +311,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El artículo 9.2 prevé que, «en su caso», las Administraciones puedan hacer uso de esos instrumentos centralizados «para la creación y mantenimiento de sus propios inventarios». No los sustituyen: el artículo 9.1 obliga a cada Administración a mantener actualizado el conjunto de sus inventarios de información administrativa y a conectarlos con los instrumentos centralizados. Publicar la información en sedes electrónicas y codificar documentos y expedientes no son usos que prevea el artículo 9.2.",
+      "explanation": "El artículo 9.2 prevé que, «en su caso», las Administraciones puedan hacer uso de esos instrumentos centralizados «para la creación y mantenimiento de sus propios inventarios». Integrar en ellos la tramitación de los procedimientos, publicar la información en sedes electrónicas o codificar documentos y expedientes no son usos que prevea el artículo 9.2.",
       "legalReference": "RD 4/2010 (ENI), art. 9.2"
     },
     {
@@ -340,27 +340,27 @@
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0015",
-      "statement": "Según la disposición adicional primera, apartado 4.a), del RD 4/2010 (ENI), el inventario de procedimientos administrativos, servicios prestados y otras actuaciones que generen documentación pública contiene, además, información acerca de las interfaces, al objeto de:",
+      "statement": "Según el artículo 9.2 del RD 4/2010 (ENI), para la descripción y modelización de los procedimientos administrativos y de los procesos que los soportan será de aplicación lo previsto en ese Real Decreto sobre:",
       "options": [
         {
-          "text": "Favorecer la interacción o, en su caso, la integración de los procesos",
+          "text": "Los estándares abiertos y los de uso generalizado",
           "isCorrect": true
         },
         {
-          "text": "Garantizar la conservación a largo plazo de los documentos que generen esas actuaciones",
+          "text": "Las condiciones de licenciamiento de las aplicaciones",
           "isCorrect": false
         },
         {
-          "text": "Facilitar la reutilización de los modelos de datos entre las Administraciones",
+          "text": "Las infraestructuras y servicios comunes",
           "isCorrect": false
         },
         {
-          "text": "Asegurar la trazabilidad de cada actuación frente a los interesados",
+          "text": "La conservación de los documentos electrónicos",
           "isCorrect": false
         }
       ],
-      "explanation": "La letra a) del apartado 4 añade a la información clasificada por funciones y con indicación del nivel de informatización «información acerca de las interfaces al objeto de favorecer la interacción o en su caso la integración de los procesos». La conservación de documentos, la reutilización de modelos de datos y la trazabilidad frente a los interesados no son la finalidad que fija ese apartado.",
-      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 4.a)"
+      "explanation": "El último inciso del artículo 9.2 dispone: «Para la descripción y modelización de los procedimientos administrativos y de los procesos que los soportan será de aplicación lo previsto sobre estándares en el artículo 11». Ese artículo obliga a usar «estándares abiertos, así como, en su caso y de forma complementaria, estándares que sean de uso generalizado por los ciudadanos». El licenciamiento de las aplicaciones (artículo 16), las infraestructuras y servicios comunes (artículo 12) y la conservación (artículo 21) son otras materias del ENI a las que el artículo 9.2 no remite.",
+      "legalReference": "RD 4/2010 (ENI), arts. 9.2 y 11.1"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0016",
@@ -484,7 +484,7 @@
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0021",
-      "statement": "Según el documento «Servicios web de inserción 3.1 - Trámites» de SIA (v5.0), apartado 3.3, en los campos con valores múltiples, como los destinatarios o las temáticas, cada vez que se sindica el campo:",
+      "statement": "Según el documento «Servicios web de inserción 3.1 - Trámites» de SIA (v5.0), apartado 3.3, en los campos con valores múltiples distintos del volumen de tramitaciones, como los destinatarios o las temáticas, cada vez que se sindica el campo con su lista de valores:",
       "options": [
         {
           "text": "Se añaden los valores recibidos a los ya existentes, sin eliminar ninguno de ellos",
@@ -495,7 +495,7 @@
           "isCorrect": true
         },
         {
-          "text": "Se actualizan los valores que han cambiado y se conservan los que no se reciben",
+          "text": "Se marcan como no vigentes los valores anteriores y se guardan en un histórico",
           "isCorrect": false
         },
         {
@@ -503,7 +503,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "El apartado 3.3 establece que «en los campos con valores múltiples se deben pasar todos, ya que cada vez que se sindique se limpian todos los valores asociados y se cargan los nuevos», con la excepción del volumen de tramitaciones. Por eso no se añaden valores a los existentes, ni se conservan los que no llegan, ni se sustituye solo el último.",
+      "explanation": "El apartado 3.3 establece que «en los campos con valores múltiples se deben pasar todos, ya que cada vez que se sindique se limpian todos los valores asociados y se cargan los nuevos», con la excepción del volumen de tramitaciones. Por eso no se añaden valores a los existentes, ni se guardan los anteriores en un histórico, ni se sustituye solo el último. Los datos existentes solo se mantienen si no se informa el elemento que engloba toda la lista, y la actualización de solo lo modificado es propia del volumen de tramitaciones.",
       "legalReference": "PAe, SIA, «Servicios web de inserción 3.1 - Trámites» v5.0, §3.3"
     },
     {

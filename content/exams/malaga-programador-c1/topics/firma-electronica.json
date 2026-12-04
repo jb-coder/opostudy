@@ -251,7 +251,7 @@
           "isCorrect": false
         },
         {
-          "text": "Se presta habitualmente, y no de forma ocasional, a cambio de una remuneración",
+          "text": "Se presta habitualmente a cambio de una remuneración, por vía electrónica",
           "isCorrect": true
         },
         {
@@ -532,7 +532,7 @@
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0023",
-      "statement": "Según el artículo 23.1 del RD 203/2021, los prestadores cualificados de servicios de confianza podrán consignar un número de identificación profesional en el certificado electrónico de empleado público, a petición de la Administración en la que presta servicios, si el certificado se va a utilizar en actuaciones que afecten a:",
+      "statement": "Según el artículo 23.1 del RD 203/2021, los prestadores cualificados de servicios de confianza podrán consignar un número de identificación profesional en el certificado electrónico de empleado público, a petición de la Administración correspondiente, si el certificado se va a utilizar en actuaciones que afecten a:",
       "options": [
         {
           "text": "La defensa nacional o la información clasificada",
