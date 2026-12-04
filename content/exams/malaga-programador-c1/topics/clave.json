@@ -241,6 +241,366 @@
       ],
       "explanation": "Según el apartado 8.2.3, el atributo RelayState «será devuelto en el SAML de respuesta con el mismo valor que se ha enviado en la petición» y, a diferencia del parámetro POST que se intercambia fuera del token, «se devuelve firmado por la pasarela»; el proveedor puede usarlo para relacionar petición y respuesta o para persistir información en los ciclos asíncronos. La primera opción es la función del atributo ForceAuthn (apartado 8.2.4: «indica que el SP solicita expresamente que se fuerce la autenticación en la pasarela Cl@ve»), y la segunda, la de los atributos del apartado 8.2.2 (para «deshabilitar el IdP» en la pasarela). El apartado 8.2.3 no atribuye a RelayState la indicación del nivel de calidad de la credencial.",
       "legalReference": "PAe, Cl@ve, «Manual de Integración para Proveedores de Servicios» r14, §8.2.3"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0011",
+      "statement": "Según el artículo 11, apartado 2, del Reglamento (UE) 910/2014 (eIDAS), en una transacción transfronteriza, ¿quién responde de los perjuicios causados de forma deliberada o por negligencia por el incumplimiento de las obligaciones de la letra e) del artículo 7?",
+      "options": [
+        {
+          "text": "El Estado miembro que efectúa la notificación del sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "La parte que realice el procedimiento de autenticación",
+          "isCorrect": false
+        },
+        {
+          "text": "La parte que expida los medios de identificación electrónica",
+          "isCorrect": true
+        },
+        {
+          "text": "La Comisión, que publica la lista de los sistemas notificados",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 11.2 dispone que «la parte que expida los medios de identificación electrónica será responsable de los perjuicios causados de forma deliberada o por negligencia a cualquier persona física o jurídica en caso de incumplimiento de sus obligaciones en virtud de la letra e) del artículo 7 en una transacción transfronteriza». El Estado miembro notificante responde por las letras d) y f) (artículo 11.1), la parte que realiza la autenticación por la letra f) (artículo 11.3) y el artículo 11 no atribuye responsabilidad alguna a la Comisión.",
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 11.2"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0012",
+      "statement": "Según el artículo 12, apartado 4, del Reglamento (UE) 910/2014 (eIDAS), el marco de interoperabilidad de los sistemas nacionales de identificación electrónica notificados consistirá, entre otros elementos, en una referencia a:",
+      "options": [
+        {
+          "text": "Un conjunto mínimo de datos que permita representar de manera única a la persona",
+          "isCorrect": true
+        },
+        {
+          "text": "Un conjunto mínimo de entidades autorizadas para expedir medios de identificación",
+          "isCorrect": false
+        },
+        {
+          "text": "Un conjunto mínimo de requisitos de accesibilidad para las partes usuarias",
+          "isCorrect": false
+        },
+        {
+          "text": "Un conjunto mínimo de plazos para suspender la autenticación transfronteriza",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 12.4.d) incluye en el marco de interoperabilidad «una referencia a un conjunto mínimo de datos de identificación de la persona necesarios para representar de manera única a una persona física o jurídica o a una persona física que representa a otra persona física o a una persona jurídica». Ni ese artículo ni el resto del marco prevén referencias a un conjunto mínimo de entidades autorizadas, de requisitos de accesibilidad o de plazos de suspensión.",
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 12.4.d)"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0013",
+      "statement": "Según el artículo 10, apartado 3, del Reglamento (UE) 910/2014 (eIDAS), si la violación o la puesta en peligro de un sistema de identificación electrónica notificado no se corrige en un plazo determinado desde la suspensión o revocación de la autenticación transfronteriza, el Estado miembro notificante comunica la retirada del sistema. ¿Cuál es ese plazo?",
+      "options": [
+        {
+          "text": "Dos meses",
+          "isCorrect": false
+        },
+        {
+          "text": "Tres meses",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuatro meses",
+          "isCorrect": false
+        },
+        {
+          "text": "Cinco meses",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 10.3 dispone que «si la violación o la puesta en peligro a que se refiere el apartado 1 no se corrige en un plazo de tres meses a partir de la suspensión o revocación, el Estado miembro que efectúa la notificación comunicará la retirada del sistema de identificación electrónica a los demás Estados miembros y a la Comisión».",
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 10.3"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0014",
+      "statement": "Según el artículo 5 bis, apartado 9, del Reglamento (UE) 910/2014 (eIDAS), los Estados miembros velarán por que la validez de la cartera europea de identidad digital pueda revocarse en determinadas circunstancias. ¿En cuál de las siguientes?",
+      "options": [
+        {
+          "text": "Cuando el usuario cambie de dispositivo móvil o de proveedor de la cartera",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando el usuario no la utilice durante un periodo continuado de un año",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando transcurran cinco años desde la expedición de la cartera",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando fallezca el usuario o cese la actividad de la persona jurídica",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 5 bis.9 prevé la revocación «a petición expresa del usuario», «cuando la seguridad de la cartera europea de identidad digital se haya visto comprometida» y «en caso de fallecimiento del usuario o cese de actividad de la persona jurídica». El cambio de dispositivo o de proveedor, la falta de uso durante un año y el transcurso de cinco años desde la expedición no figuran entre las circunstancias del apartado.",
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 5 bis.9"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0015",
+      "statement": "Según el artículo 5 bis, apartado 15, del Reglamento (UE) 910/2014 (eIDAS), la utilización de las carteras europeas de identidad digital:",
+      "options": [
+        {
+          "text": "Es voluntaria, y no puede restringirse el acceso a servicios públicos y privados de quien no las utilice",
+          "isCorrect": true
+        },
+        {
+          "text": "Es obligatoria para acceder a los servicios públicos, pero voluntaria para acceder a los servicios privados",
+          "isCorrect": false
+        },
+        {
+          "text": "Es obligatoria para las personas jurídicas, pero voluntaria para las personas físicas",
+          "isCorrect": false
+        },
+        {
+          "text": "Es voluntaria, aunque su falta de uso puede restringir el acceso a los servicios públicos transfronterizos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 5 bis.15 dispone que «la utilización de las carteras europeas de identidad digital será voluntaria» y que «el acceso a los servicios públicos y privados, el acceso al mercado laboral y la libertad de empresa no se restringirán de ninguna manera ni perjudicarán a las personas físicas o jurídicas que no utilicen las carteras europeas de identidad digital». Por tanto, no es obligatoria para ningún tipo de servicio ni de persona, y seguirá siendo posible acceder mediante otros medios de identificación y autenticación.",
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 5 bis.15"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0016",
+      "statement": "Según el artículo 27.3 del RD 203/2021, los sistemas basados en certificados cualificados de sello electrónico admitidos por las Administraciones Públicas para la identificación electrónica de persona jurídica deberán contener como atributos, como mínimo:",
+      "options": [
+        {
+          "text": "Su denominación y su domicilio social, con su dirección postal",
+          "isCorrect": false
+        },
+        {
+          "text": "Su denominación y su Número de Identificación Fiscal",
+          "isCorrect": true
+        },
+        {
+          "text": "Su denominación y su código de identificación en el Directorio Común",
+          "isCorrect": false
+        },
+        {
+          "text": "Su Número de Identificación Fiscal y los datos de su representante",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 27.3 exige que estos certificados contengan, «como mínimo, su denominación y su Número de Identificación Fiscal». El domicilio social, el código del Directorio Común y los datos del representante no son atributos mínimos del sello; la persona que actúa como representante se exige en el certificado de representante de persona jurídica (artículo 27.2), que es otro certificado.",
+      "legalReference": "RD 203/2021, art. 27.3"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0017",
+      "statement": "En el ámbito de la Administración General del Estado y sus organismos públicos, según el artículo 36.2 del RD 203/2021, la habilitación de personas físicas o jurídicas autorizadas para realizar determinadas transacciones electrónicas en representación de los interesados requiere:",
+      "options": [
+        {
+          "text": "La inscripción previa de cada persona habilitada en el Registro Electrónico de Apoderamientos",
+          "isCorrect": false
+        },
+        {
+          "text": "La autorización previa de cada interesado, otorgada ante una oficina de asistencia en materia de registros",
+          "isCorrect": false
+        },
+        {
+          "text": "Una orden conjunta que enumere nominalmente las personas físicas o jurídicas habilitadas",
+          "isCorrect": false
+        },
+        {
+          "text": "La firma previa de un convenio con la organización o corporación de que se trate",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 36.2 establece que «la habilitación requerirá la firma previa de un convenio» entre el ministerio, organismo público o entidad competente y la organización o corporación de que se trate, que debe especificar los procedimientos y trámites objeto de la habilitación y las condiciones y obligaciones aplicables, y que «determinará la presunción de validez de la representación». El precepto no exige la inscripción de las personas habilitadas en el registro de apoderamientos, ni una autorización de cada interesado, ni una orden que las enumere. Es un precepto no básico (disposición final 1.ª.3), aplicable solo en el ámbito estatal.",
+      "legalReference": "RD 203/2021, art. 36.2"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0018",
+      "statement": "Según el artículo 35.1 del RD 203/2021, cuando la representación alegada resulte de un documento público notarial o de una certificación expedida por un registro mercantil, el interesado deberá aportar la certificación registral electrónica correspondiente o, al menos:",
+      "options": [
+        {
+          "text": "Presentar una copia del documento compulsada por la oficina de asistencia en materia de registros",
+          "isCorrect": false
+        },
+        {
+          "text": "Aportar el original del documento en soporte papel ante el órgano que tramita el procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Expresar el código seguro u otro sistema de acceso y verificación del documento",
+          "isCorrect": true
+        },
+        {
+          "text": "Indicar el número de protocolo del documento y la notaría o el registro en que consta",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 35.1 dispone que el interesado «deberá aportar la certificación registral electrónica correspondiente o al menos expresar el código seguro u otro sistema de acceso y verificación del documento electrónico». Con ese dato, las Administraciones verifican la autenticidad e integridad del documento mediante acceso electrónico y gratuito (artículo 35.2). El precepto no exige copia compulsada, original en papel ni la mera indicación del protocolo o del registro.",
+      "legalReference": "RD 203/2021, art. 35.1"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0019",
+      "statement": "Según la disposición adicional tercera, apartado 3, del RD 203/2021, las entidades del sector público deben definir y publicar en su sede electrónica el nivel de seguridad en la identificación electrónica exigido en los procedimientos y servicios que gestionan. ¿Cómo se determina ese nivel?",
+      "options": [
+        {
+          "text": "Sobre la base del análisis de riesgos, de acuerdo con el Esquema Nacional de Seguridad",
+          "isCorrect": true
+        },
+        {
+          "text": "Según el número de personas interesadas que utilicen cada procedimiento o servicio",
+          "isCorrect": false
+        },
+        {
+          "text": "Según el nivel que establezca la Comisión Europea para cada categoría de procedimientos y servicios",
+          "isCorrect": false
+        },
+        {
+          "text": "Según los medios de identificación que tengan registrados las personas usuarias",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La disposición adicional tercera.3 dispone que el nivel de seguridad «se determinará sobre la base del análisis de riesgos, de acuerdo con el Esquema Nacional de Seguridad y normativa correspondiente». No depende del número de personas interesadas, de un nivel fijado por la Comisión Europea para cada categoría de trámites ni de los medios que tengan registrados los usuarios.",
+      "legalReference": "RD 203/2021, disposición adicional tercera, apartado 3"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0020",
+      "statement": "Según el artículo 34.1 del RD 203/2021, la representación podrá acreditarse ante la Administración con un certificado electrónico cualificado de representante de persona jurídica que, entre otros requisitos, haya sido expedido a quien tenga:",
+      "options": [
+        {
+          "text": "Un poder especial, otorgado ante notario para cada trámite que se vaya a realizar",
+          "isCorrect": false
+        },
+        {
+          "text": "Un poder bastanteado por los servicios jurídicos de la Administración ante la que se actúe",
+          "isCorrect": false
+        },
+        {
+          "text": "Un poder general para llevar a cabo cualquier actuación administrativa y ante cualquier Administración",
+          "isCorrect": true
+        },
+        {
+          "text": "Un poder inscrito en el Registro Mercantil para actuar ante la Administración General del Estado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 34.1 exige que el certificado «haya sido expedido a quien tenga un poder general para llevar a cabo cualquier actuación administrativa y ante cualquier Administración». Los certificados de representante de alcance no general quedan sujetos, además, a los requisitos que disponga cada Administración (artículo 34.2). Por eso no basta un poder especial para un trámite, ni el bastanteo de una Administración concreta, ni una inscripción mercantil para actuar solo ante la Administración General del Estado.",
+      "legalReference": "RD 203/2021, art. 34.1"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0021",
+      "statement": "Según el apartado quinto del Acuerdo publicado como anexo de la Orden PRE/1838/2014, las prescripciones técnicas de desarrollo y aplicación del sistema Cl@ve incluirán, entre otros aspectos:",
+      "options": [
+        {
+          "text": "El calendario de sustitución de los certificados electrónicos por las claves concertadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Las tarifas que abonarán los ciudadanos por cada alta en el registro de usuarios",
+          "isCorrect": false
+        },
+        {
+          "text": "La relación de las oficinas de registro habilitadas en cada comunidad autónoma",
+          "isCorrect": false
+        },
+        {
+          "text": "Los procedimientos de registro de nuevos usuarios y de incorporación de los existentes",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado quinto.2 incluye entre las prescripciones técnicas «los procedimientos de registro de nuevos usuarios y los procedimientos para la incorporación de usuarios existentes en otros sistemas de firma ya operativos», previo consentimiento expreso de los mismos. No figuran en el apartado un calendario de sustitución de certificados ni tarifas para los ciudadanos, y la relación de oficinas de registro es objeto del apartado cuarto.3, no de las prescripciones técnicas.",
+      "legalReference": "Orden PRE/1838/2014, apartado quinto.2"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0022",
+      "statement": "Según el apartado segundo.4 del Acuerdo publicado como anexo de la Orden PRE/1838/2014, el sistema Cl@ve permitirá varios modos de utilización, con diferentes niveles de garantía de funcionamiento, que podrán aplicarse a los procedimientos administrativos:",
+      "options": [
+        {
+          "text": "En función de la categoría de las personas que accedan a cada procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "En función de sus necesidades, en virtud del principio de proporcionalidad",
+          "isCorrect": true
+        },
+        {
+          "text": "En función del coste que suponga para cada organismo su integración en el sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "En función del dispositivo desde el que acceda el ciudadano al procedimiento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado segundo.4 dispone que el sistema «permitirá varios modos de utilización, con diferentes niveles de garantía de funcionamiento», que podrán aplicarse a los procedimientos administrativos «en función de sus necesidades, en virtud del principio de proporcionalidad». El apartado no los vincula a la categoría de las personas usuarias, al coste de integración de cada organismo ni al dispositivo de acceso.",
+      "legalReference": "Orden PRE/1838/2014, apartado segundo.4"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0023",
+      "statement": "Según el apartado II de la Resolución de 14-12-2015 (prescripciones técnicas de Cl@ve), estas prescripciones serán de aplicación, entre otros, a:",
+      "options": [
+        {
+          "text": "Los prestadores cualificados de servicios de confianza que expidan certificados de firma electrónica",
+          "isCorrect": false
+        },
+        {
+          "text": "Los operadores de telefonía móvil que remitan los códigos de acceso a los usuarios del sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "Las entidades privadas que participen en el futuro como proveedores de identificación y firma integrados con Cl@ve",
+          "isCorrect": true
+        },
+        {
+          "text": "Los ciudadanos extranjeros que no dispongan de tarjeta de identidad ni de certificado de ciudadano de la Unión",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado II incluye, entre los destinatarios de las prescripciones, a «las entidades del sector privado que participen en el futuro como proveedores de sistemas de identificación y firma electrónica integrados con Cl@ve», además de los órganos y organismos participantes en el sistema, los del Sector Público Administrativo Estatal obligados a habilitarlo y las otras Administraciones Públicas que se adhieran. No se mencionan los prestadores de servicios de confianza, los operadores de telefonía ni los ciudadanos sin documento de identidad.",
+      "legalReference": "Resolución de 14-12-2015 (prescripciones técnicas de Cl@ve), apartado II"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0024",
+      "statement": "Según el apartado IV.2 de la Resolución de 14-12-2015 (prescripciones técnicas de Cl@ve), la modalidad de identificación Cl@ve permanente permite el acceso al sistema por medio de:",
+      "options": [
+        {
+          "text": "Un identificador, que es el número de DNI o NIE del usuario, y una contraseña que debe custodiar el ciudadano",
+          "isCorrect": true
+        },
+        {
+          "text": "Un identificador que asigna el sistema al registrarse, y una contraseña de un solo uso enviada por SMS",
+          "isCorrect": false
+        },
+        {
+          "text": "El número de DNI o NIE del usuario y un código enviado por carta al domicilio que consta en el registro",
+          "isCorrect": false
+        },
+        {
+          "text": "Un certificado electrónico instalado en el equipo del usuario y protegido por una contraseña",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado IV.2 define Cl@ve permanente como la «modalidad de identificación para el acceso al sistema por medio de un identificador (Número de DNI o NIE del usuario) y una contraseña que debe ser custodiada por el ciudadano», de validez «duradera en el tiempo, pero no ilimitada». Las otras opciones no describen esa modalidad: no hay un identificador asignado por el sistema, ni un código enviado por carta, ni un certificado instalado en el equipo del usuario.",
+      "legalReference": "Resolución de 14-12-2015 (prescripciones técnicas de Cl@ve), apartado IV.2"
+    },
+    {
+      "key": "malaga-programador-c1/clave/0025",
+      "statement": "Según el apartado VII de la Resolución de 14-12-2015 (prescripciones técnicas de Cl@ve), los mecanismos para identificar y, eventualmente, imputar los costes de mantenimiento y explotación del sistema a las entidades usuarias se basan:",
+      "options": [
+        {
+          "text": "En un porcentaje fijo, igual para todas las entidades integradas en el sistema de identificación",
+          "isCorrect": false
+        },
+        {
+          "text": "En el número de ciudadanos que residan en el ámbito territorial de cada entidad usuaria",
+          "isCorrect": false
+        },
+        {
+          "text": "En el presupuesto anual de tecnologías de la información de cada entidad",
+          "isCorrect": false
+        },
+        {
+          "text": "En el uso efectivo del sistema que haga cada entidad, según las trazas de sus peticiones",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado VII prevé mecanismos para identificar y eventualmente imputar los costes «basados en el uso efectivo del mismo por parte de dichas entidades». Cada petición se asocia a una entidad usuaria mediante su identificador y deja una traza con «la entidad emisora, el resultado y la modalidad de identificación utilizada», que se trata para determinar el uso efectivo de cada entidad. No se basan en un porcentaje fijo, en la población del ámbito territorial ni en el presupuesto de la entidad.",
+      "legalReference": "Resolución de 14-12-2015 (prescripciones técnicas de Cl@ve), apartado VII"
     }
   ]
 }
