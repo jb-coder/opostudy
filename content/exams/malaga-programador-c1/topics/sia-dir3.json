@@ -241,6 +241,366 @@
       ],
       "explanation": "El apartado 2.1.2 describe la descarga de catálogos como la que «Permite a los organismos la descarga de los catálogos necesarios para interpretar correctamente la información de unidades orgánicas y oficinas». La descarga de los datos del Directorio, completa o con filtros, es el otro subconjunto de los servicios de consumo, y la devolución de los registros modificados entre dos fechas corresponde a los servicios de consumo de cambios e históricos (apartado 2.3). Los datos de unidades no orgánicas no son catálogos: se descargan con su propio servicio de datos.",
       "legalReference": "PAe, DIR3, «Manual de Integración con Directorio Común» v4.27, §2.1.2"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0011",
+      "statement": "Según el artículo 8.1 del RD 4/2010 (ENI), las Administraciones públicas establecerán y publicarán las condiciones de acceso y utilización de los servicios, datos y documentos en formato electrónico que pongan a disposición del resto de Administraciones, especificando, entre otros aspectos:",
+      "options": [
+        {
+          "text": "Los costes de repercusión de cada servicio entre las Administraciones usuarias",
+          "isCorrect": false
+        },
+        {
+          "text": "Los mecanismos de gobierno de los sistemas interoperables",
+          "isCorrect": true
+        },
+        {
+          "text": "Los plazos de conservación de los datos intercambiados",
+          "isCorrect": false
+        },
+        {
+          "text": "Las garantías económicas exigibles a las Administraciones que consuman cada servicio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 8.1 enumera lo que deben especificar esas condiciones: «las finalidades, las modalidades de consumo, consulta o interacción, los requisitos que deben satisfacer los posibles usuarios de los mismos, los perfiles de los participantes implicados en la utilización de los servicios, los protocolos y criterios funcionales o técnicos necesarios para acceder a dichos servicios, los necesarios mecanismos de gobierno de los sistemas interoperables, así como las condiciones de seguridad aplicables». Ni los costes de repercusión, ni los plazos de conservación, ni las garantías económicas figuran en esa enumeración.",
+      "legalReference": "RD 4/2010 (ENI), art. 8.1"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0012",
+      "statement": "Según el artículo 8.1 del RD 4/2010 (ENI), se potenciará el establecimiento de convenios entre las Administraciones públicas emisoras y receptoras de servicios, datos y documentos, con el objetivo de:",
+      "options": [
+        {
+          "text": "Reducir la duplicidad de infraestructuras sin menoscabo de la independencia tecnológica de cada una",
+          "isCorrect": false
+        },
+        {
+          "text": "Unificar los formatos de intercambio sin menoscabo de la autonomía organizativa de cada una",
+          "isCorrect": false
+        },
+        {
+          "text": "Agilizar el acceso a los servicios sin menoscabo de la seguridad de la información intercambiada",
+          "isCorrect": false
+        },
+        {
+          "text": "Simplificar la complejidad organizativa sin menoscabo de las garantías jurídicas",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El segundo párrafo del artículo 8.1 dispone que se potenciará el establecimiento de convenios entre las Administraciones emisoras y receptoras y, en particular, con los nodos de interoperabilidad, «con el objetivo de simplificar la complejidad organizativa sin menoscabo de las garantías jurídicas». Las otras opciones combinan objetivos que el precepto no menciona con salvaguardas que tampoco recoge.",
+      "legalReference": "RD 4/2010 (ENI), art. 8.1"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0013",
+      "statement": "Según el artículo 9.2 del RD 4/2010 (ENI), las Administraciones Públicas podrán hacer uso, en su caso, de los instrumentos centralizados con los que conectan sus relaciones de procedimientos, servicios, órganos y oficinas para:",
+      "options": [
+        {
+          "text": "Crear y mantener sus propios inventarios de información administrativa",
+          "isCorrect": true
+        },
+        {
+          "text": "Sustituir sus inventarios por los centralizados, que dejan de ser obligatorios",
+          "isCorrect": false
+        },
+        {
+          "text": "Publicar en sus sedes la información de procedimientos y servicios",
+          "isCorrect": false
+        },
+        {
+          "text": "Codificar los documentos y expedientes que incorporan a sus procedimientos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 9.2 prevé que, «en su caso», las Administraciones puedan hacer uso de esos instrumentos centralizados «para la creación y mantenimiento de sus propios inventarios». No los sustituyen: el artículo 9.1 obliga a cada Administración a mantener actualizado el conjunto de sus inventarios de información administrativa y a conectarlos con los instrumentos centralizados. Publicar la información en sedes electrónicas y codificar documentos y expedientes no son usos que prevea el artículo 9.2.",
+      "legalReference": "RD 4/2010 (ENI), art. 9.2"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0014",
+      "statement": "Según la disposición adicional primera, apartado 1.m), del RD 4/2010 (ENI), la norma técnica de interoperabilidad prevista en esa letra tratará:",
+      "options": [
+        {
+          "text": "Las reglas de acceso de los ciudadanos a los inventarios y los canales electrónicos y presenciales para consultarlos",
+          "isCorrect": false
+        },
+        {
+          "text": "Los requisitos de seguridad aplicables a los inventarios y a los sistemas que los alojan",
+          "isCorrect": false
+        },
+        {
+          "text": "Las reglas relativas a la codificación de objetos administrativos y la conexión entre los inventarios correspondientes",
+          "isCorrect": true
+        },
+        {
+          "text": "Las condiciones de publicación de los inventarios y su reutilización por terceros",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La letra m) del apartado 1 prevé una norma técnica que «tratará las reglas relativas a la codificación de objetos administrativos, así como la conexión entre los inventarios correspondientes», tanto de unidades orgánicas y oficinas como de procedimientos y servicios. El acceso de los ciudadanos, los requisitos de seguridad y la publicación y reutilización de los inventarios no son su contenido.",
+      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 1.m)"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0015",
+      "statement": "Según la disposición adicional primera, apartado 4.a), del RD 4/2010 (ENI), el inventario de procedimientos administrativos, servicios prestados y otras actuaciones que generen documentación pública contiene, además, información acerca de las interfaces, al objeto de:",
+      "options": [
+        {
+          "text": "Favorecer la interacción o, en su caso, la integración de los procesos",
+          "isCorrect": true
+        },
+        {
+          "text": "Garantizar la conservación a largo plazo de los documentos que generen esas actuaciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Facilitar la reutilización de los modelos de datos entre las Administraciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Asegurar la trazabilidad de cada actuación frente a los interesados",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La letra a) del apartado 4 añade a la información clasificada por funciones y con indicación del nivel de informatización «información acerca de las interfaces al objeto de favorecer la interacción o en su caso la integración de los procesos». La conservación de documentos, la reutilización de modelos de datos y la trazabilidad frente a los interesados no son la finalidad que fija ese apartado.",
+      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 4.a)"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0016",
+      "statement": "Según la disposición adicional primera, apartado 1.d), de la Orden HAP/492/2014, en el registro contable de facturas de la Administración General del Estado, las unidades tramitadoras y los órganos de control establecerán en sus respectivos sistemas de gestión, si fuera necesario:",
+      "options": [
+        {
+          "text": "La sustitución de las codificaciones del registro contable por las que utilicen en sus propios sistemas",
+          "isCorrect": false
+        },
+        {
+          "text": "La comunicación a los proveedores de las codificaciones que deben consignar en cada factura",
+          "isCorrect": false
+        },
+        {
+          "text": "La correspondencia entre las codificaciones del registro contable, basadas en DIR3, y las de sus propios sistemas",
+          "isCorrect": true
+        },
+        {
+          "text": "La asignación de nuevas codificaciones a los órganos gestores cuando se produzcan reorganizaciones administrativas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 1.d) de la disposición adicional primera dispone que las unidades tramitadoras y los órganos de control establecerán en sus respectivos sistemas de gestión, si fuera necesario, «la correspondencia entre las codificaciones establecidas para los órganos gestores y unidades tramitadoras en el registro contable de facturas, basada en el directorio DIR3 de unidades administrativas», y las utilizadas en sus respectivos sistemas. No sustituyen las codificaciones del registro contable ni las comunican a los proveedores, y los cambios de codificación por reorganizaciones administrativas se rigen por el apartado 1.g), no por estas unidades.",
+      "legalReference": "Orden HAP/492/2014, disposición adicional primera, apartado 1.d)"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0017",
+      "statement": "Según el anexo II de la Orden HAP/492/2014, entre las reglas de validación de las facturas electrónicas que se aplican al anotarlas, respecto a los códigos DIR3 que figuran en la factura, se validará que:",
+      "options": [
+        {
+          "text": "Coincidan con los códigos del contrato o del pedido al que se refiere la factura",
+          "isCorrect": false
+        },
+        {
+          "text": "Tengan valor y existan en las tablas de órganos administrativos del registro contable de facturas",
+          "isCorrect": true
+        },
+        {
+          "text": "Hayan sido comunicados antes por el proveedor al punto general de entrada de facturas",
+          "isCorrect": false
+        },
+        {
+          "text": "Figuren como vigentes en el directorio en la fecha de emisión de la factura electrónica",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La disposición adicional cuarta obliga a ajustar las reglas de validación del registro contable de facturas a las del anexo II. Su apartado 8.a) exige validar que los códigos DIR3 de los órganos administrativos «tengan valor y existan en las tablas de órganos administrativos del registro contable de facturas». El anexo no prevé validar la coincidencia con el contrato o el pedido, una comunicación previa del proveedor ni la vigencia en la fecha de emisión.",
+      "legalReference": "Orden HAP/492/2014, anexo II, apartado 8.a)"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0018",
+      "statement": "Según el apartado VI.4 de la NTI SICRES 4.0, entre los directorios unificados que pueden emplearse para identificar de forma unívoca a las entidades registrales y unidades de tramitación figura el Directorio de Entidades (DIRe), que mantiene información sobre:",
+      "options": [
+        {
+          "text": "Los órganos de las Administraciones Públicas y las relaciones de dependencia entre ellos",
+          "isCorrect": false
+        },
+        {
+          "text": "Las personas físicas que actúan como representantes ante las entidades registrales",
+          "isCorrect": false
+        },
+        {
+          "text": "Las oficinas de registro de las entidades locales y sus horarios de atención",
+          "isCorrect": false
+        },
+        {
+          "text": "Las personas jurídicas del ámbito privado y su estructura organizativa",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado VI.4 enumera los directorios unificados que pueden emplearse en el intercambio registral. Además del Directorio Común (DIR3), que codifica los órganos y unidades de las administraciones públicas y las oficinas de registro, recoge el «Directorio de Entidades (DIRe): directorio que mantiene información sobre personas jurídicas del ámbito privado y su estructura organizativa, asignando códigos de identificación unívoca a las posibles unidades de tal estructura». Las personas físicas representantes y los horarios de las oficinas no son su contenido.",
+      "legalReference": "NTI SICRES 4.0 (Resolución de 22-07-2021), apartado VI.4"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0019",
+      "statement": "Según el apartado VI.5.b) de la NTI SICRES 4.0, cuando los errores de direccionamiento estén motivados por entradas erróneas en el Directorio Común, se debe:",
+      "options": [
+        {
+          "text": "Detectar el error y realizar la corrección de la entrada incorrecta",
+          "isCorrect": true
+        },
+        {
+          "text": "Anular el asiento y archivarlo como no entregado en la entidad de origen",
+          "isCorrect": false
+        },
+        {
+          "text": "Notificar al interesado el error para que presente de nuevo su solicitud",
+          "isCorrect": false
+        },
+        {
+          "text": "Sustituir el código por otro acordado entre las entidades registrales implicadas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado VI.5.b) indica que «Los errores de direcciones pueden estar motivados por entradas erróneas en el Directorio Común» y que, en esos casos, «se debe detectar (normalmente al aparecer errores de direccionamiento) y realizar la corrección de la entrada incorrecta». La norma no prevé anular el asiento, avisar al interesado ni acordar un código distinto entre las entidades registrales.",
+      "legalReference": "NTI SICRES 4.0 (Resolución de 22-07-2021), apartado VI.5.b)"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0020",
+      "statement": "Según la «Guía de contenidos» de SIA (diciembre de 2020), apartado 4, atributo 7.2.2, si el acceso a la información de los expedientes del procedimiento se marca como «Limitado», es obligatorio cumplimentar al menos uno de estos campos:",
+      "options": [
+        {
+          "text": "Plazo de prescripción del expediente, o dictamen de valoración",
+          "isCorrect": false
+        },
+        {
+          "text": "Causa de limitación según el RGPD, o informe del delegado de protección de datos",
+          "isCorrect": false
+        },
+        {
+          "text": "Causa de limitación según la Ley de transparencia, u otra normativa de aplicación",
+          "isCorrect": true
+        },
+        {
+          "text": "Código de la función del Cuadro de Clasificación, o ámbito sectorial del órgano",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El atributo 7.2.2 indica que, si se elige el acceso «Limitado», «será obligatorio cumplimentar al menos uno de los campos siguientes»: la causa de limitación de la Ley de transparencia (artículos 14.1 y 15 o regulación especial de la disposición adicional primera de la Ley 19/2013) u otra normativa de aplicación. Las otras combinaciones no son los campos que la Guía exige para el acceso limitado: el plazo de prescripción es el atributo 7.2.1.",
+      "legalReference": "PAe, SIA, «Guía de contenidos» (diciembre de 2020), §4"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0021",
+      "statement": "Según el documento «Servicios web de inserción 3.1 - Trámites» de SIA (v5.0), apartado 3.3, en los campos con valores múltiples, como los destinatarios o las temáticas, cada vez que se sindica el campo:",
+      "options": [
+        {
+          "text": "Se añaden los valores recibidos a los ya existentes, sin eliminar ninguno de ellos",
+          "isCorrect": false
+        },
+        {
+          "text": "Se limpian todos los valores asociados y se cargan los nuevos, por lo que hay que pasarlos todos",
+          "isCorrect": true
+        },
+        {
+          "text": "Se actualizan los valores que han cambiado y se conservan los que no se reciben",
+          "isCorrect": false
+        },
+        {
+          "text": "Se sustituye el último valor de la lista por el recibido, y se mantienen los demás",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.3 establece que «en los campos con valores múltiples se deben pasar todos, ya que cada vez que se sindique se limpian todos los valores asociados y se cargan los nuevos», con la excepción del volumen de tramitaciones. Por eso no se añaden valores a los existentes, ni se conservan los que no llegan, ni se sustituye solo el último.",
+      "legalReference": "PAe, SIA, «Servicios web de inserción 3.1 - Trámites» v5.0, §3.3"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0022",
+      "statement": "Según el documento «Servicios web de consulta - Trámites» de SIA (v1.2), apartado 2.1, cuando el parámetro «Obtener Bajas» se informa con el valor ‘N’, el servicio devuelve las tramitaciones:",
+      "options": [
+        {
+          "text": "Que se han dado de baja desde la fecha de modificación de inicio indicada",
+          "isCorrect": false
+        },
+        {
+          "text": "Que tienen informado el volumen de tramitaciones del año indicado",
+          "isCorrect": false
+        },
+        {
+          "text": "Que figuran integradas con Cl@ve en el momento de la consulta",
+          "isCorrect": false
+        },
+        {
+          "text": "Que están en estado activo en el catálogo de procedimientos y servicios",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado 2.1 describe el parámetro «Obtener Bajas» como el que «permite indicar si se desean obtener sólo las tramitaciones Activas (valor ‘N’), o por el contrario se desean obtener las Activas y las No Activas (valor ‘S)». Las otras opciones corresponden a otros filtros o campos del servicio, no a este parámetro.",
+      "legalReference": "PAe, SIA, «Servicios web de consulta - Trámites» v1.2, §2.1"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0023",
+      "statement": "Según el «Modelo de Codificación y Manual de Atributos de Información» del DIR3 (v3.16), apartado 6.1.7, el estado Transitorio se aplica a:",
+      "options": [
+        {
+          "text": "Una unidad orgánica extinguida por disposición legal que sigue ejerciendo funciones hasta la regularización de su estructura",
+          "isCorrect": true
+        },
+        {
+          "text": "Una oficina cuya unidad orgánica superior se ha extinguido, hasta que se le asigne otra unidad de la que dependa",
+          "isCorrect": false
+        },
+        {
+          "text": "Una unidad orgánica dada de alta por error con otro código y otra descripción, hasta que se decida cuál de las dos se mantiene",
+          "isCorrect": false
+        },
+        {
+          "text": "Una unidad orgánica de nueva creación, hasta que se publique su codificación definitiva en el Directorio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 6.1.7 describe así el estado Transitorio: «Se aplica este estado intermedio a toda Unidad Orgánica que se considere extinguida por disposición legal, pero continúe ejerciendo funciones de forma transitoria hasta la regularización completa de la estructura/competencias». Precisa que «No aplica a oficinas de registro ni al resto de valores de las tablas catálogo»; además, la extinción de una unidad «no implica la extinción de ninguna de las oficinas que puedan depender orgánicamente de ella». La duplicidad por alta errónea corresponde al estado Anulado («altas erróneas por duplicidad»), y una unidad nueva no tiene estado transitorio.",
+      "legalReference": "PAe, DIR3, «Modelo de Codificación y Manual de Atributos de Información» v3.16, §6.1.7"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0024",
+      "statement": "Según el «Manual de Integración con Directorio Común» (v4.27), apartado 2.2.3, el servicio web de datos complementarios de oficinas permite a los organismos modificar, en las oficinas existentes:",
+      "options": [
+        {
+          "text": "La denominación, la dependencia jerárquica y el estado",
+          "isCorrect": false
+        },
+        {
+          "text": "La denominación, los servicios y las relaciones con unidades",
+          "isCorrect": false
+        },
+        {
+          "text": "La dirección, los contactos y los horarios",
+          "isCorrect": true
+        },
+        {
+          "text": "El código, el tipo de oficina y la unidad responsable",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2.2.3 indica que el servicio web de datos complementarios de oficinas «Permitirá a los organismos modificar la dirección, contactos y horarios de las oficinas existentes en Directorio». El cambio de denominación y de dependencia no es un dato complementario: el apartado 2.2.2 lo asigna a un servicio web distinto, el de gestión del cambio, que «Permite a los organismos realizar las operaciones de gestión del cambio de denominación y dependencia de las unidades orgánicas».",
+      "legalReference": "PAe, DIR3, «Manual de Integración con Directorio Común» v4.27, §2.2.3"
+    },
+    {
+      "key": "malaga-programador-c1/sia-dir3/0025",
+      "statement": "Según la «Guía de Buenas Prácticas del Directorio Común» (v1.4), apartado 2.1, cuando un usuario con perfil consumidor detecta en DIR3 un dato que considera erróneo, debe:",
+      "options": [
+        {
+          "text": "Modificar el dato directamente en la aplicación mediante un perfil de edición temporal",
+          "isCorrect": false
+        },
+        {
+          "text": "Proponer a los proveedores los cambios que considere necesarios en la información inexacta",
+          "isCorrect": true
+        },
+        {
+          "text": "Pedir la anulación de la unidad u oficina afectada con una solicitud firmada por su organismo",
+          "isCorrect": false
+        },
+        {
+          "text": "Rechazar el dato en la validación que el administrador realiza antes de su publicación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2.1 dice que los consumidores «Propondrán a los proveedores los cambios en la información que consideren errónea o inexacta». Los consumidores solo visualizan y obtienen la información, no la modifican. Validar o rechazar la información dada de alta o modificada por los proveedores es una función del administrador (apartado 2.4), no del consumidor.",
+      "legalReference": "PAe, DIR3, «Guía de Buenas Prácticas» v1.4, §2.1"
     }
   ]
 }
