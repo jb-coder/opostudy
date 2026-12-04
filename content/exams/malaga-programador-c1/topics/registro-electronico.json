@@ -241,6 +241,366 @@
       ],
       "explanation": "El Resumen de la ficha de GEISER indica que es una solución integral de registro «que cubre tanto la gestión de sus oficinas de registro de entrada/salida como la recepción y envío de registros en las unidades tramitadoras destinatarias de la documentación». Las demás funciones (gestión de notificaciones, archivado definitivo y generación de PDF de visualización) no figuran en el Resumen de GEISER, sino en las fichas de otras soluciones del PAe.",
       "legalReference": "PAe, GEISER (ficha del CTT), «Resumen»"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0011",
+      "statement": "Según el artículo 16.1 de la Ley 39/2015, el Registro Electrónico General de cada Administración funcionará como:",
+      "options": [
+        {
+          "text": "Un repositorio central que custodie los documentos presentados en los registros electrónicos de cada Organismo",
+          "isCorrect": false
+        },
+        {
+          "text": "Un portal que facilitará el acceso a los registros electrónicos de cada Organismo",
+          "isCorrect": true
+        },
+        {
+          "text": "Un directorio que identifique los registros electrónicos de cada Organismo y sus órganos gestores",
+          "isCorrect": false
+        },
+        {
+          "text": "Una plataforma que sustituirá a los registros electrónicos propios de cada Organismo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 16.1 dispone que «El Registro Electrónico General de cada Administración funcionará como un portal que facilitará el acceso a los registros electrónicos de cada Organismo». No es un repositorio, un directorio ni una plataforma sustitutiva: los organismos públicos vinculados o dependientes «podrán disponer de su propio registro electrónico plenamente interoperable e interconectado con el Registro Electrónico General de la Administración de la que depende».",
+      "legalReference": "Ley 39/2015, art. 16.1"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0012",
+      "statement": "Según el artículo 37.1 del RD 203/2021, los registros electrónicos de las Administraciones Públicas para la recepción y remisión de solicitudes, escritos y comunicaciones deberán ser plenamente interoperables, de manera que se garantice:",
+      "options": [
+        {
+          "text": "La integración de los asientos en un único registro central de ámbito estatal",
+          "isCorrect": false
+        },
+        {
+          "text": "La unificación de los formatos de los documentos que presenten las personas interesadas",
+          "isCorrect": false
+        },
+        {
+          "text": "La conservación de los asientos practicados en un archivo común de las Administraciones",
+          "isCorrect": false
+        },
+        {
+          "text": "La compatibilidad informática y la interconexión de unos registros con otros",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 37.1 exige registros «plenamente interoperables de manera que se garantice su compatibilidad informática e interconexión». La interoperabilidad no implica un registro central único, ni la unificación de formatos, ni un archivo común: el artículo 37.2 mantiene que los organismos públicos «podrán disponer de su propio registro electrónico», interconectado con el Registro Electrónico General.",
+      "legalReference": "RD 203/2021, art. 37.1"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0013",
+      "statement": "Según el artículo 16.1 de la Ley 39/2015, además del asiento de todo documento que se presente o se reciba en cualquier órgano, en el Registro Electrónico General de cada Administración también se podrá anotar:",
+      "options": [
+        {
+          "text": "La salida de los documentos oficiales dirigidos a otros órganos o particulares",
+          "isCorrect": true
+        },
+        {
+          "text": "La remisión de los expedientes completos solicitados por otros órganos o particulares",
+          "isCorrect": false
+        },
+        {
+          "text": "La consulta de los expedientes realizada por otros órganos o particulares",
+          "isCorrect": false
+        },
+        {
+          "text": "La firma de los documentos oficiales dirigidos a otros órganos o particulares",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 16.1 dispone, tras regular el asiento de todo documento presentado o recibido: «También se podrán anotar en el mismo, la salida de los documentos oficiales dirigidos a otros órganos o particulares.» No se refiere a la remisión de expedientes, a su consulta ni a la firma de documentos.",
+      "legalReference": "Ley 39/2015, art. 16.1"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0014",
+      "statement": "Según el artículo 16.2 de la Ley 39/2015, concluido el trámite de registro, los documentos serán cursados a sus destinatarios y a las unidades administrativas correspondientes:",
+      "options": [
+        {
+          "text": "Una vez que la unidad destinataria confirme la recepción del asiento practicado",
+          "isCorrect": false
+        },
+        {
+          "text": "Tras la comprobación de su contenido por la unidad de tramitación competente",
+          "isCorrect": false
+        },
+        {
+          "text": "Sin dilación, desde el registro en el que se hubieran recibido",
+          "isCorrect": true
+        },
+        {
+          "text": "En el orden de prioridad que fije la persona titular de la oficina de registro",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 16.2 establece que «Concluido el trámite de registro, los documentos serán cursados sin dilación a sus destinatarios y a las unidades administrativas correspondientes desde el registro en que hubieran sido recibidas». El precepto no condiciona el envío a una confirmación de la unidad destinataria, a una comprobación previa del contenido ni a un orden de prioridad fijado por el titular de la oficina; los asientos solo siguen el orden temporal de recepción o salida.",
+      "legalReference": "Ley 39/2015, art. 16.2"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0015",
+      "statement": "Según el artículo 31.1 de la Ley 39/2015, respecto de las oficinas que prestarán asistencia para la presentación electrónica de documentos, cada Administración Pública publicará:",
+      "options": [
+        {
+          "text": "El número de asientos practicados en cada una de ellas durante el año anterior",
+          "isCorrect": false
+        },
+        {
+          "text": "Los días y el horario en el que deban permanecer abiertas",
+          "isCorrect": true
+        },
+        {
+          "text": "Los tiempos medios de espera registrados en cada una de ellas",
+          "isCorrect": false
+        },
+        {
+          "text": "La identidad de los empleados públicos que prestan servicio en ellas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 31.1 establece: «Cada Administración Pública publicará los días y el horario en el que deban permanecer abiertas las oficinas que prestarán asistencia para la presentación electrónica de documentos, garantizando el derecho de los interesados a ser asistidos en el uso de medios electrónicos.» No exige publicar el número de asientos, los tiempos de espera ni la identidad de los empleados.",
+      "legalReference": "Ley 39/2015, art. 31.1"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0016",
+      "statement": "Según el artículo 37.4 del RD 203/2021, cuando unos documentos no se tengan por presentados en el registro porque su régimen especial establece otra forma de presentación, la Administración:",
+      "options": [
+        {
+          "text": "Comunicará esta circunstancia al interesado e informará de los requisitos exigidos por la legislación específica aplicable",
+          "isCorrect": true
+        },
+        {
+          "text": "Remitirá los documentos al órgano competente según su régimen especial, conservando la fecha de su presentación",
+          "isCorrect": false
+        },
+        {
+          "text": "Los admitirá a trámite de forma provisional hasta que el interesado los presente en la forma específica",
+          "isCorrect": false
+        },
+        {
+          "text": "Archivará la solicitud y notificará al interesado el archivo, con indicación de los recursos procedentes",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 16.8 de la Ley 39/2015 dispone que «No se tendrán por presentados en el registro aquellos documentos e información cuyo régimen especial establezca otra forma de presentación», y el artículo 37.4 del RD 203/2021 añade que el órgano que tramita el procedimiento «comunicará esta circunstancia al interesado e informará de los requisitos exigidos por la legislación específica aplicable». No prevé ni la remisión de oficio con conservación de la fecha, ni la admisión provisional, ni el archivo de la solicitud.",
+      "legalReference": "RD 203/2021, art. 37.4; Ley 39/2015, art. 16.8"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0017",
+      "statement": "Según el artículo 31.3 de la Ley 39/2015, la sede electrónica del registro de cada Administración determinará los días que se considerarán inhábiles, atendiendo a su ámbito territorial y al calendario del artículo 30.7. A efectos del cómputo de plazos en los registros electrónicos, ese calendario será:",
+      "options": [
+        {
+          "text": "Un calendario complementario del que fije la Administración destinataria",
+          "isCorrect": false
+        },
+        {
+          "text": "Un calendario aplicable solo a los interesados residentes en ese ámbito",
+          "isCorrect": false
+        },
+        {
+          "text": "El único calendario aplicable, sin que se aplique ningún otro en esos cómputos",
+          "isCorrect": true
+        },
+        {
+          "text": "Un calendario supletorio, en defecto del que apruebe la Administración del Estado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 31.3 dispone: «Este será el único calendario de días inhábiles que se aplicará a efectos del cómputo de plazos en los registros electrónicos, sin que resulte de aplicación a los mismos lo dispuesto en el artículo 30.6.» No es complementario del de la Administración destinataria, no se limita a los residentes en el ámbito territorial y no es supletorio de otro.",
+      "legalReference": "Ley 39/2015, art. 31.3"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0018",
+      "statement": "Según el artículo 31.2.c) de la Ley 39/2015, el inicio del cómputo de los plazos que hayan de cumplir las Administraciones Públicas vendrá determinado por:",
+      "options": [
+        {
+          "text": "La fecha y hora en que el documento llega a la unidad que ha de tramitarlo",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha y hora en que el interesado recibe el recibo acreditativo de la presentación",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha y hora de la firma del documento por parte del interesado, indicada en su contenido",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha y hora de presentación en el registro electrónico de cada Administración u Organismo",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 31.2.c) dispone que «El inicio del cómputo de los plazos que hayan de cumplir las Administraciones Públicas vendrá determinado por la fecha y hora de presentación en el registro electrónico de cada Administración u Organismo» y que «la fecha y hora efectiva de inicio del cómputo de plazos deberá ser comunicada a quien presentó el documento». Ni la llegada a la unidad de tramitación, ni la recepción del recibo, ni la fecha de la firma marcan el inicio.",
+      "legalReference": "Ley 39/2015, art. 31.2.c)"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0019",
+      "statement": "Según el artículo 38.2 del RD 203/2021, las anotaciones en el Registro General de la Administración General del Estado tendrán:",
+      "options": [
+        {
+          "text": "Eficacia limitada al ámbito territorial de la oficina que las practique",
+          "isCorrect": false
+        },
+        {
+          "text": "Plena eficacia y validez para todas las Administraciones Públicas",
+          "isCorrect": true
+        },
+        {
+          "text": "Valor de mero recibo, sin eficacia para el cómputo de plazos",
+          "isCorrect": false
+        },
+        {
+          "text": "Validez condicionada a su ratificación por el registro destinatario",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 38.2 establece que «Las anotaciones en el Registro General de la Administración General del Estado tendrán plena eficacia y validez para todas las Administraciones Públicas». No quedan limitadas al ámbito de la oficina que las practica, no son un mero recibo ni requieren ratificación del registro de destino.",
+      "legalReference": "RD 203/2021, art. 38.2"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0020",
+      "statement": "Según el artículo 39.3 del RD 203/2021, cuando se presenten documentos originales o copias auténticas en soporte no electrónico, desde el momento en que sean digitalizados conforme a las normas técnicas de interoperabilidad tendrán la consideración de:",
+      "options": [
+        {
+          "text": "Copia electrónica auténtica de documento en soporte papel, con la misma validez para su tramitación que el aportado en papel",
+          "isCorrect": true
+        },
+        {
+          "text": "Copia electrónica simple de documento en soporte papel, con validez sujeta al cotejo posterior con el original",
+          "isCorrect": false
+        },
+        {
+          "text": "Documento electrónico original, que sustituye al documento aportado en soporte papel",
+          "isCorrect": false
+        },
+        {
+          "text": "Copia electrónica auténtica de documento en soporte papel, cuya validez requiere el visado del titular de la oficina",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 39.3 dispone que, desde su digitalización conforme a las normas técnicas de interoperabilidad, tendrán «la consideración de copia electrónica auténtica de documento en soporte papel con la misma validez para su tramitación que los documentos aportados en soporte papel». No son una copia simple sujeta a cotejo, ni un documento original, ni exigen visado alguno.",
+      "legalReference": "RD 203/2021, art. 39.3"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0021",
+      "statement": "Según el artículo 39.6 del RD 203/2021, el archivo de los documentos intercambiados por registro corresponderá:",
+      "options": [
+        {
+          "text": "Al órgano titular del registro por el que se intercambiaron, durante el plazo que fije su política de gestión",
+          "isCorrect": false
+        },
+        {
+          "text": "A la oficina de asistencia que los digitalizó, durante el plazo que establezca la norma de creación del registro",
+          "isCorrect": false
+        },
+        {
+          "text": "Al órgano de destino del asiento, que los remitirá al archivo central tras la resolución del procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Al órgano competente para la tramitación del procedimiento, de acuerdo al plazo que determine su normativa",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 39.6 establece que «El archivo de los documentos intercambiados por registro corresponderá al órgano competente para la tramitación del procedimiento, de acuerdo al plazo que determine su normativa». No corresponde al órgano titular del registro, a la oficina que digitalizó los documentos ni a un archivo central en un momento fijado por el precepto.",
+      "legalReference": "RD 203/2021, art. 39.6"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0022",
+      "statement": "Según el artículo 40.3 del RD 203/2021, entre las funciones de las Oficinas de asistencia en materia de registros en el ámbito de la Administración General del Estado se encuentra:",
+      "options": [
+        {
+          "text": "La tramitación de los procedimientos iniciados por las solicitudes que se presenten en la Oficina",
+          "isCorrect": false
+        },
+        {
+          "text": "La custodia definitiva de los originales en papel una vez digitalizados los documentos presentados",
+          "isCorrect": false
+        },
+        {
+          "text": "La práctica de notificaciones a quien comparezca de forma espontánea y las solicite en ese momento",
+          "isCorrect": true
+        },
+        {
+          "text": "La expedición de certificados electrónicos para las personas interesadas que carezcan de ellos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 40.3.g) atribuye a las Oficinas «La práctica de notificaciones, en el ámbito de actuación de esa Oficina, cuando el interesado o su representante comparezcan de forma espontánea en la Oficina y solicite la comunicación o notificación personal en ese momento». Su función es registral y de asistencia: no tramitan los procedimientos, no custodian los originales digitalizados (se devuelven, artículo 39.5) ni expiden certificados electrónicos.",
+      "legalReference": "RD 203/2021, art. 40.3.g)"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0023",
+      "statement": "Según el apartado V.2 de la NTI SICRES 4.0, el valor «Reenvío» del campo «Tipo de anotación» indica que el mensaje de datos de intercambio es enviado de nuevo desde:",
+      "options": [
+        {
+          "text": "La Entidad Registral de destino, cuando el destino indicado en el primer envío no le corresponde",
+          "isCorrect": true
+        },
+        {
+          "text": "La Entidad Registral de Origen, cuando la primera transmisión no se ha completado en el plazo previsto",
+          "isCorrect": false
+        },
+        {
+          "text": "El sistema de intercambio, cuando no recibe la confirmación de la Entidad Registral de destino",
+          "isCorrect": false
+        },
+        {
+          "text": "La Unidad de Tramitación de destino, cuando rechaza el mensaje de datos de intercambio recibido",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado V.2 señala: «Reenvío (‘03’): Indica que el mensaje de datos de intercambio es enviado de nuevo desde la Entidad Registral de destino». La razón es, generalmente, que el destino indicado en el primer envío no corresponde: la Entidad Registral de destino «puede identificar la Entidad Registral de destino correcta y reenviarlo a ésta en lugar de rechazar el envío que realizó la Entidad Registral Origen».",
+      "legalReference": "NTI SICRES 4.0 (Resolución de 22-07-2021), apartado V.2"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0024",
+      "statement": "Según el apartado VI de la NTI SICRES 4.0, el sistema de intercambio utilizado para la emisión y recepción de los mensajes funciona, en el espacio de intercambio SICRES, como elemento responsable de:",
+      "options": [
+        {
+          "text": "Practicar los asientos de entrada y salida en el Registro Electrónico de la Administración u Organismo",
+          "isCorrect": false
+        },
+        {
+          "text": "Gestionar la situación temporal de los pre-asientos registrales mientras no concluye el intercambio",
+          "isCorrect": true
+        },
+        {
+          "text": "Interpretar de forma correcta el fichero intercambiado en la Entidad Registral de destino",
+          "isCorrect": false
+        },
+        {
+          "text": "Tramitar los documentos registrados en la Unidad de Tramitación de destino",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado VI enumera entre las responsabilidades del sistema de intercambio «Gestionar la situación temporal de los ‘pre-asientos registrales’». Inscribir los asientos corresponde a la Entidad Registral, que «se encarga tanto de inscribir los asientos de entrada y salida en el Registro Electrónico de la Administración u Organismo» (apartado IV.1), y la aplicación de registro de destino «es la responsable de interpretar de forma correcta el fichero intercambiado» (apartado VI.2); la tramitación corresponde a la Unidad de Tramitación.",
+      "legalReference": "NTI SICRES 4.0 (Resolución de 22-07-2021), apartado VI"
+    },
+    {
+      "key": "malaga-programador-c1/registro-electronico/0025",
+      "statement": "Según el apartado V.1 de la NTI SICRES 4.0, la generación del identificador de intercambio único para cada operación en el espacio de intercambio corresponde a:",
+      "options": [
+        {
+          "text": "El sistema de gestión de intercambio, al recibir el mensaje de datos de intercambio",
+          "isCorrect": false
+        },
+        {
+          "text": "La aplicación de registro de la Entidad Registral de destino, al confirmar la recepción",
+          "isCorrect": false
+        },
+        {
+          "text": "La aplicación de registro de la Entidad Registral Origen que interviene en el proceso",
+          "isCorrect": true
+        },
+        {
+          "text": "La Unidad de Tramitación de Origen, antes de remitir el asiento a la Entidad Registral",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado V.1 establece que la aplicación de registro de la Entidad Registral Origen «es responsable de la generación de un identificador de intercambio único para cada operación en el espacio de intercambio». Ese identificador se mantiene durante todo el proceso, pero no lo genera el sistema de intercambio, ni la Entidad Registral de destino, ni la Unidad de Tramitación.",
+      "legalReference": "NTI SICRES 4.0 (Resolución de 22-07-2021), apartado V.1"
     }
   ]
 }

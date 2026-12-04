@@ -241,6 +241,366 @@
       ],
       "explanation": "La Descripción de la ficha indica que, «en el proceso de intercambio entre Archivos, permite la generación de DIPs (Dissemination Information Package) de manera semiautomática, para el traspaso entre centros de archivo compatibles con estos protocolos». Archive también trabaja con los otros paquetes, pero con otra finalidad: incluye herramientas para la generación de los SIP, que se envían a Archive mediante servicios web («enviar SIP») y se validan con reglas, y permite visualizar los AIP que «se generan internamente en el software de Archivo».",
       "legalReference": "PAe, Archive (ficha del CTT), «Descripción»"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0011",
+      "statement": "Según el artículo 26.3 de la Ley 39/2015, los documentos electrónicos emitidos por las Administraciones Públicas que se publiquen con carácter meramente informativo no requerirán de firma electrónica, pero en todo caso será necesario:",
+      "options": [
+        {
+          "text": "Sellar electrónicamente cada uno de estos documentos",
+          "isCorrect": false
+        },
+        {
+          "text": "Identificar el origen de estos documentos",
+          "isCorrect": true
+        },
+        {
+          "text": "Incorporar cada uno de estos documentos a un expediente",
+          "isCorrect": false
+        },
+        {
+          "text": "Custodiar cada uno de estos documentos en el archivo electrónico único",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 26.3 establece que «No requerirán de firma electrónica, los documentos electrónicos emitidos por las Administraciones Públicas que se publiquen con carácter meramente informativo» y añade que «En todo caso, será necesario identificar el origen de estos documentos». El precepto no exige sellarlos, incorporarlos a un expediente ni custodiarlos en el archivo electrónico único.",
+      "legalReference": "Ley 39/2015, art. 26.3"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0012",
+      "statement": "Según el artículo 46.2 del RD 203/2021, cuando en un procedimiento tramitado por medios electrónicos el órgano actuante esté obligado a facilitar al interesado un ejemplar de un documento administrativo electrónico, dicho documento se podrá sustituir por:",
+      "options": [
+        {
+          "text": "La remisión de una copia impresa autenticada mediante código seguro de verificación",
+          "isCorrect": false
+        },
+        {
+          "text": "El envío del documento al domicilio del interesado mediante correo certificado",
+          "isCorrect": false
+        },
+        {
+          "text": "La puesta a disposición de una copia en la oficina de asistencia en materia de registros",
+          "isCorrect": false
+        },
+        {
+          "text": "La entrega de los datos necesarios para su acceso por medios electrónicos adecuados",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 46.2 dispone que, en esos casos, «dicho documento se podrá sustituir por la entrega de los datos necesarios para su acceso por medios electrónicos adecuados». El precepto no prevé sustituir el ejemplar electrónico por una copia impresa, un envío postal ni una copia puesta a disposición en una oficina de asistencia.",
+      "legalReference": "RD 203/2021, art. 46.2"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0013",
+      "statement": "Según el apartado VII.5 de la NTI de Documento Electrónico, en el intercambio de documentos electrónicos entre Administraciones públicas que suponga una transferencia de custodia de documentos que deban conservarse permanentemente, el órgano o entidad transferidora verificará en el momento del intercambio:",
+      "options": [
+        {
+          "text": "La autenticidad e integridad del documento",
+          "isCorrect": true
+        },
+        {
+          "text": "La vigencia y validez de las firmas del documento",
+          "isCorrect": false
+        },
+        {
+          "text": "La legibilidad y representabilidad del documento",
+          "isCorrect": false
+        },
+        {
+          "text": "La disponibilidad y trazabilidad del documento en el repositorio de destino",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado VII.5 señala que, en ese supuesto, «el órgano o entidad trasferidora verificará la autenticidad e integridad del documento en el momento de dicho intercambio». La norma no le atribuye la verificación de la validez de las firmas, de la legibilidad del contenido ni de la disponibilidad en el repositorio de destino.",
+      "legalReference": "NTI de Documento Electrónico (Resolución de 19-07-2011), apartado VII.5"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0014",
+      "statement": "Según el artículo 47.1 del RD 203/2021, tendrá la consideración de copia auténtica de un documento público administrativo o privado original la realizada, cualquiera que sea su soporte, por los órganos competentes de las Administraciones Públicas en las que quede garantizada:",
+      "options": [
+        {
+          "text": "La identidad del solicitante de la copia y la fecha de emisión del original",
+          "isCorrect": false
+        },
+        {
+          "text": "La identidad del órgano que custodia el original y su soporte",
+          "isCorrect": false
+        },
+        {
+          "text": "La identidad del órgano que ha realizado la copia y su contenido",
+          "isCorrect": true
+        },
+        {
+          "text": "La identidad del órgano que emitió el original y su formato",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 47.1 considera copia auténtica la realizada por los órganos competentes «en las que quede garantizada la identidad del órgano que ha realizado la copia y su contenido». Lo que se garantiza es la identidad de quien copia y el contenido de la copia, no la del solicitante, la del órgano que custodia o emitió el original, ni el soporte o el formato.",
+      "legalReference": "RD 203/2021, art. 47.1"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0015",
+      "statement": "Según el artículo 50.1.b) del RD 203/2021, el sello electrónico cualificado de tiempo consiste en la asignación por medios electrónicos de una fecha y hora a un documento electrónico con la intervención de:",
+      "options": [
+        {
+          "text": "Un prestador cualificado de servicios de confianza que asegure la exactitud e integridad de la marca de tiempo del documento",
+          "isCorrect": true
+        },
+        {
+          "text": "Una autoridad certificadora cualificada del sector público que garantice la exactitud de la hora oficial en cada documento",
+          "isCorrect": false
+        },
+        {
+          "text": "Un órgano de la propia Administración que custodie el documento y asegure la integridad de su archivo",
+          "isCorrect": false
+        },
+        {
+          "text": "Un fedatario público que acredite la autenticidad de la fecha y hora asignadas al documento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 50.1.b) define el sello electrónico cualificado de tiempo como «la asignación por medios electrónicos de una fecha y hora a un documento electrónico con la intervención de un prestador cualificado de servicios de confianza que asegure la exactitud e integridad de la marca de tiempo del documento». Ni una autoridad certificadora del sector público, ni el órgano que custodia el documento, ni un fedatario intervienen en esa definición.",
+      "legalReference": "RD 203/2021, art. 50.1.b)"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0016",
+      "statement": "Según el artículo 52 del RD 203/2021, el derecho de acceso de las personas interesadas que se relacionen electrónicamente con las Administraciones Públicas al expediente electrónico se entenderá satisfecho mediante su puesta a disposición en el Punto de Acceso General electrónico de la Administración competente o en:",
+      "options": [
+        {
+          "text": "El Registro Electrónico General de la Administración competente",
+          "isCorrect": false
+        },
+        {
+          "text": "La Dirección Electrónica Habilitada única de la persona interesada",
+          "isCorrect": false
+        },
+        {
+          "text": "La sede electrónica o sede electrónica asociada que corresponda",
+          "isCorrect": true
+        },
+        {
+          "text": "El archivo electrónico único de la Administración competente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 52 establece que el derecho de acceso «se entenderá satisfecho mediante la puesta a disposición de dicho expediente en el Punto de Acceso General electrónico de la Administración competente o en la sede electrónica o sede electrónica asociada que corresponda». El registro, la Dirección Electrónica Habilitada única y el archivo electrónico único no figuran en ese precepto como lugar de puesta a disposición del expediente.",
+      "legalReference": "RD 203/2021, art. 52"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0017",
+      "statement": "Según el artículo 63.2 del RD 203/2021, el procedimiento de remisión de un expediente electrónico mediante la puesta a disposición de su dirección electrónica o localizador, previsto para cuando una Administración lo solicita a otra, también se podrá utilizar:",
+      "options": [
+        {
+          "text": "Cuando el expediente electrónico incluya documentos con datos de especial protección",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando la solicitud se produzca dentro del ámbito de una misma Administración Pública",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuando el nodo de interoperabilidad no permita el envío de los documentos del expediente",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando la solicitud se formule por una persona que no se relacione electrónicamente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 1 del artículo 63 prevé ese procedimiento cuando una Administración solicite un expediente a otra, y el apartado 2 añade: «El mismo procedimiento previsto en el apartado anterior se podrá utilizar cuando la solicitud se produzca dentro del ámbito de una misma Administración Pública». El precepto no lo vincula a la protección especial de los datos, a un fallo del nodo de interoperabilidad ni a la forma de relación de quien solicita.",
+      "legalReference": "RD 203/2021, art. 63.2"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0018",
+      "statement": "Según el apartado V.3 de la NTI de Expediente Electrónico, cuando la naturaleza o la extensión de las pruebas o documentos que forman parte del expediente no permitan o dificulten notablemente su inclusión en una de las estructuras de intercambio establecidas, se incorporará al expediente:",
+      "options": [
+        {
+          "text": "Una copia en soporte papel de esas pruebas o documentos, que quedará bajo la custodia del órgano gestor",
+          "isCorrect": false
+        },
+        {
+          "text": "Un enlace a su ubicación en el repositorio del interesado, que será responsable de su conservación",
+          "isCorrect": false
+        },
+        {
+          "text": "Un resumen de su contenido elaborado por el órgano gestor, que sustituirá a los originales",
+          "isCorrect": false
+        },
+        {
+          "text": "Un documento en el que se especifique cuáles son esas pruebas o documentos, que serán custodiados por el órgano gestor",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado V.3 dispone que «se incorporará al expediente electrónico un documento en el que se especifique cuales son estas pruebas o documentos» y que «Dichas pruebas o documentos serán custodiados por el órgano gestor sin perjuicio, en su caso, de aportación separada cuando así se requiera». No prevé incorporar una copia en papel, un enlace a un repositorio del interesado ni un resumen que sustituya a los originales.",
+      "legalReference": "NTI de Expediente Electrónico (Resolución de 19-07-2011), apartado V.3"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0019",
+      "statement": "Según el artículo 46.2 de la Ley 40/2015, los documentos electrónicos que contengan actos administrativos que afecten a derechos o intereses de los particulares deberán conservarse en soportes electrónicos, en el mismo formato en que se originó el documento o en otro cualquiera que asegure:",
+      "options": [
+        {
+          "text": "La identidad e integridad de la información necesaria para reproducirlo",
+          "isCorrect": true
+        },
+        {
+          "text": "La compatibilidad del formato con la aplicación con la que se originó el documento",
+          "isCorrect": false
+        },
+        {
+          "text": "La legibilidad del documento con los programas de uso más extendido",
+          "isCorrect": false
+        },
+        {
+          "text": "La conservación de la firma electrónica original y de la fecha de emisión",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 46.2 exige conservarlos «ya sea en el mismo formato a partir del que se originó el documento o en otro cualquiera que asegure la identidad e integridad de la información necesaria para reproducirlo». La norma no condiciona el cambio de formato a la compatibilidad con la aplicación de origen, a la legibilidad con programas comunes ni a la conservación de la firma original.",
+      "legalReference": "Ley 40/2015, art. 46.2"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0020",
+      "statement": "Según el artículo 53.1 del RD 203/2021, los documentos presentados por el interesado en soporte papel que por cualquier circunstancia no le puedan ser devueltos en el momento de su presentación, una vez digitalizados serán conservados a su disposición para que pueda recogerlos durante el plazo general de (salvo que reglamentariamente se establezca uno mayor):",
+      "options": [
+        {
+          "text": "Dos meses",
+          "isCorrect": false
+        },
+        {
+          "text": "Tres meses",
+          "isCorrect": false
+        },
+        {
+          "text": "Seis meses",
+          "isCorrect": true
+        },
+        {
+          "text": "Nueve meses",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 53.1 dispone que, una vez digitalizados, «serán conservados a su disposición durante seis meses para que pueda recogerlos», «salvo que reglamentariamente la Administración correspondiente establezca un plazo mayor». Dos, tres y nueve meses no son el plazo general que fija el precepto.",
+      "legalReference": "RD 203/2021, art. 53.1"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0021",
+      "statement": "Según el artículo 54.2 del RD 203/2021, cuando una Administración Pública tenga conocimiento de procedimientos judiciales que afecten o puedan afectar a documentos electrónicos, estos deberán conservarse a disposición de los órganos jurisdiccionales hasta que:",
+      "options": [
+        {
+          "text": "Recaiga sentencia en primera instancia sobre el asunto que lo motivó",
+          "isCorrect": false
+        },
+        {
+          "text": "Transcurra el período mínimo de conservación que haya regulado la Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Concluya la transferencia de los documentos al archivo histórico correspondiente",
+          "isCorrect": false
+        },
+        {
+          "text": "Exista constancia de la terminación del procedimiento judicial en las sucesivas instancias",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 54.2 establece que deberán conservarse «hasta tanto exista constancia de la terminación del procedimiento judicial correspondiente en las sucesivas instancias, por haber recaído resolución no susceptible de recurso o procedimiento alguno ante órganos jurisdiccionales nacionales o internacionales». No basta una sentencia de primera instancia, ni el transcurso del período mínimo de conservación, ni la transferencia al archivo histórico.",
+      "legalReference": "RD 203/2021, art. 54.2"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0022",
+      "statement": "Según el artículo 157.2 de la Ley 40/2015, las aplicaciones que las Administraciones pongan a disposición de otras podrán ser declaradas como de fuentes abiertas cuando de ello se derive:",
+      "options": [
+        {
+          "text": "Una mayor eficacia en el funcionamiento de la Administración Pública",
+          "isCorrect": false
+        },
+        {
+          "text": "Una mayor transparencia en el funcionamiento de la Administración Pública",
+          "isCorrect": true
+        },
+        {
+          "text": "Un menor coste económico en el funcionamiento de la Administración Pública",
+          "isCorrect": false
+        },
+        {
+          "text": "Una mayor seguridad en el funcionamiento de la Administración Pública",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 157.2 permite declararlas como de fuentes abiertas «cuando de ello se derive una mayor transparencia en el funcionamiento de la Administración Pública o se fomente con ello la incorporación de los ciudadanos a la Sociedad de la información». La eficacia, el menor coste y la seguridad no son los criterios que recoge el precepto.",
+      "legalReference": "Ley 40/2015, art. 157.2"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0023",
+      "statement": "Según el artículo 5 del RD 4/2010 (ENI), la interoperabilidad como cualidad integral exige tenerla presente:",
+      "options": [
+        {
+          "text": "Desde el diseño de los servicios y sistemas y hasta su puesta en explotación",
+          "isCorrect": false
+        },
+        {
+          "text": "Desde la adquisición de los servicios y sistemas y hasta su retirada definitiva",
+          "isCorrect": false
+        },
+        {
+          "text": "Desde la concepción de los servicios y sistemas y a lo largo de su ciclo de vida",
+          "isCorrect": true
+        },
+        {
+          "text": "Desde la publicación de los servicios y sistemas y durante su fase de explotación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 5 dispone que «La interoperabilidad se tendrá presente de forma integral desde la concepción de los servicios y sistemas y a lo largo de su ciclo de vida: planificación, diseño, adquisición, construcción, despliegue, explotación, publicación, conservación y acceso o interconexión con los mismos». No se limita al diseño, a la adquisición ni a la publicación como punto de partida.",
+      "legalReference": "RD 4/2010 (ENI), art. 5"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0024",
+      "statement": "Según el artículo 22.4 del RD 4/2010 (ENI), los aspectos relativos a la firma electrónica en la conservación del documento electrónico se establecerán en la Política de firma electrónica y de certificados y a través del uso de:",
+      "options": [
+        {
+          "text": "Formatos de firma longeva que permitan mantenerla a lo largo del tiempo",
+          "isCorrect": true
+        },
+        {
+          "text": "Formatos de firma básica que reduzcan el tamaño de los documentos conservados",
+          "isCorrect": false
+        },
+        {
+          "text": "Certificados de vigencia ilimitada que eviten la renovación de las firmas",
+          "isCorrect": false
+        },
+        {
+          "text": "Sellos de órgano que sustituyan a las firmas de las personas firmantes",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 22.4 señala que esos aspectos se establecerán en la Política de firma electrónica y de certificados, «y a través del uso de formatos de firma longeva que preserven la conservación de las firmas a lo largo del tiempo». El precepto no menciona formatos de firma básica, certificados de vigencia ilimitada ni la sustitución de las firmas por sellos de órgano.",
+      "legalReference": "RD 4/2010 (ENI), art. 22.4"
+    },
+    {
+      "key": "malaga-programador-c1/expediente-electronico/0025",
+      "statement": "Según el artículo 23.3 del RD 4/2010 (ENI), cuando exista riesgo de obsolescencia del formato de un documento electrónico o este deje de figurar entre los admitidos en el Esquema Nacional de Interoperabilidad, uno de los procedimientos normalizados que se aplicarán es el de:",
+      "options": [
+        {
+          "text": "Resellado periódico de los documentos con renovación de sus sellos de tiempo",
+          "isCorrect": false
+        },
+        {
+          "text": "Compresión de los documentos con pérdida controlada de información",
+          "isCorrect": false
+        },
+        {
+          "text": "Cifrado de los documentos con claves custodiadas por el archivo",
+          "isCorrect": false
+        },
+        {
+          "text": "Copiado auténtico de los documentos con cambio de formato",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 23.3 dispone que, en ese caso, «se aplicarán procedimientos normalizados de copiado auténtico de los documentos con cambio de formato, de etiquetado con información del formato utilizado y, en su caso, de las migraciones o conversiones de formatos». El resellado de tiempo, la compresión con pérdida y el cifrado no figuran entre ellos.",
+      "legalReference": "RD 4/2010 (ENI), art. 23.3"
     }
   ]
 }

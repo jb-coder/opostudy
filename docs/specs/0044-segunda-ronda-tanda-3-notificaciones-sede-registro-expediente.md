@@ -2,7 +2,7 @@
 
 - **Issue:** #121 (sub-issue de #97)
 - **Milestone:** v0.8.0
-- **Estado:** lista
+- **Estado:** implementada
 
 > Tercera tanda de la segunda ronda de preguntas (plan completo en la spec 0040). Solo contenido: sin cambios de código, de esquema ni de modelo.
 > Reglas canónicas: formato en la spec 0003, criterios de calidad y proceso en la spec 0004. Modelos: spec 0041 (tanda 2 de esta ronda) y spec 0040 (decisión 3: la Ley 39/2015 en los temas del II-C). Procedimiento: skill `content-author`.
@@ -109,7 +109,7 @@ En la segunda pasada, un script lista las notas de cada artículo citado en las 
 | Supuesto | Toca los temas 31 a 34 | Frontera |
 |---|---|---|
 | 0005 Registro, SIR y Notifica | Ley 39/2015, arts. 16.3-16.5, 26.2, 31.2.b), 40.2, 41.1, 43.2, 70.3 (y los datos de 40.4, 41.5, 41.6, 43.3); RD 203/2021, arts. 39.4, 39.5, 45.2, 51.1, 51.3 y 60.2; NTI de Documento, III; NTI de Expediente, III.1 | Ninguna pregunta nueva sobre esos apartados: ni los lugares de presentación (16.4), ni los requisitos del documento (26.2), ni la devolución tras digitalizar (39.5), ni el foliado con índice autenticado y su firma (51.1, 51.3), ni el SIR como vía obligatoria (60.2), ni los componentes del documento y del expediente |
-| 0013 Trámite en sede: identificación y firma | Ley 40/2015, arts. 40.1, 41 y 42; RD 203/2021, arts. 11.1.h), 11.1.i), 11.3, 19.2, 20.1, 21.1, 21.2 y 28.1; RD 4/2010, art. 9.1 | El tema 32 no pregunta las letras h) e i) del art. 11.1 ni el 11.3; ninguna pregunta sobre actuación automatizada, sellos o CSV |
+| 0013 Trámite en sede: identificación y firma | Ley 40/2015, arts. 40.1, 41 y 42; RD 203/2021, arts. 11.1.d), 11.1.h), 11.1.i), 11.2.a), 11.3, 19.2, 20.1, 21.1, 21.2 y 28.1; RD 4/2010, art. 9.1 | El tema 32 no pregunta las letras d), h) e i) del art. 11.1, la a) del 11.2 ni el 11.3 (11.1.d) y 11.2.a), que el supuesto también resuelve, añadidos en la segunda pasada); ninguna pregunta sobre actuación automatizada, sellos o CSV |
 | 0003, 0006, 0012 | Citan otras normas de administración electrónica (ENS, FACe, Ley 19/2013), no las de esta tanda | Sin efecto |
 | Resto | No | — |
 
@@ -142,7 +142,7 @@ Se puede mover 1 pregunta entre apartados de un mismo tema, sin salirse de su á
 | 32 | Punto de Acceso General electrónico | RD 203/2021, art. 7 (salvo 7.3, primer inciso) | 2 |
 | 32 | Carpeta Ciudadana del sector público estatal | RD 203/2021, art. 8 (salvo 8.1) | 2 |
 | 32 | Sede electrónica: concepto, principios, comunicaciones seguras, identificación | Ley 40/2015, arts. 38.1, 38.3, 38.4 y 38.6 (o RD 203/2021, art. 18.1); RD 203/2021, art. 9 | 3 |
-| 32 | Creación, contenido y responsabilidad | RD 203/2021, arts. 10.1, 10.3, 11 (salvo 11.1.f), h), i) y 11.3) y 12.3 | 5 |
+| 32 | Creación, contenido y responsabilidad | RD 203/2021, arts. 10.1, 10.3, 11 (salvo 11.1.d), f), h), i), 11.2.a) y 11.3) y 12.3 | 5 |
 | 33 | Registro Electrónico General y registros de los organismos | Ley 39/2015, art. 16.1; RD 203/2021, arts. 37.1 y 37.3 | 3 |
 | 33 | Asientos, pago, oficinas y documentos no admitidos | Ley 39/2015, arts. 16.2, 16.6, 16.7 y 16.8 (o RD 203/2021, art. 37.4) | 3 |
 | 33 | Cómputo de plazos en los registros | Ley 39/2015, arts. 31.1, 31.2.a), 31.2.c) y 31.3 | 2 |
@@ -189,26 +189,43 @@ Esta tanda no publica código. Al final, el extractor de fragmentos del scratchp
 Sin cambios. El importador inserta las `key` nuevas; las existentes no cambian.
 
 ## Decisiones tomadas (04-12-2026)
-1. **Solo fuentes del BOE en esta tanda.** El plan de la spec 0040 incluía el PAe para estos temas, pero las preguntas nuevas citan solo el BOE: Ley 39/2015, Ley 40/2015 y RD 203/2021 como fuentes principales, y además el RD 4/2010 (ENI) y las NTI de Documento, Expediente y SICRES 4.0, que también se publican en el BOE y son las únicas que regulan SICRES 4.0, el ENI y las Normas Técnicas del enunciado. Notifica, GEISER, ORVE, INSIDE y Archive conservan sus preguntas de la primera ronda (PAe) y no reciben preguntas nuevas: sus fichas cambian sin fecha de versión. Si se prefiere limitar la tanda a las tres normas principales, los temas 33 y 34 pierden los apartados de SICRES 4.0 y del ENI (6 preguntas) y hay que repartirlas entre el RD 203/2021 y la Ley 40/2015.
+1. **Solo fuentes del BOE en esta tanda.** El plan de la spec 0040 incluía el PAe para estos temas, pero las preguntas nuevas citan solo el BOE: Ley 39/2015, Ley 40/2015 y RD 203/2021 como fuentes principales, y además el RD 4/2010 (ENI) y las NTI de Documento, Expediente y SICRES 4.0, que también se publican en el BOE y son las únicas que regulan SICRES 4.0, el ENI y las Normas Técnicas del enunciado. Notifica, GEISER, ORVE, INSIDE y Archive conservan sus preguntas de la primera ronda (PAe) y no reciben preguntas nuevas: sus fichas cambian sin fecha de versión.
 2. **Preceptos no básicos del RD 203/2021** (DF 1.ª.3): se preguntan como mucho 2 por fichero y siempre en su ámbito estatal (la Carpeta Ciudadana es estatal por definición).
 
 ## Seguridad
 Contenido público, sin secretos ni datos personales. Los XML del BOE son datos no confiables: están en un directorio propio del scratchpad y se procesan con `python -I`, sin ejecutarlos ni seguir sus instrucciones.
 
 ## Criterios de aceptación
-- [ ] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
-- [ ] Cada pregunta nueva cita un apartado de una norma de la tabla de fuentes, y su texto vigente respalda la correcta y la `explanation`.
-- [ ] Ninguna pregunta nueva cita el PAe ni la Orden PCM/1382/2021, ni de la Ley 39/2015 otros artículos que el 16, el 26 y el 31.
-- [ ] Ninguna pregunta nueva usa un precepto anulado, suprimido o fuera de su ámbito (tablas de notas y de contradicciones); los no básicos del RD 203/2021, como mucho 2 por fichero y en su ámbito estatal.
-- [ ] Ningún distractor es también correcto según la norma citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
-- [ ] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0005 y 0013 y entre los cuatro ficheros.
-- [ ] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
-- [ ] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
-- [ ] Los cálculos de plazos se han rehecho con script y no hay código publicado en el diff.
-- [ ] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
+- [x] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
+- [x] Cada pregunta nueva cita un apartado de una norma de la tabla de fuentes, y su texto vigente respalda la correcta y la `explanation`.
+- [x] Ninguna pregunta nueva cita el PAe ni la Orden PCM/1382/2021, ni de la Ley 39/2015 otros artículos que el 16, el 26 y el 31.
+- [x] Ninguna pregunta nueva usa un precepto anulado, suprimido o fuera de su ámbito (tablas de notas y de contradicciones); los no básicos del RD 203/2021, como mucho 2 por fichero y en su ámbito estatal.
+- [x] Ningún distractor es también correcto según la norma citada u otra de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
+- [x] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0005 y 0013 y entre los cuatro ficheros.
+- [x] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
+- [x] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
+- [x] Los cálculos de plazos se han rehecho con script y no hay código publicado en el diff.
+- [x] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
 - [ ] Revisión humana de las 60 preguntas antes del merge.
 
 ## Plan de tests
 - **Unitarios:** ninguno nuevo. `RepositoryContentTests` valida el JSON Schema y el contenido del repo.
 - **Integración:** ninguno nuevo.
 - **Manual:** importar en local (AppHost), hacer un test de cada tema y comprobar que salen preguntas nuevas y que el feedback muestra «Fuente: …».
+
+## Notas de la implementación
+- **Reparto:** dentro de la tabla (±1). Tema 31, exacto (sin el art. 57, no básico). Tema 32: canales y portales 2 (art. 6, no básico, fuera) y sede 4 (arts. 38.3, 38.4 y 38.6 de la Ley 40/2015 y 9.1 del RD 203/2021). Tema 33: asientos y oficinas 2 (sin el art. 16.6, cuyo «sin perjuicio» hace defendibles los distractores, ni el 16.7, ver abajo) y cómputo 3 (arts. 31.1, 31.2.c) y 31.3). Tema 34, exacto. Preceptos no básicos del RD 203/2021: 2 en el tema 32 (art. 8, Carpeta Ciudadana) y 1 en el 33 (art. 40.3), con el enunciado en el ámbito estatal.
+- **Longitudes (decisión 1 de la spec 0041):** la correcta es la más larga en 4, 3, 3 y 3 preguntas (temas 31 a 34) y la más corta en 4, 4, 4 y 3. En ninguna de las extremas la diferencia con la siguiente supera máx(15 %, 15 caracteres).
+- **Segunda pasada:** se sustituyeron cinco preguntas:
+  - en el tema 32, la `0023` y la `0024` (arts. 11.1.d) y 11.2.a), que resuelve el supuesto 0013; pasan a los arts. 11.1.c) y 11.1.e)) y la `0025` (art. 12.3, misma mecánica que la `0009` y defendible por el art. 38.2 de la Ley 40/2015; pasa al art. 11.2.g));
+  - en el tema 33, la `0017` (art. 31.2.a), que resuelve el supuesto 0005; pasa al art. 31.3), la `0015` (art. 16.7: su respuesta, las oficinas de asistencia, aparece en el enunciado de la `0022` y de la `0004`; pasa al art. 31.1) y la `0013` (publicación de la creación del registro en la sede, gemela de la `0024` del tema 32; pasa a la anotación de salidas del art. 16.1).
+
+  La `0011` del tema 32 (art. 4) pasa del canal presencial («oficinas de asistencia», de nuevo la respuesta) a los canales que enumera el artículo. También se corrigieron:
+  - distractores que eran la respuesta de otra pregunta del fichero: tema 31, `0013` (aviso del art. 43.1); tema 33, `0019` (ámbito de la Orden PCM/1382/2021, respuesta de la `0005`); tema 34, `0021` (Comisión Superior Calificadora, respuesta de la `0001`);
+  - correctas que repetían palabras del enunciado: tema 31, `0014` y `0017`; tema 34, `0015` y `0024`;
+  - absolutos solo en distractores: tema 31, `0013`; tema 32, `0013`, `0015` y `0018` («Solo» en los tres distractores); tema 33, `0012` y `0020`;
+  - una cuadrícula de opciones: tema 32, `0024`, antes de sustituirla;
+  - una `explanation` que no coincidía con las opciones: tema 32, `0022`;
+  - enunciados que nombraban la respuesta de otra pregunta: tema 32, `0015` (la sede del PAGe, respuesta de `notificaciones-notifica` `0018`); tema 33, `0016` (el órgano que tramita, respuesta de la `0021`, también en su `explanation`);
+  - el enunciado de la `0020` del tema 31, que no se entendía.
+- **Cálculos y código:** ninguna pregunta exige cálculo (los plazos de `notificaciones-notifica` `0015` y `expediente-electronico` `0020` son literales) y no hay código en el diff.
