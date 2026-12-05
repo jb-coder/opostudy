@@ -241,6 +241,366 @@
       ],
       "explanation": "git cherry-pick topic aplica en la rama actual el cambio que introduce la confirmación indicada, aquí la de la punta de topic (C), y lo registra en una confirmación nueva. Por eso main, que tenía a.txt, gana c.txt, pero no b.txt, que se añadió en la confirmación B. Los tres ficheros estarían en main si se fusionara topic entera; a.txt y b.txt, si se aplicara solo la confirmación B; y b.txt y c.txt son los que añaden las dos confirmaciones de topic, sin contar el que main ya tenía.",
       "legalReference": "Git, referencia, git-cherry-pick; Pro Git (2.ª ed.), §5.3, «Rebasing and Cherry-Picking Workflows»"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0011",
+      "statement": "Según Pro Git (2.ª ed.), ¿cuál es el inconveniente más evidente de un sistema de control de versiones centralizado?",
+      "options": [
+        {
+          "text": "Que los administradores no pueden controlar con detalle qué puede hacer cada persona",
+          "isCorrect": false
+        },
+        {
+          "text": "Que el servidor central es un punto único de fallo y, si cae, nadie puede colaborar",
+          "isCorrect": true
+        },
+        {
+          "text": "Que cada cliente tiene que mantener una copia completa del repositorio y de su historial",
+          "isCorrect": false
+        },
+        {
+          "text": "Que la administración exige más trabajo que la de las bases de datos locales de cada cliente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Pro Git señala como inconveniente más evidente de los sistemas centralizados «the single point of failure» que representa el servidor central: si deja de funcionar durante una hora, durante ese tiempo nadie puede colaborar ni guardar cambios versionados, y si el disco de su base de datos se corrompe sin copias de seguridad se pierde el historial del proyecto, salvo las instantáneas sueltas que haya en los equipos. Los administradores sí tienen un control detallado de quién puede hacer qué, y administrar un sistema centralizado es mucho más fácil que hacerlo con bases de datos locales en cada cliente. Que cada cliente refleje todo el repositorio, con su historial, es lo propio de los sistemas distribuidos.",
+      "legalReference": "Pro Git (2.ª ed.), §1.1, «Centralized Version Control Systems»"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0012",
+      "statement": "Según Pro Git (2.ª ed.), ¿en qué se basa Git para saber si el contenido de un fichero ha cambiado o se ha corrompido?",
+      "options": [
+        {
+          "text": "Se basa en guardar una copia de cada fichero en otro directorio y compararla con la original en cada operación",
+          "isCorrect": false
+        },
+        {
+          "text": "Se basa en consultar al servidor, antes de cada operación, si los ficheros han cambiado desde la última vez",
+          "isCorrect": false
+        },
+        {
+          "text": "Se basa en marcar como protegidos contra escritura los ficheros que se confirman, para que no se puedan modificar",
+          "isCorrect": false
+        },
+        {
+          "text": "Se basa en calcular una suma de comprobación de todo lo que guarda y en identificarlo después por ella",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Pro Git explica que «Everything in Git is checksummed before it is stored and is then referred to by that checksum». Por eso es imposible cambiar el contenido de un fichero o de un directorio sin que Git se entere, y tampoco se puede perder información en tránsito ni sufrir corrupción de ficheros sin que Git pueda detectarlo. El mecanismo no es una segunda copia con la que comparar, ni una consulta al servidor (la mayoría de las operaciones de Git solo necesitan ficheros y recursos locales), ni una protección contra escritura, sino la suma de comprobación.",
+      "legalReference": "Pro Git (2.ª ed.), §1.3, «Git Has Integrity»; «Nearly Every Operation Is Local»"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0013",
+      "statement": "Según Pro Git (2.ª ed.), ¿qué se necesita para que un repositorio desnudo (bare) se pueda clonar con el protocolo HTTP tonto (Dumb HTTP)?",
+      "options": [
+        {
+          "text": "Tener el repositorio en la raíz de documentos de un servidor web, con su gancho post-update activado",
+          "isCorrect": true
+        },
+        {
+          "text": "Tener en ejecución un programa de Git que negocie con cada cliente los datos que necesita",
+          "isCorrect": false
+        },
+        {
+          "text": "Tener el fichero git-daemon-export-ok en el repositorio y el puerto del demonio abierto",
+          "isCorrect": false
+        },
+        {
+          "text": "Tener una cuenta SSH para cada persona, con permiso de lectura sobre el directorio del repositorio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En el protocolo HTTP tonto, «The Dumb protocol expects the bare Git repository to be served like normal files from the web server»: basta con «put a bare Git repository under your HTTP document root and set up a specific post-update hook», que ejecuta git update-server-info al subir cambios; sirve cualquier servidor web estático. El programa de Git que negocia con el cliente lo necesita el Smart HTTP, el fichero git-daemon-export-ok es propio del protocolo Git, que usa un demonio, y las cuentas SSH, del protocolo SSH.",
+      "legalReference": "Pro Git (2.ª ed.), §4.1, «The HTTP Protocols»; «Dumb HTTP»; «The SSH Protocol»; «The Git Protocol»"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0014",
+      "statement": "Según Pro Git (2.ª ed.), ¿por qué el protocolo SSH no resulta adecuado para un proyecto de código abierto que cualquiera quiera clonar para examinarlo?",
+      "options": [
+        {
+          "text": "Porque no cifra los datos que se transfieren, así que cualquiera podría leerlos en la red",
+          "isCorrect": false
+        },
+        {
+          "text": "Porque no autentica a quien se conecta, así que cualquiera podría subir cambios al repositorio",
+          "isCorrect": false
+        },
+        {
+          "text": "Porque no admite acceso anónimo, así que hace falta acceso SSH a la máquina, incluso para leer",
+          "isCorrect": true
+        },
+        {
+          "text": "Porque no compacta los datos antes de transferirlos, así que clonar un proyecto grande resulta muy lento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Pro Git indica que el inconveniente de SSH es que no admite el acceso anónimo al repositorio: «people must have SSH access to your machine, even in a read-only capacity», lo que no favorece a los proyectos de código abierto cuyo repositorio quiere clonar cualquiera. Los otros rasgos son, en cambio, ventajas de SSH: es un protocolo autenticado, toda la transferencia va cifrada y autenticada, y es eficiente porque compacta los datos todo lo posible antes de transferirlos.",
+      "legalReference": "Pro Git (2.ª ed.), §4.1, «The SSH Protocol»"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0015",
+      "statement": "Según Pro Git (2.ª ed.), ¿qué contiene normalmente el fichero HEAD de un repositorio?",
+      "options": [
+        {
+          "text": "Un hash: el de la primera confirmación del repositorio, raíz de todo el historial",
+          "isCorrect": false
+        },
+        {
+          "text": "Un puntero a otra referencia: la de la rama en la que se está trabajando",
+          "isCorrect": true
+        },
+        {
+          "text": "Una lista de hashes: los de las confirmaciones de la rama en la que se está trabajando",
+          "isCorrect": false
+        },
+        {
+          "text": "Un nombre: el de la rama principal del repositorio, que no cambia al cambiar de rama",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«Usually the HEAD file is a symbolic reference to the branch you’re currently on»: a diferencia de una referencia normal, que guarda un hash, contiene un puntero a otra referencia (por ejemplo, ref: refs/heads/master). Al cambiar de rama con git checkout, Git actualiza ese fichero, y al confirmar toma como padre de la confirmación nueva el hash al que apunta esa referencia. No guarda el hash de la primera confirmación ni una lista de hashes, y tampoco el nombre de una rama fija. Solo en casos poco frecuentes, como al extraer una etiqueta, una confirmación o una rama remota, contiene el hash de un objeto (HEAD separado).",
+      "legalReference": "Pro Git (2.ª ed.), §10.3, «The HEAD»"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0016",
+      "statement": "En Git, con la identidad configurada, se ejecutan estas órdenes en un directorio vacío. ¿Qué muestra la última? (En las opciones, las líneas se separan con comas).\n\ngit init -b main\necho a > f.txt && git add f.txt && git commit -m A\ngit branch topic\necho c > f.txt && git commit -am C\ngit switch topic\necho b > f.txt && git commit -am B\ngit switch main\ngit merge topic\ncat f.txt",
+      "options": [
+        {
+          "text": "<<<<<<< HEAD, c, =======, b, >>>>>>> topic",
+          "isCorrect": true
+        },
+        {
+          "text": "<<<<<<< HEAD, b, =======, c, >>>>>>> topic",
+          "isCorrect": false
+        },
+        {
+          "text": "<<<<<<< main, c, =======, b, >>>>>>> topic",
+          "isCorrect": false
+        },
+        {
+          "text": "<<<<<<< topic, b, =======, c, >>>>>>> HEAD",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Las dos ramas han cambiado la misma parte de f.txt, así que git merge topic no puede fusionarlas limpiamente: informa de CONFLICT (content), deja la fusión a medias y escribe en el fichero las marcas de conflicto. Según Pro Git, «the version in HEAD (your master branch, because that was what you had checked out when you ran your merge command) is the top part of that block»: arriba va la versión de HEAD, aquí main (c), y abajo, hasta la marca final, la de la rama fusionada (b). La marca de arriba lleva la etiqueta HEAD, no el nombre de la rama, y las versiones no se cambian de lado ni se rotulan al revés.",
+      "legalReference": "Pro Git (2.ª ed.), §3.2, «Basic Merge Conflicts»"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0017",
+      "statement": "En Git, con la identidad configurada, se ejecutan estas órdenes en un directorio vacío. ¿Qué muestra la última, que lista los asuntos de las confirmaciones de todas las referencias, de la más reciente a la más antigua?\n\ngit init -b main\ngit commit --allow-empty -m first\ngit commit --allow-empty -m second\ngit switch --detach HEAD~1\ngit commit --allow-empty -m third\ngit switch main\ngit log --format=%s --all",
+      "options": [
+        {
+          "text": "Muestra third, second y first",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra third y first",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra second y first",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra second, first y third",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "git switch --detach HEAD~1 deja HEAD separado (detached HEAD) en first, y la confirmación third se crea sin que avance ninguna rama. Al volver a main, HEAD ya no apunta a ella y ninguna referencia la alcanza: «your new commit won’t belong to any branch and will be unreachable, except by the exact commit hash». Por eso git log --all, que recorre las referencias, solo ve el historial de main: second y first. Third y first es lo que mostraba git log antes de volver a main; third, second y first, lo que se vería si third perteneciera a una rama, y second, first y third, un listado referencia a referencia, que no es el orden de git log.",
+      "legalReference": "Pro Git (2.ª ed.), §2.6, «Checking out Tags»; Git, referencia, git-switch; git-rev-parse"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0018",
+      "statement": "En Git, con la identidad configurada, se ejecutan estas órdenes en un directorio vacío. ¿Qué muestra la última, que lista los asuntos de las confirmaciones de la más reciente a la más antigua?\n\ngit init --bare -b main r.git\ngit clone r.git w && git -C w commit --allow-empty -m one && git -C w push origin main\ngit clone r.git x && cd x\ngit commit --allow-empty -m two\ngit commit --allow-empty -m three\ngit log --format=%s @{u}..",
+      "options": [
+        {
+          "text": "Muestra three, two y one",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra one",
+          "isCorrect": false
+        },
+        {
+          "text": "No muestra nada",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra three y two",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "x se creó con git clone, así que main sigue a origin/main, que apunta a one, lo último que se descargó del servidor. Según Pro Git, «you can reference its upstream branch with the @{upstream} or @{u} shorthand», y la sintaxis de dos puntos pide «all commits reachable from experiment that aren’t reachable from master», con HEAD como valor si falta un lado. Así, @{u}.. lista lo que hay en la rama actual y no en su upstream, es decir, lo que se enviaría con un push: three y two. Three, two y one es lo que muestra git log sin rango, one es lo que muestra git log @{u}, y no mostraría nada ..@{u}, porque el servidor no tiene nada nuevo.",
+      "legalReference": "Pro Git (2.ª ed.), §3.5, «Tracking Branches»; §7.1, «Double Dot»; Git, referencia, gitrevisions"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0019",
+      "statement": "En Git, con la identidad configurada, se ejecutan estas órdenes en un directorio vacío. ¿Qué muestran las dos últimas, en ese orden?\n\ngit init -b main\necho 1 > a.txt && echo 1 > b.txt && git add a.txt b.txt && git commit -m one\necho 2 > a.txt && echo 2 > b.txt && git add a.txt b.txt\ngit restore --staged a.txt\ngit diff --cached --name-only\ngit diff --name-only",
+      "options": [
+        {
+          "text": "a.txt y después b.txt",
+          "isCorrect": false
+        },
+        {
+          "text": "b.txt y después a.txt",
+          "isCorrect": true
+        },
+        {
+          "text": "b.txt y después ningún fichero",
+          "isCorrect": false
+        },
+        {
+          "text": "a.txt y b.txt, y después ningún fichero",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "git restore --staged a.txt quita a.txt del área de preparación, pero no toca el árbol de trabajo: como dice Pro Git, «The CONTRIBUTING.md file is modified but once again unstaged». Por eso a.txt vuelve a tener cambios sin preparar, y b.txt conserva los preparados. git diff --cached --name-only lista los ficheros con cambios preparados (b.txt) y git diff --name-only, los que tienen cambios sin preparar (a.txt). Mostrar a.txt primero invierte lo que lista cada orden; b.txt y ningún fichero sería el resultado de descartar también los cambios de a.txt; y a.txt y b.txt seguidos de ningún fichero, el de antes de ejecutar git restore.",
+      "legalReference": "Pro Git (2.ª ed.), §2.4, «Unstaging a Staged File with git restore»; Git, referencia, git-restore; git-diff"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0020",
+      "statement": "En Git, con la identidad configurada, se ejecutan estas órdenes en un directorio vacío. ¿Qué muestra la última, que lista los asuntos de las confirmaciones de la más reciente a la más antigua?\n\ngit init -b main\ngit commit --allow-empty -m v1\ngit commit --allow-empty -m v2\ngit commit --allow-empty -m v3\ngit reset --hard HEAD~2\ngit reset --hard HEAD@{1}\ngit log --format=%s",
+      "options": [
+        {
+          "text": "Muestra v3, v2 y v1",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra v2 y v1",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra v1",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra v3",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "git reset --hard HEAD~2 devuelve main y el árbol de trabajo a v1, y v2 y v3 dejan de ser alcanzables desde una rama. Pero Git guarda dónde ha estado HEAD («Git silently records what your HEAD is every time you change it»): HEAD@{0} es la posición actual (v1) y HEAD@{1}, la anterior (v3). El segundo git reset --hard HEAD@{1} devuelve main a v3, que conserva sus padres, y el historial vuelve a ser v3, v2 y v1. Mostrar solo v1 es lo que pasaría si no se recuperase nada, y v2 y v1, si HEAD@{1} significase una confirmación antes (HEAD~1), pero HEAD@{1} es la posición anterior de HEAD, no un ascendiente.",
+      "legalReference": "Pro Git (2.ª ed.), §10.7, «Data Recovery»; §7.1, «RefLog Shortnames»; Git, referencia, git-reset"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0021",
+      "statement": "Según Pro Git (2.ª ed.), en un proyecto que trabaja con ramas de tema (topic branches), ¿cuándo se puede fusionar cada una en la rama principal?",
+      "options": [
+        {
+          "text": "Cuando ya se han fusionado en la rama principal las ramas de tema creadas con anterioridad",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando la rama principal ya no recibe cambios de ninguna otra rama",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando están listas, sin importar en qué orden se crearon o se trabajó en ellas",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuando se han probado juntas con las demás ramas de tema del proyecto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Una rama de tema es una rama de vida corta que se crea para una funcionalidad o un trabajo concreto. Pro Git dice que se pueden mantener durante minutos, días o meses y «merge them in when they’re ready, regardless of the order in which they were created or worked on». En su ejemplo se descarta una rama (iss91) y se fusionan las otras dos (iss91v2 y dumbidea), cada una por separado. Pro Git no menciona ninguna de las condiciones de las demás opciones: respetar el orden de creación, esperar a que la rama principal deje de recibir cambios o probar antes todas las ramas de tema juntas.",
+      "legalReference": "Pro Git (2.ª ed.), §3.4, «Topic Branches»"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0022",
+      "statement": "Una persona genera un parche con git format-patch y lo envía por correo. Según Pro Git (2.ª ed.), ¿qué ocurre al aplicarlo con git am?",
+      "options": [
+        {
+          "text": "Registra una confirmación nueva con el mismo mensaje, pero con la autoría de quien los aplica",
+          "isCorrect": false
+        },
+        {
+          "text": "Registra los cambios en el directorio de trabajo, sin confirmarlos, para que se revisen",
+          "isCorrect": false
+        },
+        {
+          "text": "Registra una confirmación de fusión entre la rama actual y la rama de quien escribió los cambios",
+          "isCorrect": false
+        },
+        {
+          "text": "Registra una confirmación nueva con el mismo mensaje y con la autoría de quien escribió los cambios",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "git am está pensado para aplicar parches generados con git format-patch, que llevan los datos de la confirmación: crea automáticamente una confirmación nueva y, según Pro Git, «The author information is taken from the email’s From and Date headers, and the message of the commit is taken from the Subject and body (before the patch) of the email». Quien aplica el parche figura como quien confirma (Commit), no como autor. Dejar los cambios sin confirmar es lo que hace git apply («It won’t create a commit for you»), y git am no crea confirmaciones de fusión: reaplica el cambio como confirmación con un solo padre.",
+      "legalReference": "Pro Git (2.ª ed.), §5.3, «Applying a Patch with am»; «Applying a Patch with apply»; §5.2, «Public Project over Email»; Git, referencia, git-am"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0023",
+      "statement": "En Git, con la identidad configurada, se ejecutan estas órdenes en un directorio vacío. ¿Qué muestra la última, que cuenta las líneas de la lista de stash?\n\ngit init -b main\necho 1 > a.txt && git add a.txt && git commit -m one\necho 2 > a.txt && git stash\ngit stash apply\necho 3 > a.txt && git stash\ngit stash list | wc -l",
+      "options": [
+        {
+          "text": "Muestra 0",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 1",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 2",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra 3",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "git stash guarda los cambios en una pila y deja el árbol de trabajo limpio. git stash apply vuelve a aplicar el último, pero lo conserva en la pila: «The apply option only tries to apply the stashed work — you continue to have it on your stack». El segundo git stash, con a.txt cambiado de nuevo, apila otra entrada, así que git stash list tiene dos líneas y wc -l muestra 2. Mostraría 1 si en lugar de apply se hubiera usado git stash pop, que aplica el stash y lo descarta de la pila; 0 y 3 no corresponden a ninguna combinación: se han creado dos entradas y no se ha descartado ninguna.",
+      "legalReference": "Pro Git (2.ª ed.), §7.3, «Stashing Your Work»; Git, referencia, git-stash"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0024",
+      "statement": "En Git, con la identidad configurada, se ejecutan estas órdenes en un directorio vacío. ¿Qué muestra la última, que lista los ficheros del área de preparación?\n\ngit init -b main\necho '*.log' > .gitignore\necho '!keep.log' >> .gitignore\necho 'build/' >> .gitignore\nmkdir build && touch build/a.o app.log keep.log\ngit add .\ngit ls-files",
+      "options": [
+        {
+          "text": "Muestra .gitignore",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra .gitignore y keep.log",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra keep.log",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra .gitignore, build/a.o y keep.log",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El .gitignore tiene tres patrones: *.log ignora los ficheros acabados en .log, !keep.log lo niega para keep.log («You can negate a pattern by starting it with an exclamation point (!)») y build/ ignora los ficheros de cualquier directorio llamado build. git add . prepara lo que no está ignorado: el propio .gitignore, que no se ignora a sí mismo, y keep.log, pero no app.log ni build/a.o. git ls-files lista los ficheros del área de preparación: .gitignore y keep.log. Solo .gitignore saldría si la negación no se aplicara; solo keep.log, si el .gitignore no se versionara; y con build/a.o, si el patrón build/ no alcanzase a su contenido.",
+      "legalReference": "Pro Git (2.ª ed.), §2.2, «Ignoring Files»; Git, referencia, gitignore"
+    },
+    {
+      "key": "malaga-programador-c1/control-versiones/0025",
+      "statement": "Según Pro Git (2.ª ed.), un repositorio del servidor tiene un gancho update y una persona sube cambios a tres ramas a la vez. ¿Qué ocurre?",
+      "options": [
+        {
+          "text": "Se ejecuta una vez por cada rama y, si falla en una, se rechaza esa rama y se pueden actualizar las demás",
+          "isCorrect": true
+        },
+        {
+          "text": "Se ejecuta una única vez con las tres ramas y, si falla, se rechazan las tres ramas de la subida",
+          "isCorrect": false
+        },
+        {
+          "text": "Se ejecuta una única vez, después de aceptar las tres ramas, y sirve para avisar sin poder rechazarlas",
+          "isCorrect": false
+        },
+        {
+          "text": "Se ejecuta en el equipo de quien sube los cambios, antes de enviarlos, y puede impedir el envío",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El gancho update es muy parecido a pre-receive, pero «it’s run once for each branch the pusher is trying to update»: «If the update script exits non-zero, only that reference is rejected; other references can still be updated». Con pre-receive, que se ejecuta una sola vez con la lista de referencias, si falla no se acepta ninguna. post-receive se ejecuta cuando todo el proceso ha terminado y no puede detener la subida, y los ganchos del lado del cliente, como pre-push, se ejecutan en el equipo de quien sube los cambios.",
+      "legalReference": "Pro Git (2.ª ed.), §8.3, «Server-Side Hooks»; «Other Client Hooks»; Git, referencia, githooks"
     }
   ]
 }
