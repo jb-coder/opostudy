@@ -241,6 +241,366 @@
       ],
       "explanation": "Según el apartado 6.3.1 del Process Document, el W3C publica una Candidate Recommendation, que satisface los requisitos técnicos del grupo de trabajo y ya ha recibido una amplia revisión, para indicar a la comunidad que es momento de una revisión final y de reunir experiencia de implementación. Los Working Draft sirven para recabar esa revisión amplia con anterioridad, y la Recommendation es la etapa final, cuando el documento ya cuenta con el respaldo del W3C y de sus miembros.",
       "legalReference": "W3C Process Document (2025), §6.3.1"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0011",
+      "statement": "Según el artículo 7.3 del Real Decreto 1112/2018, ¿cuál de las siguientes circunstancias NO permite apreciar la excepción por carga desproporcionada?",
+      "options": [
+        {
+          "text": "Una carga financiera y organizativa excesiva",
+          "isCorrect": false
+        },
+        {
+          "text": "El tamaño, los recursos y la naturaleza de la entidad",
+          "isCorrect": false
+        },
+        {
+          "text": "La falta de prioridad, de tiempo o de conocimientos",
+          "isCorrect": true
+        },
+        {
+          "text": "Un compromiso de su capacidad para cumplir su cometido",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 7.3 dispone que «No se consideran motivos que permitan apreciar la excepción de la carga desproporcionada la falta de prioridad, de tiempo o de conocimientos». Las demás opciones sí se tienen en cuenta: el artículo 7.2 define la carga desproporcionada como la que impone «una carga financiera y organizativa excesiva» o la que «compromete su capacidad para cumplir su cometido», y el artículo 7.4.a) obliga a valorar «El tamaño, los recursos y la naturaleza del sujeto concreto obligado».",
+      "legalReference": "RD 1112/2018, art. 7.3"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0012",
+      "statement": "Según el artículo 12.2 del Real Decreto 1112/2018, la persona interesada que pide información accesible debe concretar con toda claridad:",
+      "options": [
+        {
+          "text": "Los hechos, razones y petición que permitan constatar que la solicitud es razonable y legítima",
+          "isCorrect": true
+        },
+        {
+          "text": "El incumplimiento técnico concreto y el criterio de conformidad que considera vulnerado",
+          "isCorrect": false
+        },
+        {
+          "text": "Los datos de la discapacidad que le impide el acceso y la ayuda técnica que utiliza habitualmente",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha en que detectó el incumplimiento y el navegador con el que accedió al contenido",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 12.2 establece que, en las solicitudes de información accesible, «la persona interesada deberá concretar, con toda claridad, los hechos, razones y petición que permitan constatar que se trata de una solicitud razonable y legítima». El precepto no exige indicar el criterio técnico vulnerado, los datos de la discapacidad ni el navegador utilizado.",
+      "legalReference": "RD 1112/2018, art. 12.2"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0013",
+      "statement": "Según el artículo 16.3 del Real Decreto 1112/2018, entre las funciones de la Unidad responsable de accesibilidad está:",
+      "options": [
+        {
+          "text": "Presentar ante la Comisión Europea el informe sobre el resultado del seguimiento de la conformidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Certificar el cumplimiento de los requisitos de accesibilidad de los sitios web y aplicaciones de su ámbito",
+          "isCorrect": false
+        },
+        {
+          "text": "Resolver los recursos administrativos que se interpongan contra la resolución de la reclamación presentada",
+          "isCorrect": false
+        },
+        {
+          "text": "Actuar como punto de contacto con el organismo encargado de realizar el seguimiento y presentación de informes",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 16.3.g) atribuye a la Unidad responsable la función de «Actuar como punto de contacto con el organismo encargado de realizar el seguimiento y presentación de informes y colaborar con las tareas que tiene asignadas». La presentación del informe ante la Comisión Europea corresponde a ese órgano de seguimiento (artículo 18), la certificación se hace por una entidad de certificación (artículo 17.5) y los recursos se interponen conforme al artículo 112 de la Ley 39/2015 (artículo 14).",
+      "legalReference": "RD 1112/2018, art. 16.3.g)"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0014",
+      "statement": "Según el artículo 17.5 del Real Decreto 1112/2018, las entidades obligadas podrán certificar el cumplimiento de los requisitos de accesibilidad de sus sitios web y aplicaciones para dispositivos móviles por:",
+      "options": [
+        {
+          "text": "Una Unidad responsable de accesibilidad, mediante su informe de revisión de la accesibilidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Una entidad de certificación con competencia técnica reconocida formalmente",
+          "isCorrect": true
+        },
+        {
+          "text": "Una empresa proveedora del sitio web, mediante una declaración responsable de cumplimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Un órgano de seguimiento, tras verificar una muestra aleatoria de informes de revisión",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 17.5 permite certificar el cumplimiento «por una entidad de certificación cuya competencia técnica haya sido reconocida formalmente por la Entidad Nacional de Acreditación (ENAC) o por otro organismo nacional de acuerdo al Reglamento (CE) n.º 765/2008». El informe de revisión (artículo 17.3) recoge el resultado de las revisiones, pero no es una certificación, y las verificaciones por muestreo del órgano de seguimiento (artículo 18.2) tampoco lo son. Una declaración del propio proveedor no figura en el precepto.",
+      "legalReference": "RD 1112/2018, art. 17.5"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0015",
+      "statement": "Según el artículo 20.2 del Real Decreto 1112/2018, la Red de Contactos de Accesibilidad Digital de las Administraciones Públicas incluye al menos un punto de contacto provincial, que agrupará:",
+      "options": [
+        {
+          "text": "A las entidades locales de esa provincia",
+          "isCorrect": true
+        },
+        {
+          "text": "A las universidades situadas en esa provincia",
+          "isCorrect": false
+        },
+        {
+          "text": "A los órganos judiciales de esa provincia",
+          "isCorrect": false
+        },
+        {
+          "text": "A los entes del sector público institucional de esa provincia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 20.2.c) incluye en la Red «Al menos un punto de contacto provincial que agrupará a las entidades locales de esa provincia», que podrá estar provisto por la correspondiente Diputación Provincial, Comunidad Autónoma, Consorcio o Federación de municipios. Las universidades y las entidades del ámbito judicial se agrupan por otras vías (letras d y e), y los demás entes obligados participan con sus propias Unidades responsables (letra f).",
+      "legalReference": "RD 1112/2018, art. 20.2.c)"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0016",
+      "statement": "Según la disposición adicional primera del Real Decreto 1112/2018, las Administraciones Públicas exigirán que se apliquen los criterios de accesibilidad de los artículos 5 y 6 a los sitios web y aplicaciones para dispositivos móviles:",
+      "options": [
+        {
+          "text": "Que superen un volumen anual de visitas determinado",
+          "isCorrect": false
+        },
+        {
+          "text": "Que traten datos personales de categorías especiales",
+          "isCorrect": false
+        },
+        {
+          "text": "Que reciban financiación pública para su diseño o mantenimiento",
+          "isCorrect": true
+        },
+        {
+          "text": "Que se hayan publicado tras la entrada en vigor del real decreto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La disposición adicional primera obliga a las Administraciones Públicas a exigir esos criterios, entre otros, a «Los sitios web y aplicaciones para dispositivos móviles que reciban financiación pública para su diseño o mantenimiento». También alcanza a los vinculados a servicios públicos gestionados por vía concesional o contractual y a los de centros privados educativos sostenidos con fondos públicos. El volumen de visitas, el tratamiento de datos o la fecha de publicación no son criterios de la disposición.",
+      "legalReference": "RD 1112/2018, disposición adicional primera"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0017",
+      "statement": "Según el artículo 2.m) del Real Decreto Legislativo 1/2013, la no realización de un ajuste razonable supone:",
+      "options": [
+        {
+          "text": "Una situación de acoso por razón de discapacidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Una discriminación por razón de discapacidad",
+          "isCorrect": true
+        },
+        {
+          "text": "Una vulneración del principio de normalización",
+          "isCorrect": false
+        },
+        {
+          "text": "Una discriminación por asociación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 2.m) afirma que «La no realización de un ajuste razonable supone una discriminación por razón de discapacidad y la violación del derecho a la no discriminación». El acoso (letra f) es una conducta no deseada, la discriminación por asociación (letra e) se produce por la relación con otra persona y la normalización (letra i) es el principio de acceso en igualdad a los mismos bienes y servicios; ninguna es la consecuencia que fija el precepto.",
+      "legalReference": "RDLeg 1/2013, art. 2.m)"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0018",
+      "statement": "Según el anexo de la Decisión de Ejecución (UE) 2018/1523, en el modelo de declaración de accesibilidad, debe escogerse la situación de cumplimiento b) («parcialmente conforme»):",
+      "options": [
+        {
+          "text": "Si cumple íntegramente los requisitos de la norma o especificación técnica, sin excepción alguna",
+          "isCorrect": false
+        },
+        {
+          "text": "Si no cumple la mayoría de los requisitos de la norma o especificación técnica aplicable, aunque cumpla algunos",
+          "isCorrect": false
+        },
+        {
+          "text": "Si ha comprobado la conformidad mediante autoevaluación del organismo y no mediante una evaluación de un tercero",
+          "isCorrect": false
+        },
+        {
+          "text": "Si cumple la mayoría de los requisitos de la norma o especificación técnica, pero con algunas excepciones",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La nota del anexo sobre la situación b) dice: «Debe escogerse b) si se cumple la mayoría de los requisitos de la norma o especificación técnica, pero con algunas excepciones». La situación a) se reserva para el cumplimiento de todos los requisitos «sin excepción alguna» y la c) para cuando no se cumple la mayoría. El método de evaluación (autoevaluación o evaluación de un tercero, artículo 3.1) se indica en otro apartado de la declaración y no determina la situación de cumplimiento.",
+      "legalReference": "Decisión de Ejecución (UE) 2018/1523, anexo, «Situación de cumplimiento»"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0019",
+      "statement": "Según el anexo I de la Decisión de Ejecución (UE) 2018/1524, el método de seguimiento en profundidad podrá incluir pruebas de usabilidad, que consisten en:",
+      "options": [
+        {
+          "text": "Observar y analizar cómo perciben el contenido los usuarios con discapacidad y qué complejidad les supone usar los menús de navegación o los formularios",
+          "isCorrect": true
+        },
+        {
+          "text": "Medir con herramientas automatizadas el tiempo de respuesta y el consumo de recursos del sitio web en distintos dispositivos y navegadores",
+          "isCorrect": false
+        },
+        {
+          "text": "Comprobar sobre el código fuente de una muestra de páginas el cumplimiento de los requisitos de las normas y especificaciones técnicas",
+          "isCorrect": false
+        },
+        {
+          "text": "Encuestar a una muestra de la población sobre su grado de satisfacción general con los servicios electrónicos del organismo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El punto 1.2.4 del anexo I dispone que el método en profundidad «podrá incluir, en su caso, pruebas de usabilidad como observar y analizar el modo en que los usuarios con discapacidad perciben el contenido del sitio web o de la aplicación para dispositivos móviles y el grado de complejidad que entraña para ellos el uso de componentes de la interfaz como los menús de navegación o los formularios». Las otras opciones no son pruebas de usabilidad con usuarios con discapacidad: la medición de rendimiento y las encuestas de satisfacción no figuran en la decisión, y verificar los requisitos de las normas es el objeto general del seguimiento en profundidad (punto 1.2.1).",
+      "legalReference": "Decisión de Ejecución (UE) 2018/1524, anexo I, punto 1.2.4"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0020",
+      "statement": "Según el criterio 2.5.8 de las WCAG 2.2 (tamaño del objetivo, mínimo, de nivel AA), ¿qué tamaño mínimo debe tener, salvo las excepciones previstas, el objetivo de las entradas de puntero?",
+      "options": [
+        {
+          "text": "16 por 16 píxeles CSS",
+          "isCorrect": false
+        },
+        {
+          "text": "32 por 32 píxeles CSS",
+          "isCorrect": false
+        },
+        {
+          "text": "24 por 24 píxeles CSS",
+          "isCorrect": true
+        },
+        {
+          "text": "48 por 48 píxeles CSS",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El criterio 2.5.8 (Target Size (Minimum), nivel AA) establece que «The size of the target for pointer inputs is at least 24 by 24 CSS pixels», salvo las excepciones de espaciado, equivalente, línea de texto, control del agente de usuario y presentación esencial. Los demás tamaños no son el valor del criterio.",
+      "legalReference": "WCAG 2.2, criterio 2.5.8"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0021",
+      "statement": "Según el criterio 3.3.8 de las WCAG 2.2 (autenticación accesible, mínimo, de nivel AA), un paso de un proceso de autenticación puede exigir una prueba de función cognitiva, sin ofrecer otro método ni un mecanismo de ayuda, si la prueba:",
+      "options": [
+        {
+          "text": "Consiste en transcribir caracteres distorsionados mostrados en una imagen",
+          "isCorrect": false
+        },
+        {
+          "text": "Consiste en resolver un puzle sencillo que se presenta al iniciar sesión",
+          "isCorrect": false
+        },
+        {
+          "text": "Consiste en recordar una contraseña asociada a la cuenta de la persona",
+          "isCorrect": false
+        },
+        {
+          "text": "Consiste en identificar contenido no textual que la persona usuaria aportó al sitio web",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El criterio 3.3.8 prohíbe exigir una prueba de función cognitiva (como recordar una contraseña o resolver un puzle) salvo que el paso ofrezca una alternativa, un mecanismo de ayuda o una de estas pruebas: reconocer objetos o «identify non-text content the user provided to the website». Recordar una contraseña y resolver un puzle son los ejemplos de prueba cognitiva que el criterio limita, y transcribir caracteres distorsionados tampoco figura entre las excepciones.",
+      "legalReference": "WCAG 2.2, criterio 3.3.8"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0022",
+      "statement": "Según el criterio 3.2.6 de las WCAG 2.2 (ayuda coherente, de nivel A), si un conjunto de páginas web repite en varias de ellas mecanismos de ayuda, como los datos de contacto de una persona, estos deben aparecer:",
+      "options": [
+        {
+          "text": "En la misma posición absoluta de la pantalla en cada página del conjunto, sea cual sea el tamaño de la ventana del navegador",
+          "isCorrect": false
+        },
+        {
+          "text": "En el mismo orden relativo respecto al resto del contenido de la página, salvo que el cambio lo inicie el usuario",
+          "isCorrect": true
+        },
+        {
+          "text": "En la cabecera de cada página, antes del contenido principal y de los menús de navegación del sitio",
+          "isCorrect": false
+        },
+        {
+          "text": "En cada página con el mismo texto y formato visual, aunque cambie el orden en que aparecen",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El criterio 3.2.6 exige que los mecanismos de ayuda repetidos en varias páginas de un conjunto «occur in the same order relative to other page content, unless a change is initiated by the user». La nota 2 aclara que se trata del orden relativo del contenido al serializar la página y no de una posición absoluta en pantalla; el criterio tampoco obliga a colocarlos en la cabecera ni a que tengan el mismo formato visual.",
+      "legalReference": "WCAG 2.2, criterio 3.2.6"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0023",
+      "statement": "Según el requisito de conformidad 5.2.3 de las WCAG 2.2 (procesos completos), en una tienda en línea cuyas páginas forman la serie de pasos de selección y compra de productos, para que una de ellas se considere conforme a un nivel:",
+      "options": [
+        {
+          "text": "Deben ser conformes a ese nivel, o a uno superior, todas las páginas de la serie, de principio a fin",
+          "isCorrect": true
+        },
+        {
+          "text": "Debe ser conforme esa página, con independencia de que lo sean las demás páginas de la serie",
+          "isCorrect": false
+        },
+        {
+          "text": "Deben ser conformes esa página y las anteriores de la serie, pero no las posteriores a ella",
+          "isCorrect": false
+        },
+        {
+          "text": "Debe ser conforme la última página de la serie, que es la que completa la compra",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El requisito 5.2.3 establece que, cuando una página forma parte de una serie que presenta un proceso, «all web pages in the process conform at the specified level or better», y añade que la conformidad no es posible a un nivel si alguna página del proceso no lo cumple. Su ejemplo es la tienda en línea, donde todas las páginas, desde el principio hasta el pago, deben ser conformes para que lo sea cualquiera de ellas.",
+      "legalReference": "WCAG 2.2, requisito de conformidad 5.2.3"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0024",
+      "statement": "Según Media Queries Level 3, una lista de consultas de medios separadas por comas, como la de la regla @media (orientation: portrait), (min-width: 800px), es verdadera:",
+      "options": [
+        {
+          "text": "Cuando se cumplen simultáneamente las consultas de la lista",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando se cumple la mayoría de las consultas de la lista",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando se cumplen una o varias de las consultas de la lista",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuando se cumple exactamente una de las consultas de la lista",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el apartado 2, «If one or more of the media queries in the comma-separated list are true, the whole list is true, and otherwise false»: la coma funciona como un OR lógico, mientras que la palabra clave and equivale a un AND. Por eso no es necesario que se cumplan todas, ni la mayoría, y la lista sigue siendo verdadera si se cumplen las dos consultas a la vez.",
+      "legalReference": "W3C Media Queries Level 3, §2"
+    },
+    {
+      "key": "malaga-programador-c1/accesibilidad-usabilidad/0025",
+      "statement": "Según el Process Document del W3C (2025), un Group Note (nota de grupo) se publica para:",
+      "options": [
+        {
+          "text": "Documentar un conjunto de valores u otros datos que pueden actualizarse sin intervención del grupo",
+          "isCorrect": false
+        },
+        {
+          "text": "Proporcionar una referencia estable de un documento útil que no pretende ser un estándar formal",
+          "isCorrect": true
+        },
+        {
+          "text": "Producir una especificación normativa sujeta a revisión amplia y a experiencia de implementación",
+          "isCorrect": false
+        },
+        {
+          "text": "Comprometer a los participantes a conceder licencias libres de derechos para las implementaciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el apartado 6.4.1, «A Group Note (NOTE) is published to provide a stable reference for a useful document that is not intended to be a formal standard». Los registros (§6.5) sirven para documentar colecciones de valores u otros datos, la vía de Recomendaciones produce especificaciones normativas con revisión amplia y experiencia de implementación (§6.1) y la Patent Policy «does not apply any licensing requirements or commitments for Notes or Note Drafts».",
+      "legalReference": "W3C Process Document (2025), §6.4.1"
     }
   ]
 }
