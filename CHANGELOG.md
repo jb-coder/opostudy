@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Mantenimiento
+
+- Hoja de ruta: v0.9.0 trae mejoras previas al despliegue (aviso de versión, informes de fallos, tests personalizados, fecha del examen y limpieza de simulacros) y el despliegue en VPS pasa a v0.10.0.
+
 ## [0.8.0] - 2026-12-05
 
 Segunda ronda de preguntas completa: las tandas 3 a 10 añaden 480 preguntas y los 40 temas pasan a tener 25 cada uno, 1000 en total.
