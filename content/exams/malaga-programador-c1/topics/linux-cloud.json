@@ -455,7 +455,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "Según el manual de coreutils, si el último argumento es un directorio, «cp copies each source file to the specified directory, using the sources’ names», y las opciones -R, -a y -r hacen que cp copie «recursively by descending into source directories». Como dst ya es un directorio, cp -r src dst crea dst/src, con a.txt dentro, y ls dst escribe solo «src». Ejecutado en debian:stable-slim (coreutils 9.7) y en ubuntu:24.04 (9.4) con el mismo resultado.",
+      "explanation": "Según el manual de coreutils, si el último argumento es un directorio, «cp copies each source file to the specified directory, using the sources’ names», y las opciones -R, -a y -r hacen que cp copie «recursively by descending into source directories». Como dst ya es un directorio, cp -r src dst crea dst/src, con a.txt dentro, y ls dst escribe solo «src».",
       "legalReference": "GNU coreutils 9.12, «cp invocation»"
     },
     {
@@ -479,7 +479,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "Según el manual de coreutils, cuando solo se da -s y no se traduce, «tr replaces each input sequence of a repeated character that is in array1 with a single occurrence of that character». Solo se comprimen las repeticiones de a y de b (aabb pasa a ab); la c no figura en el conjunto y se queda como cc: el resultado es abcc. Comprimir todos los caracteres repetidos daría abc, y borrar a y b (opción -d) daría cc. Ejecutado en debian:stable-slim (coreutils 9.7) y en ubuntu:24.04 (9.4) con el mismo resultado.",
+      "explanation": "Según el manual de coreutils, cuando solo se da -s y no se traduce, «tr replaces each input sequence of a repeated character that is in array1 with a single occurrence of that character». Solo se comprimen las repeticiones de a y de b (aabb pasa a ab); la c no figura en el conjunto y se queda como cc: el resultado es abcc. Comprimir todos los caracteres repetidos daría abc, y borrar a y b (opción -d) daría cc.",
       "legalReference": "GNU coreutils 9.12, «tr invocation»"
     },
     {
@@ -508,7 +508,7 @@
     },
     {
       "key": "malaga-programador-c1/linux-cloud/0022",
-      "statement": "Un ayuntamiento contrata a un proveedor de nube máquinas virtuales para ejecutar sus propias aplicaciones. Según el NIST SP 800-145, ¿sobre cuál de estos elementos tiene control?",
+      "statement": "Un ayuntamiento contrata a un proveedor de nube máquinas virtuales para ejecutar sus propias aplicaciones. Según el NIST SP 800-145, ¿cuál de estos elementos puede llegar a controlar, aunque sea de forma limitada?",
       "options": [
         {
           "text": "Los servidores físicos que alojan esas máquinas",
@@ -523,11 +523,11 @@
           "isCorrect": false
         },
         {
-          "text": "Los sistemas operativos instalados en esas máquinas",
+          "text": "El cortafuegos propio de cada una de esas máquinas",
           "isCorrect": true
         }
       ],
-      "explanation": "Es el modelo de infraestructura como servicio (IaaS): «The consumer does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications; and possibly limited control of select networking components (e.g., host firewalls)». La nota 2 define la infraestructura de nube como «the collection of hardware and software that enables the five essential characteristics of cloud computing», de modo que los servidores físicos y el software de virtualización y de gestión forman parte de ella y quedan fuera del control del consumidor.",
+      "explanation": "Es el modelo de infraestructura como servicio (IaaS): «The consumer does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications; and possibly limited control of select networking components (e.g., host firewalls)», como el cortafuegos de cada máquina. La nota 2 define la infraestructura de nube como «the collection of hardware and software that enables the five essential characteristics of cloud computing», de modo que los servidores físicos y el software de virtualización y de gestión forman parte de ella y quedan fuera del control del consumidor.",
       "legalReference": "NIST SP 800-145, §2 (nota 2)"
     },
     {
@@ -575,7 +575,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "Según el NIST SP 500-292, entre los servicios del intermediario figura la agregación: «A cloud broker combines and integrates multiple services into one or more new services». Adquirir y gestionar la infraestructura informática es propio del proveedor (§2.3), proporcionar la conectividad y el transporte, del transportista (§2.6), y navegar por el catálogo de servicios del proveedor y contratar el servicio, del consumidor (§2.2).",
+      "explanation": "Según el NIST SP 500-292, entre los servicios del intermediario figura la agregación: «A cloud broker combines and integrates multiple services into one or more new services». Las otras tres actividades corresponden a otros actores de la arquitectura de referencia (§2.2, §2.3 y §2.6), no al intermediario.",
       "legalReference": "NIST SP 500-292, §2.5 (contraste con §2.2, §2.3 y §2.6)"
     },
     {
@@ -599,7 +599,7 @@
           "isCorrect": true
         }
       ],
-      "explanation": "Según el NIST SP 500-292, «A cloud auditor is a party that can perform an independent examination of cloud service controls with the intent to express an opinion thereon». El consumidor es quien mantiene una relación comercial con el proveedor y usa su servicio (§2.2), el proveedor es quien lo pone a disposición (§2.3) y el transportista, el intermediario que proporciona la conectividad y el transporte (§2.6).",
+      "explanation": "Según el NIST SP 500-292, «A cloud auditor is a party that can perform an independent examination of cloud service controls with the intent to express an opinion thereon». El consumidor es quien mantiene una relación comercial con el proveedor y usa su servicio (§2.2), el proveedor es quien lo pone a disposición (§2.3) y el transportista, quien proporciona la conectividad y el transporte (§2.6).",
       "legalReference": "NIST SP 500-292, §2.4 (contraste con §2.2, §2.3 y §2.6)"
     }
   ]

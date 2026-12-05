@@ -427,11 +427,11 @@
           "isCorrect": true
         },
         {
-          "text": "Contiene un único elemento raíz y sus elementos anidan correctamente unos dentro de otros",
+          "text": "Tiene una declaración de tipo de documento, aunque no cumpla sus restricciones",
           "isCorrect": false
         }
       ],
-      "explanation": "El apartado 2.8 establece que «An XML document is valid if it has an associated document type declaration and if the document complies with the constraints expressed in it». Estar bien formado es otra cosa (apartado 2.1: un único elemento raíz, elementos correctamente anidados y entidades analizadas bien formadas), y el propio apartado 2.8 presenta como «well-formed but not valid» un documento que empieza con una declaración XML pero no tiene declaración de tipo de documento.",
+      "explanation": "El apartado 2.8 establece que «An XML document is valid if it has an associated document type declaration and if the document complies with the constraints expressed in it». Estar bien formado es otra cosa (apartado 2.1: entre otras condiciones, entidades analizadas bien formadas); tener la declaración de tipo de documento no basta si el documento incumple sus restricciones, y el propio apartado 2.8 presenta como «well-formed but not valid» un documento que empieza con una declaración XML pero no tiene declaración de tipo de documento.",
       "legalReference": "XML 1.0 (5.ª ed.), §2.8 y §2.1"
     },
     {

@@ -307,11 +307,11 @@
           "isCorrect": false
         },
         {
-          "text": "Un flujo de secuencia por defecto, que se toma cuando la condición es falsa",
+          "text": "Una asociación que enlace el flujo condicional con una anotación de texto",
           "isCorrect": false
         }
       ],
-      "explanation": "Un flujo de secuencia condicional que sale de una actividad «MUST be drawn with a mini-diamond marker at the beginning of the connector» y, además, «If a conditional Sequence Flow is used from a source Activity, then there MUST be at least one other outgoing Sequence Flow from that Activity». No basta con el flujo condicional, aunque la condición decida si el proceso continúa. El flujo de mensaje comunica participantes distintos, no resultados de condiciones, y el flujo por defecto es una posibilidad, no un requisito.",
+      "explanation": "Un flujo de secuencia condicional que sale de una actividad «MUST be drawn with a mini-diamond marker at the beginning of the connector» y, además, «If a conditional Sequence Flow is used from a source Activity, then there MUST be at least one other outgoing Sequence Flow from that Activity». No basta con el flujo condicional, aunque la condición decida si el proceso continúa. El flujo de mensaje comunica participantes distintos, no resultados de condiciones, y una asociación enlaza artefactos, como las anotaciones de texto, sin ser un flujo de secuencia ni un requisito de esta regla.",
       "legalReference": "BPMN 2.0.2, §8.4.13"
     },
     {
@@ -427,7 +427,7 @@
           "isCorrect": false
         },
         {
-          "text": "Cada vez que se dispara su evento de inicio mientras el proceso padre está activo, por lo que puede ocurrir varias veces",
+          "text": "Cuando se dispara su evento de inicio mientras el proceso padre está activo, por lo que puede ocurrir varias veces",
           "isCorrect": true
         }
       ],
@@ -460,7 +460,7 @@
     },
     {
       "key": "malaga-programador-c1/bpmn/0020",
-      "statement": "Según BPMN 2.0.2, a diferencia de un mensaje (Message), un disparador de señal (Signal) se utiliza típicamente para:",
+      "statement": "Según BPMN 2.0.2, un disparador de señal (Signal) se utiliza típicamente para:",
       "options": [
         {
           "text": "Recibir un disparador generado fuera del pool en el que se publica",
