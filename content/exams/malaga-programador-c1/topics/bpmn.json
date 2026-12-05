@@ -463,7 +463,7 @@
       "statement": "Según BPMN 2.0.2, un disparador de señal (Signal) se utiliza típicamente para:",
       "options": [
         {
-          "text": "Recibir un disparador generado fuera del pool en el que se publica",
+          "text": "Esperar a que se cumpla una condición de tiempo o de estado antes de disparar el evento",
           "isCorrect": false
         },
         {
@@ -479,7 +479,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "Según la norma, «Signals are triggers generated in the Pool they are published» y «They are typically used for broadcast communication within and across Processes, across Pools, and between Process diagrams». Los mensajes, en cambio, «are triggers, which are generated outside of the Pool they are published in» y, para llegar a una instancia concreta, usan la correlación. Suspender la ejecución en el punto donde se lanza es propio de los disparadores de error: «Error triggers are critical and suspend execution at the location of throwing».",
+      "explanation": "Según la norma, «Signals are triggers generated in the Pool they are published» y «They are typically used for broadcast communication within and across Processes, across Pools, and between Process diagrams». Llegar a una instancia concreta mediante la correlación es propio de los mensajes, y esperar a que se cumpla una condición de tiempo o de estado, de los disparadores de temporizador y condicionales: «they wait for a time based or status based condition respectively to trigger the catch Event». Suspender la ejecución en el punto donde se lanza es propio de los disparadores de error: «Error triggers are critical and suspend execution at the location of throwing».",
       "legalReference": "BPMN 2.0.2, §10.5.1"
     },
     {

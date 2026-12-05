@@ -279,7 +279,7 @@
           "isCorrect": false
         },
         {
-          "text": "Forma parte de la clave primaria de la tabla, porque identifica el subtipo de cada ocurrencia",
+          "text": "Forma parte de la clave primaria, porque identifica el subtipo de cada ocurrencia",
           "isCorrect": false
         },
         {
@@ -327,7 +327,7 @@
           "isCorrect": true
         },
         {
-          "text": "la cumplen más relaciones que la 2FN, porque tiene menos restricciones",
+          "text": "satisface menos restricciones que una relación en segunda forma normal",
           "isCorrect": false
         },
         {
@@ -335,7 +335,7 @@
           "isCorrect": false
         }
       ],
-      "explanation": "Métrica v3 explica que, cuantas más restricciones existan, menos relaciones las satisfacen: «una relación en tercera forma normal estará también en segunda y en primera forma normal». Cada forma normal añade condiciones a las de la anterior, así que incluye sus requisitos, y una relación en 3FN no puede incumplir la 1FN ni la 2FN. Por eso mismo, la 3FN la cumplen menos relaciones que la 2FN, no más.",
+      "explanation": "Métrica v3 explica que, cuantas más restricciones existan, menos relaciones las satisfacen: «una relación en tercera forma normal estará también en segunda y en primera forma normal». Cada forma normal añade condiciones a las de la anterior, así que incluye sus requisitos, y una relación en 3FN no puede incumplir la 1FN ni la 2FN. Por eso mismo, una relación en 3FN satisface más restricciones que una en 2FN, no menos.",
       "legalReference": "Métrica v3, Técnicas y prácticas, «Normalización», Descripción"
     },
     {
