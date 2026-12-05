@@ -6,6 +6,26 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-05
+
+Segunda ronda de preguntas completa: las tandas 3 a 10 añaden 480 preguntas y los 40 temas pasan a tener 25 cada uno, 1000 en total.
+
+### Añadido
+
+- Tanda 3: notificaciones, sede y Carpeta Ciudadana, registro y expediente electrónico (#158).
+- Tanda 4: SIA y DIR3, firma electrónica, Cl@ve y factura electrónica (#159).
+- Tanda 5: protección de datos, Facturae, transparencia, prevención de riesgos e igualdad (#160).
+- Tanda 6: redes SARA y NEREA, ENS, auditoría informática y protección del software (#161).
+- Tanda 7: Linux y nube, bases de datos y SQL, BPMN y SOA (#162).
+- Tanda 8: accesibilidad y usabilidad, normalización, HTML/CSS/JavaScript y servidores web (#163).
+- Tanda 10: metodologías ágiles y Métrica, Gantt y PERT, control de versiones y pruebas (#164).
+- Tanda 9: Java, .NET, PHP y arquitectura MVC (#165).
+
+### Mantenimiento
+
+- Referencias de preguntas ya publicadas actualizadas a las versiones vigentes de sus fuentes (man-pages 6.20, coreutils 9.12, estándar HTML del 05-12-2026 y Ansible core 2.22), tras comprobar que siguen respaldando la respuesta correcta (#162-#164).
+- Dependencias actualizadas: JsonSchema.Net 9.7.1, Refit 17.1.0 y Scalar.AspNetCore 3.4.1 (#150-#152).
+
 ## [0.7.0] - 2026-12-04
 
 Rediseño visual y accesible de toda la app: paleta, tipografía e iconos propios, navegación con pestañas y las 17 pantallas migradas. Además, una auditoría WCAG 2.2 AA completa en el emulador.
@@ -173,7 +193,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/jb-coder/opostudy/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/jb-coder/opostudy/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/jb-coder/opostudy/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jb-coder/opostudy/compare/v0.4.0...v0.5.0
