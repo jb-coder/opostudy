@@ -241,6 +241,366 @@
       ],
       "explanation": "password_hash() genera una sal aleatoria en cada llamada, así que dos hashes de la misma contraseña son distintos y la comparación === da false. El algoritmo, el coste y la sal forman parte del hash devuelto, de modo que password_verify() tiene toda la información y no necesita la sal por separado. Las dos verificaciones dan true.",
       "legalReference": "Manual de PHP, «password_hash»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0011",
+      "statement": "En PHP 8, se ejecuta este código:\n\necho get_debug_type(PHP_INT_MAX + 1);\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra int, porque el resultado da la vuelta y pasa a ser PHP_INT_MIN",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra un error ArithmeticError sin capturar, porque el resultado no cabe en un int",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra float, porque un resultado fuera del rango de int pasa a ser un float",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra int, porque el resultado se satura y se queda en PHP_INT_MAX",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "PHP no desborda los enteros: «an operation which results in a number beyond the bounds of the int type will return a float instead». PHP_INT_MAX + 1 es, por tanto, un float. Los otros comportamientos (dar la vuelta hasta PHP_INT_MIN, saturar en PHP_INT_MAX o lanzar ArithmeticError) no son los de PHP para la suma de enteros.",
+      "legalReference": "Manual de PHP, «Integers»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0012",
+      "statement": "En PHP 8, se ejecuta este código:\n\necho get_debug_type(6 / 3), \" \", get_debug_type(7 / 2), \" \", -7 % 3;\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra int float -1",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra float float 2",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra int int 2",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra float int -1",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual dice que «The division operator / returns a float value unless the two operands are int (or numeric strings which are type juggled to int) and the numerator is a multiple of the divisor, in which case an integer value will be returned». Por eso 6 / 3 es int y 7 / 2 es float. Del resto, «the result of $a % $b will have the same sign as $a», así que -7 % 3 vale -1 y no 2.",
+      "legalReference": "Manual de PHP, «Arithmetic»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0013",
+      "statement": "En PHP 8, se ejecuta este código:\n\n$a = [];\n$a[\"1\"] = \"a\";\n$a[1] = \"b\";\n$a[true] = \"c\";\n$a[\"01\"] = \"d\";\necho count($a), $a[1];\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra 1d, porque \"01\" se convierte también en la clave entera 1, como \"1\" y true",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 3c, porque la cadena \"1\" es una clave distinta de la clave entera 1 y de true",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 4b, porque cada valor de un tipo distinto crea una clave nueva en el array",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 2c, porque \"1\" y true pasan a ser la clave entera 1 y \"01\" sigue siendo cadena",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Según el manual, «the key \"8\" will actually be stored under 8», pero «\"08\" will not be cast, as it isn't a valid decimal integer»; y «the key true will actually be stored under 1». Así, \"1\", 1 y true son la misma clave 1 (el último valor, \"c\", sobrescribe a los anteriores) y \"01\" es otra clave de tipo cadena: quedan 2 elementos y $a[1] vale \"c\".",
+      "legalReference": "Manual de PHP, «Arrays»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0014",
+      "statement": "En PHP 8, se ejecuta este código:\n\nfunction f() { static $n = 0; return ++$n; }\nfunction g() { $n = 0; return ++$n; }\necho f(), f(), g(), g();\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra 1212, porque las variables locales conservan su valor entre llamadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 1211, porque f() conserva su variable entre llamadas y g() la reinicia",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra 1111, porque cada llamada a una función empieza con sus variables a cero",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 1234, porque f() y g() comparten la variable $n al llamarse igual",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«A static variable exists only in a local function scope, but it does not lose its value when program execution leaves this scope», y se inicializa solo en la primera llamada: f() devuelve 1 y 2. En cambio, en una variable local normal «every time it is called it sets $a to 0», así que g() devuelve 1 las dos veces. La salida es 1211; cada función tiene su propia $n.",
+      "legalReference": "Manual de PHP, «Variable scope»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0015",
+      "statement": "En PHP 8, el fichero lib.php contiene <?php declare(strict_types=1); function twice(int $n) { return $n * 2; } y otro script de la misma carpeta, que no declara strict_types, ejecuta este código:\n\nrequire __DIR__ . \"/lib.php\";\necho twice(\"5\");\n\n¿Qué ocurre?",
+      "options": [
+        {
+          "text": "Muestra 10, porque el modo estricto solo afecta a las llamadas hechas desde el fichero que lo declara",
+          "isCorrect": true
+        },
+        {
+          "text": "Lanza TypeError, porque el modo estricto afecta a las funciones definidas en el fichero que lo declara",
+          "isCorrect": false
+        },
+        {
+          "text": "Lanza TypeError, porque el modo estricto afecta a todo el script en cuanto un fichero lo declara",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 10 y un aviso de conversión, porque el modo estricto solo afecta a las funciones internas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«Strict typing applies to function calls made from within the file with strict typing enabled, not to the functions declared within that file». Si un fichero sin modo estricto llama a una función definida en uno que sí lo tiene, «the caller's preference (coercive typing) will be respected, and the value will be coerced»: \"5\" se convierte en 5 y twice() devuelve 10 sin avisos. Con la declaración en el fichero que llama, la misma llamada lanzaría TypeError.",
+      "legalReference": "Manual de PHP, «Type declarations»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0016",
+      "statement": "En PHP 8, se ejecuta este código:\n\nfunction vol(int $w = 2, int $h = 3, int $d = 4) { return $w * $h * $d; }\necho vol(5, d: 1);\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra 20, porque el argumento con nombre se asigna al siguiente parámetro, que es $h",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 60, porque el argumento con nombre se ignora y $d vale su valor por defecto",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra un Error, porque no se pueden mezclar argumentos posicionales y con nombre",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 15, porque el argumento con nombre permite saltar $h y dejarle su valor por defecto",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Los argumentos con nombre se pasan «based on the parameter name, rather than the parameter position», y «allows skipping default values arbitrarily»; el manual añade que «named arguments can be used to skip over multiple optional parameters». Aquí $w vale 5, $h conserva su valor por defecto (3) y $d vale 1: 5 * 3 * 1 = 15. Los argumentos con nombre pueden ir después de los posicionales.",
+      "legalReference": "Manual de PHP, «Function parameters and arguments»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0017",
+      "statement": "En PHP 8, se ejecuta este código:\n\n$a = [1, 2];\n$b = [3, 4, 5];\necho count($a + $b), count(array_merge($a, $b));\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra 55, porque + y array_merge añaden al final los elementos del segundo array",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra un TypeError, porque el operador + no admite arrays como operandos",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 35, porque + conserva las claves del primer array y array_merge renumera las numéricas",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra 33, porque + y array_merge conservan las claves del primer array y descartan las repetidas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«The + operator returns the right-hand array appended to the left-hand array; for keys that exist in both arrays, the elements from the left-hand array will be used, and the matching elements from the right-hand array will be ignored»: las claves 0 y 1 se repiten y solo se añade la clave 2, de modo que el resultado tiene 3 elementos. En array_merge, «Values in the input arrays with numeric keys will be renumbered with incrementing keys starting from zero in the result array»: quedan 5 elementos.",
+      "legalReference": "Manual de PHP, «Array» (operadores) y «array_merge»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0018",
+      "statement": "En PHP 8, se ejecuta este código:\n\nforeach ([1, 2, 3] as $i) {\n  foreach ([1, 2, 3] as $j) {\n    if ($j == 2) continue 2;\n    echo $i, $j, \" \";\n  }\n  echo \"| \";\n}\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra 11 | 21 | 31 |, porque continue 2 sale del bucle interno y sigue después de él",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 11 21 31, porque continue 2 salta a la siguiente iteración del bucle externo",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra 11 13 | 21 23 | 31 33 |, porque continue 2 omite la iteración actual del bucle interno",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 11, porque continue 2 sale de los dos bucles a la vez",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«continue accepts an optional numeric argument which tells it how many levels of enclosing loops it should skip to the end of». Con continue 2 se salta al final del bucle externo, es decir, a su siguiente iteración, sin llegar al echo \"| \". Con $j == 2 se corta el bucle interno tras mostrar 11, 21 y 31. Un simple continue o un break darían las otras salidas de las opciones (con barras).",
+      "legalReference": "Manual de PHP, «continue»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0019",
+      "statement": "En PHP 8, se ejecuta este código:\n\nclass Box { public function __construct(public readonly stdClass $data) {} }\n$b = new Box(new stdClass);\n$b->data->n = 5;\necho $b->data->n;\n\n¿Qué ocurre?",
+      "options": [
+        {
+          "text": "Lanza Error, porque readonly impide cambiar también el contenido del objeto guardado",
+          "isCorrect": false
+        },
+        {
+          "text": "Lanza TypeError, porque la propiedad readonly no admite un objeto de tipo stdClass",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra una cadena vacía, porque la propiedad n no llega a crearse en el objeto",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 5, porque readonly impide reasignar la propiedad, no cambiar el objeto",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La propiedad readonly impide cambiar lo que guarda $data, no el estado interno del objeto guardado: «readonly properties do not preclude interior mutability. Objects (or resources) stored in readonly properties may still be modified internally». Por eso $b->data->n = 5 es legal y se muestra 5; lo que lanzaría Error («Cannot modify readonly property») sería asignar otro objeto a $b->data.",
+      "legalReference": "Manual de PHP, «Properties»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0020",
+      "statement": "En PHP 8, se ejecuta este código:\n\ntrait A { public function hi() { return \"A\"; } }\ntrait B { public function hi() { return \"B\"; } }\nclass C { use A, B { B::hi insteadof A; A::hi as hiA; } }\n$c = new C;\necho $c->hi(), $c->hiA();\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra BB, porque as copia el método elegido por insteadof con otro nombre",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra un error fatal, porque insteadof no resuelve el conflicto entre los dos traits",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra BA, porque insteadof elige B::hi para hi() y as crea el alias hiA para A::hi",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra AB, porque insteadof elige el primer trait de la lista y as da el alias al segundo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«If two Traits insert a method with the same name, a fatal error is produced, if the conflict is not explicitly resolved» y para resolverlo «the insteadof operator needs to be used to choose exactly one of the conflicting methods». Aquí B::hi insteadof A deja hi() de B; además, «the as operator can be used to add an alias to one of the methods», de modo que A::hi as hiA añade el alias hiA con el método de A. La salida es BA.",
+      "legalReference": "Manual de PHP, «Traits»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0021",
+      "statement": "En PHP 8, se ejecuta este código:\n\nenum Level: int { case Low = 1; case High = 2; }\necho Level::tryFrom(3) === null ? \"null\" : \"case\";\ntry { Level::from(3); } catch (ValueError $e) { echo \"V\"; }\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra nullV, porque tryFrom() devuelve null si no hay caso y from() lanza ValueError",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra null, porque tryFrom() y from() devuelven null si no hay caso",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra caseV, porque tryFrom() devuelve el primer caso cuando el valor no existe",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra un error fatal, porque tryFrom() lanza ValueError si no hay caso",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En una enumeración con valor, «from(int|string): self» devuelve el caso correspondiente y, «If one is not found, it will throw a ValueError»; en cambio «tryFrom(int|string): ?self» devuelve el caso y, «If one is not found, it will return null». Con 3, que no es valor de Low ni de High, tryFrom() da null (se muestra null) y from() lanza ValueError, que el catch captura (se muestra V).",
+      "legalReference": "Manual de PHP, «Backed enumerations»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0022",
+      "statement": "En PHP 8, se ejecuta este código:\n\nfunction g() { yield 1; yield from [2, 3]; yield 4; }\nforeach (g() as $k => $v) echo \"$k=$v \";\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra 0=1 1=2 2=3 3=4, porque yield from renumera las claves del array con las del generador",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 0=1 0=2 1=3 1=4, porque yield from conserva las claves del array y yield sigue su cuenta",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra 0=1 0=2 1=3 2=4, porque yield from conserva las claves del array y el generador sigue tras ellas",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra 0=1 0=2 1=3 0=4, porque yield from reinicia la numeración de las claves del generador",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«yield from does not reset the keys. It preserves the keys returned by the Traversable object, or array». Los elementos 2 y 3 salen con las claves 0 y 1 del array, y el yield externo conserva su propio contador de claves: el primero fue la clave 0 y el siguiente es la 1. La salida es 0=1 0=2 1=3 1=4, con claves repetidas (por eso iterator_to_array() sobrescribiría valores).",
+      "legalReference": "Manual de PHP, «Generator syntax»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0023",
+      "statement": "En PHP 8, el fichero empieza con la línea namespace App; y ejecuta este código:\n\ntry { echo strtoupper(\"a\"); } catch (\\Error $e) { echo \"F\"; }\ntry { new Exception(\"x\"); echo \"C\"; } catch (\\Error $e) { echo \"E\"; }\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra AC, porque funciones y clases recurren al espacio global si no existen en App",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra FE, porque ni las funciones ni las clases recurren al espacio global",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra A y termina con un error fatal, porque una clase inexistente no lanza un Error capturable",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra AE, porque las funciones recurren al espacio global y las clases no",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Dentro de un espacio de nombres, «For functions and constants, PHP will fall back to global functions or constants if a namespaced function or constant does not exist», por lo que strtoupper() se resuelve y se muestra A. Con las clases no ocurre: «Class names always resolve to the current namespace name». new Exception busca App\\Exception, que no existe, y lanza Error (se muestra E); haría falta \\Exception o use Exception.",
+      "legalReference": "Manual de PHP, «Fallback to global space»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0024",
+      "statement": "En PHP 8, un script se ejecuta en un servidor web y contiene este código:\n\nob_start();\necho \"Hi\";\nheader(\"X-Mode: buffered\");\nob_end_flush();\n\n¿Qué ocurre?",
+      "options": [
+        {
+          "text": "PHP emite un Warning de cabeceras ya enviadas, porque echo ya ha producido salida antes de header()",
+          "isCorrect": false
+        },
+        {
+          "text": "PHP lanza una excepción, porque header() no puede llamarse con el búfer de salida activo",
+          "isCorrect": false
+        },
+        {
+          "text": "La respuesta lleva X-Mode sin avisos, porque el texto de echo sigue en el búfer",
+          "isCorrect": true
+        },
+        {
+          "text": "La respuesta no lleva la cabecera X-Mode, porque ob_end_flush() descarta las cabeceras pendientes",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«header() must be called before any actual output is sent», pero «Output buffering can be used to avoid the requirement that nothing is output before header() is called»: con ob_start(), «While output buffering is active no output is sent from the script, instead the output is stored in an internal buffer». El echo no ha enviado nada, header() se acepta y ob_end_flush() envía después la cabecera y el cuerpo. Sin ob_start(), PHP emitiría el Warning.",
+      "legalReference": "Manual de PHP, «header» y «Output Buffering»"
+    },
+    {
+      "key": "malaga-programador-c1/php/0025",
+      "statement": "En PHP 8, el navegador envía una petición con la cabecera Cookie: lang=en a un script que contiene este código:\n\nsetcookie(\"lang\", \"es\");\necho $_COOKIE[\"lang\"];\n\n¿Qué muestra?",
+      "options": [
+        {
+          "text": "Muestra en, porque $_COOKIE reúne las cookies recibidas y no la enviada ahora",
+          "isCorrect": true
+        },
+        {
+          "text": "Muestra es, porque setcookie() actualiza $_COOKIE al mismo tiempo que envía la cabecera",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra un aviso de clave no definida, porque setcookie() borra antes la cookie recibida",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra es, porque el navegador recibe la nueva cookie y la devuelve en la misma petición",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«Any cookies sent to the server from the client will automatically be included into a $_COOKIE auto-global array». setcookie() solo define una cookie «to be sent along with the rest of the HTTP headers», y «Once the cookies have been set, they can be accessed on the next page load with the $_COOKIE array». Por eso, en esta petición $_COOKIE[\"lang\"] sigue valiendo en; el valor es llegará en la siguiente.",
+      "legalReference": "Manual de PHP, «setcookie» y «Cookies»"
     }
   ]
 }

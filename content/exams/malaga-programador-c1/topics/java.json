@@ -241,6 +241,366 @@
       ],
       "explanation": "Con el ámbito prototype, el contenedor instancia, configura y ensambla el bean y se lo entrega al cliente sin guardar registro de él. Por eso las llamadas de inicialización se ejecutan, pero las de destrucción configuradas no. El cliente debe limpiar los objetos y liberar los recursos que retengan. Es una diferencia respecto a los demás ámbitos.",
       "legalReference": "Spring Framework 7.1, «Bean Scopes»"
+    },
+    {
+      "key": "malaga-programador-c1/java/0011",
+      "statement": "Según la JVMS, ¿qué hace la máquina virtual con los campos estáticos de una clase durante la preparación (preparation), una de las fases del enlace?",
+      "options": [
+        {
+          "text": "Los crea y les da el valor de su inicializador explícito",
+          "isCorrect": false
+        },
+        {
+          "text": "Los crea y les da el valor por defecto de su tipo",
+          "isCorrect": true
+        },
+        {
+          "text": "Los crea y les da el valor que fije el bloque estático de la clase",
+          "isCorrect": false
+        },
+        {
+          "text": "Los crea y les da el valor que devuelva el constructor de la clase",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La preparación consiste en «creating the static fields for a class or interface and initializing such fields to their default values». No ejecuta código de la máquina virtual: «explicit initializers for static fields are executed as part of initialization (§5.5), not preparation». Por eso el valor de un inicializador o de un bloque estático no se asigna en esta fase, y un constructor solo se ejecuta al crear instancias.",
+      "legalReference": "JVMS (Java SE 25), §5.4.2"
+    },
+    {
+      "key": "malaga-programador-c1/java/0012",
+      "statement": "Según la JVMS, ¿qué estructura del marco (frame) actual contiene los dos valores int que suma la instrucción iadd y recibe después la suma?",
+      "options": [
+        {
+          "text": "El array de variables locales (local variables) del marco",
+          "isCorrect": false
+        },
+        {
+          "text": "El registro pc (pc register) del hilo actual",
+          "isCorrect": false
+        },
+        {
+          "text": "El grupo de constantes (run-time constant pool) de la clase",
+          "isCorrect": false
+        },
+        {
+          "text": "La pila de operandos (operand stack) del marco",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Cada marco tiene «its own operand stack» además de sus variables locales. Las instrucciones cargan valores en esa pila y «Other Java Virtual Machine instructions take operands from the operand stack, operate on them, and push the result back onto the operand stack». Para iadd, los dos int deben ser los dos valores de la cima de la pila de operandos. Las variables locales guardan parámetros y variables, y el registro pc es propio de cada hilo.",
+      "legalReference": "JVMS (Java SE 25), §2.6 y §2.6.2"
+    },
+    {
+      "key": "malaga-programador-c1/java/0013",
+      "statement": "En Java, ¿qué imprime este código dentro de main?\n\nclass A { A() { show(); } void show() { System.out.print(\"A \"); } }\nclass B extends A { int x = 7; void show() { System.out.print(x + \" \"); } }\n\nnew B().show();",
+      "options": [
+        {
+          "text": "0 7",
+          "isCorrect": true
+        },
+        {
+          "text": "7 7",
+          "isCorrect": false
+        },
+        {
+          "text": "A 7",
+          "isCorrect": false
+        },
+        {
+          "text": "0 0",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Al crear la instancia, todas sus variables se inicializan a su valor por defecto, y el constructor de A se ejecuta antes que los inicializadores de B. Como el método show está sobrescrito, el constructor de A llama a la versión de B, que todavía ve x con el valor por defecto, 0. Después se ejecuta el inicializador de x y la llamada explícita a show imprime 7. Según el texto, «these overriding methods are used, even before the new object is completely initialized».",
+      "legalReference": "JLS (Java SE 25), §12.5"
+    },
+    {
+      "key": "malaga-programador-c1/java/0014",
+      "statement": "En Java, ¿qué imprime este código dentro de main?\n\nchar c = 'a';\nc += 1;\nSystem.out.println(c);",
+      "options": [
+        {
+          "text": "98, porque la suma de un char y un int da un int que se guarda en c",
+          "isCorrect": false
+        },
+        {
+          "text": "No compila, porque c + 1 es un int y no se asigna a un char sin conversión explícita",
+          "isCorrect": false
+        },
+        {
+          "text": "b, porque la asignación compuesta convierte el resultado al tipo de c",
+          "isCorrect": true
+        },
+        {
+          "text": "No compila, porque el operador += no está definido para el tipo char",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Una asignación compuesta «E1 op= E2 is equivalent to E1 = (T) ((E1) op (E2)), where T is the type of E1», es decir, incluye una conversión implícita al tipo de la variable. Por eso c += 1 compila y deja en c el carácter 'b', mientras que c = c + 1 sí daría error de compilación. println recibe un char, así que imprime el carácter y no el número 98.",
+      "legalReference": "JLS (Java SE 25), §15.26.2"
+    },
+    {
+      "key": "malaga-programador-c1/java/0015",
+      "statement": "En Java, se declara la clase T con tres sobrecargas de f y, dentro de main de otra clase, se ejecuta T.f(5). ¿Qué se imprime?\n\nclass T {\n  static void f(long x) { System.out.print(\"long\"); }\n  static void f(Integer x) { System.out.print(\"Integer\"); }\n  static void f(int... x) { System.out.print(\"varargs\"); }\n}",
+      "options": [
+        {
+          "text": "long, porque la primera fase admite la ampliación de int a long pero no el boxing",
+          "isCorrect": true
+        },
+        {
+          "text": "Integer, porque el boxing de 5 a Integer es la conversión más específica para el argumento",
+          "isCorrect": false
+        },
+        {
+          "text": "varargs, porque se prefiere la aridad variable cuando hay varias sobrecargas aplicables",
+          "isCorrect": false
+        },
+        {
+          "text": "No compila, porque las tres sobrecargas son aplicables y ninguna es más específica",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La resolución de sobrecarga se hace en fases. La primera «performs overload resolution without permitting boxing or unboxing conversion, or the use of variable arity method invocation», y los contextos de invocación estricta admiten la conversión primitiva de ampliación (int a long). Como f(long) es aplicable ya en esa fase, se elige sin llegar a la fase del boxing (donde estaría f(Integer)) ni a la de aridad variable, y se imprime long.",
+      "legalReference": "JLS (Java SE 25), §15.12.2 y §5.3"
+    },
+    {
+      "key": "malaga-programador-c1/java/0016",
+      "statement": "En Java, un record declara un constructor compacto (sin lista de parámetros) que corrige uno de los valores recibidos y no hace nada más. ¿Cómo quedan inicializados los campos del record?",
+      "options": [
+        {
+          "text": "Cada campo se asigna en el cuerpo con this.campo, y sin esa asignación el código no compila",
+          "isCorrect": false
+        },
+        {
+          "text": "Cada campo se asigna en una llamada a this(...) al final del cuerpo, con los parámetros cambiados",
+          "isCorrect": false
+        },
+        {
+          "text": "Cada campo se declara antes como private final en el record, con el mismo nombre que el componente",
+          "isCorrect": false
+        },
+        {
+          "text": "Cada campo se inicializa de forma implícita al terminar el cuerpo, con el valor que tenga entonces el parámetro",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "En un constructor compacto, «After the last statement, if any, in the body of the compact constructor has completed normally (§14.1), all component fields of the record class are implicitly initialized to the values of the corresponding formal parameters». El cuerpo no puede asignar los campos ni contener una invocación explícita de constructor, y los campos de un record son los de sus componentes, sin declararlos aparte. Su finalidad es «only code to validate or normalize parameters needs to be given in the constructor body».",
+      "legalReference": "JLS (Java SE 25), §8.10.4.2"
+    },
+    {
+      "key": "malaga-programador-c1/java/0017",
+      "statement": "En Java, se declaran estos tipos:\n\ninterface Util { static String id() { return \"U\"; } }\nclass Impl implements Util { }\n\n¿Cuál de estas expresiones, dentro de main, compila y devuelve \"U\"?",
+      "options": [
+        {
+          "text": "Impl.id()",
+          "isCorrect": false
+        },
+        {
+          "text": "new Impl().id()",
+          "isCorrect": false
+        },
+        {
+          "text": "Util.id()",
+          "isCorrect": true
+        },
+        {
+          "text": "((Util) new Impl()).id()",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«A class does not inherit private or static methods from its superinterface types», así que Impl no tiene un método id y ni Impl.id() ni new Impl().id() compilan. La cuarta tampoco: si la invocación se hace con una expresión, «the compile-time declaration must not be a static method declared in an interface». Un método estático de una interfaz solo se invoca con el nombre de la propia interfaz.",
+      "legalReference": "JLS (Java SE 25), §8.4.8 y §15.12.3"
+    },
+    {
+      "key": "malaga-programador-c1/java/0018",
+      "statement": "En Java, se declaran estos tipos y este método:\n\nsealed interface S permits A, B {}\nrecord A() implements S {}\nrecord B() implements S {}\n\nstatic int f(S s) {\n  return switch (s) { case A a -> 1; };\n}\n\n¿Qué ocurre al compilar el método f?",
+      "options": [
+        {
+          "text": "Compila, y lanza MatchException en ejecución si s es una instancia de B",
+          "isCorrect": false
+        },
+        {
+          "text": "No compila, porque la expresión switch no cubre todos los subtipos permitidos de S",
+          "isCorrect": true
+        },
+        {
+          "text": "Compila, y devuelve 0, el valor por defecto de int, si s es una instancia de B",
+          "isCorrect": false
+        },
+        {
+          "text": "No compila, porque un record no puede usarse como etiqueta de patrón en un switch",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Una expresión switch tiene que ser exhaustiva. Con una interfaz sellada lo es si sus etiquetas cubren todos los subtipos permitidos directos, y entonces «a default label is permitted, but not required». Aquí falta el patrón para B y no hay default, así que el compilador rechaza la expresión. Un tipo record sí puede usarse en un patrón de tipo como etiqueta del switch.",
+      "legalReference": "JLS (Java SE 25), §14.11.1.1"
+    },
+    {
+      "key": "malaga-programador-c1/java/0019",
+      "statement": "En Java, la clase R declara use() y close(), y se ejecuta este código dentro de main. ¿Qué excepción recibe el catch y qué ocurre con la que lanza close?\n\nclass R implements AutoCloseable {\n  void use() { throw new RuntimeException(\"body\"); }\n  public void close() { throw new IllegalStateException(\"close\"); }\n}\n\ntry (R r = new R()) { r.use(); } catch (Exception e) { }",
+      "options": [
+        {
+          "text": "Recibe la del cuerpo, y la de close queda en su lista de excepciones suprimidas",
+          "isCorrect": true
+        },
+        {
+          "text": "Recibe la de close, y la del cuerpo queda en su lista de excepciones suprimidas",
+          "isCorrect": false
+        },
+        {
+          "text": "Recibe la del cuerpo, y la de close se descarta sin dejar rastro en ella",
+          "isCorrect": false
+        },
+        {
+          "text": "Recibe una excepción nueva que contiene las dos como causas encadenadas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Si el bloque try termina por una excepción V y el cierre del recurso también falla con V2, la sentencia termina lanzando V, «with V2 added to the suppressed exception list of V». El catch recibe la excepción del cuerpo (mensaje body) y getSuppressed devuelve la de close; ninguna se pierde ni se encadena como causa.",
+      "legalReference": "JLS (Java SE 25), §14.20.3.1"
+    },
+    {
+      "key": "malaga-programador-c1/java/0020",
+      "statement": "En Java, ¿qué ocurre al compilar este código dentro de main, con java.util.List importada?\n\nint total = 0;\nList.of(1, 2, 3).forEach(x -> total += x);\nSystem.out.println(total);",
+      "options": [
+        {
+          "text": "Compila e imprime 6, porque la expresión lambda modifica la variable local total",
+          "isCorrect": false
+        },
+        {
+          "text": "Compila e imprime 0, porque la expresión lambda trabaja con una copia de total",
+          "isCorrect": false
+        },
+        {
+          "text": "Compila y lanza una excepción en ejecución al modificar total desde la lambda",
+          "isCorrect": false
+        },
+        {
+          "text": "No compila, porque la lambda usa una variable local que no es final ni efectivamente final",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "«Any local variable, formal parameter, or exception parameter used but not declared in a lambda expression must either be final or effectively final». Aquí total se modifica dentro de la lambda, así que no es efectivamente final y el compilador da error. El texto explica que la restricción evita capturar variables locales que cambian dinámicamente.",
+      "legalReference": "JLS (Java SE 25), §15.27.2"
+    },
+    {
+      "key": "malaga-programador-c1/java/0021",
+      "statement": "En Java, ¿qué imprime este código dentro de main, con java.util importado?\n\nList<Integer> l = new ArrayList<>(List.of(1, 2, 3));\nl.remove(1);\nSystem.out.println(l);",
+      "options": [
+        {
+          "text": "[2, 3]",
+          "isCorrect": false
+        },
+        {
+          "text": "[1, 3]",
+          "isCorrect": true
+        },
+        {
+          "text": "[1, 2]",
+          "isCorrect": false
+        },
+        {
+          "text": "[1, 2, 3]",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "List declara remove(int index), que «removes the element at the specified position in this list», y remove(Object o), que elimina la primera aparición del elemento. El argumento 1 es un int, así que se invoca remove(int) y se elimina la posición 1, que contiene el 2: la lista queda [1, 3]. Para eliminar el valor 1 habría que pasar un Integer, por ejemplo con Integer.valueOf(1).",
+      "legalReference": "API de Java SE 25, java.util.List"
+    },
+    {
+      "key": "malaga-programador-c1/java/0022",
+      "statement": "En Java, según el contrato de la clase Object, ¿qué debe cumplirse si dos objetos son iguales según equals(Object)?",
+      "options": [
+        {
+          "text": "Sus llamadas a hashCode deben producir enteros distintos",
+          "isCorrect": false
+        },
+        {
+          "text": "Sus llamadas a hashCode deben producir el mismo entero en cada ejecución del programa",
+          "isCorrect": false
+        },
+        {
+          "text": "Sus llamadas a hashCode deben producir el mismo entero",
+          "isCorrect": true
+        },
+        {
+          "text": "Sus llamadas a hashCode pueden producir enteros sin relación entre sí",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El contrato dice: «If two objects are equal according to the equals method, then calling the hashCode method on each of the two objects must produce the same integer result». El entero solo debe ser coherente durante una ejecución: «This integer need not remain consistent from one execution of an application to another execution of the same application». Para objetos distintos según equals no se exigen resultados distintos.",
+      "legalReference": "API de Java SE 25, java.lang.Object"
+    },
+    {
+      "key": "malaga-programador-c1/java/0023",
+      "statement": "En Jakarta Servlet, para un servlet que no está en un entorno distribuido, ¿cuántas instancias crea el contenedor y cómo llegan a ellas las peticiones simultáneas?",
+      "options": [
+        {
+          "text": "Una sola instancia por declaración, a cuyo método service pueden llegar peticiones concurrentes",
+          "isCorrect": true
+        },
+        {
+          "text": "Una instancia nueva por cada petición, que atiende un hilo del contenedor",
+          "isCorrect": false
+        },
+        {
+          "text": "Una instancia por cada patrón de URL asignado, que atiende las peticiones de una en una",
+          "isCorrect": false
+        },
+        {
+          "text": "Una instancia por cada hilo del contenedor, que atiende las peticiones de una en una",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«For a servlet not hosted in a distributed environment (the default), the servlet container must use only one instance per servlet declaration», y «a servlet container may send concurrent requests through the service method of the servlet». Por eso el desarrollador debe prever el acceso concurrente de varios hilos al mismo objeto.",
+      "legalReference": "Jakarta Servlet 6.1, §2.2 y §2.3.3.1"
+    },
+    {
+      "key": "malaga-programador-c1/java/0024",
+      "statement": "En Jakarta CDI, dos beans habilitados cumplen el tipo y los calificadores de un mismo punto de inyección, y ninguno de los dos es una alternativa. ¿Qué hace el contenedor?",
+      "options": [
+        {
+          "text": "El contenedor elige el primer bean que descubre y continúa con el arranque normal",
+          "isCorrect": false
+        },
+        {
+          "text": "El contenedor lo detecta al primer uso del punto de inyección y lanza una excepción en ejecución",
+          "isCorrect": false
+        },
+        {
+          "text": "El contenedor lo detecta al inicializar la aplicación y lo trata como un problema de despliegue",
+          "isCorrect": true
+        },
+        {
+          "text": "El contenedor elige el bean que indique el fichero beans.xml y continúa con el arranque normal",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Cuando hay varios beans elegibles, el contenedor elimina los que no son alternativas; si quedan varios, la ambigüedad no se resuelve. Según la especificación, «The container must validate all injection points of all enabled beans, all observer methods and all disposer methods when the application is initialized to ensure that there are no unsatisfied or unresolvable ambiguous dependencies», y si existe alguna, «the container automatically detects the problem and treats it as a deployment problem».",
+      "legalReference": "Jakarta CDI 4.1, §5.2.2"
+    },
+    {
+      "key": "malaga-programador-c1/java/0025",
+      "statement": "En Spring Framework, un bean de ámbito singleton recibe por inyección de dependencias un bean de ámbito prototype. ¿Cuántas instancias del prototype recibe a lo largo de su vida?",
+      "options": [
+        {
+          "text": "Una nueva cada vez que invoca un método del bean inyectado",
+          "isCorrect": false
+        },
+        {
+          "text": "Una sola, la que se crea y se le inyecta al instanciarlo",
+          "isCorrect": true
+        },
+        {
+          "text": "Una nueva por cada hilo que invoca algún método de ese bean",
+          "isCorrect": false
+        },
+        {
+          "text": "Una nueva por cada petición HTTP que llega a la aplicación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«be aware that dependencies are resolved at instantiation time»: al inyectar un prototype en un singleton se crea una instancia y se inyecta, y «The prototype instance is the sole instance that is ever supplied to the singleton-scoped bean». Para obtener una instancia nueva en cada uso, la documentación remite a la inyección de métodos (Method Injection).",
+      "legalReference": "Spring Framework 7.1, «Bean Scopes»"
     }
   ]
 }

@@ -216,7 +216,7 @@
         }
       ],
       "explanation": "Un handler solo se ejecuta cuando lo notifica una tarea que cambia algo, y notificarlo varias veces no lo repite: se ejecuta una vez, al terminar las tareas del play. En la primera ejecución las dos tareas crean sus ficheros (changed=2) y Report se ejecuta una vez. En la segunda los ficheros ya existen con ese contenido, las tareas no cambian nada (changed=0), nadie notifica el handler y no se ejecuta. Dos ejecuciones serían contar cada notificación; una en la segunda, ejecutarlo aunque no haya cambios.",
-      "legalReference": "Ansible, documentación (core 2.21), «Handlers: running operations on change» y «Desired state and idempotency»"
+      "legalReference": "Ansible, documentación (core 2.22), «Handlers: running operations on change» y «Desired state and idempotency»"
     },
     {
       "key": "malaga-programador-c1/pruebas-integracion-despliegue/0010",
@@ -241,6 +241,366 @@
       ],
       "explanation": "En un contenedor sin privilegios el uid 0 del contenedor se asigna a un usuario sin privilegios fuera de él, y solo tiene derechos extra sobre los recursos que le pertenecen. Es lo contrario del contenedor con privilegios, donde el uid 0 del contenedor es el uid 0 del anfitrión y la protección recae en el control de acceso obligatorio (AppArmor, SELinux), los filtros seccomp, la retirada de capacidades y los espacios de nombres. LXC busca un entorno cercano a una instalación Linux estándar sin un núcleo aparte, y no pretende impedir por defecto los ataques de denegación de servicio: hereda los límites de cgroup de su padre.",
       "legalReference": "LXC, documentación, «Security» e «Introduction»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0011",
+      "statement": "En JUnit (Jupiter), con las importaciones estáticas necesarias, se ejecuta esta prueba. ¿Qué se imprime por la salida estándar?\n\n@Test void loanChecks() {\n  assertAll(\"loan\",\n    () -> { System.out.print(\"A \"); assertEquals(1, 1); },\n    () -> { System.out.print(\"B \"); assertEquals(1, 2); },\n    () -> { System.out.print(\"C \"); assertEquals(3, 3); });\n  System.out.print(\"D \");\n}",
+      "options": [
+        {
+          "text": "A B",
+          "isCorrect": false
+        },
+        {
+          "text": "A B C",
+          "isCorrect": true
+        },
+        {
+          "text": "A B C D",
+          "isCorrect": false
+        },
+        {
+          "text": "A B D",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "assertAll agrupa las aserciones: las ejecuta todas y recoge los fallos para informar de ellos juntos («In a grouped assertion all assertions are executed»). La segunda falla, pero la primera y la tercera también se ejecutan, así que se imprime A B C. Después assertAll lanza el error con el fallo recogido y la prueba termina, por lo que D no llega a imprimirse. A B sería la salida de tres aserciones sueltas, que se detienen en la primera que falla; A B C D y A B D suponen que la ejecución sigue tras el grupo fallido.",
+      "legalReference": "JUnit 6.1, User Guide, «Assertions»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0012",
+      "statement": "En JUnit (Jupiter), con las importaciones necesarias, se ejecuta esta clase de pruebas. ¿Qué se imprime por la salida estándar?\n\nclass StackTest {\n  @BeforeEach void outer() { System.out.print(\"outer \"); }\n  @Nested class Inner {\n    @BeforeEach void inner() { System.out.print(\"inner \"); }\n    @Test void run() { System.out.print(\"test \"); }\n  }\n}",
+      "options": [
+        {
+          "text": "inner outer test",
+          "isCorrect": false
+        },
+        {
+          "text": "inner test",
+          "isCorrect": false
+        },
+        {
+          "text": "outer test",
+          "isCorrect": false
+        },
+        {
+          "text": "outer inner test",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "En una clase anidada (@Nested) la preparación de la clase externa se ejecuta antes que la de la interna: «setup code from outer tests is run before inner tests are executed». El @BeforeEach de la clase externa se aplica también a la prueba anidada, así que se imprime outer, después inner y por último test. inner outer test invertiría el orden de la preparación, inner test supondría que la preparación externa no se ejecuta y outer test que no se ejecuta la interna.",
+      "legalReference": "JUnit 6.1, User Guide, «Nested Tests»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0013",
+      "statement": "En JUnit (Jupiter), una clase tiene un método @BeforeEach y un método @TestFactory que devuelve tres pruebas dinámicas (DynamicTest). Al ejecutar la clase, ¿cuándo se ejecuta el método @BeforeEach?",
+      "options": [
+        {
+          "text": "Se ejecuta una vez, antes del método @TestFactory, y no antes de cada prueba dinámica",
+          "isCorrect": true
+        },
+        {
+          "text": "Se ejecuta tres veces, una antes de cada prueba dinámica, y no antes del método @TestFactory",
+          "isCorrect": false
+        },
+        {
+          "text": "Se ejecuta cuatro veces, una antes del método @TestFactory y una antes de cada prueba dinámica",
+          "isCorrect": false
+        },
+        {
+          "text": "No se ejecuta, porque @BeforeEach se aplica a los métodos @Test y no al método @TestFactory",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Una prueba dinámica no tiene ciclo de vida propio: «there are no lifecycle callbacks for individual dynamic tests». Los métodos @BeforeEach «are executed for the @TestFactory method but not for each dynamic test», así que el método se ejecuta una vez, para el método @TestFactory (con tres pruebas dinámicas, tres o cuatro ejecuciones serían contarlas una por una, y no ejecutarlo nunca olvidaría que sí se aplica al método @TestFactory) y las pruebas dinámicas comparten los campos de la instancia sin que nada los reinicie entre ellas.",
+      "legalReference": "JUnit 6.1, User Guide, «Dynamic Tests»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0014",
+      "statement": "En Selenium WebDriver (Java), driver es un WebDriver con la sesión del navegador ya abierta. ¿Qué ocurre al ejecutar estas líneas, con las importaciones necesarias?\n\ndriver.get(\"data:text/html,<p id=msg>old</p>\");\nWebElement msg = driver.findElement(By.id(\"msg\"));\n((JavascriptExecutor) driver).executeScript(\"document.body.innerHTML = '<p id=msg>new</p>'\");\nString text = msg.getText();",
+      "options": [
+        {
+          "text": "Devuelve old, porque msg conserva el texto que tenía cuando se localizó el elemento",
+          "isCorrect": false
+        },
+        {
+          "text": "Devuelve new, porque msg se actualiza automáticamente con el elemento que ahora tiene ese id",
+          "isCorrect": false
+        },
+        {
+          "text": "Lanza StaleElementReferenceException, porque msg ya no corresponde a un elemento del DOM actual",
+          "isCorrect": true
+        },
+        {
+          "text": "Lanza ElementNotInteractableException, porque msg ya no se puede leer en la página",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El script sustituye el contenido del cuerpo de la página, de modo que el elemento localizado deja de estar en el DOM actual: «An element goes stale when it was previously located, but can not be currently accessed». Los elementos no se relocalizan automáticamente («Elements do not get relocated automatically»), así que getText lanza StaleElementReferenceException; para usar el nuevo párrafo hay que volver a localizarlo con findElement. msg no guarda el texto ni se actualiza solo, y el problema no es que no se pueda interactuar con el elemento, sino que la referencia ha quedado obsoleta.",
+      "legalReference": "Selenium, documentación, «Understanding Common Errors»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0015",
+      "statement": "Según la documentación de Selenium, ¿qué componente de Selenium Grid es el punto de entrada que recibe todas las peticiones externas y las reenvía al componente correcto?",
+      "options": [
+        {
+          "text": "El Distributor (distribuidor)",
+          "isCorrect": false
+        },
+        {
+          "text": "El Router (enrutador)",
+          "isCorrect": true
+        },
+        {
+          "text": "El Session Map (mapa de sesiones)",
+          "isCorrect": false
+        },
+        {
+          "text": "El Node (nodo)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación de Selenium Grid dice: «The Router is the entry point of the Grid, receiving all external requests, and forwards them to the correct component». Una petición de sesión nueva la envía a la New Session Queue, y la de una sesión existente, al Node que la ejecuta, tras consultar el Session Map. El Distributor busca un Node adecuado para las peticiones de sesión nueva que esperan en la cola; el Session Map guarda qué Node ejecuta cada sesión, y cada Node gestiona los navegadores de la máquina en la que se ejecuta.",
+      "legalReference": "Selenium, documentación, «Selenium Grid Components»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0016",
+      "statement": "En Nexus Repository, una regla de enrutamiento (routing rule) evalúa la ruta de cada petición con comparadores (matchers). ¿Cuál de estos comparadores coincide con la ruta /org/sonatype/app/1.0/app-1.0.jar?",
+      "options": [
+        {
+          "text": "El comparador .*sonatype.*",
+          "isCorrect": true
+        },
+        {
+          "text": "El comparador sonatype",
+          "isCorrect": false
+        },
+        {
+          "text": "El comparador /org/sonatype",
+          "isCorrect": false
+        },
+        {
+          "text": "El comparador .*sonatype",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Los comparadores son expresiones regulares de Java y cada uno debe coincidir con la cadena evaluada completa: «Each matcher must match the entire evaluated string, not just part of it». Por eso, para coincidir con cualquier ruta que contenga un término, hay que poner .* antes y después de él: .*sonatype.* coincide. sonatype y /org/sonatype solo describen un trozo de la ruta, y .*sonatype exige que la ruta termine en sonatype.",
+      "legalReference": "Sonatype Nexus Repository 3, «Routing Rules»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0017",
+      "statement": "En Nexus Repository, ¿qué ocurre cuando se incumple la cuota blanda (soft quota) de un almacén de blobs (blob store)?",
+      "options": [
+        {
+          "text": "Se bloquean las escrituras y se siguen permitiendo las lecturas, hasta que se libera espacio",
+          "isCorrect": false
+        },
+        {
+          "text": "Se bloquean las lecturas y las escrituras del almacén, hasta que se libera espacio",
+          "isCorrect": false
+        },
+        {
+          "text": "Se eliminan los componentes más antiguos del almacén, hasta que vuelve a cumplirse la cuota",
+          "isCorrect": false
+        },
+        {
+          "text": "Se registra un aviso en los registros y se siguen permitiendo las lecturas y las escrituras",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Las cuotas blandas sirven para vigilar un almacén de blobs y avisar: «Soft quotas do not block read or write operations on the blob store», y «A WARN message is entered in the logs». Por tanto no se bloquean ni las escrituras ni las lecturas, y el almacén tampoco borra componentes por sí mismo.",
+      "legalReference": "Sonatype Nexus Repository 3, «Blob Stores»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0018",
+      "statement": "En un Jenkinsfile declarativo se ejecuta este trabajo. La rama Lint termina con error de inmediato y la rama Docs tardaría 10 segundos en escribir docs-done. ¿Qué ocurre con la rama Docs?\n\npipeline {\n  agent any\n  stages { stage('Checks') {\n    failFast true\n    parallel {\n      stage('Lint') { steps { sh 'exit 1' } }\n      stage('Docs') { steps { sh 'sleep 10; echo docs-done' } }\n    }\n  } }\n}",
+      "options": [
+        {
+          "text": "Se completa y escribe docs-done, y después el stage se da por fallido",
+          "isCorrect": false
+        },
+        {
+          "text": "Se omite sin empezar, porque Lint se ejecuta antes y falla",
+          "isCorrect": false
+        },
+        {
+          "text": "Se aborta cuando Lint falla y docs-done no llega a escribirse",
+          "isCorrect": true
+        },
+        {
+          "text": "Se completa y escribe docs-done, y después el stage se marca como inestable",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "failFast true en el stage que contiene el parallel fuerza el aborto de las demás ramas cuando una falla: «you can force your parallel stages to all be aborted when any one of them fails, by adding failFast true to the stage containing the parallel». Lint falla al instante, Docs se aborta durante el sleep y docs-done no se escribe. Sin failFast, Docs terminaría y escribiría docs-done antes de que el stage se diera por fallido, y un paso sh que sale con un código distinto de 0 deja el stage fallido, no inestable (unstable); las dos ramas arrancan a la vez, así que Docs no se omite.",
+      "legalReference": "Jenkins, User Handbook, «Pipeline Syntax», «Parallel»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0019",
+      "statement": "En Jenkins, una biblioteca compartida (shared library) tiene los directorios src, vars y resources. ¿Qué contiene el directorio vars?",
+      "options": [
+        {
+          "text": "Los scripts que se exponen como variables globales en las canalizaciones",
+          "isCorrect": true
+        },
+        {
+          "text": "Las clases Groovy que se añaden al classpath, con estructura de paquetes de Java",
+          "isCorrect": false
+        },
+        {
+          "text": "Los ficheros que no son Groovy y se cargan con el paso libraryResource",
+          "isCorrect": false
+        },
+        {
+          "text": "Las variables de entorno que se definen para cada una de las etapas de la canalización",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual dice: «The vars directory hosts script files that are exposed as a variable in Pipelines. The name of the file is the name of the variable in the Pipeline»: con vars/log.groovy, la canalización puede llamar a log.info. El directorio src sigue la estructura de un directorio de fuentes de Java y se añade al classpath, y resources guarda ficheros que no son Groovy para el paso libraryResource. Las variables de entorno de las etapas se definen con la directiva environment del Jenkinsfile, no en la biblioteca.",
+      "legalReference": "Jenkins, User Handbook, «Extending with Shared Libraries», «Directory structure»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0020",
+      "statement": "En un Jenkinsfile declarativo, un trabajo incluye triggers { cron('H H * * *') }. ¿Cuándo se lanza?",
+      "options": [
+        {
+          "text": "Una vez al día, a una hora y minuto elegidos al azar de nuevo en cada ejecución",
+          "isCorrect": false
+        },
+        {
+          "text": "Una vez al día, a medianoche, igual que con cron('0 0 * * *')",
+          "isCorrect": false
+        },
+        {
+          "text": "Una vez cada hora, en un minuto que depende del nombre del trabajo y no cambia",
+          "isCorrect": false
+        },
+        {
+          "text": "Una vez al día, a una hora y minuto que dependen del nombre del trabajo",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "En la sintaxis cron de Jenkins, el símbolo H reparte la carga: «using H H * * * would still execute each job once a day, but not all at the same time». No es aleatorio, sino «a hash of the job name, not a random function, so that the value remains stable for any given project». Por tanto se lanza una vez al día, a una hora y un minuto fijos para cada trabajo. A medianoche es lo que haría 0 0 * * *, y cada hora sería H * * * *.",
+      "legalReference": "Jenkins, User Handbook, «Pipeline Syntax», «Jenkins cron syntax»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0021",
+      "statement": "En SonarQube Server, si el código nuevo (new code) se define con la opción «Previous version», ¿desde cuándo se considera nuevo el código?",
+      "options": [
+        {
+          "text": "Desde la fecha del último análisis realizado antes del que se está ejecutando",
+          "isCorrect": false
+        },
+        {
+          "text": "Desde la fecha del primer análisis realizado con la versión actual del proyecto",
+          "isCorrect": true
+        },
+        {
+          "text": "Desde la fecha de creación de la rama que se está analizando",
+          "isCorrect": false
+        },
+        {
+          "text": "Desde la fecha del primer análisis realizado sobre el proyecto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Con la opción Previous version, «the new code period’s start date is the date of the first analysis performed for the current project version». La versión actual del proyecto se define al analizar con la propiedad sonar.projectVersion: «The current project version is defined at analysis time through the sonar.projectVersion property». No es el análisis inmediatamente anterior, ni la creación de la rama, ni el primer análisis del proyecto.",
+      "legalReference": "SonarQube Server 2026.5, «Quality standards and new code»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0022",
+      "statement": "En SonarQube Server, ¿qué mide la complejidad cognitiva (cognitive complexity) del código?",
+      "options": [
+        {
+          "text": "El número de caminos posibles a través del código, como 1 más sus ramas condicionales",
+          "isCorrect": false
+        },
+        {
+          "text": "El porcentaje de líneas duplicadas sobre el total de líneas del código",
+          "isCorrect": false
+        },
+        {
+          "text": "El grado de dificultad para entender el flujo de control del código",
+          "isCorrect": true
+        },
+        {
+          "text": "El esfuerzo estimado para corregir los problemas de mantenibilidad del código",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La complejidad cognitiva es «A qualification of how hard it is to understand the code’s control flow». Las otras opciones son otras métricas: la complejidad ciclomática («Cyclomatic complexity = 1 + number of conditional branches»), la densidad de líneas duplicadas («duplicated_lines / lines * 100») y la deuda técnica («A measure of effort to fix all maintainability issues»).",
+      "legalReference": "SonarQube Server 2026.5, «Understanding measures and metrics»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0023",
+      "statement": "En Ansible, se ejecuta esta guía (playbook) con conexión local. ¿Qué ocurre con la tarea?\n\n- hosts: localhost\n  gather_facts: false\n  tasks:\n    - ansible.builtin.debug: { msg: \"{{ item }}\" }\n      loop: [1, 2, 3]\n      when: item > 1",
+      "options": [
+        {
+          "text": "Se ejecuta con los elementos 2 y 3 y se omite con el elemento 1",
+          "isCorrect": true
+        },
+        {
+          "text": "Se omite con los tres elementos, porque when se evalúa una vez antes del bucle",
+          "isCorrect": false
+        },
+        {
+          "text": "Se ejecuta con los tres elementos, porque when no se aplica a las tareas con bucle",
+          "isCorrect": false
+        },
+        {
+          "text": "Falla con un error, porque item no está definido cuando se evalúa when",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Con un bucle, la condición se evalúa elemento a elemento: «If you combine a when statement with a loop, Ansible processes the condition separately for each item». El 1 no cumple item > 1 y se omite (skipping), mientras que el 2 y el 3 sí lo cumplen y se ejecutan. item sí está definido al evaluar when, y la condición sí se aplica en las tareas con bucle.",
+      "legalReference": "Ansible, documentación (core 2.22), «Conditionals» y «Loops»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0024",
+      "statement": "En Ansible, un inventario define el host db1.example sin grupo y el grupo web con el host web1.example. ¿Qué contiene el grupo ungrouped?",
+      "options": [
+        {
+          "text": "Los hosts de todo el inventario, aquí db1.example y web1.example",
+          "isCorrect": false
+        },
+        {
+          "text": "Los hosts que no pertenecen a ningún otro grupo, aquí db1.example",
+          "isCorrect": true
+        },
+        {
+          "text": "Los hosts sin variables propias, aquí db1.example",
+          "isCorrect": false
+        },
+        {
+          "text": "Los hosts del grupo web, aquí web1.example",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Ansible crea siempre dos grupos, all y ungrouped: «The ungrouped group contains all hosts that do not belong to any other group». Aquí solo db1.example está sin grupo, mientras que «The all group contains every host», incluidos los dos hosts; las variables de un host no determinan su grupo, y web1.example pertenece a web, no a ungrouped.",
+      "legalReference": "Ansible, documentación (core 2.22), «How to build your inventory»"
+    },
+    {
+      "key": "malaga-programador-c1/pruebas-integracion-despliegue/0025",
+      "statement": "En LXC, ¿cómo crea lxc-copy la copia de un contenedor cuando se usa la opción -s (snapshot)?",
+      "options": [
+        {
+          "text": "Como una copia completa del sistema de ficheros raíz, duplicado entero en el contenedor nuevo",
+          "isCorrect": false
+        },
+        {
+          "text": "Como una copia efímera del original, que se destruye al apagarse el contenedor nuevo",
+          "isCorrect": false
+        },
+        {
+          "text": "Como una copia con copy-on-write del original, si el almacenamiento de respaldo admite instantáneas",
+          "isCorrect": true
+        },
+        {
+          "text": "Como un contenedor guardado en el directorio snaps del original, dentro de su ruta de configuración",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "lxc-copy distingue dos tipos de copia: «Copies can be complete clones of the original container», con todo el sistema de ficheros raíz copiado, o «snapshots, i.e. small copy-on-write copies of the original container», para los que «the specified backing storage for the copy must support snapshots». La opción -s crea esta segunda. La copia efímera es la de la opción -e, y guardar la instantánea como contenedor en el directorio snaps del original es lo que hace lxc-snapshot.",
+      "legalReference": "LXC, documentación, lxc-copy(1) y lxc-snapshot(1)"
     }
   ]
 }

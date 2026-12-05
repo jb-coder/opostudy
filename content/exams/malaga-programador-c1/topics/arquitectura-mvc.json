@@ -241,6 +241,366 @@
       ],
       "explanation": "En UML 2.5.1, Include se usa cuando hay partes comunes en el comportamiento de dos o más casos de uso: esa parte se extrae a un caso de uso aparte, que incluyen todos los casos base que la tienen. Lo que queda en un caso base suele no estar completo por sí mismo, sino depender de las partes incluidas, y la dirección de la relación indica que el caso base depende de la adición, pero no al revés. Además, el caso incluido debe estar disponible para describir por completo el que lo incluye.",
       "legalReference": "UML 2.5.1 (OMG), §18.1.3.3"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0011",
+      "statement": "Según la documentación de ASP.NET Core MVC, una aplicación mapea solo la ruta convencional {controller=Home}/{action=Index}/{id?} y tiene este controlador. ¿Qué devuelve la petición GET /Books/Details?\n\npublic class BooksController : Controller\n{\n  public string Details(int id) => \"details \" + id;\n}",
+      "options": [
+        {
+          "text": "Devuelve 404, porque la ruta exige el valor de id para encontrar la acción",
+          "isCorrect": false
+        },
+        {
+          "text": "Devuelve 400, porque falta el valor de id que necesita el parámetro entero",
+          "isCorrect": false
+        },
+        {
+          "text": "Devuelve details 0, porque el enlace de modelos asigna 0 a id cuando no llega",
+          "isCorrect": true
+        },
+        {
+          "text": "Devuelve details, porque id queda sin valor al faltar en la URL de la petición",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La plantilla define id como opcional: «Actions can execute without the optional ID provided as part of the URL.» Al omitirlo, «Model binding sets id to 0.», así que la acción se ejecuta y concatena 0. No hay 404, porque {id?} no es obligatorio, ni 400. Ejecutado con la plantilla mvc de los SDK de .NET 10 y 11: GET /Books/Details da details 0 y GET /Books/Details/5, details 5.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Routing to controller actions in ASP.NET Core», «Conventional routing»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0012",
+      "statement": "Según la documentación de ASP.NET Core MVC, un formulario HTML contiene el campo <input id=\"Title\" type=\"text\"> sin atributo name. ¿Qué ocurre con ese campo al enviar el formulario?",
+      "options": [
+        {
+          "text": "Se omite del envío, por lo que el enlace de modelos no recibe su valor",
+          "isCorrect": true
+        },
+        {
+          "text": "Se envía con el valor de id como clave, por lo que el enlace de modelos lo asigna a Title",
+          "isCorrect": false
+        },
+        {
+          "text": "Se envía sin clave, por lo que el enlace de modelos lo asigna a la propiedad por su posición",
+          "isCorrect": false
+        },
+        {
+          "text": "Se envía, pero el enlace de modelos lo descarta y registra un error en ModelState",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El enlace de modelos compara las claves de los datos del formulario con las propiedades o los parámetros. La documentación aclara que «an element with only an id attribute is not included in the HTTP form submission» y que «only name determines the submitted form data key». Por eso el valor de ese campo no llega al enlace de modelos.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Model Binding in ASP.NET Core», «Sources»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0013",
+      "statement": "Según la documentación de ASP.NET Core MVC, el atributo [Bind] puede proteger contra el sobreenvío (overposting) al crear una entidad. ¿Qué limitación tiene en una acción de edición?",
+      "options": [
+        {
+          "text": "Las propiedades que no incluye se enlazan igualmente, con el valor que llegue en el formulario enviado",
+          "isCorrect": false
+        },
+        {
+          "text": "Las propiedades del formulario no se filtran, sino las de los cuerpos JSON o XML que leen los formateadores",
+          "isCorrect": false
+        },
+        {
+          "text": "Las propiedades que no incluye se marcan como error en ModelState y la acción deja de ejecutarse",
+          "isCorrect": false
+        },
+        {
+          "text": "Las propiedades que no incluye se establecen en null o en un valor por defecto, en lugar de conservar su valor",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La página dice que [Bind] «can be used to protect against overposting in create scenarios. It doesn't work well in edit scenarios because excluded properties are set to null or a default value instead of being left unchanged.» Recomienda usar modelos de vista (view models). Además, [Bind] actúa sobre los datos del formulario y «does not affect input formatters», que son los que leen JSON o XML.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Model Binding in ASP.NET Core», «[Bind] attribute»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0014",
+      "statement": "Según la documentación de ASP.NET Core MVC, una acción de un controlador que hereda de Controller termina con esta sentencia. ¿Qué caracteriza la respuesta HTTP?\n\nreturn RedirectToAction(\"Complete\", new { id = 123 });",
+      "options": [
+        {
+          "text": "Tiene un cuerpo JSON con el destino, con cabecera Content-Type, y sin cabecera Location",
+          "isCorrect": false
+        },
+        {
+          "text": "Tiene el cuerpo vacío, sin cabecera Content-Type, y la cabecera Location indica el destino",
+          "isCorrect": true
+        },
+        {
+          "text": "Tiene el HTML de la vista Complete, con cabecera Content-Type, y sin cabecera Location",
+          "isCorrect": false
+        },
+        {
+          "text": "Tiene un cuerpo de texto con el destino, con cabecera Content-Type, y la cabecera Refresh indica el destino",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "RedirectToAction es del tipo Redirect, dentro de los métodos que producen una respuesta sin cuerpo: «No Content-Type HTTP response header is included, since the response body lacks content to describe.» Y «The Redirect result type differs from the HTTP Status Code type primarily in the addition of a Location HTTP response header.» Ejecutado en .NET 10 y 11: 302 Found, Content-Length: 0, sin Content-Type y con Location: /Books/Complete/123.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Handle requests with controllers in ASP.NET Core MVC», «Controller Helper Methods»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0015",
+      "statement": "Según la documentación de ASP.NET Core MVC, un filtro de recursos (IResourceFilter) asigna context.Result = new ContentResult { Content = \"stopped\" } en OnResourceExecuting, y un filtro de acción añade la cabecera X-Mark. Se aplican así. ¿Qué devuelve GET /Guarded?\n\n[Mark] // filtro de acción\npublic class GuardedController : Controller\n{\n  [Stop] // filtro de recursos\n  public IActionResult Index() => Content(\"index\");\n}",
+      "options": [
+        {
+          "text": "Devuelve stopped sin cabecera X-Mark, porque el filtro de recursos corta la canalización",
+          "isCorrect": true
+        },
+        {
+          "text": "Devuelve stopped con cabecera X-Mark, porque el filtro de acción se ejecuta antes que el de recursos",
+          "isCorrect": false
+        },
+        {
+          "text": "Devuelve index con cabecera X-Mark, porque el resultado asignado por el filtro de recursos se descarta",
+          "isCorrect": false
+        },
+        {
+          "text": "Lanza una excepción, porque un filtro de recursos y uno de acción no pueden coincidir en la misma acción",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Los filtros de autorización van primero y los de recursos después; los de acción rodean la acción. Un filtro de recursos que asigna Result corta la canalización: en el ejemplo de la página, «Runs first, because it's a Resource Filter and ResponseHeaderAttribute is an Action Filter» y «Short-circuits the rest of the pipeline.» El filtro de acción «never runs». Ejecutado en .NET 10 y 11: 200 con el texto stopped y sin X-Mark.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Filters in ASP.NET Core», «Cancellation and short-circuiting»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0016",
+      "statement": "Según la documentación de ASP.NET Core MVC, ¿qué diferencia hay entre [ValidateAntiForgeryToken] y [AutoValidateAntiforgeryToken] en las peticiones en las que se exige el token?",
+      "options": [
+        {
+          "text": "El primero no lo exige en GET, HEAD, OPTIONS ni TRACE; el segundo lo exige también en las peticiones GET",
+          "isCorrect": false
+        },
+        {
+          "text": "El primero lo exige también en las peticiones GET; el segundo no lo exige en POST, PUT, PATCH ni DELETE",
+          "isCorrect": false
+        },
+        {
+          "text": "Los dos lo exigen igual, sea cual sea el método; el segundo, además, lo añade a los formularios de forma automática",
+          "isCorrect": false
+        },
+        {
+          "text": "El primero lo exige también en las peticiones GET; el segundo no lo exige en GET, HEAD, OPTIONS ni TRACE",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Según la página, «The ValidateAntiForgeryToken attribute requires a token for requests to the action methods it marks, including HTTP GET requests.» En cambio, AutoValidateAntiforgeryToken «works identically to the ValidateAntiForgeryToken attribute, except that it doesn't require tokens for requests made using the following HTTP methods» (GET, HEAD, OPTIONS y TRACE). Ejecutado en .NET 10 y 11: con [ValidateAntiForgeryToken], GET da 400; con [AutoValidateAntiforgeryToken], GET y HEAD dan 200 y un POST sin token da 400.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Prevent Cross-Site Request Forgery (XSRF/CSRF) attacks in ASP.NET Core», «Require antiforgery validation»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0017",
+      "statement": "Según la documentación de ASP.NET Core MVC, una aplicación tiene Views/Books/List.cshtml y Views/Shared/Catalog.cshtml, y no tiene Views/Books/Catalog.cshtml. ¿Qué respuesta da GET /Books/List?\n\npublic class BooksController : Controller\n{\n  public IActionResult List() => View(\"Catalog\");\n}",
+      "options": [
+        {
+          "text": "Muestra List.cshtml, porque la vista se elige por el nombre de la acción que se ejecuta",
+          "isCorrect": false
+        },
+        {
+          "text": "Muestra Catalog.cshtml, porque no está en la carpeta del controlador y se busca en la común",
+          "isCorrect": true
+        },
+        {
+          "text": "Lanza una excepción, porque Catalog se busca en la carpeta del controlador y no está allí",
+          "isCorrect": false
+        },
+        {
+          "text": "Responde 404 Not Found, porque el controlador no tiene una acción llamada Catalog",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Con View(\"nombre\") la búsqueda de la vista sigue el mismo orden que con View(): «First, the runtime looks in the Views/[ControllerName] folder for the view. If it doesn't find a matching view there, it searches the Shared folder for the view.» La página añade que da igual pasar el nombre o no: «In both cases, view discovery searches for a matching view file in this order». Ejecutado en .NET 10 y 11: 200 con el contenido de Views/Shared/Catalog.cshtml.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Views in ASP.NET Core MVC», «View discovery»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0018",
+      "statement": "Según la documentación de ASP.NET Core MVC, un controlador tiene estas dos acciones. El cliente conserva las cookies, llama a Set, luego a Show y después a Show otra vez. ¿Qué devuelve esa última llamada?\n\npublic string Set() { TempData[\"msg\"] = \"hello\"; return \"saved\"; }\npublic string Show() => (TempData[\"msg\"] as string) ?? \"empty\";",
+      "options": [
+        {
+          "text": "hello, porque TempData conserva el valor hasta que se reinicia la aplicación",
+          "isCorrect": false
+        },
+        {
+          "text": "hello, porque TempData conserva el valor hasta que se elimina con Keep",
+          "isCorrect": false
+        },
+        {
+          "text": "empty, porque TempData elimina el valor al final de la petición que lo lee",
+          "isCorrect": true
+        },
+        {
+          "text": "Una excepción, porque la clave msg ya no existe en TempData al leerla de nuevo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La página dice que TempData «stores data until it's read in another request» y, en su ejemplo, que al leerlo sin Peek ni Keep «at the end of the request, TempData[\"Message\"] is deleted». La primera petición a Show lee hello y lo elimina; la segunda no lo encuentra y el operador ?? da empty (el indexador devuelve null, no lanza excepción). Ejecutado en .NET 10 y 11: saved, hello, empty, empty.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Session and state management in ASP.NET Core», «TempData»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0019",
+      "statement": "Según la documentación de ASP.NET Core MVC, una vista Razor con modelo de tipo string contiene <p>@Model</p> y el modelo vale <b>Hola</b>. ¿Qué HTML se envía al cliente?",
+      "options": [
+        {
+          "text": "<p><b>Hola</b></p>",
+          "isCorrect": false
+        },
+        {
+          "text": "<p>Hola</p>",
+          "isCorrect": false
+        },
+        {
+          "text": "<p>%3Cb%3EHola%3C%2Fb%3E</p>",
+          "isCorrect": false
+        },
+        {
+          "text": "<p>&lt;b&gt;Hola&lt;/b&gt;</p>",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Razor codifica en HTML las expresiones de tipo string: «C# expressions that evaluate to a string are HTML encoded.» Por eso < y > salen como &lt; y &gt; y el navegador muestra el texto <b>Hola</b> sin interpretarlo; para escribir HTML sin codificar hay que usar HtmlHelper.Raw. Ejecutado en .NET 10 y 11: <p>&lt;b&gt;Hola&lt;/b&gt;</p>.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Razor syntax reference for ASP.NET Core», «Expression encoding»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0020",
+      "statement": "En Spring MVC, ¿qué ocurre cuando el método preHandle de un HandlerInterceptor devuelve false?",
+      "options": [
+        {
+          "text": "Se llama al manejador, pero se omiten los métodos postHandle y afterCompletion",
+          "isCorrect": false
+        },
+        {
+          "text": "Se omite el resto de la cadena de ejecución y no se llama al manejador",
+          "isCorrect": true
+        },
+        {
+          "text": "Se omite el resto de la cadena de ejecución, pero se llama igualmente al manejador",
+          "isCorrect": false
+        },
+        {
+          "text": "Se lanza una excepción que el DispatcherServlet convierte en una respuesta de error",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación define preHandle como un «callback before the actual handler is run that returns a boolean. If the method returns true, execution continues; if it returns false, the rest of the execution chain is bypassed and the handler is not called.»",
+      "legalReference": "Spring Framework 7.1, «Interception»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0021",
+      "statement": "En Spring MVC, un método de un controlador devuelve el nombre de vista lógico redirect:/books/list. ¿Qué efecto tiene?",
+      "options": [
+        {
+          "text": "Reenvía la petición a la URL que sigue al prefijo, sin que el navegador cambie la URL que muestra",
+          "isCorrect": false
+        },
+        {
+          "text": "Busca una plantilla llamada redirect:/books/list y, si no existe, responde con un error 404",
+          "isCorrect": false
+        },
+        {
+          "text": "Realiza una redirección a la URL que sigue al prefijo, igual que si se devolviera un RedirectView",
+          "isCorrect": true
+        },
+        {
+          "text": "Escribe en la respuesta la URL que sigue al prefijo como texto, sin llamar al resolvedor de vistas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según la documentación, «The special redirect: prefix in a view name lets you perform a redirect. The UrlBasedViewResolver (and its subclasses) recognize this as an instruction that a redirect is needed. The rest of the view name is the redirect URL.» Y «The net effect is the same as if the controller had returned a RedirectView». El reenvío (forward) es otro prefijo distinto, forward:.",
+      "legalReference": "Spring Framework 7.1, «Redirecting»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0022",
+      "statement": "Según Métrica v3, ¿qué indica la relación de comunicación entre un actor y un caso de uso?",
+      "options": [
+        {
+          "text": "Que el actor interviene en el caso de uso, porque aporta información o recibe el resultado",
+          "isCorrect": true
+        },
+        {
+          "text": "Que el actor se agrupa con el caso de uso en un paquete de funcionalidades semejantes",
+          "isCorrect": false
+        },
+        {
+          "text": "Que el actor hereda el comportamiento del caso de uso con el que está relacionado en el diagrama",
+          "isCorrect": false
+        },
+        {
+          "text": "Que el actor marca el límite del sistema al que pertenece el caso de uso",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 dice: «La relación entre un actor y un caso de uso es una relación de comunicación, que indica que un actor interviene en el caso de uso. Normalmente, el actor aporta información para la realización de un caso de uso o recibe información como resultado de la realización del mismo». La relación no supone herencia de comportamiento, y los paquetes y los límites del sistema son otros elementos de la notación.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Casos de Uso», «Diagrama de casos de uso»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0023",
+      "statement": "Según Métrica v3, ¿cuándo se utiliza la relación «extiende» entre casos de uso?",
+      "options": [
+        {
+          "text": "Cuando se quiere reflejar un comportamiento común a varios casos de uso, que se saca a un tercero",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando un caso de uso resulta demasiado complejo y se descompone en otros más sencillos",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando varios casos de uso con funcionalidades semejantes se agrupan en un mismo paquete",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando se quiere reflejar un comportamiento opcional de un caso de uso, que depende de algún factor",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Métrica v3: «La relación “extiende” se utiliza cuando se quiere reflejar un comportamiento opcional de un caso de uso.» El caso A representa el comportamiento habitual y, «dependiendo de algún factor, este caso de uso puede presentar un comportamiento adicional o ligeramente diferente, que se podría reflejar en un caso de uso B». Las otras opciones son otros conceptos de la misma técnica: la relación para el comportamiento común, la descomposición en un segundo nivel y los paquetes.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Casos de Uso», «Diagrama de casos de uso»"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0024",
+      "statement": "Según UML 2.5.1, una asociación entre un actor y un caso de uso tiene multiplicidad mayor que uno en el extremo del actor. ¿Qué significa?",
+      "options": [
+        {
+          "text": "Que el caso de uso se ejecuta varias veces, una por cada instancia del actor",
+          "isCorrect": false
+        },
+        {
+          "text": "Que el caso de uso se divide en varios, uno por cada instancia del actor",
+          "isCorrect": false
+        },
+        {
+          "text": "Que en el caso de uso interviene más de una instancia de ese actor",
+          "isCorrect": true
+        },
+        {
+          "text": "Que el caso de uso se aplica a más de un sujeto, uno por cada instancia del actor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "UML 2.5.1: «When a UseCase has an association to an Actor with a multiplicity that is greater than one at the Actor end, it means that more than one Actor instance is involved in the UseCase.» La especificación añade que la forma en que participan los actores «is not defined in this specification».",
+      "legalReference": "UML 2.5.1 (OMG), §18.1.3.1"
+    },
+    {
+      "key": "malaga-programador-c1/arquitectura-mvc/0025",
+      "statement": "Según UML 2.5.1, una relación Extend entre dos casos de uso no tiene condición. ¿Qué ocurre cuando la ejecución del caso extendido alcanza el primer punto de extensión?",
+      "options": [
+        {
+          "text": "Se ejecutan los fragmentos de comportamiento del caso extensor, como si la condición fuera verdadera",
+          "isCorrect": true
+        },
+        {
+          "text": "Se omiten los fragmentos del caso extensor, porque la relación necesita una condición para ejecutarse",
+          "isCorrect": false
+        },
+        {
+          "text": "Se ejecuta el primer fragmento del caso extensor y se omiten los demás fragmentos",
+          "isCorrect": false
+        },
+        {
+          "text": "Se pregunta al actor en ese punto si se deben ejecutar los fragmentos del caso extensor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "UML 2.5.1, §18.1.3.2: «If the condition of the Extend is missing or evaluates to true at the time the first ExtensionPoint is reached during the execution of the extended UseCase, then all of the appropriate behavior fragments of the extending UseCase will also be executed.»",
+      "legalReference": "UML 2.5.1 (OMG), §18.1.3.2"
     }
   ]
 }

@@ -241,6 +241,366 @@
       ],
       "explanation": "El apartado 3.6.2 destina el enlace HTTP Artifact a los casos en que el agente de usuario HTTP actúa como intermediario pero sus limitaciones impiden o desaconsejan transmitir por él el mensaje entero; el receptor del artefacto envía un ArtifactResolve al emisor mediante otro enlace síncrono, como SOAP. Codificar el mensaje en base64 en un formulario es el enlace HTTP POST (apartado 3.5.4), comprimirlo con DEFLATE en la URL es el enlace HTTP Redirect (apartado 3.4.4) e identificar una aserción con un URI es el enlace URI (apartado 3.7.2.1).",
       "legalReference": "SAML 2.0 (Bindings), §3.6.2"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0011",
+      "statement": "Según el modelo de referencia para la arquitectura orientada a servicios de OASIS (SOA-RM 1.0), un contrato de servicio (service contract) es:",
+      "options": [
+        {
+          "text": "Una afirmación medible que refleja el punto de vista de un único participante",
+          "isCorrect": false
+        },
+        {
+          "text": "Una restricción sobre el uso o el despliegue de una entidad propia, definida por cualquier participante",
+          "isCorrect": false
+        },
+        {
+          "text": "Una afirmación medible que rige los requisitos y las expectativas de dos o más participantes",
+          "isCorrect": true
+        },
+        {
+          "text": "Un acuerdo jurídico entre proveedor y consumidor, que debe formalizarse por escrito",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.3.2.2 define el contrato de servicio como una afirmación medible que rige los requisitos y las expectativas de dos o más participantes, es decir, un acuerdo entre ellos, y aclara que no se trata necesariamente de contratos jurídicos. La política, en cambio, representa el punto de vista de un participante (apartado 3.3.2.1) y es una restricción o condición sobre el uso, el despliegue o la descripción de una entidad de su propiedad (apartado 3.3.2).",
+      "legalReference": "OASIS SOA-RM 1.0, §3.3.2, §3.3.2.1 y §3.3.2.2"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0012",
+      "statement": "Según el modelo de referencia para la arquitectura orientada a servicios de OASIS (SOA-RM 1.0), un servicio es opaco porque su implementación suele quedar oculta al consumidor, salvo:",
+      "options": [
+        {
+          "text": "Los modelos de información y de comportamiento de su interfaz, y la información que necesita el consumidor para saber si es adecuado a sus necesidades",
+          "isCorrect": true
+        },
+        {
+          "text": "Los procesos, automáticos o manuales, que ejecuta internamente para prestar la funcionalidad descrita, y los demás servicios que estos invocan",
+          "isCorrect": false
+        },
+        {
+          "text": "Los datos que almacena y los algoritmos con que genera la información que devuelve al consumidor en respuesta a cada petición",
+          "isCorrect": false
+        },
+        {
+          "text": "Los mecanismos con que efectúa los cambios de estado que se producen al invocarlo, y las condiciones técnicas de su despliegue",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.1 dice que un servicio es opaco porque su implementación está normalmente oculta al consumidor, salvo «the information and behavior models exposed through the service interface» y la información que los consumidores necesitan para determinar si el servicio es adecuado a sus necesidades. El mismo apartado señala que el servicio puede prestar su funcionalidad mediante procesos automáticos o manuales que invoquen otros servicios, y que el consumidor no suele saber cómo se genera la información ni cómo se efectúa el cambio de estado: eso es implementación y queda oculto.",
+      "legalReference": "OASIS SOA-RM 1.0, §3.1"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0013",
+      "statement": "Según el apartado III.5.3 de la NTI de Protocolos de intermediación de datos, los servicios web implementados se diseñarán, en cuanto a la seguridad en las comunicaciones a nivel de transporte punto a punto, mediante TLS con autenticación de cliente a nivel de transporte o:",
+      "options": [
+        {
+          "text": "A nivel de red, mediante protocolos que garanticen la seguridad entre las redes de las organizaciones",
+          "isCorrect": false
+        },
+        {
+          "text": "A nivel de datos, mediante protocolos que garanticen el cifrado de la información almacenada",
+          "isCorrect": false
+        },
+        {
+          "text": "A nivel de enlace, mediante protocolos que garanticen la seguridad de cada salto de la comunicación",
+          "isCorrect": false
+        },
+        {
+          "text": "A nivel de aplicación, mediante protocolos que garanticen la seguridad extremo a extremo en servicios web",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado III.5.3.c) exige «Estándares de seguridad en las comunicaciones a nivel de transporte punto a punto, mediante el uso del protocolo TLS (Transport Layer Security) con autenticación de cliente a nivel de transporte, o a nivel de aplicación mediante el uso de protocolos que garanticen la seguridad extremo a extremo en servicios Web». La alternativa a TLS se sitúa, por tanto, en el nivel de aplicación, y no en el de red, el de datos ni el de enlace.",
+      "legalReference": "NTI de Protocolos de intermediación de datos (Resolución de 28-06-2012), apartado III.5.3.c)"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0014",
+      "statement": "Según SOAP 1.2 (parte 1), un receptor final (ultimate receiver) recibe un mensaje con un bloque de cabecera obligatorio (mustUnderstand con valor true) dirigido a un rol que ese receptor no desempeña. ¿Qué debe hacer con ese bloque?",
+      "options": [
+        {
+          "text": "Generar un fallo MustUnderstand, porque el bloque es obligatorio para todo nodo",
+          "isCorrect": false
+        },
+        {
+          "text": "Ignorarlo sin generar un fallo, porque el bloque está dirigido a otro rol",
+          "isCorrect": true
+        },
+        {
+          "text": "Generar un fallo Sender, porque el mensaje contiene un error de encaminamiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Procesarlo con el rol next, porque debe entenderlo cada nodo de la ruta del mensaje",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2.4 obliga a un nodo a procesar cada bloque obligatorio dirigido a él o a generar un fallo, pero añade que «it is not an error for an ultimate SOAP receiver to receive a message containing a mandatory SOAP header block that is targeted at a role other than the ones assumed by the ultimate SOAP receiver». El atributo mustUnderstand no sirve para detectar errores de encaminamiento ni de identificación de nodos, así que no procede ningún fallo MustUnderstand ni Sender, y los roles de un nodo no cambian durante el procesamiento de un mensaje (apartado 2.2).",
+      "legalReference": "SOAP 1.2, parte 1, §2.4 y §2.2"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0015",
+      "statement": "Según SOAP 1.2 (parte 2), en su enlace con HTTP, el patrón de intercambio de mensajes de respuesta SOAP (soap-response) usa el método HTTP:",
+      "options": [
+        {
+          "text": "GET",
+          "isCorrect": true
+        },
+        {
+          "text": "POST",
+          "isCorrect": false
+        },
+        {
+          "text": "PUT",
+          "isCorrect": false
+        },
+        {
+          "text": "HEAD",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 7.4 (tabla 15) restringe los valores de la propiedad Method de la característica web-method según el patrón de intercambio en uso: POST para el patrón de petición-respuesta (request-response) y GET para el patrón de respuesta SOAP (soap-response). PUT y HEAD no figuran entre los valores de la tabla.",
+      "legalReference": "SOAP 1.2, parte 2, §7.4 (tabla 15)"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0016",
+      "statement": "Según WSDL 2.0 (parte 2), ¿qué diferencia hay entre el patrón de intercambio de mensajes robust-in-only y el patrón in-only?",
+      "options": [
+        {
+          "text": "El robust-in-only permite que el mensaje de entrada sea sustituido por una falta, que se entrega a quien lo originó",
+          "isCorrect": false
+        },
+        {
+          "text": "El robust-in-only añade un segundo mensaje de salida, que puede ser sustituido por una falta",
+          "isCorrect": false
+        },
+        {
+          "text": "El robust-in-only exige que el nodo receptor confirme la entrega de cada mensaje, con una respuesta o con una falta",
+          "isCorrect": false
+        },
+        {
+          "text": "El robust-in-only permite que el mensaje de entrada desencadene una falta, que se entrega a quien lo originó",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Ambos patrones constan de un único mensaje de entrada, pero el in-only usa la regla No Faults (apartados 2.3.1 y 2.2.3: «faults MUST NOT be propagated») y el robust-in-only usa la regla Message Triggers Fault (apartados 2.3.2 y 2.2.2), según la cual cualquier mensaje, incluido el primero, puede desencadenar una falta de sentido contrario que se entrega al originador del mensaje. Que un mensaje sea sustituido por una falta es la regla Fault Replaces Message (apartado 2.2.1), que solo afecta a los mensajes posteriores al primero. Las reglas de propagación, además, «do not provide reliability or other delivery guarantees» (apartado 2.2).",
+      "legalReference": "WSDL 2.0, parte 2, §2.2.2, §2.2.3, §2.3.1 y §2.3.2"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0017",
+      "statement": "Según WSDL 2.0 (parte 2), una operación de una interfaz que no lleva el atributo wsdlx:safe tiene la propiedad {safe} con valor false. ¿Qué significa ese valor?",
+      "options": [
+        {
+          "text": "Que la operación es insegura para quien la invoca y no puede marcarse como segura",
+          "isCorrect": false
+        },
+        {
+          "text": "Que no se afirma nada sobre si la operación es segura para quien la invoca; puede serlo o no",
+          "isCorrect": true
+        },
+        {
+          "text": "Que la operación modifica el estado del recurso y quien la invoca responde de sus efectos",
+          "isCorrect": false
+        },
+        {
+          "text": "Que la operación exige un canal cifrado y quien la invoca debe protegerla",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.1.1 explica que {safe} indica si se afirma que la operación es segura (una interacción segura, en el sentido de Web Architecture) para los usuarios que la invocan, y que el apartado 3.1.3 asigna el valor false cuando falta el atributo. Con ese valor, «no assertion has been made about the safety of the operation, thus the operation MAY or MAY NOT be safe»: la operación no se declara insegura, ni cifrada, ni con efectos de los que responda el usuario.",
+      "legalReference": "WSDL 2.0, parte 2, §3.1.1 y §3.1.3"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0018",
+      "statement": "Según XML 1.0 (quinta edición), un documento XML es válido (valid) si:",
+      "options": [
+        {
+          "text": "Está bien formado y comienza con una declaración XML que indica la versión usada",
+          "isCorrect": false
+        },
+        {
+          "text": "Está bien formado y las entidades analizadas que referencia también lo están",
+          "isCorrect": false
+        },
+        {
+          "text": "Tiene una declaración de tipo de documento y cumple sus restricciones",
+          "isCorrect": true
+        },
+        {
+          "text": "Tiene una declaración de tipo de documento, aunque no cumpla sus restricciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2.8 establece que «An XML document is valid if it has an associated document type declaration and if the document complies with the constraints expressed in it». Estar bien formado es otra cosa (apartado 2.1: entre otras condiciones, entidades analizadas bien formadas); tener la declaración de tipo de documento no basta si el documento incumple sus restricciones, y el propio apartado 2.8 presenta como «well-formed but not valid» un documento que empieza con una declaración XML pero no tiene declaración de tipo de documento.",
+      "legalReference": "XML 1.0 (5.ª ed.), §2.8 y §2.1"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0019",
+      "statement": "Según Namespaces in XML 1.0 (tercera edición), dado este documento XML:\n<a xmlns=\"urn:x\">\n <b/>\n <c xmlns=\"\"><d/></c>\n <e xmlns=\"urn:y\"><f/></e>\n <g xmlns:p=\"urn:x\"><p:h/></g>\n</a>\n¿cuántos elementos tienen como nombre de espacio de nombres urn:x?",
+      "options": [
+        {
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "text": "4",
+          "isCorrect": true
+        },
+        {
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "text": "8",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Son a, b, g y p:h. La declaración por defecto de a se aplica a los nombres de elementos sin prefijo de su ámbito (apartado 6.2: «A default namespace declaration applies to all unprefixed element names within its scope.»), de modo que alcanza a b y a g, aunque g declare además el prefijo p, que enlaza p:h con urn:x (apartado 6.1). Por el contrario, xmlns=\"\" «has the same effect, within the scope of the declaration, of there being no default namespace»: c y d no tienen espacio de nombres, y e y f pertenecen a urn:y.",
+      "legalReference": "Namespaces in XML 1.0 (3.ª ed.), §6.1 y §6.2"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0020",
+      "statement": "Según XML Schema 1.1 (parte 1), un elemento con xsi:nil con valor true, cuya declaración es nillable, es válido si:",
+      "options": [
+        {
+          "text": "No tiene hijos de tipo carácter ni de tipo elemento, aunque puede llevar atributos si su tipo los permite",
+          "isCorrect": true
+        },
+        {
+          "text": "Está vacío y no puede llevar atributos, y su tipo debe admitir que el contenido esté vacío",
+          "isCorrect": false
+        },
+        {
+          "text": "Tiene como contenido el valor por defecto que su declaración especifique para el elemento",
+          "isCorrect": false
+        },
+        {
+          "text": "Tiene como contenido el valor fijo que su declaración especifique para el elemento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2.7.2 dice que un elemento marcado con xsi:nil «must be empty, but can carry attributes if permitted by the corresponding complex type»; la regla de validez del apartado 3.3.4.3 exige que no tenga hijos de tipo carácter ni de tipo elemento, y xsi:nil permite que sea válido aunque su tipo no admita contenido vacío. Si la declaración fija un valor, «xsi:nil='true' will make the element invalid», y el valor por defecto solo se aplica a los elementos vacíos que no están anulados (nilled).",
+      "legalReference": "XML Schema 1.1, parte 1, §2.7.2 y §3.3.4.3"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0021",
+      "statement": "Según XSLT 3.0, ¿qué produce esta hoja de estilos al aplicarla al documento <r><a>1</a><b>2</b><c>3</c></r>?\n<xsl:stylesheet version=\"3.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n <xsl:output method=\"text\"/>\n <xsl:template match=\"b\">[<xsl:apply-templates/>]</xsl:template>\n</xsl:stylesheet>",
+      "options": [
+        {
+          "text": "[2]",
+          "isCorrect": false
+        },
+        {
+          "text": "123",
+          "isCorrect": false
+        },
+        {
+          "text": "[123]",
+          "isCorrect": false
+        },
+        {
+          "text": "1[2]3",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "No hay regla para el nodo de documento ni para r, a y c, así que se aplican las reglas predeterminadas (apartado 6.7.1): para los nodos de documento y de elemento, «equivalent to calling xsl:apply-templates with no select attribute», y para los nodos de texto, su copia a la salida («Text nodes are copied to the output.»). Se procesan los hijos de r: el texto de a (1), la regla explícita de b, que envuelve entre corchetes el texto de sus hijos (2), y el texto de c (3). El resultado es 1[2]3.",
+      "legalReference": "XSLT 3.0, §6.7.1"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0022",
+      "statement": "Según el UsernameToken Profile de WS-Security 1.1.1, ¿qué ventaja aporta combinar el elemento Nonce con el elemento Created en un UsernameToken?",
+      "options": [
+        {
+          "text": "Permite al servidor evitar guardar los nonces usados, porque la marca de tiempo basta para detectar la repetición",
+          "isCorrect": false
+        },
+        {
+          "text": "Permite al emisor reutilizar el mismo nonce durante el periodo de frescura, sin repetir el resumen de la contraseña",
+          "isCorrect": false
+        },
+        {
+          "text": "Permite al servidor limitar la caché de nonces a un periodo de frescura, lo que acota los recursos que necesita",
+          "isCorrect": true
+        },
+        {
+          "text": "Permite al servidor verificar la identidad del emisor sin conocer su contraseña",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.1 explica que combinar el nonce con la marca de tiempo de creación «has the advantage of allowing a server to limit the cache of nonces» a un periodo de frescura («freshness»), lo que establece un límite máximo de los recursos necesarios. No elimina la caché (se recomienda guardar los nonces usados durante al menos ese periodo), y «Each message including a <wsse:Nonce> element MUST use a new nonce value in order for web service producers to detect replay attacks».",
+      "legalReference": "WS-Security 1.1.1 (UsernameToken Profile), §3.1"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0023",
+      "statement": "Según el X.509 Token Profile de WS-Security 1.1.1, si un BinarySecurityToken X.509 no lleva el atributo ValueType, el receptor puede interpretarlo:",
+      "options": [
+        {
+          "text": "Como un certificado X.509 v3 individual, que es el tipo por defecto",
+          "isCorrect": false
+        },
+        {
+          "text": "Según un acuerdo previo o analizando el contenido del token",
+          "isCorrect": true
+        },
+        {
+          "text": "Como una ruta de certificación, que es el tipo de token más habitual",
+          "isCorrect": false
+        },
+        {
+          "text": "Rechazando el mensaje con un fallo, porque el atributo es obligatorio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 3.1 establece: «If the ValueType attribute is missing, the receiver may interpret it either based on a prior agreement or by parsing the content.» El perfil no fija ningún tipo por defecto (los tres que define son #X509v3, #X509PKIPathv1 y #PKCS7) ni hace obligatorio el atributo: el apartado 6.3.2 de SOAP Message Security dice solo que «The usage of ValueType is RECOMMENDED».",
+      "legalReference": "WS-Security 1.1.1 (X.509 Token Profile), §3.1; SOAP Message Security, §6.3.2"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0024",
+      "statement": "Según SAML 2.0 (Core), una aserción cuyo elemento Conditions incluye el atributo NotBefore pero no NotOnOrAfter, y cuyas demás condiciones son válidas, es válida respecto a las condiciones:",
+      "options": [
+        {
+          "text": "Desde el instante que indica NotBefore, sin fecha de caducidad",
+          "isCorrect": true
+        },
+        {
+          "text": "Hasta el instante que indica NotBefore, momento en el que caduca la aserción",
+          "isCorrect": false
+        },
+        {
+          "text": "Durante el periodo que fije la parte confiante desde el instante de NotBefore",
+          "isCorrect": false
+        },
+        {
+          "text": "En cualquier momento, porque la ausencia de NotOnOrAfter anula NotBefore",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El apartado 2.5.1.2 establece que «The NotBefore attribute specifies the time instant at which the validity interval begins.» Si NotOnOrAfter no se especifica y las demás condiciones son válidas, la aserción es válida desde el instante indicado por NotBefore, sin caducidad. Es válida en cualquier momento anterior al instante de NotOnOrAfter cuando falta NotBefore, y en cualquier momento cuando faltan los dos. Las Errata 05 solo añaden a este apartado una recomendación sobre el desfase de reloj.",
+      "legalReference": "SAML 2.0 (Core), §2.5.1.2"
+    },
+    {
+      "key": "malaga-programador-c1/soa-servicios-web/0025",
+      "statement": "Según SAML 2.0 (Profiles), en el perfil de cierre de sesión único (Single Logout), cuando el proveedor de identidad recibe un LogoutRequest válido de un participante de la sesión, emite su propio LogoutRequest a:",
+      "options": [
+        {
+          "text": "Los participantes de las sesiones que se terminan, incluido el que originó la petición",
+          "isCorrect": false
+        },
+        {
+          "text": "El participante que originó la petición, para que propague el cierre al resto de participantes",
+          "isCorrect": false
+        },
+        {
+          "text": "Cada proveedor de servicio registrado en el proveedor de identidad, hayan participado o no en las sesiones que se terminan",
+          "isCorrect": false
+        },
+        {
+          "text": "Cada entidad que participa en las sesiones que se terminan, salvo el participante que originó la petición",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El apartado 4.4.3.2 indica que el proveedor de identidad examina el identificador y los elementos SessionIndex para determinar las sesiones que se terminan y sigue los pasos 3 y 4 con cada entidad que participa en ellas, distinta del participante que originó la petición; el apartado 4.4.2 añade que esos pasos se repiten para cada participante identificado y que, cuando no hay otros, se pasa al paso 5 (LogoutResponse al participante que inició el cierre). Las Errata 05 no modifican estos apartados.",
+      "legalReference": "SAML 2.0 (Profiles), §4.4.2 y §4.4.3.2"
     }
   ]
 }

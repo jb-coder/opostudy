@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 58 prevé que las Administraciones Públicas y sus organismos y entidades «podrán adherirse voluntariamente, mediante la formalización del correspondiente instrumento de adhesión, a las sedes electrónicas o sedes asociadas disponibles de titularidad de la misma Administración u otra Administración Pública, sin que se constituya como sede electrónica asociada.» El informe previo favorable y la publicación en el boletín oficial y en el directorio del PAGe son exigencias de la creación o supresión de sedes (art. 10.2 y, en el ámbito estatal, art. 10.3), no de la adhesión.",
       "legalReference": "RD 203/2021, art. 58"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0011",
+      "statement": "Según el artículo 4 del RD 203/2021, ¿cuál de los siguientes figura expresamente entre los canales de asistencia para el acceso de las personas interesadas a los servicios electrónicos?",
+      "options": [
+        {
+          "text": "El correo postal certificado",
+          "isCorrect": false
+        },
+        {
+          "text": "Las redes sociales",
+          "isCorrect": true
+        },
+        {
+          "text": "La televisión digital terrestre",
+          "isCorrect": false
+        },
+        {
+          "text": "Los quioscos de autoservicio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 4 enumera como canales de asistencia el presencial, los «Portales de internet y sedes electrónicas», las «Redes sociales», el telefónico y el correo electrónico, además de «Cualquier otro canal que pueda establecerse de acuerdo con lo previsto en el artículo 12 de la Ley 39/2015». El correo postal certificado, la televisión digital terrestre y los quioscos de autoservicio no figuran en esa enumeración.",
+      "legalReference": "RD 203/2021, art. 4"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0012",
+      "statement": "Según el artículo 5.2 del RD 203/2021, además de criterios obligatorios de imagen institucional, cada Administración podrá determinar, en relación con sus portales de internet:",
+      "options": [
+        {
+          "text": "Los medios de identificación que se admitirán para acceder a sus contenidos",
+          "isCorrect": false
+        },
+        {
+          "text": "Los formatos de los documentos que se publicarán en ellos",
+          "isCorrect": false
+        },
+        {
+          "text": "Los canales de comunicación que mantendrán con otras Administraciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Los contenidos y canales mínimos de atención, difusión y prestación de servicios",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 5.2 dispone que «Cada Administración podrá determinar los contenidos y canales mínimos de atención a las personas interesadas y de difusión y prestación de servicios que deban tener sus portales, así como criterios obligatorios de imagen institucional.» El apartado no menciona los medios de identificación, los formatos de los documentos ni los canales de comunicación con otras Administraciones.",
+      "legalReference": "RD 203/2021, art. 5.2"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0013",
+      "statement": "Según el artículo 7.3 del RD 203/2021, la sede electrónica del PAGe podrá incluir un área en la que cada interesado, con garantías de integridad y confidencialidad de sus datos personales, podrá acceder a:",
+      "options": [
+        {
+          "text": "Su información, al seguimiento de los trámites que le afecten y a las notificaciones y comunicaciones de la Administración competente",
+          "isCorrect": true
+        },
+        {
+          "text": "Su información, al seguimiento de los trámites que le afecten y a la firma de los documentos de sus expedientes",
+          "isCorrect": false
+        },
+        {
+          "text": "Su información, a la presentación de solicitudes en cualquier registro y a las notificaciones de otras Administraciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Su información, al historial de acceso de otras personas y a las notificaciones y comunicaciones de la Administración competente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 7.3 prevé que la sede del PAGe podrá incluir un área personalizada «a través de la cual cada interesado, mediante procedimientos seguros que garanticen la integridad y confidencialidad de sus datos personales, podrá acceder a su información, al seguimiento de los trámites administrativos que le afecten y a las notificaciones y comunicaciones en el ámbito de la Administración Pública competente». La firma de documentos, la presentación en cualquier registro, las notificaciones de otras Administraciones y el historial de acceso de otras personas no figuran en ese apartado.",
+      "legalReference": "RD 203/2021, art. 7.3, párrafo segundo"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0014",
+      "statement": "Según el artículo 7.5 del RD 203/2021, el PAGe de la Administración General del Estado podrá interoperar con:",
+      "options": [
+        {
+          "text": "Registros electrónicos de las instituciones europeas",
+          "isCorrect": false
+        },
+        {
+          "text": "Sedes electrónicas de los Estados miembros",
+          "isCorrect": false
+        },
+        {
+          "text": "Portales web oficiales de la Unión Europea",
+          "isCorrect": true
+        },
+        {
+          "text": "Sistemas de notificación de la Unión Europea",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 7.5 establece que «El PAGe de la Administración General del Estado podrá interoperar con portales web oficiales de la Unión Europea.» No se prevé la interoperación con registros, sedes o sistemas de notificación de otras instituciones o Estados.",
+      "legalReference": "RD 203/2021, art. 7.5"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0015",
+      "statement": "Según el artículo 8.2 del RD 203/2021, la Carpeta Ciudadana del sector público estatal enumera expresamente entre las funcionalidades que podrá ofrecer la de:",
+      "options": [
+        {
+          "text": "Facilitar la tramitación de los recursos que el interesado interponga contra los actos administrativos",
+          "isCorrect": false
+        },
+        {
+          "text": "Facilitar la modificación directa de los datos del interesado que obren en el sector público estatal",
+          "isCorrect": false
+        },
+        {
+          "text": "Facilitar la obtención de certificaciones administrativas exigidas por la normativa correspondiente",
+          "isCorrect": true
+        },
+        {
+          "text": "Facilitar la solicitud de cita previa en las oficinas del sector público estatal",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Entre las funcionalidades que el artículo 8.2 prevé para el interesado o sus representantes figura «Facilitar la obtención de certificaciones administrativas exigidas por la normativa correspondiente». La tramitación de recursos, la modificación directa de datos y la solicitud de cita previa no están en esa relación.",
+      "legalReference": "RD 203/2021, art. 8.2.d)"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0016",
+      "statement": "Según el artículo 8.4 del RD 203/2021, el interesado debe velar, respecto de su Carpeta Ciudadana del sector público estatal, por que el acceso:",
+      "options": [
+        {
+          "text": "Se haga solo por sí mismo, sin posibilidad de actuación de terceros",
+          "isCorrect": false
+        },
+        {
+          "text": "Se haga por sí mismo o por cualquier persona que conozca sus claves",
+          "isCorrect": false
+        },
+        {
+          "text": "Se haga por sí mismo o por su representante legal, pero no por un apoderado",
+          "isCorrect": false
+        },
+        {
+          "text": "Se haga solo por sí mismo o por un tercero autorizado por él",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 8.4 establece que el interesado «deberá asegurar el buen uso de los sistemas de identificación y velar por que el acceso a su carpeta Ciudadana solo se haga por sí mismo o por tercero autorizado.» No basta que conozca las claves cualquier persona, ni se excluye al tercero autorizado, ni se limita a los representantes legales (el art. 8.1.b) admite también a quien ostente un poder general inscrito).",
+      "legalReference": "RD 203/2021, art. 8.4"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0017",
+      "statement": "Según el artículo 38.3 de la Ley 40/2015, en la creación de las sedes electrónicas deberá garantizarse, en todo caso:",
+      "options": [
+        {
+          "text": "La identificación de las personas que acceden a la sede, así como los medios disponibles para la presentación de recursos",
+          "isCorrect": false
+        },
+        {
+          "text": "La identificación del órgano titular de la sede, así como los medios disponibles para la formulación de sugerencias y quejas",
+          "isCorrect": true
+        },
+        {
+          "text": "La identificación del personal que atiende la sede, así como los medios disponibles para la consulta de expedientes",
+          "isCorrect": false
+        },
+        {
+          "text": "La identificación del órgano titular de la sede, así como los medios disponibles para la presentación de recursos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 38.3 dispone: «En todo caso deberá garantizarse la identificación del órgano titular de la sede, así como los medios disponibles para la formulación de sugerencias y quejas.» Los medios que se garantizan son los de sugerencias y quejas, no los de presentación de recursos o consulta de expedientes, y se identifica al órgano titular, no a quienes acceden a la sede ni al personal que la atiende.",
+      "legalReference": "Ley 40/2015, art. 38.3"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0018",
+      "statement": "Según el artículo 38.4 de la Ley 40/2015, las sedes electrónicas dispondrán de sistemas que permitan el establecimiento de comunicaciones seguras:",
+      "options": [
+        {
+          "text": "Siempre que sean necesarias",
+          "isCorrect": true
+        },
+        {
+          "text": "Cuando lo solicite el interesado",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando el trámite exija firma electrónica",
+          "isCorrect": false
+        },
+        {
+          "text": "Cuando así lo disponga el titular de la sede",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 38.4 dice que «Las sedes electrónicas dispondrán de sistemas que permitan el establecimiento de comunicaciones seguras siempre que sean necesarias.» La exigencia depende de la necesidad, no de la solicitud del interesado, de la existencia de firma electrónica ni de la decisión del titular.",
+      "legalReference": "Ley 40/2015, art. 38.4"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0019",
+      "statement": "Según el artículo 9.1 del RD 203/2021, mediante la sede electrónica se realizarán todas las actuaciones y trámites referidos a procedimientos o a servicios que requieran:",
+      "options": [
+        {
+          "text": "La identificación de las personas interesadas y, en su caso, la identificación o firma electrónica de la Administración Pública",
+          "isCorrect": false
+        },
+        {
+          "text": "La identificación de la Administración Pública y, en su caso, la presencia física de las personas interesadas",
+          "isCorrect": false
+        },
+        {
+          "text": "La identificación del órgano competente y, en su caso, la firma electrónica de las personas interesadas",
+          "isCorrect": false
+        },
+        {
+          "text": "La identificación de la Administración Pública y, en su caso, la identificación o firma electrónica de las personas interesadas",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 9.1 dispone: «Mediante dicha sede electrónica se realizarán todas las actuaciones y trámites referidos a procedimientos o a servicios que requieran la identificación de la Administración Pública y, en su caso, la identificación o firma electrónica de las personas interesadas.» Las demás opciones invierten los sujetos, sustituyen la identificación o firma electrónica por la presencia física o limitan la identificación a la firma.",
+      "legalReference": "RD 203/2021, art. 9.1"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0020",
+      "statement": "Según el artículo 38.6 de la Ley 40/2015, las sedes electrónicas utilizarán, para identificarse y garantizar una comunicación segura con las mismas, certificados reconocidos o cualificados de:",
+      "options": [
+        {
+          "text": "Sello electrónico de órgano o medio equivalente",
+          "isCorrect": false
+        },
+        {
+          "text": "Firma electrónica avanzada o medio equivalente",
+          "isCorrect": false
+        },
+        {
+          "text": "Autenticación de sitio web o medio equivalente",
+          "isCorrect": true
+        },
+        {
+          "text": "Identificación de persona jurídica o medio equivalente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 38.6 establece que las sedes «utilizarán, para identificarse y garantizar una comunicación segura con las mismas, certificados reconocidos o cualificados de autenticación de sitio web o medio equivalente». En el mismo sentido, el art. 18.1 del RD 203/2021 se refiere a «certificados cualificados de autenticación de sitio web o medio equivalente».",
+      "legalReference": "Ley 40/2015, art. 38.6"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0021",
+      "statement": "Según el artículo 10.1 del RD 203/2021, la sede electrónica asociada a una sede electrónica tendrá consideración de:",
+      "options": [
+        {
+          "text": "Sede electrónica a todos los efectos",
+          "isCorrect": true
+        },
+        {
+          "text": "Portal de internet de la sede",
+          "isCorrect": false
+        },
+        {
+          "text": "Sede electrónica solo a efectos informativos",
+          "isCorrect": false
+        },
+        {
+          "text": "Dirección electrónica sin efectos frente a los interesados",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 10.1 dispone que «La sede electrónica asociada tendrá consideración de sede electrónica a todos los efectos.» No es un mero portal de internet, ni tiene carácter solo informativo, ni carece de efectos frente a los interesados.",
+      "legalReference": "RD 203/2021, art. 10.1"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0022",
+      "statement": "Según el artículo 10.2 del RD 203/2021, el acto o resolución de creación de una sede electrónica determinará, al menos:",
+      "options": [
+        {
+          "text": "La identificación del equipo técnico",
+          "isCorrect": false
+        },
+        {
+          "text": "La identificación de su titular",
+          "isCorrect": true
+        },
+        {
+          "text": "La identificación del presupuesto de mantenimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "La identificación de la plataforma tecnológica",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el artículo 10.2, el acto o resolución de creación «determinará, al menos» entre otros extremos «La identificación de su titular». El equipo técnico, el presupuesto de mantenimiento y la plataforma tecnológica no se exigen como contenido mínimo de ese acto.",
+      "legalReference": "RD 203/2021, art. 10.2, párrafo segundo"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0023",
+      "statement": "Según el artículo 11.1 del RD 203/2021, la información necesaria para la correcta utilización de la sede electrónica incluirá su mapa o información equivalente, con especificación de:",
+      "options": [
+        {
+          "text": "Los servidores y la arquitectura técnica que dan soporte a la sede",
+          "isCorrect": false
+        },
+        {
+          "text": "Los responsables de los contenidos de cada una de sus secciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Las estadísticas de visitas y el tiempo medio de respuesta",
+          "isCorrect": false
+        },
+        {
+          "text": "La estructura de navegación y las distintas secciones disponibles",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 11.1.c) incluye en el contenido mínimo de la sede «La información necesaria para la correcta utilización de la sede electrónica, incluyendo su mapa o información equivalente, con especificación de la estructura de navegación y las distintas secciones disponibles». El mapa no tiene que especificar la arquitectura técnica, los responsables de cada sección ni estadísticas de uso.",
+      "legalReference": "RD 203/2021, art. 11.1.c)"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0024",
+      "statement": "Según el artículo 11.1 del RD 203/2021, entre el contenido mínimo que toda sede electrónica pondrá a disposición de las personas interesadas figura:",
+      "options": [
+        {
+          "text": "La normativa reguladora del Registro al que se acceda a través de la sede",
+          "isCorrect": true
+        },
+        {
+          "text": "El manual técnico de integración del Registro al que se acceda a través de la sede",
+          "isCorrect": false
+        },
+        {
+          "text": "La relación de empleados que practican asientos en el Registro de la sede",
+          "isCorrect": false
+        },
+        {
+          "text": "El plan de continuidad del Registro al que se acceda a través de la sede",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 11.1.e) incluye en el contenido mínimo de la sede «La normativa reguladora del Registro al que se acceda a través de la sede electrónica». El manual técnico de integración, la relación de empleados que practican asientos y el plan de continuidad no figuran en ese contenido mínimo.",
+      "legalReference": "RD 203/2021, art. 11.1.e)"
+    },
+    {
+      "key": "malaga-programador-c1/pag-carpeta-sede/0025",
+      "statement": "Según el artículo 11.2 del RD 203/2021, las sedes electrónicas darán acceso a los modelos y sistemas de presentación masiva que permiten a las personas interesadas presentar simultáneamente varias solicitudes. Esos modelos y sistemas son de uso:",
+      "options": [
+        {
+          "text": "Reservado a los profesionales colegiados, en la forma que establezca cada Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Voluntario, en la forma que establezca, en su caso, cada Administración u organismo titular de la sede",
+          "isCorrect": true
+        },
+        {
+          "text": "Reservado a los funcionarios habilitados, en la forma que establezca cada Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Restringido a las Administraciones Públicas y a sus organismos, en la forma que establezca cada Administración",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Entre los servicios mínimos de las sedes, el artículo 11.2.g) incluye «Un acceso a los modelos, y sistemas de presentación masiva, de uso voluntario, que permitan a las personas interesadas presentar simultáneamente varias solicitudes en la forma que establezca, en su caso, cada Administración, organismo público o entidad de derecho público titular de la sede electrónica o sede electrónica asociada». El precepto no los reserva a profesionales colegiados, funcionarios habilitados ni Administraciones.",
+      "legalReference": "RD 203/2021, art. 11.2.g)"
     }
   ]
 }

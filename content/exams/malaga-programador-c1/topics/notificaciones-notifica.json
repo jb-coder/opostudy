@@ -241,6 +241,366 @@
       ],
       "explanation": "El apartado 4 del manual establece que «Cuando un Organismo Emisor desee integrarse con Notifica utilizando los Servicios Web deberá implementar obligatoriamente los servicios Web para Organismos y los del Adviser.» Los servicios web para sedes electrónicas son opcionales («Opcionalmente, podrán implementarse los servicios web para Sedes Electrónicas.»). La aplicación web es una alternativa o complemento («De forma alternativa y/o adicional», apartado 1.1). Y la consulta reiterada del estado de los envíos «es un incumplimiento de las condiciones del servicio» (apartado 5.2.1). El Adviser es el servicio que «permite entregar al Organismo Emisor los datados y certificaciones de los envíos» (apartado 6).",
       "legalReference": "PAe, Notifica, «Integración de Servicios Web para Organismos Emisores» v5.2, §4"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0011",
+      "statement": "Según el artículo 41 del RD 203/2021, cuando la relación de la persona interesada con la Administración deba realizarse por medios electrónicos, se comunicará por esos medios, entre otros supuestos del artículo:",
+      "options": [
+        {
+          "text": "La designación de la persona titular del órgano instructor y de quien ejerza la secretaría del procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "La solicitud de un informe preceptivo a un órgano de otra Administración y la recepción de dicho informe",
+          "isCorrect": true
+        },
+        {
+          "text": "La relación de empleados públicos que intervienen en la tramitación y las funciones de cada uno",
+          "isCorrect": false
+        },
+        {
+          "text": "El calendario previsto de reuniones del órgano colegiado que ha de resolver el procedimiento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 41.e) incluye entre las comunicaciones electrónicas «La solicitud de un informe preceptivo a un órgano de la misma o distinta Administración y la recepción, en su caso, de dicho informe». La designación del órgano instructor, la relación de empleados públicos y el calendario del órgano colegiado no figuran entre los supuestos que enumera el artículo.",
+      "legalReference": "RD 203/2021, art. 41.e)"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0012",
+      "statement": "Según el artículo 41 del RD 203/2021, la existencia de un procedimiento no finalizado en el ámbito de la Unión Europea que condicione directamente el contenido de la resolución se comunica a la persona interesada por medios electrónicos desde el momento en que:",
+      "options": [
+        {
+          "text": "Se dicte la propuesta de resolución del procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "La persona interesada lo solicite expresamente a la Administración",
+          "isCorrect": false
+        },
+        {
+          "text": "Finalice el trámite de instrucción del procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Se tenga constancia de dicho procedimiento",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 41.d) establece la comunicación de «La existencia, desde que se tenga constancia de la misma, de un procedimiento no finalizado en el ámbito de la Unión Europea que condicione directamente el contenido de la resolución», y también de la finalización de dicho procedimiento. No depende de la propuesta de resolución, de una solicitud de la persona interesada ni del fin de la instrucción.",
+      "legalReference": "RD 203/2021, art. 41.d)"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0013",
+      "statement": "Según el artículo 42.1 del RD 203/2021, las notificaciones por medios electrónicos se practican mediante comparecencia en la sede electrónica, a través de la Dirección Electrónica Habilitada única o mediante ambos sistemas, según disponga:",
+      "options": [
+        {
+          "text": "Cada Administración, organismo público o entidad de derecho público vinculado o dependiente",
+          "isCorrect": true
+        },
+        {
+          "text": "Cada persona interesada, en el momento de acceder por primera vez a la sede electrónica",
+          "isCorrect": false
+        },
+        {
+          "text": "La Conferencia Sectorial de Administración Pública, mediante acuerdo adoptado al efecto",
+          "isCorrect": false
+        },
+        {
+          "text": "La Administración General del Estado, como gestora de la Dirección Electrónica Habilitada única",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 42.1 prevé la comparecencia en la sede, en la Dirección Electrónica Habilitada única o en ambos sistemas, «según disponga cada Administración, organismo público o entidad de derecho público vinculado o dependiente». No lo decide la persona interesada, ni una Conferencia Sectorial, ni la Administración General del Estado para las demás Administraciones por gestionar la Dirección Electrónica Habilitada única.",
+      "legalReference": "RD 203/2021, art. 42.1"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0014",
+      "statement": "Según el artículo 42.2 del RD 203/2021, si una persona interesada no obligada a relacionarse electrónicamente, y que no ha comunicado que se le notifique por esos medios, comparece voluntariamente en la sede electrónica, su comparecencia y el posterior acceso al contenido de la notificación o su rechazo expreso:",
+      "options": [
+        {
+          "text": "Tendrán efectos jurídicos cuando la persona interesada los ratifique de forma expresa ante el órgano",
+          "isCorrect": false
+        },
+        {
+          "text": "Carecerán de efectos jurídicos hasta que se practique la misma notificación en papel",
+          "isCorrect": false
+        },
+        {
+          "text": "Tendrán plenos efectos jurídicos en el procedimiento en el que se practique la notificación",
+          "isCorrect": true
+        },
+        {
+          "text": "Carecerán de efectos jurídicos mientras no designe la vía electrónica como medio preferente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 42.2 dispone que, con independencia de que la persona no esté obligada a relacionarse electrónicamente o no haya comunicado que se le practiquen notificaciones electrónicas, su comparecencia voluntaria y el posterior acceso al contenido de la notificación o el rechazo expreso «tendrá plenos efectos jurídicos». No exige ratificación, notificación en papel ni designación previa del medio.",
+      "legalReference": "RD 203/2021, art. 42.2"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0015",
+      "statement": "Según el artículo 42.4 del RD 203/2021, la persona o entidad que suceda al interesado en un procedimiento del que conozca su existencia debe comunicar la sucesión a la Administración que lo tramita en el plazo de:",
+      "options": [
+        {
+          "text": "15 días hábiles, desde el día siguiente al de la efectividad de la sucesión",
+          "isCorrect": true
+        },
+        {
+          "text": "15 días naturales, desde el día siguiente al de la efectividad de la sucesión",
+          "isCorrect": false
+        },
+        {
+          "text": "20 días hábiles, desde el día siguiente al de la efectividad de la sucesión",
+          "isCorrect": false
+        },
+        {
+          "text": "30 días naturales, desde el día siguiente al de la efectividad de la sucesión",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 42.4 impone comunicar la sucesión «en el plazo de 15 días hábiles, desde el día siguiente al de la efectividad de la sucesión» (o desde la inscripción de la defunción en el Registro Civil, si fallece una persona física). Si se comunica después, los defectos en la práctica de notificaciones anteriores a la comunicación se imputan al interesado.",
+      "legalReference": "RD 203/2021, art. 42.4"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0016",
+      "statement": "Según el artículo 43.1 del RD 203/2021, el aviso de puesta a disposición de la notificación se remitirá:",
+      "options": [
+        {
+          "text": "Al dispositivo electrónico o la dirección de correo electrónico que el interesado haya utilizado en su último acceso a la sede",
+          "isCorrect": false
+        },
+        {
+          "text": "Al dispositivo electrónico o la dirección de correo electrónico que figure en el certificado con el que se identificó",
+          "isCorrect": false
+        },
+        {
+          "text": "Al dispositivo electrónico o la dirección de correo electrónico que designe de oficio el órgano emisor para cada procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Al dispositivo electrónico o la dirección de correo electrónico que el interesado haya comunicado voluntariamente al efecto, o a ambos",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 43.1 señala que «El aviso se remitirá al dispositivo electrónico o la dirección de correo electrónico que el interesado haya comunicado voluntariamente al efecto, o a ambos», y que solo se practica si el interesado o su representante los han comunicado. No se toma del último acceso a la sede, del certificado ni de una designación de oficio del órgano emisor.",
+      "legalReference": "RD 203/2021, art. 43.1"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0017",
+      "statement": "Según el artículo 43.2 del RD 203/2021, cuando el interesado sea un sujeto obligado a relacionarse por medios electrónicos y la Administración emisora no disponga de datos de contacto electrónicos para el aviso, en los procedimientos iniciados de oficio la primera notificación se realizará:",
+      "options": [
+        {
+          "text": "Por comparecencia en la sede electrónica, con un aviso posterior remitido en papel",
+          "isCorrect": false
+        },
+        {
+          "text": "Mediante anuncio en el boletín oficial correspondiente, previo a la notificación electrónica",
+          "isCorrect": false
+        },
+        {
+          "text": "En papel, advirtiendo de que las sucesivas se practicarán en forma electrónica",
+          "isCorrect": true
+        },
+        {
+          "text": "Por medios electrónicos, advirtiendo de que las sucesivas se practicarán en papel",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 43.2 establece que «la primera notificación que efectúe la Administración, organismo o entidad se realizará en papel», advirtiendo de que «las sucesivas se practicarán en forma electrónica» por comparecencia en la sede o en la Dirección Electrónica Habilitada única, y dando a conocer que puede identificar un dispositivo o correo para el aviso. No se sustituye por un anuncio ni se invierte el orden de las vías.",
+      "legalReference": "RD 203/2021, art. 43.2"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0018",
+      "statement": "Según el artículo 44.2 del RD 203/2021, la Dirección Electrónica Habilitada única se aloja en:",
+      "options": [
+        {
+          "text": "La sede electrónica asociada de cada organismo emisor adherido al sistema",
+          "isCorrect": false
+        },
+        {
+          "text": "La sede electrónica del PAGe de la Administración General del Estado",
+          "isCorrect": true
+        },
+        {
+          "text": "La Carpeta Ciudadana del sector público estatal",
+          "isCorrect": false
+        },
+        {
+          "text": "El Registro Electrónico General de la Administración General del Estado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 44.2 dispone que «la Dirección Electrónica Habilitada única se aloja en la sede electrónica del PAGe de la Administración General del Estado». No se aloja en las sedes asociadas de los emisores, en la Carpeta Ciudadana ni en el Registro Electrónico General.",
+      "legalReference": "RD 203/2021, art. 44.2"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0019",
+      "statement": "Según el artículo 44.3 del RD 203/2021, las Administraciones colaborarán para que las personas puedan acceder a todas sus notificaciones a través de la Dirección Electrónica Habilitada única, previsión aplicable con independencia:",
+      "options": [
+        {
+          "text": "De cuál sea la Administración que practica la notificación y de si se ha practicado en papel o por medios electrónicos",
+          "isCorrect": true
+        },
+        {
+          "text": "De que la persona esté obligada a relacionarse electrónicamente y de que haya comunicado un dispositivo de aviso",
+          "isCorrect": false
+        },
+        {
+          "text": "De que la persona haya comparecido voluntariamente y de que la notificación se haya aceptado de forma expresa",
+          "isCorrect": false
+        },
+        {
+          "text": "De que el procedimiento se haya iniciado de oficio o a solicitud de la persona y de la fecha de su inicio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 44.3 indica que la previsión «será aplicable con independencia de cuál sea la Administración que practica la notificación y si las notificaciones se han practicado en papel o por medios electrónicos». No se condiciona a que la persona esté obligada, a su comparecencia voluntaria ni a la forma de iniciación del procedimiento.",
+      "legalReference": "RD 203/2021, art. 44.3"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0020",
+      "statement": "Según el artículo 44.5 del RD 203/2021, antes de acceder al contenido de una notificación en la Dirección Electrónica Habilitada única, se informa al interesado de los hechos que darán por efectuado el trámite de notificación. ¿Cuál de los siguientes es uno de ellos?",
+      "options": [
+        {
+          "text": "La recepción del aviso de puesta a disposición en el dispositivo o correo electrónico comunicado",
+          "isCorrect": false
+        },
+        {
+          "text": "La lectura del aviso de puesta a disposición por el interesado, sin acceder a la notificación",
+          "isCorrect": false
+        },
+        {
+          "text": "La presunción de rechazo por transcurso del plazo desde la puesta a disposición sin acceso",
+          "isCorrect": true
+        },
+        {
+          "text": "El envío por el órgano emisor de un segundo aviso una vez superado el plazo sin acceso",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 44.5 informa de que «dicho acceso al contenido, el rechazo expreso de la notificación o bien la presunción de rechazo por haber transcurrido el plazo» desde la puesta a disposición sin acceder «dará por efectuado el trámite de notificación». La recepción o la lectura del aviso y un segundo aviso del emisor no producen ese efecto.",
+      "legalReference": "RD 203/2021, art. 44.5"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0021",
+      "statement": "Según el artículo 44.6 del RD 203/2021, el estado del trámite de notificación en la Dirección Electrónica Habilitada única se sincronizará automáticamente con:",
+      "options": [
+        {
+          "text": "El Registro Electrónico General de la Administración a la que pertenezca el órgano emisor de la notificación",
+          "isCorrect": false
+        },
+        {
+          "text": "El sistema que gestione el expediente administrativo en el órgano que tramita el procedimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "El Registro Electrónico de Apoderamientos del órgano emisor, para actualizar los datos del representante",
+          "isCorrect": false
+        },
+        {
+          "text": "La sede electrónica o sede asociada en la que, en su caso, la notificación también se hubiera puesto a disposición",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 44.6 dispone que el estado del trámite «se sincronizará automáticamente con la sede electrónica o sede electrónica asociada en la que, en su caso, la notificación también se hubiera puesto a disposición del interesado». El precepto no prevé esa sincronización con registros ni con el gestor de expedientes.",
+      "legalReference": "RD 203/2021, art. 44.6"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0022",
+      "statement": "Según el artículo 3.2 de la Ley 40/2015, las Administraciones Públicas se relacionarán entre sí por medios electrónicos que, entre otras cosas, facilitarán preferentemente:",
+      "options": [
+        {
+          "text": "La centralización de los datos de los interesados en una única base de datos",
+          "isCorrect": false
+        },
+        {
+          "text": "La prestación conjunta de servicios a los interesados",
+          "isCorrect": true
+        },
+        {
+          "text": "La reducción de los plazos de tramitación de los procedimientos entre Administraciones",
+          "isCorrect": false
+        },
+        {
+          "text": "La conservación de los documentos en un archivo electrónico común",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 3.2 señala que los medios electrónicos «aseguren la interoperabilidad y seguridad de los sistemas y soluciones adoptadas por cada una de ellas, garantizarán la protección de los datos de carácter personal, y facilitarán preferentemente la prestación conjunta de servicios a los interesados». No menciona una base de datos única, plazos más cortos ni un archivo común.",
+      "legalReference": "Ley 40/2015, art. 3.2"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0023",
+      "statement": "Según el artículo 56 del RD 203/2021, la obligación de las Administraciones Públicas de relacionarse a través de medios electrónicos entre sí y con sus órganos y organismos se aplica también a:",
+      "options": [
+        {
+          "text": "Las entidades de derecho privado vinculadas o dependientes de las Administraciones cuando ejerzan potestades administrativas",
+          "isCorrect": true
+        },
+        {
+          "text": "Las entidades de derecho privado vinculadas o dependientes de las Administraciones en cualquiera de sus actuaciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Las personas jurídicas que contraten con las Administraciones, durante la ejecución del contrato",
+          "isCorrect": false
+        },
+        {
+          "text": "Las corporaciones de derecho público, cuando ejerzan funciones públicas delegadas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 56, que desarrolla el artículo 3.2 de la Ley 40/2015, añade: «Esta misma obligación será de aplicación a las entidades de derecho privado vinculadas o dependientes de las Administraciones públicas cuando actúen en el ejercicio de potestades administrativas». No alcanza a todas sus actuaciones, ni a las empresas contratistas ni a las corporaciones de derecho público.",
+      "legalReference": "RD 203/2021, art. 56"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0024",
+      "statement": "Según el artículo 44.2 de la Ley 40/2015, cuando los participantes en un entorno cerrado de comunicaciones pertenezcan a una misma Administración Pública, las condiciones y garantías por las que se regirá comprenderán, al menos:",
+      "options": [
+        {
+          "text": "El catálogo de aplicaciones conectadas y el nivel de disponibilidad exigido a cada una",
+          "isCorrect": false
+        },
+        {
+          "text": "La identificación de los certificados de los participantes y los plazos de conservación de los mensajes",
+          "isCorrect": false
+        },
+        {
+          "text": "La relación de emisores y receptores autorizados y la naturaleza de los datos a intercambiar",
+          "isCorrect": true
+        },
+        {
+          "text": "El procedimiento de auditoría del entorno y la periodicidad de las revisiones de seguridad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 44.2 establece que la Administración determinará las condiciones y garantías, que «comprenderá la relación de emisores y receptores autorizados y la naturaleza de los datos a intercambiar». El catálogo de aplicaciones, los certificados y plazos de conservación o la auditoría no se enumeran como contenido mínimo.",
+      "legalReference": "Ley 40/2015, art. 44.2"
+    },
+    {
+      "key": "malaga-programador-c1/notificaciones-notifica/0025",
+      "statement": "Según el artículo 25.1 del RD 203/2021, los documentos electrónicos transmitidos en entornos cerrados de comunicaciones establecidos entre Administraciones Públicas serán considerados válidos a efectos de:",
+      "options": [
+        {
+          "text": "Registro de entrada y salida de los documentos en los órganos que los reciben",
+          "isCorrect": false
+        },
+        {
+          "text": "Conservación y archivo definitivo de los documentos en el expediente electrónico",
+          "isCorrect": false
+        },
+        {
+          "text": "Cómputo de los plazos de los procedimientos a los que se incorporen los documentos",
+          "isCorrect": false
+        },
+        {
+          "text": "Autenticación e identificación de los emisores y receptores del mensaje",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 25.1 dispone que esos documentos «serán considerados válidos a efectos de autenticación e identificación de los emisores y receptores en las condiciones establecidas en este artículo». No se refiere al registro, al archivo definitivo ni al cómputo de plazos.",
+      "legalReference": "RD 203/2021, art. 25.1"
     }
   ]
 }

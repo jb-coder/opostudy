@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 31.2.b) exige que «la reproducción se realice a partir de una fuente lícita y que no se vulneren las condiciones de acceso a la obra o prestación». Además, la reproducción debe hacerse sin asistencia de terceros, sobre obras ya divulgadas, por una persona física exclusivamente para su uso privado, no profesional ni empresarial y sin fines comerciales (art. 31.2, letra a). Por eso fallan las opciones que hablan de personas jurídicas, de asistencia de terceros o de obras no divulgadas.",
       "legalReference": "TRLPI, art. 31.2"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0011",
+      "statement": "Según el artículo 2.2 del RGPD, el Reglamento no se aplica al tratamiento de datos personales:",
+      "options": [
+        {
+          "text": "Efectuado por un encargado establecido en la Unión, aunque el tratamiento tenga lugar fuera de ella",
+          "isCorrect": false
+        },
+        {
+          "text": "Efectuado por una persona física en el ejercicio de actividades exclusivamente personales o domésticas",
+          "isCorrect": true
+        },
+        {
+          "text": "Efectuado de forma no automatizada y contenido en un fichero estructurado",
+          "isCorrect": false
+        },
+        {
+          "text": "Efectuado por un responsable no establecido en la Unión para ofrecer bienes a interesados que residen en ella",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 2.2.c) excluye del Reglamento el tratamiento «efectuado por una persona física en el ejercicio de actividades exclusivamente personales o domésticas». Las demás opciones describen tratamientos a los que el Reglamento sí se aplica: los de un encargado establecido en la Unión, «independientemente de que el tratamiento tenga lugar en la Unión o no» (art. 3.1); los no automatizados de datos contenidos o destinados a ser incluidos en un fichero (art. 2.1); y los de un responsable no establecido en la Unión cuando se relacionan con la oferta de bienes o servicios a interesados que residan en ella (art. 3.2.a).",
+      "legalReference": "RGPD, art. 2.2.c)"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0012",
+      "statement": "Según el artículo 3.1 de la Ley Orgánica 3/2018, las personas vinculadas al fallecido por razones familiares o de hecho, así como sus herederos, no podrán acceder a los datos del causante cuando:",
+      "options": [
+        {
+          "text": "Hayan transcurrido cinco años desde el fallecimiento del causante sin que lo hubiesen solicitado",
+          "isCorrect": false
+        },
+        {
+          "text": "El causante hubiera fallecido siendo menor de edad o persona con discapacidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Los datos solicitados se hubiesen obtenido de un registro público",
+          "isCorrect": false
+        },
+        {
+          "text": "La persona fallecida lo hubiese prohibido expresamente o así lo establezca una ley",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 3.1 señala que esas personas no podrán acceder a los datos del causante, ni solicitar su rectificación o supresión, «cuando la persona fallecida lo hubiese prohibido expresamente o así lo establezca una ley». El transcurso del tiempo no figura entre las causas; la prohibición no afecta al derecho de los herederos a acceder a «los datos de carácter patrimonial del causante», y en caso de fallecimiento de menores o de personas con discapacidad las facultades pueden ejercerse también por otras personas (art. 3.3).",
+      "legalReference": "LO 3/2018, art. 3.1"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0013",
+      "statement": "Según el artículo 7.3 del RGPD, la retirada del consentimiento por el interesado:",
+      "options": [
+        {
+          "text": "No afectará a la licitud del tratamiento basada en el consentimiento previo a su retirada",
+          "isCorrect": true
+        },
+        {
+          "text": "Hará ilícito el tratamiento realizado desde que se prestó el consentimiento y hasta su retirada",
+          "isCorrect": false
+        },
+        {
+          "text": "Surtirá efectos cuando el responsable la acepte expresamente",
+          "isCorrect": false
+        },
+        {
+          "text": "Exigirá un procedimiento más formal que el empleado para prestar el consentimiento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 7.3 dispone que «la retirada del consentimiento no afectará a la licitud del tratamiento basada en el consentimiento previo a su retirada» y que «será tan fácil retirar el consentimiento como darlo». Por eso la retirada no vuelve ilícito el tratamiento anterior, no queda condicionada a la aceptación del responsable ni puede exigir un procedimiento más formal que el de la prestación: el interesado puede ejercerla «en cualquier momento».",
+      "legalReference": "RGPD, art. 7.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0014",
+      "statement": "Según el artículo 5.3 de la Ley Orgánica 3/2018, las obligaciones de confidencialidad de quienes estén sujetos a ellas se mantendrán:",
+      "options": [
+        {
+          "text": "Mientras dure la relación del obligado con el responsable o encargado del tratamiento",
+          "isCorrect": false
+        },
+        {
+          "text": "Hasta que el afectado retire el consentimiento prestado para el tratamiento de sus datos",
+          "isCorrect": false
+        },
+        {
+          "text": "Aun cuando hubiese finalizado la relación del obligado con el responsable o encargado del tratamiento",
+          "isCorrect": true
+        },
+        {
+          "text": "Durante el plazo de prescripción de las infracciones en materia de protección de datos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 5.3 dispone que las obligaciones de confidencialidad «se mantendrán aun cuando hubiese finalizado la relación del obligado con el responsable o encargado del tratamiento». No se limitan, por tanto, a la duración de esa relación ni dependen de la retirada del consentimiento o de plazos de prescripción. Son complementarias de los deberes de secreto profesional (art. 5.2).",
+      "legalReference": "LO 3/2018, art. 5.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0015",
+      "statement": "Según el artículo 10.3 de la Ley Orgánica 3/2018, fuera de los supuestos de los apartados 1 y 2, los tratamientos de datos referidos a condenas e infracciones penales solo serán posibles cuando los lleven a cabo:",
+      "options": [
+        {
+          "text": "Los empleadores, con el objeto de comprobar los antecedentes penales de las personas candidatas a un puesto de trabajo",
+          "isCorrect": false
+        },
+        {
+          "text": "Los abogados y procuradores, con el objeto de recoger la información facilitada por sus clientes para el ejercicio de sus funciones",
+          "isCorrect": true
+        },
+        {
+          "text": "Las entidades aseguradoras, con el objeto de valorar el riesgo de las personas aseguradas antes de contratar la póliza",
+          "isCorrect": false
+        },
+        {
+          "text": "Los medios de comunicación, con el objeto de informar sobre procedimientos judiciales de interés público",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Fuera de los supuestos de los apartados 1 y 2, el artículo 10.3 solo admite estos tratamientos «cuando sean llevados a cabo por abogados y procuradores y tengan por objeto recoger la información facilitada por sus clientes para el ejercicio de sus funciones». Los demás tratamientos de este tipo exigen el amparo de una norma de Derecho de la Unión, de la propia ley orgánica o de otras normas de rango legal (art. 10.1).",
+      "legalReference": "LO 3/2018, art. 10.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0016",
+      "statement": "Según el artículo 19 del RGPD, el responsable comunicará cualquier rectificación o supresión de datos personales o limitación del tratamiento a cada uno de los destinatarios a los que se hayan comunicado los datos, salvo que:",
+      "options": [
+        {
+          "text": "El interesado no hubiese solicitado expresamente dicha comunicación",
+          "isCorrect": false
+        },
+        {
+          "text": "Los destinatarios estén establecidos fuera de la Unión",
+          "isCorrect": false
+        },
+        {
+          "text": "Haya transcurrido el plazo de conservación fijado por el responsable",
+          "isCorrect": false
+        },
+        {
+          "text": "Sea imposible o exija un esfuerzo desproporcionado",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 19 obliga al responsable a comunicar esas medidas a cada destinatario, «salvo que sea imposible o exija un esfuerzo desproporcionado». La comunicación no depende de que el interesado la pida: solo la información sobre quiénes son los destinatarios se le facilita «si este así lo solicita». Tampoco figuran como excepciones el establecimiento de los destinatarios fuera de la Unión ni el plazo de conservación fijado por el responsable.",
+      "legalReference": "RGPD, art. 19"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0017",
+      "statement": "Según el artículo 22.3 del RGPD, en las decisiones individuales automatizadas necesarias para la celebración de un contrato o basadas en el consentimiento explícito, se adoptarán las medidas adecuadas para salvaguardar los derechos del interesado, que incluirán como mínimo el derecho a:",
+      "options": [
+        {
+          "text": "Obtener intervención humana por parte del responsable, expresar su punto de vista e impugnar la decisión",
+          "isCorrect": true
+        },
+        {
+          "text": "Obtener la suspensión de la decisión, acceder al código fuente del algoritmo y ser indemnizado",
+          "isCorrect": false
+        },
+        {
+          "text": "Obtener la revisión de la decisión por la autoridad de control, conocer su motivación y ser informado del algoritmo",
+          "isCorrect": false
+        },
+        {
+          "text": "Obtener un informe del delegado de protección de datos, recusar al responsable y ser indemnizado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 22.3 establece que, en los casos del apartado 2, letras a) (contrato) y c) (consentimiento explícito), el responsable adoptará las medidas adecuadas, «como mínimo el derecho a obtener intervención humana por parte del responsable, a expresar su punto de vista y a impugnar la decisión». Las demás opciones recogen derechos que no figuran en ese mínimo.",
+      "legalReference": "RGPD, art. 22.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0018",
+      "statement": "Según el artículo 87.2 de la Ley Orgánica 3/2018, el empleador podrá acceder a los contenidos derivados del uso de medios digitales facilitados a los trabajadores a los solos efectos de:",
+      "options": [
+        {
+          "text": "Evaluar el rendimiento profesional de los trabajadores y determinar su retribución variable, sus ascensos o su permanencia",
+          "isCorrect": false
+        },
+        {
+          "text": "Prevenir la comisión de ilícitos penales y preservar la reputación de la organización",
+          "isCorrect": false
+        },
+        {
+          "text": "Controlar el cumplimiento de las obligaciones laborales o estatutarias y garantizar la integridad de los dispositivos",
+          "isCorrect": true
+        },
+        {
+          "text": "Evaluar la productividad de los equipos de trabajo y proteger los secretos comerciales de la empresa",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 87.2 permite al empleador acceder a esos contenidos «a los solos efectos de controlar el cumplimiento de las obligaciones laborales o estatutarias y de garantizar la integridad de dichos dispositivos». Evaluar el rendimiento o la productividad, determinar la retribución, los ascensos o la permanencia, prevenir ilícitos penales, preservar la reputación o proteger secretos comerciales no figuran entre esos fines.",
+      "legalReference": "LO 3/2018, art. 87.2"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0019",
+      "statement": "Según el artículo 26.3 del RGPD, independientemente de los términos del acuerdo entre corresponsables del tratamiento, los interesados podrán ejercer los derechos que les reconoce el Reglamento:",
+      "options": [
+        {
+          "text": "Frente al corresponsable que el acuerdo designe como punto de contacto",
+          "isCorrect": false
+        },
+        {
+          "text": "Frente a, y en contra de, cada uno de los responsables",
+          "isCorrect": true
+        },
+        {
+          "text": "Frente al corresponsable que haya recogido los datos del interesado",
+          "isCorrect": false
+        },
+        {
+          "text": "Frente al corresponsable al que el acuerdo atribuya las obligaciones de información",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 26.3 dispone que, «independientemente de los términos del acuerdo» entre corresponsables, los interesados «podrán ejercer los derechos que les reconoce el presente Reglamento frente a, y en contra de, cada uno de los responsables». El acuerdo puede designar un punto de contacto para los interesados y repartir las responsabilidades respectivas (art. 26.1), pero no limita esa facultad.",
+      "legalReference": "RGPD, art. 26.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0020",
+      "statement": "Según el artículo 33.2 de la Ley Orgánica 3/2018, tendrá asimismo la consideración de responsable del tratamiento, y no la de encargado, quien figurando como encargado:",
+      "options": [
+        {
+          "text": "Utilizase los datos para sus propias finalidades",
+          "isCorrect": true
+        },
+        {
+          "text": "Accediese a los datos necesarios para prestar el servicio",
+          "isCorrect": false
+        },
+        {
+          "text": "Conservase los datos debidamente bloqueados",
+          "isCorrect": false
+        },
+        {
+          "text": "Devolviese los datos al responsable al finalizar el servicio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 33.2, segundo párrafo, dispone que tendrá la consideración de responsable del tratamiento «quien figurando como encargado utilizase los datos para sus propias finalidades». Acceder a los datos necesarios para prestar el servicio no se considera comunicación de datos (art. 33.1); el encargado puede conservar los datos debidamente bloqueados mientras puedan derivarse responsabilidades (art. 33.4) y, al finalizar el servicio, el responsable decide si los datos se destruyen, se devuelven o se entregan a un nuevo encargado (art. 33.3).",
+      "legalReference": "LO 3/2018, art. 33.2"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0021",
+      "statement": "Según el artículo 36.1 del RGPD, procede la consulta previa a la autoridad de control antes de proceder al tratamiento cuando una evaluación de impacto relativa a la protección de los datos muestre que:",
+      "options": [
+        {
+          "text": "El tratamiento incluiría transferencias periódicas de datos a un tercer país o a una organización internacional",
+          "isCorrect": false
+        },
+        {
+          "text": "El tratamiento se basaría en el consentimiento de interesados menores de edad",
+          "isCorrect": false
+        },
+        {
+          "text": "El tratamiento sería realizado por un encargado establecido fuera de la Unión",
+          "isCorrect": false
+        },
+        {
+          "text": "El tratamiento entrañaría un alto riesgo si el responsable no toma medidas para mitigarlo",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 36.1 obliga a consultar a la autoridad de control cuando la evaluación de impacto muestre que el tratamiento entrañaría «un alto riesgo» «si el responsable no toma medidas para mitigarlo». El texto es el resultante de la corrección de errores de 2021 (el original repetía «para para»). Las demás opciones no figuran como supuestos de consulta previa.",
+      "legalReference": "RGPD, art. 36.1"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0022",
+      "statement": "Según el artículo 53.4 del RGPD, un miembro de la autoridad de control será destituido únicamente cuando:",
+      "options": [
+        {
+          "text": "Discrepe de las decisiones del órgano que lo nombró",
+          "isCorrect": false
+        },
+        {
+          "text": "Sea objeto de una reclamación de los interesados ante los tribunales",
+          "isCorrect": false
+        },
+        {
+          "text": "Incurra en conducta irregular grave o deje de cumplir las condiciones exigidas",
+          "isCorrect": true
+        },
+        {
+          "text": "Se produzca un cambio de la mayoría parlamentaria que lo nombró",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 53.4 dispone que «un miembro será destituido únicamente en caso de conducta irregular grave o si deja de cumplir las condiciones exigidas en el desempeño de sus funciones». La terminación del mandato, la dimisión y la jubilación obligatoria son causas de conclusión de sus funciones (art. 53.3), no de destitución, y las demás opciones no figuran en el Reglamento.",
+      "legalReference": "RGPD, art. 53.4"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0023",
+      "statement": "Según el artículo 70.2 de la Ley Orgánica 3/2018, el régimen sancionador del título IX no será de aplicación:",
+      "options": [
+        {
+          "text": "Al delegado de protección de datos",
+          "isCorrect": true
+        },
+        {
+          "text": "A los encargados de los tratamientos",
+          "isCorrect": false
+        },
+        {
+          "text": "A los responsables de los tratamientos",
+          "isCorrect": false
+        },
+        {
+          "text": "A los representantes de los responsables",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 70.2 dispone: «No será de aplicación al delegado de protección de datos el régimen sancionador establecido en este Título». Están sujetos a él los responsables, los encargados, los representantes de los responsables o encargados no establecidos en la Unión Europea, las entidades de certificación y las entidades acreditadas de supervisión de los códigos de conducta (art. 70.1).",
+      "legalReference": "LO 3/2018, art. 70.2"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0024",
+      "statement": "Según el artículo 196.3 del TRLPI, se entiende por medida tecnológica toda técnica, dispositivo o componente que, en su funcionamiento normal, esté destinado a:",
+      "options": [
+        {
+          "text": "Permitir la reproducción provisional de la obra o prestación protegida cuando forme parte de un proceso tecnológico de transmisión",
+          "isCorrect": false
+        },
+        {
+          "text": "Registrar las obras y prestaciones protegidas y acreditar ante terceros la titularidad de los derechos sobre ellas",
+          "isCorrect": false
+        },
+        {
+          "text": "Recaudar la compensación equitativa por copia privada y repartirla entre los titulares de los derechos de propiedad intelectual",
+          "isCorrect": false
+        },
+        {
+          "text": "Impedir o restringir actos, referidos a obras o prestaciones protegidas, que no cuenten con la autorización de los titulares de los derechos",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 196.3 define la medida tecnológica como «toda técnica, dispositivo o componente que, en su funcionamiento normal, esté destinado a impedir o restringir actos, referidos a obras o prestaciones protegidas, que no cuenten con la autorización de los titulares de los correspondientes derechos de propiedad intelectual». La reproducción provisional que forma parte de un proceso tecnológico es un límite que no requiere autorización (art. 31.1), y las otras opciones no figuran en esa definición.",
+      "legalReference": "TRLPI, art. 196.3"
+    },
+    {
+      "key": "malaga-programador-c1/proteccion-datos/0025",
+      "statement": "Según el artículo 198.1 del TRLPI, los titulares de derechos de propiedad intelectual podrán ejercitar las acciones previstas en el título I del libro tercero contra quienes, a sabiendas y sin autorización, lleven a cabo el acto de:",
+      "options": [
+        {
+          "text": "Reproducción de obras situadas permanentemente en parques, calles u otras vías públicas",
+          "isCorrect": false
+        },
+        {
+          "text": "Supresión o alteración de toda información para la gestión electrónica de derechos",
+          "isCorrect": true
+        },
+        {
+          "text": "Inclusión en una obra propia de fragmentos de otras ajenas, a título de cita",
+          "isCorrect": false
+        },
+        {
+          "text": "Utilización de una base de datos por su usuario legítimo para acceder a su contenido",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 198.1.a) permite ejercitar las acciones contra quienes, a sabiendas y sin autorización, lleven a cabo la «supresión o alteración de toda información para la gestión electrónica de derechos», sabiendo o teniendo motivos razonables para saber que inducen, permiten, facilitan o encubren la infracción de alguno de esos derechos. La reproducción de las obras situadas en vías públicas (art. 35.2), la cita (art. 32.1) y la utilización de una base de datos por el usuario legítimo (art. 34.1) son límites a los derechos de autor que no requieren autorización.",
+      "legalReference": "TRLPI, art. 198.1.a)"
     }
   ]
 }

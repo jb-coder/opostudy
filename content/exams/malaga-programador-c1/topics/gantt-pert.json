@@ -241,6 +241,366 @@
       ],
       "explanation": "La WBS descompone las actividades del proyecto según su naturaleza (desarrollo, calidad, gestión, etc.) en un árbol y las asigna a cuentas, de modo que el presupuesto inicial se controla por cuentas y queda un histórico útil para proyectos futuros. Las otras opciones describen el objetivo de otras técnicas de Métrica v3: el PERT establece las dependencias entre tareas, el Gantt representa el plan de trabajo y el diagrama de extrapolación prevé desviaciones en la duración.",
       "legalReference": "Métrica v3, Técnicas y prácticas, «Estructura de Descomposición de Trabajo (WBS - Work Breakdown Structure)»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0011",
+      "statement": "Según Métrica v3, en el método PERT, ¿para qué se recurre a las actividades ficticias?",
+      "options": [
+        {
+          "text": "Para reunir en un mismo vértice el final de varias actividades, de modo que el grafo tenga menos vértices",
+          "isCorrect": false
+        },
+        {
+          "text": "Para distinguir actividades que nacen en el mismo vértice, haciendo que mueran en vértices distintos",
+          "isCorrect": true
+        },
+        {
+          "text": "Para identificar las actividades que no tienen precedentes y parten del suceso inicio del proyecto",
+          "isCorrect": false
+        },
+        {
+          "text": "Para representar las prelaciones lineales, en las que una actividad empieza cuando termina la anterior",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 explica que, cuando las actividades B, C y D tienen el mismo origen y el mismo destino, la representación «puede resultar confusa» y que «para resolver este problema se puede recurrir a las actividades ficticias»: así se distinguen las tres, ya que, «aun naciendo en el mismo vértice, mueren en vértices distintos». Las otras opciones no son usos de la actividad ficticia: reunir finales de actividades en un solo vértice es lo contrario de lo que se hace, las actividades sin precedentes se reconocen porque parten del suceso inicio del proyecto y las prelaciones lineales se representan sin ella, con la actividad precedente seguida de la siguiente.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Program Evaluation & Review Technique - PERT»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0012",
+      "statement": "Según Métrica v3, en el método PERT, estas son las filas de una matriz de encadenamientos que tienen alguna X, con las columnas donde está cada X (fila: columnas):\n\nC: A\nD: A, C\nE: D\nF: B, C\nG: F\nH: G\n\nLas actividades del proyecto son A, B, C, D, E, F, G y H. ¿Qué actividades terminan en el suceso fin del proyecto?",
+      "options": [
+        {
+          "text": "Las actividades A y B",
+          "isCorrect": false
+        },
+        {
+          "text": "Las actividades D y F",
+          "isCorrect": false
+        },
+        {
+          "text": "Las actividades E y H",
+          "isCorrect": true
+        },
+        {
+          "text": "Las actividades A y C",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según Métrica v3, «aquellas columnas en las que no aparece ninguna X indican las actividades que no tienen ninguna actividad siguiente, es decir, aquellas actividades cuyo suceso final coincide con el suceso fin del proyecto». Las columnas con alguna X son A, B, C, D, F y G; no tienen ninguna X las de E y H, que son las actividades que terminan en el suceso fin del proyecto. A y B son las filas sin ninguna X, es decir, las actividades sin precedentes, que arrancan en el suceso inicio del proyecto; D y F son las únicas filas con dos X, o sea, las que necesitan dos precedentes, y A y C son las únicas columnas con dos X, las que tienen dos actividades siguientes.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Program Evaluation & Review Technique - PERT»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0013",
+      "statement": "Según Métrica v3, ¿cómo se representa cada actividad en un diagrama de Gantt?",
+      "options": [
+        {
+          "text": "Con una barra limitada por las fechas previstas de comienzo y fin",
+          "isCorrect": true
+        },
+        {
+          "text": "Con un arco que une los sucesos de inicio y de fin de la actividad",
+          "isCorrect": false
+        },
+        {
+          "text": "Con un recuadro colgado del paquete de trabajo que la contiene, dentro de un árbol",
+          "isCorrect": false
+        },
+        {
+          "text": "Con un punto cuya posición señala el esfuerzo previsto en cada seguimiento",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En el diagrama de Gantt, según Métrica v3, «cada actividad se representa con una barra limitada por las fechas previstas de comienzo y fin», con las tareas en el eje de ordenadas y los tiempos en el de abscisas. Las otras opciones corresponden a otras técnicas de Métrica: el arco entre dos sucesos es la actividad del grafo PERT, el recuadro dentro de un árbol es el paquete de trabajo de la WBS y el punto que sigue la previsión es el del diagrama de extrapolación.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Diagrama de Gantt»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0014",
+      "statement": "Según Métrica v3, el histograma de recursos debe reflejar con exactitud los recursos utilizados en el Gantt. Cada tarea la hace un único recurso, y estas son las del Gantt (tarea: recurso, semanas):\n\nT1: Ana, semanas 1 a 3\nT2: Berta, semanas 1 a 2\nT3: Carlos, semanas 2 a 5\nT4: Ana, semanas 4 a 6\nT5: Berta, semanas 4 a 5\nT6: Diego, semanas 5 a 6\nT7: Elena, semana 7\n\n¿Cuántos recursos marca el histograma en su punto más alto?",
+      "options": [
+        {
+          "text": "5 recursos",
+          "isCorrect": false
+        },
+        {
+          "text": "3 recursos",
+          "isCorrect": false
+        },
+        {
+          "text": "4 recursos",
+          "isCorrect": true
+        },
+        {
+          "text": "7 recursos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según Métrica v3, el histograma de recursos es «un gráfico sobre unos ejes de coordenadas, estando los recursos sobre el eje de las ordenadas y el tiempo sobre el eje de las abscisas», y «deberá reflejar con exactitud los recursos utilizados en el Gantt». Contando las tareas en curso en cada semana (cada una la hace una persona distinta en ese momento), el histograma vale 2, 3, 2, 3, 4, 2 y 1 de la semana 1 a la 7, así que su punto más alto es de 4 recursos, en la semana 5 (T3, T4, T5 y T6). Cinco es el número de personas del equipo (Ana, Berta, Carlos, Diego y Elena), que no coinciden a la vez; tres es el valor de las semanas 2 y 4, y siete es el número de tareas, que no trabajan a la vez.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Histograma de recursos» y «Planificación de actividades y recursos»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0015",
+      "statement": "Según Métrica v3, en la técnica del patrón de límites, un proyecto tiene un esfuerzo estimado de 88 personas-mes, de los que 8 corresponden al Diseño Funcional. Hechas las deducciones que prevé la técnica, ¿cuántas personas-mes se distribuyen en la situación de arranque?",
+      "options": [
+        {
+          "text": "22 personas-mes",
+          "isCorrect": false
+        },
+        {
+          "text": "40 personas-mes",
+          "isCorrect": false
+        },
+        {
+          "text": "26,7 personas-mes",
+          "isCorrect": false
+        },
+        {
+          "text": "20 personas-mes",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El patrón de límites manda «Deducir la parte correspondiente a Diseño Funcional»: 88 - 8 = 80 personas-mes (el esfuerzo del Jefe del Proyecto se extrae de esa parte de Diseño Funcional, así que no cambia los 80). Después «distribuir la mitad del esfuerzo estimado (sin la parte de análisis funcional) en la situación de pleno rendimiento», es decir, 40 personas-mes, y «la otra mitad, a partes iguales, entre la situación de arranque y la de finalización»: 40 / 2 = 20 personas-mes en el arranque. Veintidós resulta de no deducir el Diseño Funcional (88 / 4); 40 es lo que corresponde al pleno rendimiento, y 26,7 sale de repartir el esfuerzo en tres partes iguales (80 / 3), que no es el reparto de la técnica.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Patrón de límites»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0016",
+      "statement": "Según Métrica v3, en un diagrama de extrapolación se une el punto de esfuerzo previsto inicialmente con el de una nueva estimación y se prolonga esa línea hasta que corta la bisectriz. ¿Qué se obtiene al unir ese punto de corte con el eje de abscisas mediante una línea recta?",
+      "options": [
+        {
+          "text": "El periodo de seguimiento en el que se hizo la nueva estimación",
+          "isCorrect": false
+        },
+        {
+          "text": "La nueva previsión de tiempo para el fin del desarrollo",
+          "isCorrect": true
+        },
+        {
+          "text": "La desviación acumulada entre la duración prevista y la consumida",
+          "isCorrect": false
+        },
+        {
+          "text": "La fecha de comienzo con la que se inicializa el diagrama del hito",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según Métrica v3, el método consiste en unir el punto inicial con el obtenido en la estimación, alargar la línea hasta que corte la bisectriz y, por último, unir «este punto de corte con el eje de abscisas mediante una línea recta, obteniendo así la nueva previsión de tiempo para el fin del desarrollo del proyecto». Los periodos de seguimiento son los del eje de abscisas en que se hacen las estimaciones, y el diagrama se inicializa para cada hito «en la fecha prevista de comienzo de los mismos»; ninguno de los dos es el resultado de esa línea. La desviación no se lee directamente: es la diferencia entre la nueva previsión y la inicial.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Diagrama de Extrapolación»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0017",
+      "statement": "Según el tutorial de gestión del valor ganado del Departamento de Energía de EE. UU. (DOE, módulo 3), hay que distinguir la planificación (planning) de la programación (scheduling). ¿A qué pregunta responde la programación?",
+      "options": [
+        {
+          "text": "¿Quién realizará cada parte del trabajo?",
+          "isCorrect": false
+        },
+        {
+          "text": "¿Cuándo se realizará el trabajo?",
+          "isCorrect": true
+        },
+        {
+          "text": "¿Dónde se realizará el trabajo?",
+          "isCorrect": false
+        },
+        {
+          "text": "¿Cómo se realizará el trabajo?",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El tutorial explica que la planificación responde a qué se realizará, cómo, dónde, quién lo hará y en qué secuencia, y que la programación determina el calendario: «When will the work be performed?», es decir, las fechas de comienzo y fin del proyecto y de todas sus actividades. Las otras tres preguntas pertenecen a la planificación, la fase de «pensar», mientras que la programación es la fase de «actuar».",
+      "legalReference": "DOE, Earned Value Management Tutorial, módulo 3, «Planning vs. Scheduling»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0018",
+      "statement": "Según el tutorial de gestión del valor ganado del Departamento de Energía de EE. UU. (DOE, módulo 3), ¿qué formato de la programación es un resumen fácil de entender y adecuado para informar a la alta dirección, pero no da información sobre el progreso?",
+      "options": [
+        {
+          "text": "El diagrama de Gantt o de barras (Gantt or Bar Chart)",
+          "isCorrect": false
+        },
+        {
+          "text": "El diagrama lógico o de red (Logic or Network Diagram)",
+          "isCorrect": false
+        },
+        {
+          "text": "El histograma de recursos (Resource Histogram)",
+          "isCorrect": false
+        },
+        {
+          "text": "El gráfico de hitos o de eventos (Milestone or Event Chart)",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El tutorial presenta tres formatos de la programación. Los gráficos de hitos o de eventos son «a summary-level schedule which identifies the major milestones on a project»: fáciles de entender y buenos para informar a la alta dirección, aunque «provides no progress information». El diagrama de Gantt o de barras muestra las fechas de comienzo y fin y las duraciones, y es bueno para seguir y notificar el progreso al equipo; el diagrama lógico o de red destaca las dependencias entre actividades, pero «is not a good reporting format». El histograma de recursos no es uno de los tres formatos del tutorial.",
+      "legalReference": "DOE, Earned Value Management Tutorial, módulo 3, «Schedule Formats»"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0019",
+      "statement": "Según el manual de programación de la NASA (Schedule Management Handbook), ¿cuál de estas definiciones corresponde al margen de la programación (schedule margin)?",
+      "options": [
+        {
+          "text": "Un tiempo planificado aparte, sobre la duración estimada del trabajo, para absorber el impacto de riesgos e incertidumbres",
+          "isCorrect": true
+        },
+        {
+          "text": "Un tiempo que una actividad puede retrasarse sin afectar al comienzo de otra posterior, que calcula la herramienta",
+          "isCorrect": false
+        },
+        {
+          "text": "Un tiempo no laborable del calendario, como festivos o fines de semana, que sirve para recuperar retrasos",
+          "isCorrect": false
+        },
+        {
+          "text": "Un tiempo con presupuesto propio, añadido al plan para cubrir los cambios de alcance que se aprueben",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual define el margen como «a separately planned quantity of time (working days) above the planned work duration estimate», destinado a absorber el impacto de los riesgos y las incertidumbres. Se carga en la programación como una actividad más antes de fijar la línea base, pero sin alcance ni presupuesto. La segunda opción es la holgura (float), que el manual presenta como un cálculo automático de la herramienta; la tercera, la contingencia (contingency), que el manual aplica a los días no laborables, y la cuarta atribuye al margen un presupuesto que, según el manual, no tiene.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.11"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0020",
+      "statement": "Según el manual de programación de la NASA (Schedule Management Handbook), ¿qué diferencia una restricción blanda (soft constraint) de una restricción dura (hard constraint)?",
+      "options": [
+        {
+          "text": "Las blandas no interfieren con el flujo lógico ni con el camino crítico; las duras pueden impedirlo y distorsionar la holgura total",
+          "isCorrect": true
+        },
+        {
+          "text": "Las blandas fijan la fecha exacta de comienzo o de fin de la tarea; las duras la limitan por uno de los lados",
+          "isCorrect": false
+        },
+        {
+          "text": "Las blandas se usan para las fechas de entrega al cliente; las duras, para la disponibilidad de instalaciones y recursos",
+          "isCorrect": false
+        },
+        {
+          "text": "Las blandas se aplican a las actividades de la programación; las duras, a los hitos del proyecto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual prefiere las restricciones blandas a las duras porque, según dice, «do not interfere with the logical flow of the schedule or the critical path calculations», mientras que las duras («Hard constraints») «can prevent the logical flow of the schedule relationship logic, distorting the total float (slack) and critical path calculations throughout the P/p». Las demás opciones intercambian o inventan el uso de cada tipo: una restricción blanda como «Start No Earlier Than» limita la fecha por un lado y se usa, por ejemplo, para la disponibilidad de una instalación, mientras que una dura como «Must Start On» sí fija la fecha exacta; una dura como «Finish No Later Than» sirve para un hito de entrega contractual, y unas y otras pueden asignarse a actividades o a hitos.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.8.3"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0021",
+      "statement": "Según el manual de programación de la NASA (Schedule Management Handbook), ¿por qué se recomienda evitar los adelantos (leads) y los retrasos (lags) entre actividades salvo que representen situaciones reales?",
+      "options": [
+        {
+          "text": "Porque la herramienta no puede calcular con exactitud las fechas de las actividades enlazadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Porque obligan a fijar una restricción dura en la actividad que sigue a la predecesora",
+          "isCorrect": false
+        },
+        {
+          "text": "Porque los adelantos acortan la actividad predecesora y los retrasos alargan la sucesora",
+          "isCorrect": false
+        },
+        {
+          "text": "Porque suelen ocultar actividades de menor nivel que deberían haberse definido",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El manual avisa de que «leads and lags often mask lower-level activities that should have been defined»; por eso es preferible, en la mayoría de los casos, añadir una actividad que represente la espera y su motivo. Además, los desfases son difíciles de mantener y pueden alterar la holgura y el camino crítico. Un retraso (lag) retrasa el comienzo de la sucesora y un adelanto (lead) permite que empiece antes de que termine la predecesora, sin acortar ni alargar ninguna actividad; el manual tampoco liga los desfases a restricciones duras ni a un fallo de cálculo de las fechas.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.8.2"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0022",
+      "statement": "Según el manual de programación de la NASA (Schedule Management Handbook), ¿por qué una actividad de nivel de esfuerzo (level of effort, LOE), como la gestión del proyecto, no debe estar en el camino crítico?",
+      "options": [
+        {
+          "text": "Porque su avance se mide por las tareas terminadas del proyecto y no por el paso del tiempo",
+          "isCorrect": false
+        },
+        {
+          "text": "Porque su duración es siempre menor que la de las actividades que sí tienen productos",
+          "isCorrect": false
+        },
+        {
+          "text": "Porque su duración depende del trabajo al que apoya, así que nunca añade tiempo",
+          "isCorrect": true
+        },
+        {
+          "text": "Porque tiene un producto concreto que se entrega al final de cada periodo del proyecto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual describe las actividades LOE como tareas de apoyo (gestión del proyecto, ingeniería de sistemas, seguridad y garantía de la misión) cuya duración va, en general, del comienzo al final del trabajo al que apoyan: «an LOE activity will never add time to the P/p itself because it is dependent on the duration of the work activity it supports. As such, an LOE task should never be on a P/p’s critical path». Para el valor ganado, además, se miden «automatically by the passage of time», no por tareas terminadas, y en general no tienen productos discretos asociados; su duración tampoco es menor que la de otras actividades, sino la del trabajo que acompañan.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.7.2"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0023",
+      "statement": "Según el manual de programación de la NASA (Schedule Management Handbook), ¿qué es un camino conductor (driving path)?",
+      "options": [
+        {
+          "text": "El camino crítico hasta un producto final distinto de la finalización del proyecto, basado en la holgura libre cero",
+          "isCorrect": true
+        },
+        {
+          "text": "El camino crítico hasta la finalización del proyecto, basado en la holgura total más baja de la red",
+          "isCorrect": false
+        },
+        {
+          "text": "El camino de las actividades que la dirección considera importantes, aunque no estén en el camino crítico",
+          "isCorrect": false
+        },
+        {
+          "text": "El camino con la mayor holgura libre entre las actividades que llegan a un hito",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual lo define así: «Driving Path. The critical path to an end item other than P/p completion. It is based on zero free float identifying the drivers to any activity, rather than the effect on total float». La segunda opción describe el camino crítico del proyecto, que se basa en la holgura total; la tercera, las actividades críticas, que el manual distingue del camino crítico («critical activities» son las que la dirección considera importantes de forma subjetiva y no siempre están en el camino crítico), y la cuarta contradice la definición, que parte de la holgura libre cero.",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §5.5.10"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0024",
+      "statement": "Según el manual de programación de la NASA (Schedule Management Handbook), en la fecha de estado de un proyecto estaban planificadas para estar terminadas 50 actividades, sin contar hitos ni actividades de nivel de esfuerzo, y se han terminado 35. ¿Cuál es el índice de ejecución de la línea base (BEI)?",
+      "options": [
+        {
+          "text": "0,3",
+          "isCorrect": false
+        },
+        {
+          "text": "0,7",
+          "isCorrect": true
+        },
+        {
+          "text": "1,43",
+          "isCorrect": false
+        },
+        {
+          "text": "0,43",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual dice que «BEI is simply the ratio of activities actually completed to activities planned to be completed» y que, por lo común, las actividades LOE y los hitos se excluyen del cálculo. Con 35 terminadas de 50 planificadas, BEI = 35 / 50 = 0,7. Un valor de 0,3 es la fracción que falta (15 / 50), 1,43 resulta de invertir la razón (50 / 35) y 0,43 divide las no terminadas entre las terminadas (15 / 35).",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §7.3.3.1.3"
+    },
+    {
+      "key": "malaga-programador-c1/gantt-pert/0025",
+      "statement": "Según el manual de programación de la NASA (Schedule Management Handbook), la parte que queda por ejecutar del camino crítico de un proyecto dura 60 días laborables y la holgura total de ese camino es de 12 días. ¿Cuál es el índice de longitud del camino crítico (CPLI)?",
+      "options": [
+        {
+          "text": "0,8",
+          "isCorrect": false
+        },
+        {
+          "text": "0,2",
+          "isCorrect": false
+        },
+        {
+          "text": "1,5",
+          "isCorrect": false
+        },
+        {
+          "text": "1,2",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El manual dice que el CPLI mide «the ratio of the remaining critical path length plus the total float to the remaining critical path length». Con una longitud restante de 60 días y una holgura total de 12, CPLI = (60 + 12) / 60 = 1,2. Un valor de 0,8 resulta de restar la holgura en lugar de sumarla ((60 - 12) / 60), 0,2 es la holgura dividida entre la longitud (12 / 60) y 1,5 sale de dividir entre la longitud menos la holgura ((60 + 12) / (60 - 12)).",
+      "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §7.3.3.1.5"
     }
   ]
 }
