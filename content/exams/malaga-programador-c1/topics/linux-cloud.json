@@ -24,7 +24,7 @@
         }
       ],
       "explanation": "La página hier(7) describe /dev como el directorio de los ficheros especiales o de dispositivo, que se refieren a dispositivos físicos. Los ficheros de configuración locales de la máquina están en /etc, los ficheros estáticos del cargador de arranque en /boot y los puntos de montaje de medios extraíbles en /media.",
-      "legalReference": "Linux man-pages 6.19, hier(7)"
+      "legalReference": "Linux man-pages 6.20, hier(7)"
     },
     {
       "key": "malaga-programador-c1/linux-cloud/0002",
@@ -48,7 +48,7 @@
         }
       ],
       "explanation": "Según passwd(5), el campo GID de /etc/passwd es el identificador numérico del grupo primario del usuario, y los grupos adicionales se definen en el fichero de grupos del sistema. Según group(5), cada línea de /etc/group contiene el nombre del grupo, la contraseña, el GID y la lista de los usuarios que son miembros, separados por comas. El GID de /etc/group es el identificador numérico del grupo, y el campo GECOS es informativo.",
-      "legalReference": "Linux man-pages 6.19, passwd(5) y group(5)"
+      "legalReference": "Linux man-pages 6.20, passwd(5) y group(5)"
     },
     {
       "key": "malaga-programador-c1/linux-cloud/0003",
@@ -72,7 +72,7 @@
         }
       ],
       "explanation": "Según umask(2), los permisos que figuran en la máscara se desactivan en el modo solicitado: con 0666 y la máscara 027, el propietario conserva rw-, el grupo se queda en r-- (se quita w) y el resto pierde todos los permisos, es decir, 0640. No es una resta: 666 menos 027 en octal daría 0637. El modo 0660 deja escritura al grupo, que la máscara quita, y 0750 incluye ejecución, que no estaba en el modo solicitado.",
-      "legalReference": "Linux man-pages 6.19, umask(2)"
+      "legalReference": "Linux man-pages 6.20, umask(2)"
     },
     {
       "key": "malaga-programador-c1/linux-cloud/0004",
@@ -96,7 +96,7 @@
         }
       ],
       "explanation": "En el modo numérico de chmod(1), el primer dígito selecciona los atributos set-user-ID (4), set-group-ID (2) y de borrado restringido o sticky (1). Según inode(7), el bit sticky en un directorio hace que un fichero de ese directorio solo puedan renombrarlo o borrarlo el propietario del fichero, el propietario del directorio y un proceso privilegiado. Que los ficheros nuevos tomen el grupo del directorio es propio del bit set-group-ID, y ejecutar un programa con los privilegios de su propietario, del bit set-user-ID del fichero.",
-      "legalReference": "GNU coreutils 9.11, chmod(1); Linux man-pages 6.19, inode(7)"
+      "legalReference": "GNU coreutils 9.12, chmod(1); Linux man-pages 6.20, inode(7)"
     },
     {
       "key": "malaga-programador-c1/linux-cloud/0005",
@@ -120,7 +120,7 @@
         }
       ],
       "explanation": "La página signal(7) indica que las señales SIGKILL y SIGSTOP no pueden capturarse, bloquearse ni ignorarse. SIGTERM (terminación), SIGINT (interrupción desde el teclado), SIGHUP (desconexión del terminal de control) y SIGTSTP (parada desde el terminal) son señales que el proceso puede capturar con su propio manejador.",
-      "legalReference": "Linux man-pages 6.19, signal(7)"
+      "legalReference": "Linux man-pages 6.20, signal(7)"
     },
     {
       "key": "malaga-programador-c1/linux-cloud/0006",
@@ -241,6 +241,366 @@
       ],
       "explanation": "El NIST SP 800-145 indica que la nube pública existe en las instalaciones del proveedor de la nube (on the premises of the cloud provider), aunque su propiedad, gestión y operación puedan corresponder a una empresa, a una organización académica o gubernamental, o a una combinación de ellas. La definición no sitúa la infraestructura en las instalaciones de los consumidores, de una organización designada por ellos ni de un tercero.",
       "legalReference": "NIST SP 800-145, §2"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0011",
+      "statement": "En Linux, ¿de qué directorio se suelen copiar ficheros al directorio personal de un usuario cuando se crea su cuenta?",
+      "options": [
+        {
+          "text": "El directorio /usr/local",
+          "isCorrect": false
+        },
+        {
+          "text": "El directorio /etc/skel",
+          "isCorrect": true
+        },
+        {
+          "text": "El directorio /usr/share",
+          "isCorrect": false
+        },
+        {
+          "text": "El directorio /opt",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según hier(7), de /etc/skel se copian los ficheros al directorio personal: «When a new user account is created, files from this directory are usually copied into the user's home directory». /usr/local contiene los programas locales del sitio, /usr/share los datos de aplicaciones compartibles entre arquitecturas y /opt los paquetes adicionales con ficheros estáticos.",
+      "legalReference": "Linux man-pages 6.20, hier(7)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0012",
+      "statement": "En Linux, ¿qué cambia la marca de tiempo de última modificación (mtime) de un directorio?",
+      "options": [
+        {
+          "text": "El borrado o la creación de ficheros en él",
+          "isCorrect": true
+        },
+        {
+          "text": "El cambio de su propietario o de su grupo",
+          "isCorrect": false
+        },
+        {
+          "text": "El cambio de sus permisos de acceso",
+          "isCorrect": false
+        },
+        {
+          "text": "El listado de los ficheros que contiene",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según inode(7), «the mtime timestamp of a directory is changed by the creation or deletion of files in that directory», y «The mtime timestamp is not changed for changes in owner, group, hard link count, or mode»: esos cambios actualizan la marca ctime, la de cambio de estado. Listar los ficheros es un acceso de lectura, no una modificación, y los accesos se reflejan en la marca de último acceso (atime).",
+      "legalReference": "Linux man-pages 6.20, inode(7)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0013",
+      "statement": "En Linux, ¿qué determinan el identificador real de usuario y el identificador real de grupo de un proceso?",
+      "options": [
+        {
+          "text": "Los permisos sobre la memoria compartida",
+          "isCorrect": false
+        },
+        {
+          "text": "La copia de los identificadores efectivos",
+          "isCorrect": false
+        },
+        {
+          "text": "El propietario del proceso",
+          "isCorrect": true
+        },
+        {
+          "text": "Los permisos sobre los ficheros",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según credentials(7), el identificador real de usuario y el real de grupo «determine who owns the process». Los identificadores efectivos determinan los permisos de acceso a recursos compartidos como colas de mensajes, memoria compartida y semáforos; para los ficheros Linux usa los identificadores del sistema de ficheros; y los guardados (saved set-user-ID y saved set-group-ID) conservan una copia de los efectivos en los programas set-user-ID y set-group-ID.",
+      "legalReference": "Linux man-pages 6.20, credentials(7)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0014",
+      "statement": "En Linux, ¿qué programa se ejecuta al iniciar sesión si el último campo de la línea de un usuario en /etc/passwd, el del programa de inicio de sesión, está vacío?",
+      "options": [
+        {
+          "text": "El intérprete /bin/bash",
+          "isCorrect": false
+        },
+        {
+          "text": "El intérprete /bin/csh",
+          "isCorrect": false
+        },
+        {
+          "text": "El intérprete /bin/ksh",
+          "isCorrect": false
+        },
+        {
+          "text": "El intérprete /bin/sh",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Según passwd(5), ese último campo es «the program to run at login (if empty, use /bin/sh)». Los otros intérpretes de las opciones son shells habituales, pero la página no los fija como valor por omisión.",
+      "legalReference": "Linux man-pages 6.20, passwd(5)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0015",
+      "statement": "En Linux, un proceso llama a rename(2), sin opciones especiales, para dar a un fichero ordinario el nombre de otro fichero ordinario que ya existe en el mismo sistema de ficheros. ¿Qué hace la llamada?",
+      "options": [
+        {
+          "text": "La llamada reemplaza el fichero existente de forma atómica",
+          "isCorrect": true
+        },
+        {
+          "text": "La llamada falla con un error porque el nombre nuevo ya existe",
+          "isCorrect": false
+        },
+        {
+          "text": "La llamada borra el fichero existente y después renombra el otro",
+          "isCorrect": false
+        },
+        {
+          "text": "La llamada intercambia los nombres de los dos ficheros",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según rename(2), «If newpath already exists, it will be atomically replaced, so that there is no point at which another process attempting to access newpath will find it missing». Por eso no falla ni borra primero el fichero existente. Fallar si el nombre nuevo existe es el comportamiento de RENAME_NOREPLACE, e intercambiar los nombres, el de RENAME_EXCHANGE; ambas son opciones de renameat2() que aquí no se usan.",
+      "legalReference": "Linux man-pages 6.20, rename(2)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0016",
+      "statement": "En Linux, un proceso intenta abrir /datos/actas/acta.txt, pero no tiene permiso de búsqueda sobre el directorio /datos. ¿Qué error devuelve la resolución de la ruta?",
+      "options": [
+        {
+          "text": "EACCES (Permission denied)",
+          "isCorrect": true
+        },
+        {
+          "text": "ENOTDIR (Not a directory)",
+          "isCorrect": false
+        },
+        {
+          "text": "ENOENT (No such file or directory)",
+          "isCorrect": false
+        },
+        {
+          "text": "ELOOP (Too many levels of symbolic links)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según path_resolution(7), al recorrer cada componente no final de la ruta, «If the process does not have search permission on the current lookup directory, an EACCES error is returned (\"Permission denied\")». ENOENT se devuelve cuando no se encuentra el componente, ENOTDIR cuando existe pero no es un directorio ni un enlace simbólico, y ELOOP cuando se supera el máximo de enlaces simbólicos.",
+      "legalReference": "Linux man-pages 6.20, path_resolution(7)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0017",
+      "statement": "En Linux, un proceso hijo termina, pero su padre todavía no ha llamado a wait(2) para recoger su estado. ¿En qué estado queda el hijo?",
+      "options": [
+        {
+          "text": "Huérfano (orphan)",
+          "isCorrect": false
+        },
+        {
+          "text": "Detenido (stopped)",
+          "isCorrect": false
+        },
+        {
+          "text": "Zombi (zombie)",
+          "isCorrect": true
+        },
+        {
+          "text": "Inactivo (idle)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según wait(2), «A child that terminates, but has not been waited for becomes a \"zombie\"»: el núcleo conserva su PID, su estado de terminación y la información de uso de recursos para que el padre los obtenga con wait. Ninguna de las otras tres describe a un hijo terminado cuyo padre no lo ha esperado: un hijo detenido todavía no ha terminado.",
+      "legalReference": "Linux man-pages 6.20, wait(2)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0018",
+      "statement": "En Linux, un proceso abre en modo bloqueante, solo para lectura, un FIFO (tubería con nombre) que ningún otro proceso tiene abierto. ¿Qué ocurre con la llamada de apertura?",
+      "options": [
+        {
+          "text": "La apertura falla de inmediato con el error ENXIO, sin esperar a un escritor",
+          "isCorrect": false
+        },
+        {
+          "text": "La apertura tiene éxito y la primera lectura devuelve el fin de fichero",
+          "isCorrect": false
+        },
+        {
+          "text": "La apertura tiene éxito y el proceso recibe la señal SIGPIPE al leer",
+          "isCorrect": false
+        },
+        {
+          "text": "La apertura se bloquea hasta que otro proceso abre el FIFO para escritura",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Según fifo(7), «Normally, opening the FIFO blocks until the other end is opened also». Solo en modo no bloqueante «opening for read-only succeeds even if no one has opened on the write side yet», y ENXIO es el error de la apertura no bloqueante solo para escritura. La señal SIGPIPE se envía al proceso que escribe en un FIFO que nadie tiene abierto para lectura, no al que lee.",
+      "legalReference": "Linux man-pages 6.20, fifo(7)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0019",
+      "statement": "En Linux, con cp de GNU coreutils, se ejecutan estas órdenes en un directorio vacío:\n\nmkdir src dst\ntouch src/a.txt\ncp -r src dst\nls dst\n\n¿Qué escribe la última?",
+      "options": [
+        {
+          "text": "Escribe «a.txt»",
+          "isCorrect": false
+        },
+        {
+          "text": "Escribe «src»",
+          "isCorrect": true
+        },
+        {
+          "text": "Da un error",
+          "isCorrect": false
+        },
+        {
+          "text": "Escribe «a.txt» y «src»",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el manual de coreutils, si el último argumento es un directorio, «cp copies each source file to the specified directory, using the sources’ names», y las opciones -R, -a y -r hacen que cp copie «recursively by descending into source directories». Como dst ya es un directorio, cp -r src dst crea dst/src, con a.txt dentro, y ls dst escribe solo «src».",
+      "legalReference": "GNU coreutils 9.12, «cp invocation»"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0020",
+      "statement": "En Linux, con tr de GNU coreutils, se ejecuta esta orden:\n\nprintf 'aabbcc\\n' | tr -s 'ab'\n\n¿Qué escribe?",
+      "options": [
+        {
+          "text": "abc",
+          "isCorrect": false
+        },
+        {
+          "text": "aabbcc",
+          "isCorrect": false
+        },
+        {
+          "text": "abcc",
+          "isCorrect": true
+        },
+        {
+          "text": "cc",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el manual de coreutils, cuando solo se da -s y no se traduce, «tr replaces each input sequence of a repeated character that is in array1 with a single occurrence of that character». Solo se comprimen las repeticiones de a y de b (aabb pasa a ab); la c no figura en el conjunto y se queda como cc: el resultado es abcc. Comprimir todos los caracteres repetidos daría abc, y borrar a y b (opción -d) daría cc.",
+      "legalReference": "GNU coreutils 9.12, «tr invocation»"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0021",
+      "statement": "Un ayuntamiento contrata un servicio de nube y pregunta al proveedor en qué lugar se ejecutan los recursos que usa. Según el NIST SP 800-145, ¿qué puede hacer, en general, respecto de esa ubicación?",
+      "options": [
+        {
+          "text": "Conocer la ubicación exacta de los recursos asignados",
+          "isCorrect": false
+        },
+        {
+          "text": "Elegir el servidor físico concreto que ejecuta sus recursos",
+          "isCorrect": false
+        },
+        {
+          "text": "Indicar una ubicación más general, como el país o el centro de datos",
+          "isCorrect": true
+        },
+        {
+          "text": "Reasignar por sí mismo los recursos físicos según su demanda",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el NIST SP 800-145, en la agrupación de recursos «the customer generally has no control or knowledge over the exact location of the provided resources but may be able to specify location at a higher level of abstraction (e.g., country, state, or datacenter)». Por eso no conoce la ubicación exacta ni elige el servidor físico. La asignación y reasignación dinámica de recursos físicos y virtuales según la demanda de los consumidores es propia del modelo multiinquilino del proveedor, no algo que haga el consumidor por su cuenta.",
+      "legalReference": "NIST SP 800-145, §2"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0022",
+      "statement": "Un ayuntamiento contrata a un proveedor de nube máquinas virtuales para ejecutar sus propias aplicaciones. Según el NIST SP 800-145, ¿cuál de estos elementos puede llegar a controlar, aunque sea de forma limitada?",
+      "options": [
+        {
+          "text": "Los servidores físicos que alojan esas máquinas",
+          "isCorrect": false
+        },
+        {
+          "text": "El software de virtualización que las gestiona",
+          "isCorrect": false
+        },
+        {
+          "text": "El software con el que el proveedor gestiona la nube",
+          "isCorrect": false
+        },
+        {
+          "text": "El cortafuegos propio de cada una de esas máquinas",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Es el modelo de infraestructura como servicio (IaaS): «The consumer does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications; and possibly limited control of select networking components (e.g., host firewalls)», como el cortafuegos de cada máquina. La nota 2 define la infraestructura de nube como «the collection of hardware and software that enables the five essential characteristics of cloud computing», de modo que los servidores físicos y el software de virtualización y de gestión forman parte de ella y quedan fuera del control del consumidor.",
+      "legalReference": "NIST SP 800-145, §2 (nota 2)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0023",
+      "statement": "Una diputación contrata a un proveedor externo una infraestructura de nube que este gestiona y opera, y de la que se sirven las distintas áreas de la propia diputación. Según el NIST SP 800-145, ¿qué requisito de la definición hace que sea una nube privada?",
+      "options": [
+        {
+          "text": "Que la infraestructura la compartan varias organizaciones con intereses comunes",
+          "isCorrect": false
+        },
+        {
+          "text": "Que la infraestructura se aprovisione para uso exclusivo de una única organización",
+          "isCorrect": true
+        },
+        {
+          "text": "Que la infraestructura se dedique en exclusiva a una sola área de la diputación",
+          "isCorrect": false
+        },
+        {
+          "text": "Que la infraestructura esté abierta al uso del público en general",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el NIST SP 800-145, en la nube privada «The cloud infrastructure is provisioned for exclusive use by a single organization comprising multiple consumers (e.g., business units)», y «It may be owned, managed, and operated by the organization, a third party, or some combination of them»: no se exige que la organización sea la propietaria ni que gestione la infraestructura, y una única organización puede comprender varios consumidores, como sus distintas áreas. La infraestructura compartida por varias organizaciones con intereses comunes es la nube comunitaria («community cloud»). El uso abierto al público en general («provisioned for open use by the general public») define la nube pública.",
+      "legalReference": "NIST SP 800-145, §2"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0024",
+      "statement": "Según el NIST SP 500-292, ¿qué actividad realiza un intermediario de servicios de nube (cloud broker)?",
+      "options": [
+        {
+          "text": "Combinar e integrar varios servicios en uno o más servicios nuevos",
+          "isCorrect": true
+        },
+        {
+          "text": "Adquirir y gestionar la infraestructura que presta el servicio",
+          "isCorrect": false
+        },
+        {
+          "text": "Proporcionar la conectividad y el transporte de los servicios hasta el consumidor",
+          "isCorrect": false
+        },
+        {
+          "text": "Navegar por el catálogo de servicios del proveedor y contratar el servicio",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el NIST SP 500-292, entre los servicios del intermediario figura la agregación: «A cloud broker combines and integrates multiple services into one or more new services». Las otras tres actividades corresponden a otros actores de la arquitectura de referencia (§2.2, §2.3 y §2.6), no al intermediario.",
+      "legalReference": "NIST SP 500-292, §2.5 (contraste con §2.2, §2.3 y §2.6)"
+    },
+    {
+      "key": "malaga-programador-c1/linux-cloud/0025",
+      "statement": "Un ayuntamiento encarga a un tercero examinar de forma independiente los controles de seguridad del servicio de nube que usa y emitir una opinión sobre ellos. Según el NIST SP 500-292, ¿qué actor de la arquitectura de referencia es ese tercero?",
+      "options": [
+        {
+          "text": "Consumidor de nube (cloud consumer)",
+          "isCorrect": false
+        },
+        {
+          "text": "Proveedor de nube (cloud provider)",
+          "isCorrect": false
+        },
+        {
+          "text": "Transportista de nube (cloud carrier)",
+          "isCorrect": false
+        },
+        {
+          "text": "Auditor de nube (cloud auditor)",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Según el NIST SP 500-292, «A cloud auditor is a party that can perform an independent examination of cloud service controls with the intent to express an opinion thereon». El consumidor es quien mantiene una relación comercial con el proveedor y usa su servicio (§2.2), el proveedor es quien lo pone a disposición (§2.3) y el transportista, quien proporciona la conectividad y el transporte (§2.6).",
+      "legalReference": "NIST SP 500-292, §2.4 (contraste con §2.2, §2.3 y §2.6)"
     }
   ]
 }
