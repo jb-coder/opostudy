@@ -307,12 +307,12 @@
           "isCorrect": false
         },
         {
-          "text": "Tener una cuenta SSH para cada persona, con permiso de lectura sobre el directorio del repositorio",
+          "text": "Tener el repositorio en un recurso compartido de red, montado en el equipo de cada persona",
           "isCorrect": false
         }
       ],
-      "explanation": "En el protocolo HTTP tonto, «The Dumb protocol expects the bare Git repository to be served like normal files from the web server»: basta con «put a bare Git repository under your HTTP document root and set up a specific post-update hook», que ejecuta git update-server-info al subir cambios; sirve cualquier servidor web estático. El programa de Git que negocia con el cliente lo necesita el Smart HTTP, el fichero git-daemon-export-ok es propio del protocolo Git, que usa un demonio, y las cuentas SSH, del protocolo SSH.",
-      "legalReference": "Pro Git (2.ª ed.), §4.1, «The HTTP Protocols»; «Dumb HTTP»; «The SSH Protocol»; «The Git Protocol»"
+      "explanation": "En el protocolo HTTP tonto, «The Dumb protocol expects the bare Git repository to be served like normal files from the web server»: basta con «put a bare Git repository under your HTTP document root and set up a specific post-update hook», que ejecuta git update-server-info al subir cambios; sirve cualquier servidor web estático. El programa de Git que negocia con el cliente lo necesita el Smart HTTP, el fichero git-daemon-export-ok es propio del protocolo Git, que usa un demonio, y el recurso compartido montado en cada equipo, del protocolo local.",
+      "legalReference": "Pro Git (2.ª ed.), §4.1, «The HTTP Protocols»; «Dumb HTTP»; «Local Protocol»; «The Git Protocol»"
     },
     {
       "key": "malaga-programador-c1/control-versiones/0014",
@@ -499,11 +499,11 @@
           "isCorrect": true
         },
         {
-          "text": "Cuando se han probado juntas con las demás ramas de tema del proyecto",
+          "text": "Cuando se ha creado una etiqueta en el último commit de la rama de tema",
           "isCorrect": false
         }
       ],
-      "explanation": "Una rama de tema es una rama de vida corta que se crea para una funcionalidad o un trabajo concreto. Pro Git dice que se pueden mantener durante minutos, días o meses y «merge them in when they’re ready, regardless of the order in which they were created or worked on». En su ejemplo se descarta una rama (iss91) y se fusionan las otras dos (iss91v2 y dumbidea), cada una por separado. Pro Git no menciona ninguna de las condiciones de las demás opciones: respetar el orden de creación, esperar a que la rama principal deje de recibir cambios o probar antes todas las ramas de tema juntas.",
+      "explanation": "Una rama de tema es una rama de vida corta que se crea para una funcionalidad o un trabajo concreto. Pro Git dice que se pueden mantener durante minutos, días o meses y «merge them in when they’re ready, regardless of the order in which they were created or worked on». En su ejemplo se descarta una rama (iss91) y se fusionan las otras dos (iss91v2 y dumbidea), cada una por separado. Pro Git no menciona ninguna de las condiciones de las demás opciones: respetar el orden de creación, esperar a que la rama principal deje de recibir cambios o etiquetar antes el último commit de la rama de tema.",
       "legalReference": "Pro Git (2.ª ed.), §3.4, «Topic Branches»"
     },
     {

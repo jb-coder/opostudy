@@ -591,7 +591,7 @@
           "isCorrect": false
         },
         {
-          "text": "6",
+          "text": "1,5",
           "isCorrect": false
         },
         {
@@ -599,7 +599,7 @@
           "isCorrect": true
         }
       ],
-      "explanation": "El manual dice que el CPLI mide «the ratio of the remaining critical path length plus the total float to the remaining critical path length». Con una longitud restante de 60 días y una holgura total de 12, CPLI = (60 + 12) / 60 = 1,2. Un valor de 0,8 resulta de restar la holgura en lugar de sumarla ((60 - 12) / 60), 0,2 es la holgura dividida entre la longitud (12 / 60) y 6 sale de dividir el numerador entre la holgura ((60 + 12) / 12).",
+      "explanation": "El manual dice que el CPLI mide «the ratio of the remaining critical path length plus the total float to the remaining critical path length». Con una longitud restante de 60 días y una holgura total de 12, CPLI = (60 + 12) / 60 = 1,2. Un valor de 0,8 resulta de restar la holgura en lugar de sumarla ((60 - 12) / 60), 0,2 es la holgura dividida entre la longitud (12 / 60) y 1,5 sale de dividir entre la longitud menos la holgura ((60 + 12) / (60 - 12)).",
       "legalReference": "NASA Schedule Management Handbook (SP-2010-3403 Rev. 2), §7.3.3.1.5"
     }
   ]

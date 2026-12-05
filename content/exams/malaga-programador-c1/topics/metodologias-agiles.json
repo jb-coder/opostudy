@@ -371,7 +371,7 @@
           "isCorrect": true
         },
         {
-          "text": "Debe entregarse en la Sprint Review, que es la puerta para liberar valor a las partes interesadas",
+          "text": "Puede entregarse en la Sprint Review, que es la puerta para liberar valor a las partes interesadas",
           "isCorrect": false
         },
         {
@@ -571,7 +571,7 @@
           "isCorrect": true
         },
         {
-          "text": "Integración no incremental (Big-Bang), sin etapas intermedias",
+          "text": "Integración no incremental (o Big-Bang)",
           "isCorrect": false
         }
       ],
