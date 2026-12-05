@@ -241,6 +241,366 @@
       ],
       "explanation": "El objetivo de las pruebas de regresión es «eliminar el efecto onda»; se llevan a cabo cada vez que se hace un cambio en el sistema, ya sea para corregir un error o para una mejora, y suelen repetir pruebas ya realizadas. Las de integración verifican el ensamblaje entre componentes ya probados unitariamente, las del sistema ejercitan el sistema de información globalmente y las de aceptación permiten al usuario determinar si acepta el sistema.",
       "legalReference": "Métrica v3, Técnicas y prácticas, «Pruebas de Regresión»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0011",
+      "statement": "Según los principios del Manifiesto Ágil, ¿cuál es el método más eficiente y efectivo de comunicar información al equipo de desarrollo y entre sus miembros?",
+      "options": [
+        {
+          "text": "La documentación detallada del proyecto",
+          "isCorrect": false
+        },
+        {
+          "text": "La conversación cara a cara",
+          "isCorrect": true
+        },
+        {
+          "text": "La reunión formal de seguimiento",
+          "isCorrect": false
+        },
+        {
+          "text": "La comunicación escrita por correo electrónico",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Uno de los principios dice: «El método más eficiente y efectivo de comunicar información al equipo de desarrollo y entre sus miembros es la conversación cara a cara». Ni la documentación detallada, ni las reuniones formales de seguimiento ni la comunicación escrita figuran en el Manifiesto como el método más eficiente.",
+      "legalReference": "Manifiesto Ágil, principios"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0012",
+      "statement": "Según los principios del Manifiesto Ágil, ¿cómo se describe la simplicidad, que se considera esencial?",
+      "options": [
+        {
+          "text": "El arte de escribir la menor cantidad de código posible en cada entrega",
+          "isCorrect": false
+        },
+        {
+          "text": "El arte de reducir al mínimo la documentación del proyecto",
+          "isCorrect": false
+        },
+        {
+          "text": "El arte de entregar la mayor cantidad de funcionalidad posible en cada iteración",
+          "isCorrect": false
+        },
+        {
+          "text": "El arte de maximizar la cantidad de trabajo no realizado",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Uno de los principios dice: «La simplicidad, o el arte de maximizar la cantidad de trabajo no realizado, es esencial». Escribir menos código, reducir la documentación o entregar más funcionalidad por iteración son cosas distintas, que el Manifiesto no define como simplicidad.",
+      "legalReference": "Manifiesto Ágil, principios"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0013",
+      "statement": "Según la Guía de Scrum de 2020, Scrum se basa en el empirismo y el pensamiento Lean. ¿Qué afirma el empirismo?",
+      "options": [
+        {
+          "text": "Que el conocimiento proviene de la experiencia y de la toma de decisiones basadas en lo que se observa",
+          "isCorrect": true
+        },
+        {
+          "text": "Que el conocimiento proviene del análisis previo y de la toma de decisiones basadas en lo que se predice",
+          "isCorrect": false
+        },
+        {
+          "text": "Que el conocimiento proviene de la autoridad y de la toma de decisiones basadas en lo que se ordena",
+          "isCorrect": false
+        },
+        {
+          "text": "Que el conocimiento proviene de la documentación y de la toma de decisiones basadas en lo que se acuerda",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La guía dice que «Scrum se basa en el empirismo y el pensamiento Lean» y que «El empirismo afirma que el conocimiento proviene de la experiencia y la toma de decisiones basadas en lo que se observa». El pensamiento Lean es la otra base: «reduce los desperdicios y se centra en lo esencial». Las demás opciones atribuyen el conocimiento a fuentes que la guía no menciona.",
+      "legalReference": "Guía de Scrum 2020, «Teoría de Scrum»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0014",
+      "statement": "Según la Guía de Scrum de 2020, ¿qué significa que los equipos de Scrum sean multifuncionales?",
+      "options": [
+        {
+          "text": "Que los miembros deciden internamente quién hace qué, cuándo y cómo",
+          "isCorrect": false
+        },
+        {
+          "text": "Que los miembros se organizan en subequipos según la especialidad de cada uno",
+          "isCorrect": false
+        },
+        {
+          "text": "Que los miembros tienen todas las habilidades necesarias para crear valor en cada Sprint",
+          "isCorrect": true
+        },
+        {
+          "text": "Que los miembros dependen de otros equipos de la organización para completar el trabajo del Sprint",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La guía dice: «Los equipos de Scrum son multifuncionales, lo que significa que los miembros tienen todas las habilidades necesarias para crear valor en cada Sprint». Decidir internamente quién hace qué, cuándo y cómo es la autogestión, otra característica distinta. Además, «Dentro de un equipo de Scrum, no hay sub-equipos ni jerarquías», y los miembros reúnen las habilidades necesarias, sin depender de otros equipos.",
+      "legalReference": "Guía de Scrum 2020, «El equipo Scrum (Scrum Team)»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0015",
+      "statement": "Según la Guía de Scrum de 2020, ¿cuál es el propósito del Daily Scrum?",
+      "options": [
+        {
+          "text": "Inspeccionar el progreso hacia el Product Goal y adaptar el orden del Product Backlog según sea necesario",
+          "isCorrect": false
+        },
+        {
+          "text": "Inspeccionar el progreso hacia el Sprint Goal y adaptar el Sprint Backlog según sea necesario",
+          "isCorrect": true
+        },
+        {
+          "text": "Inspeccionar el rendimiento de cada Developer y adaptar el reparto de tareas del equipo",
+          "isCorrect": false
+        },
+        {
+          "text": "Inspeccionar el estado de cada tarea con el Scrum Master y adaptar el Sprint Goal cada día",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La guía dice: «El propósito del Daily Scrum es inspeccionar el progreso hacia el Objetivo Sprint y adaptar el Sprint Backlog según sea necesario, ajustando el próximo trabajo planeado». El Daily Scrum es un evento de los Developers centrado en el Sprint Goal: no se ocupa del Product Goal ni del orden del Product Backlog, ni evalúa el rendimiento individual. El Sprint Goal no se adapta cada día: durante el Sprint «No se hacen cambios que pongan en peligro el Objetivo Sprint».",
+      "legalReference": "Guía de Scrum 2020, «Scrum diario (Daily Scrum)»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0016",
+      "statement": "Según la Guía de Scrum de 2020, ¿qué se dice de la entrega de un Incremento a las partes interesadas?",
+      "options": [
+        {
+          "text": "Puede entregarse antes del final del Sprint, porque la Sprint Review no es una puerta para liberar valor",
+          "isCorrect": true
+        },
+        {
+          "text": "Puede entregarse en la Sprint Review, que es la puerta para liberar valor a las partes interesadas",
+          "isCorrect": false
+        },
+        {
+          "text": "Debe entregarse al terminar la Sprint Retrospective, que es el evento con el que concluye el Sprint",
+          "isCorrect": false
+        },
+        {
+          "text": "Debe entregarse al cerrar el Product Backlog, cuando se alcanza el Product Goal y no queda trabajo pendiente",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La guía dice: «Se pueden crear varios incrementos dentro de un Sprint» y «un Incremento puede ser entregado a las partes interesadas antes del final del Sprint». Añade que «La revisión de Sprint nunca debe considerarse una puerta para liberar valor». Por eso no hay que esperar a la Sprint Review, a la Sprint Retrospective ni a alcanzar el Product Goal.",
+      "legalReference": "Guía de Scrum 2020, «Incremento (Increment)»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0017",
+      "statement": "Según la Guía de Scrum de 2020, ¿qué valor de Scrum se manifiesta cuando los miembros del equipo se consideran mutuamente personas capaces e independientes?",
+      "options": [
+        {
+          "text": "El compromiso",
+          "isCorrect": false
+        },
+        {
+          "text": "La apertura",
+          "isCorrect": false
+        },
+        {
+          "text": "El respeto",
+          "isCorrect": true
+        },
+        {
+          "text": "El coraje",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La guía dice: «Los miembros del equipo de Scrum se respetan mutuamente para ser personas capaces e independientes, y son respetados como tales por las personas con las que trabajan». Los cinco valores son «Compromiso, Enfoque, Apertura, Respeto y Coraje». La apertura se refiere a estar abiertos sobre el trabajo y los desafíos, y el coraje, a hacer lo correcto y trabajar en problemas complejos.",
+      "legalReference": "Guía de Scrum 2020, «Valores de Scrum»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0018",
+      "statement": "Según The Kanban Guide, ¿qué tipo de sistema se crea al controlar el WIP (trabajo en curso)?",
+      "options": [
+        {
+          "text": "Un sistema de empujar (push), en el que se empieza un elemento cuando llega una petición nueva",
+          "isCorrect": false
+        },
+        {
+          "text": "Un sistema de lotes, en el que se empiezan los elementos a la vez al comienzo de cada intervalo",
+          "isCorrect": false
+        },
+        {
+          "text": "Un sistema de cuotas, en el que se empieza un número fijo de elementos en cada intervalo",
+          "isCorrect": false
+        },
+        {
+          "text": "Un sistema de tirar (pull), en el que se empieza un elemento cuando hay una señal clara de capacidad",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La guía dice: «An effect of controlling WIP is that it should create a pull system; Kanban system members should start work on an item (pull or select) only when there is a clear signal that there is capacity to do so». La versión de 2020 dice lo mismo («it creates a pull system»). Empujar el trabajo según llega, empezar lotes o fijar cuotas por intervalo no son lo que describe la guía.",
+      "legalReference": "The Kanban Guide (05-2025), «Actively Managing Items in a Workflow»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0019",
+      "statement": "Según Métrica v3, ¿cuál es el objetivo del proceso Diseño del Sistema de Información (DSI)?",
+      "options": [
+        {
+          "text": "La definición de la arquitectura del sistema y del entorno tecnológico que le va a dar soporte, y la especificación detallada de los componentes",
+          "isCorrect": true
+        },
+        {
+          "text": "La obtención de una especificación detallada del sistema de información que satisfaga las necesidades de información de los usuarios",
+          "isCorrect": false
+        },
+        {
+          "text": "La generación del código de los componentes y de los manuales de usuario final y de explotación, para su posterior implantación",
+          "isCorrect": false
+        },
+        {
+          "text": "La entrega y aceptación del sistema en su totalidad, y las actividades necesarias para su paso a producción",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 dice: «El objetivo del proceso de Diseño del Sistema de Información (DSI) es la definición de la arquitectura del sistema y del entorno tecnológico que le va a dar soporte, junto con la especificación detallada de los componentes del sistema de información». La especificación detallada del sistema para los usuarios es el objetivo de Análisis (ASI), el código y los manuales son de Construcción (CSI), y «la entrega y aceptación del sistema en su totalidad» es de Implantación y Aceptación (IAS).",
+      "legalReference": "Métrica v3, Diseño del Sistema de Información, «DESCRIPCIÓN Y OBJETIVOS»; Análisis, Construcción e Implantación y Aceptación, «DESCRIPCIÓN Y OBJETIVOS»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0020",
+      "statement": "Según Métrica v3, ¿de qué tipo son las actividades que definen las interfaces de su estructura?",
+      "options": [
+        {
+          "text": "De tipo técnico o de construcción, que sustituyen a las de los procesos principales",
+          "isCorrect": false
+        },
+        {
+          "text": "De tipo comercial o de contratación, previas al inicio del proyecto",
+          "isCorrect": false
+        },
+        {
+          "text": "De tipo organizativo o de soporte al proceso de desarrollo y a los productos",
+          "isCorrect": true
+        },
+        {
+          "text": "De tipo operativo o de explotación, posteriores al paso a producción",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 dice que su estructura «incluye también un conjunto de interfaces que definen una serie de actividades de tipo organizativo o de soporte al proceso de desarrollo y a los productos». Se aplican para enriquecer o influir en la ejecución de las actividades de los procesos principales, no los sustituyen, y no son comerciales ni propias de la explotación.",
+      "legalReference": "Métrica v3, Introducción, «INTERFACES DE MÉTRICA VERSIÓN 3»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0021",
+      "statement": "Según Métrica v3, ¿con qué doble finalidad se deja constancia de toda incidencia del proyecto en el Registro de Incidencias?",
+      "options": [
+        {
+          "text": "Para que se comunique a los usuarios del sistema y para que sus costes se repartan entre todo el equipo",
+          "isCorrect": false
+        },
+        {
+          "text": "Para que se adopten medidas que eviten su repetición y para que sus costes se imputen a quien corresponda",
+          "isCorrect": true
+        },
+        {
+          "text": "Para que se modifique la estrategia de desarrollo y para que sus costes los asuma el Comité de Dirección",
+          "isCorrect": false
+        },
+        {
+          "text": "Para que se revisen los requisitos del sistema y para que sus costes se compensen con el siguiente proyecto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En la tarea GPS 4.3 Métrica v3 dice que el objetivo del registro «es doble: por una parte se intenta resaltar los sucesos que inciden negativamente sobre el desarrollo del proyecto para que se adopten las medidas necesarias de forma que no vuelvan a producirse», y por otra «para que los costes originados por dichas incidencias sean imputados a quien corresponda». El impacto se analiza antes, en GPS 4.1.",
+      "legalReference": "Métrica v3, Gestión de Proyectos, GPS 4.3"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0022",
+      "statement": "Según Métrica v3, ¿para qué se emplea la técnica de estimación Staffing Size?",
+      "options": [
+        {
+          "text": "Para estimar los puntos función de un desarrollo estructurado y pasarlos después a días de esfuerzo",
+          "isCorrect": false
+        },
+        {
+          "text": "Para estimar las transacciones lógicas de un sistema a partir de sus entradas, procesos y salidas",
+          "isCorrect": false
+        },
+        {
+          "text": "Para estimar el número de accesos a datos de un sistema a partir de sus funciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Para estimar el número de personas necesarias en un desarrollo orientado a objetos y su tiempo de participación",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Métrica v3 dice: «Staffing Size es un conjunto de métricas para estimar el número de personas necesarias en un desarrollo Orientación a Objetos, y para determinar el tiempo de su participación en el mismo». Los puntos función son la base de los métodos Albrecht y MARK II, y las transacciones lógicas de entrada, proceso y salida son propias de MARK II.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «STAFFING SIZE (Orientación a Objetos)»; «Técnicas de Estimación»; «Método MARKII para el Análisis de los Puntos Función»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0023",
+      "statement": "Según Métrica v3, ¿qué pruebas realiza el equipo de operación, integrado por técnicos de sistemas y de operación, una vez hechas las del sistema en el entorno de desarrollo?",
+      "options": [
+        {
+          "text": "Las pruebas de implantación",
+          "isCorrect": true
+        },
+        {
+          "text": "Las pruebas de integración de los componentes",
+          "isCorrect": false
+        },
+        {
+          "text": "Las pruebas de aceptación",
+          "isCorrect": false
+        },
+        {
+          "text": "Las pruebas unitarias",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 explica que, «Una vez que hayan sido realizadas las pruebas del sistema en el entorno de desarrollo, se llevan a cabo las verificaciones necesarias para asegurar que el sistema funcionará correctamente en el entorno de operación» y que «Estas pruebas las realiza el equipo de operación, integrado por los técnicos de sistemas y de operación». Las de aceptación las ejecuta el usuario, y las unitarias y las de integración, el equipo de desarrollo.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Pruebas de Implantación»; «Pruebas de Aceptación»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0024",
+      "statement": "Según Métrica v3, ¿qué estrategia de integración sustituye los componentes de nivel más bajo por componentes auxiliares que simulan a los invocados, sin necesidad de componentes conductores?",
+      "options": [
+        {
+          "text": "Integración de abajo arriba (bottom-up)",
+          "isCorrect": false
+        },
+        {
+          "text": "Integración combinada (top-down y bottom-up)",
+          "isCorrect": false
+        },
+        {
+          "text": "Integración de arriba abajo (top-down)",
+          "isCorrect": true
+        },
+        {
+          "text": "Integración no incremental (o Big-Bang)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 dice de la estrategia de arriba abajo (top-down): «Los componentes de nivel más bajo se sustituyen por componentes auxiliares para simular a los componentes invocados. En este caso no son necesarios componentes conductores». En la de abajo arriba «se crean componentes conductores para simular a los componentes que los llaman», y la combinada aplica también este enfoque a los componentes críticos de nivel más bajo.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «Pruebas de Integración»"
+    },
+    {
+      "key": "malaga-programador-c1/metodologias-agiles/0025",
+      "statement": "Según Métrica v3, ¿qué sesión de trabajo tiene como objetivo potenciar la participación activa de la alta dirección como medio para obtener los mejores resultados en el menor tiempo posible?",
+      "options": [
+        {
+          "text": "La sesión JAD (Joint Application Design)",
+          "isCorrect": false
+        },
+        {
+          "text": "La sesión JRP (Joint Requirements Planning)",
+          "isCorrect": true
+        },
+        {
+          "text": "La entrevista individual",
+          "isCorrect": false
+        },
+        {
+          "text": "La reunión de trabajo en grupo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Métrica v3 dice: «Las sesiones JRP tienen como objetivo potenciar la participación activa de la alta dirección como medio para obtener los mejores resultados en el menor tiempo posible y con una mayor calidad de los productos». Las sesiones JAD buscan «reducir el tiempo de desarrollo de un sistema manteniendo la calidad del mismo» involucrando a los usuarios, y las entrevistas y las reuniones sirven para obtener información.",
+      "legalReference": "Métrica v3, Técnicas y prácticas, «JRP (Joint Requirements Planning)»; «JAD (Joint Application Design)»; «Sesiones de Trabajo»"
     }
   ]
 }
