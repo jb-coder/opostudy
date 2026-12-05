@@ -241,6 +241,366 @@
       ],
       "explanation": "REPLACE funciona como INSERT, salvo que si una fila antigua tiene el mismo valor de PRIMARY KEY o de un índice UNIQUE, la borra antes de insertar la nueva. Las columnas que no se indican toman su valor por defecto (aquí NULL), por lo que note pierde el valor n. Quien quiera conservarlo debe usar INSERT ... ON DUPLICATE KEY UPDATE, que actualiza la fila existente.",
       "legalReference": "MySQL 9.7, «REPLACE Statement»"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0011",
+      "statement": "Según la RFC 9110, un cliente envía una solicitud PUT con el campo If-None-Match: * para crear un recurso, pero el servidor de origen ya tiene una representación actual de ese recurso. ¿Qué responde el servidor?",
+      "options": [
+        {
+          "text": "412 (Precondition Failed), porque la condición es falsa y el método no es GET ni HEAD",
+          "isCorrect": true
+        },
+        {
+          "text": "304 (Not Modified), porque la condición es falsa y el servidor no ejecuta el método",
+          "isCorrect": false
+        },
+        {
+          "text": "200 (OK), porque PUT sustituye la representación existente aunque la condición sea falsa",
+          "isCorrect": false
+        },
+        {
+          "text": "409 (Conflict), porque el recurso ya existe y su estado no coincide con la solicitud",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Con el valor «*», If-None-Match sirve para impedir que un método no seguro, como PUT, modifique una representación existente, y la condición es falsa si el servidor tiene una representación actual. En ese caso el servidor «MUST NOT perform the requested method» y responde con el 304 solo si el método es GET o HEAD y con «the 412 (Precondition Failed) status code for all other request methods». Por eso el 304 no vale para PUT, y el servidor no sustituye la representación.",
+      "legalReference": "RFC 9110, §13.1.2"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0012",
+      "statement": "Según la RFC 9110, un servidor responde con el código 201 a una solicitud POST e incluye el campo Location en la respuesta. ¿Qué identifica ese campo?",
+      "options": [
+        {
+          "text": "El recurso al que el cliente debe repetir la solicitud, porque el de destino se ha movido",
+          "isCorrect": false
+        },
+        {
+          "text": "El recurso principal creado por la solicitud, que es el resultado de procesarla",
+          "isCorrect": true
+        },
+        {
+          "text": "El recurso con la representación anterior, que el servidor ha sustituido al procesarla",
+          "isCorrect": false
+        },
+        {
+          "text": "El recurso de estado donde se consulta el progreso de una solicitud sin completar",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La RFC 9110 dice que «The primary resource created by the request is identified by either a Location header field in the response or, if no Location header field is received, by the target URI». No indica una redirección, que es el uso de Location en las respuestas 3xx, ni una representación anterior. El recurso donde consultar el progreso de un trabajo pendiente corresponde a la respuesta 202, cuya representación debería «point to (or embed) a status monitor».",
+      "legalReference": "RFC 9110, §15.3.2 y §15.3.3"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0013",
+      "statement": "Según la RFC 9110, un servidor responde con el código 206 a una solicitud de rango y envía una sola parte. ¿Qué campo debe incluir la respuesta para describir qué intervalo contiene?",
+      "options": [
+        {
+          "text": "Content-Length, porque indica los octetos enviados y con ellos se deduce el intervalo",
+          "isCorrect": false
+        },
+        {
+          "text": "Accept-Ranges, porque informa de las unidades de rango que admite el recurso",
+          "isCorrect": false
+        },
+        {
+          "text": "Content-Range, porque describe qué intervalo de la representación completa se incluye",
+          "isCorrect": true
+        },
+        {
+          "text": "Range, porque devuelve al cliente el intervalo que él pidió en la solicitud",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La RFC 9110 exige que, si se transfiere una sola parte, el servidor genere «a Content-Range header field, describing what range of the selected representation is enclosed». Content-Length solo indica el número de octetos del contenido, que «is usually not the complete length of the selected representation», y no la posición del intervalo. Accept-Ranges anuncia el soporte de rangos y Range es un campo de la solicitud.",
+      "legalReference": "RFC 9110, §15.3.7 y §15.3.7.1"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0014",
+      "statement": "Según la RFC 9111, una caché compartida recibe una respuesta con Cache-Control: max-age=60, s-maxage=600 y sin el campo Expires. ¿Durante cuántos segundos puede considerarla fresca?",
+      "options": [
+        {
+          "text": "60, porque max-age es el valor más restrictivo y la caché compartida lo aplica",
+          "isCorrect": false
+        },
+        {
+          "text": "660, porque la caché compartida suma el valor de las dos directivas",
+          "isCorrect": false
+        },
+        {
+          "text": "0, porque dos directivas de duración distintas invalidan la frescura de la respuesta",
+          "isCorrect": false
+        },
+        {
+          "text": "600, porque en una caché compartida s-maxage anula el valor de max-age",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Para calcular la vida de frescura, la RFC 9111 indica: «If the cache is shared and the s-maxage response directive (Section 5.2.2.10) is present, use its value». Además, para una caché compartida, el valor de s-maxage «overrides the maximum age specified by either the max-age directive or the Expires header field». Una caché privada ignoraría s-maxage y usaría max-age. Los valores no se suman y las dos directivas pueden convivir.",
+      "legalReference": "RFC 9111, §4.2.1 y §5.2.2.10"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0015",
+      "statement": "Según la RFC 9112, un servidor envía el cuerpo de una respuesta HTTP/1.1 con la codificación de transferencia chunked, sin conocer de antemano su tamaño. ¿Cómo sabe el receptor que ha recibido el mensaje completo?",
+      "options": [
+        {
+          "text": "Recibe un fragmento de tamaño cero, al que pueden seguir campos finales y una línea vacía",
+          "isCorrect": true
+        },
+        {
+          "text": "Recibe una línea vacía, escrita a continuación de la última línea de cabecera de la respuesta",
+          "isCorrect": false
+        },
+        {
+          "text": "El emisor cierra la conexión, porque este tipo de mensajes no admite conexiones persistentes",
+          "isCorrect": false
+        },
+        {
+          "text": "Suma el tamaño de los fragmentos y lo compara con el valor de Content-Length de las cabeceras",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La RFC 9112 establece que «The chunked transfer coding is complete when a chunk with a chunk-size of zero is received, possibly followed by a trailer section, and finally terminated by an empty line». Esta codificación permite al emisor «retain connection persistence», por lo que no hace falta cerrar la conexión. La línea vacía tras las cabeceras solo delimita la sección de cabeceras, y un mensaje con esta codificación no usa Content-Length para delimitar el cuerpo.",
+      "legalReference": "RFC 9112, §7.1"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0016",
+      "statement": "Según la RFC 6265, un servidor envía Set-Cookie: sid=31d4; Max-Age=3600; Expires=Thu, 01 Jan 2026 00:00:00 GMT, y esa fecha ya ha pasado. ¿Qué hace el agente de usuario con la cookie?",
+      "options": [
+        {
+          "text": "Caduca ya, porque Expires indica una fecha anterior y tiene precedencia sobre Max-Age",
+          "isCorrect": false
+        },
+        {
+          "text": "Caduca a los 3600 segundos de recibirla, porque Max-Age tiene precedencia sobre Expires",
+          "isCorrect": true
+        },
+        {
+          "text": "No se almacena, porque una cookie no puede llevar a la vez Max-Age y Expires",
+          "isCorrect": false
+        },
+        {
+          "text": "Dura hasta que acaba la sesión, porque con ambos atributos se ignora la caducidad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La RFC 6265 establece que, si una cookie lleva Max-Age y Expires, el atributo Max-Age «has precedence and controls the expiration date of the cookie». El agente de usuario calcula entonces la caducidad a partir de Max-Age (3600 segundos) y no tiene en cuenta la fecha de Expires. Una cookie sin ninguno de los dos atributos duraría hasta que termine la sesión, y llevar los dos es válido.",
+      "legalReference": "RFC 6265, §4.1.2.2 y §5.3"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0017",
+      "statement": "Según la RFC 8259, un objeto JSON repite un nombre, como en {\"id\": 1, \"id\": 2}. ¿Qué establece la RFC sobre cómo trata ese objeto un receptor?",
+      "options": [
+        {
+          "text": "Es un error de sintaxis y el receptor debe rechazar el texto, porque los nombres tienen que ser únicos",
+          "isCorrect": false
+        },
+        {
+          "text": "Es válido y el receptor debe quedarse con el último valor, porque el miembro posterior sustituye al anterior",
+          "isCorrect": false
+        },
+        {
+          "text": "Es válido, pero el comportamiento del receptor es impredecible, porque la RFC solo recomienda nombres únicos",
+          "isCorrect": true
+        },
+        {
+          "text": "Es válido y el receptor debe conservar los dos pares, porque la RFC define el objeto como una lista de miembros",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La RFC 8259 dice que «The names within an object SHOULD be unique», es decir, lo recomienda pero no lo exige, de modo que el texto sigue siendo JSON válido. Añade que, si los nombres no son únicos, «the behavior of software that receives such an object is unpredictable»: algunas implementaciones se quedan con el último par, otras dan error y otras devuelven todos los pares. Ninguna de esas conductas es la que impone la RFC.",
+      "legalReference": "RFC 8259, §4"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0018",
+      "statement": "En Apache HTTP Server 2.4, con mod_rewrite cargado y la configuración del servidor siguiente, ¿qué responde a GET /old/a.html (el fichero /new/a.html existe)?\nRewriteEngine On\nRewriteRule \"^/old/(.*)$\" \"/new/$1\" [R,L]",
+      "options": [
+        {
+          "text": "301 (Moved Permanently), porque sin un código explícito la bandera R es permanente",
+          "isCorrect": false
+        },
+        {
+          "text": "200 (OK) con el contenido de /new/a.html, porque la reescritura es interna y el cliente no la ve",
+          "isCorrect": false
+        },
+        {
+          "text": "307 (Temporary Redirect), porque la bandera R usa ese código si no se indica otro",
+          "isCorrect": false
+        },
+        {
+          "text": "302 (Found), porque la bandera R usa ese código si no se indica otro",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La documentación de las banderas de RewriteRule dice que con R se emite una redirección HTTP al navegador, «with a 302 status code being used by default if none is specified». Por eso la respuesta es 302 con la cabecera Location hacia /new/a.html y el cliente ve el cambio de URL. La reescritura interna, que no avisa al cliente, es la que se produce cuando la regla no lleva R.",
+      "legalReference": "Apache HTTP Server 2.4, «Rewrite Flags», indicador R"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0019",
+      "statement": "En Apache HTTP Server 2.4, la configuración principal permite el acceso a /srv/www, donde existe /srv/www/admin/index.html, y el directorio tiene esta sección. ¿Qué responde a GET /admin/ si la solicitud llega desde 127.0.0.1?\n<Directory \"/srv/www/admin\">\n  <RequireAll>\n    Require all granted\n    Require ip 192.0.2.0/24\n  </RequireAll>\n</Directory>",
+      "options": [
+        {
+          "text": "403 (Forbidden), porque con RequireAll ninguna directiva puede fallar y Require ip falla",
+          "isCorrect": true
+        },
+        {
+          "text": "200 (OK), porque Require all granted autoriza al cliente y con una autorización basta",
+          "isCorrect": false
+        },
+        {
+          "text": "401 (Unauthorized), porque la dirección no está en el rango y el cliente debe identificarse",
+          "isCorrect": false
+        },
+        {
+          "text": "404 (Not Found), porque la sección oculta el directorio a las direcciones que no cumplen",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según la documentación de mod_authz_core, <RequireAll> agrupa directivas «of which none must fail and at least one must succeed in order for the <RequireAll> directive to succeed». Aquí Require all granted se cumple, pero Require ip 192.0.2.0/24 falla para 127.0.0.1, así que la sección falla y Apache responde 403. Con <RequireAny> bastaría una autorización y la respuesta sería 200.",
+      "legalReference": "Apache HTTP Server 2.4, «mod_authz_core», RequireAll y RequireAny"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0020",
+      "statement": "En Apache HTTP Server 2.4, un servidor actúa como proxy inverso de una aplicación interna. ¿Para qué sirve la directiva ProxyPassReverse?",
+      "options": [
+        {
+          "text": "Para reenviar a la aplicación interna las solicitudes cuya ruta coincide con la indicada",
+          "isCorrect": false
+        },
+        {
+          "text": "Para ajustar la URL de las cabeceras de las redirecciones que envía la aplicación interna",
+          "isCorrect": true
+        },
+        {
+          "text": "Para reescribir las URL absolutas que aparecen dentro de las páginas HTML de la aplicación",
+          "isCorrect": false
+        },
+        {
+          "text": "Para sustituir la cabecera Host de la solicitud por el nombre del servidor de la aplicación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación de mod_proxy explica que la directiva permite a Apache «adjust the URL in the Location, Content-Location and URI headers on HTTP redirect responses», para que las redirecciones del servidor interno no eludan el proxy. Reenviar solicitudes es la función de ProxyPass. Además, Apache «will not rewrite other response headers, nor will it by default rewrite URL references inside HTML pages», que necesitaría mod_proxy_html.",
+      "legalReference": "Apache HTTP Server 2.4, «mod_proxy», ProxyPassReverse"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0021",
+      "statement": "En nginx, existen los ficheros /srv/assets/a.txt (contiene alfa) y /srv/assets/static/a.txt (contiene beta), y el servidor tiene esta configuración. ¿Qué cuerpo devuelve la respuesta a GET /static/a.txt?\nroot /srv/www;\nlocation /static/ {\n  alias /srv/assets/;\n}",
+      "options": [
+        {
+          "text": "beta, porque nginx concatena la ruta del alias con la URI completa de la solicitud",
+          "isCorrect": false
+        },
+        {
+          "text": "404 (Not Found), porque nginx busca el fichero bajo /srv/www y no lo encuentra",
+          "isCorrect": false
+        },
+        {
+          "text": "alfa, porque nginx sustituye la parte de la URI que coincide con la location por la ruta del alias",
+          "isCorrect": true
+        },
+        {
+          "text": "403 (Forbidden), porque alias no permite servir ficheros fuera del directorio raíz del servidor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En la documentación de nginx, alias «Defines a replacement for the specified location»: la parte de la URI que coincide con la location (/static/) se sustituye por la ruta del alias, de modo que /static/a.txt se sirve desde /srv/assets/a.txt y el cuerpo es alfa. Con root se añadiría la URI completa a la ruta, lo que daría /srv/assets/static/a.txt (beta). alias no está limitado al directorio de root.",
+      "legalReference": "Documentación de nginx, «Module ngx_http_core_module», directiva alias"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0022",
+      "statement": "En nginx, no existe /srv/www/nada.txt, pero sí /srv/www/app.html, y el servidor tiene esta configuración. ¿Qué responde a GET /nada.txt?\nroot /srv/www;\nlocation / {\n  try_files $uri /app.html;\n}",
+      "options": [
+        {
+          "text": "302 (Found) hacia la URI de la última opción, porque nginx redirige al cliente a ella",
+          "isCorrect": false
+        },
+        {
+          "text": "404 (Not Found), porque el fichero /nada.txt no existe y try_files no cambia la respuesta",
+          "isCorrect": false
+        },
+        {
+          "text": "500 (Internal Server Error), porque la última opción de try_files tiene que ser un código",
+          "isCorrect": false
+        },
+        {
+          "text": "200 (OK) con el fichero de la última opción, porque nginx hace una redirección interna a esa URI",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La documentación de try_files indica que comprueba la existencia de los ficheros en orden y que «If none of the files were found, an internal redirect to the uri specified in the last parameter is made». Como /nada.txt no existe, nginx procesa internamente /app.html, que sí existe, y responde 200 con su contenido, sin redirigir al cliente. La última opción también puede ser un código, como =404, pero no es obligatorio.",
+      "legalReference": "Documentación de nginx, «Module ngx_http_core_module», directiva try_files"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0023",
+      "statement": "En PHP 8, con PDO ya conectado a MySQL en modo de excepciones y una tabla t (v VARCHAR(10)) vacía, ¿qué muestra este código?\n$stmt = $pdo->prepare('INSERT INTO t (v) VALUES (:v)');\n$v = 'a';\n$stmt->bindParam(':v', $v);\n$v = 'b';\n$stmt->execute();\necho $pdo->query('SELECT v FROM t')->fetchColumn();",
+      "options": [
+        {
+          "text": "b: bindParam() enlaza la variable por referencia y toma su valor al ejecutar",
+          "isCorrect": true
+        },
+        {
+          "text": "a: bindParam() copia el valor de la variable en el momento de enlazarla",
+          "isCorrect": false
+        },
+        {
+          "text": "Un error, porque bindParam() no admite una variable cuyo valor cambia antes de execute()",
+          "isCorrect": false
+        },
+        {
+          "text": "Una cadena vacía, porque bindParam() enlaza el tipo de la variable y no su contenido",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual de PHP explica que, a diferencia de bindValue(), con bindParam() «the variable is bound as a reference and will only be evaluated at the time that PDOStatement::execute() is called». Al ejecutar, $v vale 'b', y es lo que se inserta. Con bindValue() se habría insertado 'a', porque copia el valor al enlazar. Cambiar la variable antes de execute() es válido.",
+      "legalReference": "Manual de PHP, «PDOStatement::bindParam»"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0024",
+      "statement": "En MySQL, la tabla t (id INT AUTO_INCREMENT PRIMARY KEY, v CHAR(1)) está vacía. ¿Qué devuelve el último SELECT?\nINSERT INTO t (v) VALUES ('a');\nINSERT INTO t (v) VALUES ('b'), ('c'), ('d');\nSELECT LAST_INSERT_ID();",
+      "options": [
+        {
+          "text": "4, porque devuelve el último valor generado por la sentencia INSERT más reciente",
+          "isCorrect": false
+        },
+        {
+          "text": "2, porque devuelve el primer valor generado por la sentencia INSERT más reciente",
+          "isCorrect": true
+        },
+        {
+          "text": "1, porque devuelve el valor generado por la primera sentencia INSERT de la sesión",
+          "isCorrect": false
+        },
+        {
+          "text": "5, porque devuelve el siguiente valor que generará la columna AUTO_INCREMENT",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual de MySQL dice que «If you insert multiple rows using a single INSERT statement, LAST_INSERT_ID() returns the value generated for the first inserted row only». El primer INSERT genera el 1 y el segundo, con tres filas, genera 2, 3 y 4, así que LAST_INSERT_ID() devuelve 2. No devuelve el último valor generado, ni uno anterior, ni el que se generará a continuación.",
+      "legalReference": "MySQL 9.7, «Information Functions», LAST_INSERT_ID()"
+    },
+    {
+      "key": "malaga-programador-c1/servidores-web/0025",
+      "statement": "En MySQL, la tabla u (id INT PRIMARY KEY, v CHAR(1)) contiene la fila (1, 'a'). Tras ejecutar lo siguiente, ¿qué devuelve el SELECT?\nINSERT IGNORE INTO u VALUES (1, 'b'), (2, 'c');\nSELECT id, v FROM u ORDER BY id;",
+      "options": [
+        {
+          "text": "Una única fila (1, a), porque el error de clave duplicada cancela toda la sentencia aunque lleve IGNORE",
+          "isCorrect": false
+        },
+        {
+          "text": "Las filas (1, b) y (2, c), porque IGNORE actualiza la fila cuya clave coincide",
+          "isCorrect": false
+        },
+        {
+          "text": "Las filas (1, a) y (2, c), porque IGNORE descarta la fila duplicada e inserta la otra",
+          "isCorrect": true
+        },
+        {
+          "text": "Un error de clave duplicada, porque IGNORE no se aplica a las claves primarias",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El manual de MySQL explica que, sin IGNORE, una fila que duplica una clave primaria o un índice UNIQUE provoca un error y la sentencia se aborta, mientras que «With IGNORE, the row is discarded and no error occurs». Los errores ignorados se convierten en advertencias. Por eso se descarta (1, 'b'), la fila (1, 'a') se conserva y se inserta (2, 'c').",
+      "legalReference": "MySQL 9.7, «INSERT Statement»"
     }
   ]
 }

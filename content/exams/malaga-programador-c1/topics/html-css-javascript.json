@@ -24,7 +24,7 @@
         }
       ],
       "explanation": "El estándar define article como una composición completa o autocontenida, en principio distribuible o reutilizable de forma independiente (por ejemplo, en sindicación): una entrada de un foro o de un blog, un comentario de un usuario. La agrupación temática con encabezado es section, el bloque de enlaces de navegación es nav y el contenido tangencial, como una barra lateral, es aside.",
-      "legalReference": "HTML Living Standard (WHATWG, 25-11-2026), §4.3.2"
+      "legalReference": "HTML Living Standard (WHATWG, 05-12-2026), §4.3.2"
     },
     {
       "key": "malaga-programador-c1/html-css-javascript/0002",
@@ -48,7 +48,7 @@
         }
       ],
       "explanation": "El estándar indica que, en los scripts de módulo sin async, el módulo y sus dependencias se obtienen en paralelo al análisis y se evalúan cuando la página ha terminado de analizarse, y que defer no tiene efecto sobre ellos. Evaluar en cuanto está disponible es el comportamiento de async, y obtener y evaluar bloqueando el análisis es el de un script clásico externo sin async ni defer.",
-      "legalReference": "HTML Living Standard (WHATWG, 25-11-2026), §4.12.1"
+      "legalReference": "HTML Living Standard (WHATWG, 05-12-2026), §4.12.1"
     },
     {
       "key": "malaga-programador-c1/html-css-javascript/0003",
@@ -72,7 +72,7 @@
         }
       ],
       "explanation": "El estándar define novalidate (y formnovalidate en los botones de envío) como atributos booleanos que indican que el formulario no se valida durante el envío; sirve, por ejemplo, para un botón de guardar borrador en un formulario con campos obligatorios. La URL de envío la da action, la codificación de los datos enctype y el destino de la respuesta target.",
-      "legalReference": "HTML Living Standard (WHATWG, 25-11-2026), §4.10.19.6"
+      "legalReference": "HTML Living Standard (WHATWG, 05-12-2026), §4.10.19.6"
     },
     {
       "key": "malaga-programador-c1/html-css-javascript/0004",
@@ -241,6 +241,366 @@
       ],
       "explanation": "El ejecutor que se pasa al constructor Promise se llama de forma síncrona y escribe A. La función de then no se llama de inmediato, aunque la promesa ya esté cumplida: se encola como tarea y se ejecuta cuando termina el código en curso. Por eso C sale antes que B.",
       "legalReference": "ECMA-262 (2026), §27.2.3.1 y §27.2.5.4.1"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0011",
+      "statement": "Según el estándar HTML de WHATWG, ¿qué campos del formulario siguiente se incluyen en los datos que se envían?\n<form>\n  <input name=\"a\" value=\"1\" disabled>\n  <input name=\"b\" value=\"2\" readonly>\n  <input name=\"c\" value=\"3\">\n</form>",
+      "options": [
+        {
+          "text": "a y c, porque el control con readonly se omite y el control con disabled se envía",
+          "isCorrect": false
+        },
+        {
+          "text": "b y c, porque el control con disabled se omite y el control con readonly se envía con los demás",
+          "isCorrect": true
+        },
+        {
+          "text": "c, porque el control con disabled y el control con readonly se omiten los dos",
+          "isCorrect": false
+        },
+        {
+          "text": "a, b y c, porque el control con disabled y el control con readonly se envían",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Al construir la lista de entradas del formulario, el estándar descarta los controles deshabilitados (la condición «field is disabled»). El atributo readonly «controls whether or not the user can edit the form control»: impide editarlo, pero no lo excluye del envío. Por eso se envían b y c, y no a.",
+      "legalReference": "HTML Living Standard (WHATWG, 05-12-2026), §4.10.22.4 y §4.10.5.3.3"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0012",
+      "statement": "Según el estándar HTML de WHATWG, ¿qué muestra este código?\n<template id=\"t\"><li>A</li><li>B</li><li>C</li></template>\n<script>\nconst t = document.getElementById('t');\nconsole.log(t.children.length, t.content.children.length);\n</script>",
+      "options": [
+        {
+          "text": "3 3",
+          "isCorrect": false
+        },
+        {
+          "text": "3 0",
+          "isCorrect": false
+        },
+        {
+          "text": "0 1",
+          "isCorrect": false
+        },
+        {
+          "text": "0 3",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El estándar indica que «The template contents of a template element are not children of the element itself»: los tres li cuelgan de un DocumentFragment propio, al que se accede con la propiedad content. Por eso t.children no tiene ningún elemento (0) y t.content.children tiene los tres (3).",
+      "legalReference": "HTML Living Standard (WHATWG, 05-12-2026), §4.12.3"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0013",
+      "statement": "Según el estándar HTML de WHATWG, ¿cómo se trata el elemento siguiente?\n<p hidden=\"false\">Texto</p>",
+      "options": [
+        {
+          "text": "Se oculta, porque un valor no válido del atributo equivale al estado Hidden",
+          "isCorrect": true
+        },
+        {
+          "text": "Se muestra, porque el valor false desactiva el atributo hidden en el elemento",
+          "isCorrect": false
+        },
+        {
+          "text": "Se muestra, porque el valor false no es una palabra clave válida del atributo hidden",
+          "isCorrect": false
+        },
+        {
+          "text": "Se oculta, pero la búsqueda puede revelarlo, porque false equivale a until-found",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A diferencia de un atributo booleano, hidden es un atributo enumerado y el estándar dice que «its invalid value default and empty value default are both the Hidden state». El valor false no es una palabra clave (hidden ni until-found), así que el elemento queda en el estado Hidden y no se representa. El estado Hidden Until Found exige la palabra clave until-found.",
+      "legalReference": "HTML Living Standard (WHATWG, 05-12-2026), §6.1"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0014",
+      "statement": "Según el estándar HTML de WHATWG, ¿qué efecto tiene el atributo name en varios elementos details?",
+      "options": [
+        {
+          "text": "Forma un grupo en el que, al abrir uno de los elementos, se abren los demás",
+          "isCorrect": false
+        },
+        {
+          "text": "Forma un grupo en el que, al cerrar uno de los elementos, se cierran los demás",
+          "isCorrect": false
+        },
+        {
+          "text": "Forma un grupo en el que, al abrir uno de los elementos, se cierran los demás",
+          "isCorrect": true
+        },
+        {
+          "text": "Forma un grupo cuyos valores se envían con ese nombre al enviar el formulario",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El estándar explica que «The name content attribute gives the name of the group of related details elements that the element is a member of. Opening one member of this group causes other members of the group to close.» Es un acordeón exclusivo, y no tiene relación con los datos de un formulario.",
+      "legalReference": "HTML Living Standard (WHATWG, 05-12-2026), §4.11.1"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0015",
+      "statement": "Según el estándar HTML de WHATWG, ¿para qué están pensados los atributos personalizados data-*?",
+      "options": [
+        {
+          "text": "Para guardar datos, estados o anotaciones propios de la página o aplicación",
+          "isCorrect": true
+        },
+        {
+          "text": "Para publicar metadatos genéricos que cualquier herramienta externa pueda interpretar",
+          "isCorrect": false
+        },
+        {
+          "text": "Para sustituir a un atributo estándar equivalente cuando el autor lo prefiere así",
+          "isCorrect": false
+        },
+        {
+          "text": "Para enviar al servidor esa información en cada petición de la página que los usa",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El estándar los define como atributos «intended to store custom data, state, annotations, and similar, private to the page or application», para uso de los scripts del propio sitio, y aclara que «are not a generic extension mechanism for publicly-usable metadata». Además, cuando existe un atributo estándar, no hace falta uno personalizado.",
+      "legalReference": "HTML Living Standard (WHATWG, 05-12-2026), §3.2.6.6"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0016",
+      "statement": "En CSS, con el código siguiente, ¿de qué color se muestra el texto del párrafo y por qué?\n<style>\np { color: red !important; }\np { color: blue; }\n</style>\n<p>Texto</p>",
+      "options": [
+        {
+          "text": "Azul, porque con selectores iguales prevalece la declaración que aparece después en la hoja",
+          "isCorrect": false
+        },
+        {
+          "text": "Negro, porque dos declaraciones en conflicto con el mismo selector se anulan entre sí",
+          "isCorrect": false
+        },
+        {
+          "text": "Azul, porque la marca !important se ignora en las hojas de estilo del propio autor",
+          "isCorrect": false
+        },
+        {
+          "text": "Rojo, porque la declaración marcada como importante prevalece sobre la normal aunque vaya antes",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El estándar indica que «An important declaration takes precedence over a normal declaration», y en el orden de precedencia las declaraciones importantes del autor ganan a las normales del autor. El orden de aparición solo decide cuando lo anterior empata. Y la marca también funciona dentro de las hojas del autor: «!important declarations have a function also within author style sheets».",
+      "legalReference": "CSS Cascade 4 (W3C), §6.1 y §6.3"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0017",
+      "statement": "En CSS, con el código siguiente, ¿qué distancia vertical hay entre el borde inferior del primer div y el borde superior del segundo?\n<div style=\"margin-bottom: 20px; height: 50px\"></div>\n<div style=\"margin-top: 30px; height: 50px\"></div>",
+      "options": [
+        {
+          "text": "50px, porque los márgenes verticales contiguos se combinan en uno de la suma de ambos",
+          "isCorrect": false
+        },
+        {
+          "text": "30px, porque los márgenes verticales contiguos se combinan en uno del tamaño del mayor",
+          "isCorrect": true
+        },
+        {
+          "text": "20px, porque los márgenes verticales contiguos se combinan en uno del tamaño del primero",
+          "isCorrect": false
+        },
+        {
+          "text": "10px, porque los márgenes verticales contiguos se combinan en uno de la diferencia entre ambos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Los márgenes verticales contiguos colapsan: «The bottom margin of an in-flow block-level element always collapses with the top margin of its next in-flow block-level sibling, unless that sibling has clearance». Y «the resulting margin width is the maximum of the collapsing margins' widths»: max(20, 30) = 30px, no 20 + 30 = 50px.",
+      "legalReference": "CSS 2 (W3C), §8.3.1"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0018",
+      "statement": "En CSS, con el código siguiente, ¿de qué color se muestran los textos de los párrafos 1 y 2?\n<style>\n.a { --c: green; }\np { color: var(--c, orange); }\n</style>\n<div class=\"a\"><p>1</p></div>\n<p>2</p>",
+      "options": [
+        {
+          "text": "Verde y verde, porque --c se define una vez y se aplica a todo el documento",
+          "isCorrect": false
+        },
+        {
+          "text": "Naranja y naranja, porque --c no se hereda y los dos párrafos usan la reserva",
+          "isCorrect": false
+        },
+        {
+          "text": "Verde y naranja, porque --c se hereda dentro de .a y fuera se usa la reserva",
+          "isCorrect": true
+        },
+        {
+          "text": "Verde y negro, porque sin --c la declaración de color deja de ser válida",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Las propiedades personalizadas se heredan (en su definición figura Inherited: yes), así que el párrafo 1 recibe --c: green de su ascendiente .a. El párrafo 2 no tiene --c, y entonces entra la reserva: «The second argument to the function, if provided, is a fallback value, which is used as the substitution value when the value of the referenced custom property is the guaranteed-invalid value.»",
+      "legalReference": "CSS Variables 1 (W3C), §2 y §3"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0019",
+      "statement": "En CSS, con el código siguiente, ¿en qué coordenadas, en píxeles desde la esquina superior izquierda de la ventana, queda la esquina superior izquierda del span?\n<style>body { margin: 0 }</style>\n<div style=\"position: relative; left: 100px; top: 50px\">\n  <div style=\"margin-left: 30px\">\n    <span style=\"position: absolute; left: 10px; top: 10px\">X</span>\n  </div>\n</div>",
+      "options": [
+        {
+          "text": "110 y 60, porque se mide desde el borde de relleno del div con posición relativa",
+          "isCorrect": true
+        },
+        {
+          "text": "10 y 10, porque se mide desde el bloque contenedor inicial de la página",
+          "isCorrect": false
+        },
+        {
+          "text": "140 y 60, porque se mide desde el borde de relleno del div interior",
+          "isCorrect": false
+        },
+        {
+          "text": "130 y 50, porque left y top se ignoran y queda en su posición normal",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La caja del div exterior se desplaza 100px y 50px al ser relativa. Para un elemento con position: absolute, «the containing block is established by the nearest ancestor with a 'position' of 'absolute', 'relative' or 'fixed'», y es «the padding edge of the ancestor». El div interior no está posicionado, así que no cuenta: 100 + 10 = 110 y 50 + 10 = 60.",
+      "legalReference": "CSS 2 (W3C), §9.3.1 y §10.1"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0020",
+      "statement": "En CSS, ¿qué ocurre con la caja de un elemento al que se aplica visibility: hidden?",
+      "options": [
+        {
+          "text": "Deja de generarse y los elementos siguientes ocupan su lugar",
+          "isCorrect": false
+        },
+        {
+          "text": "Se sigue generando, pero deja de ocupar espacio en la composición",
+          "isCorrect": false
+        },
+        {
+          "text": "Se sigue dibujando, pero sus descendientes dejan de mostrarse aunque tengan visibility: visible",
+          "isCorrect": false
+        },
+        {
+          "text": "Se sigue generando y ocupa su espacio, pero no se dibuja",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La propiedad hace que «The generated box is invisible (fully transparent, nothing is drawn), but still affects layout». Quien suprime la caja por completo es display: none: «it creates no box at all». Y los descendientes de un elemento con visibility: hidden «will be visible if they have 'visibility: visible'».",
+      "legalReference": "CSS 2 (W3C), §11.2 y §9.2.4"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0021",
+      "statement": "En JavaScript (ECMA-262), ¿qué muestra este código?\ntry {\n  console.log(a, b);\n} catch (e) {\n  console.log(e.name);\n}\nvar a = 1;\nlet b = 2;",
+      "options": [
+        {
+          "text": "undefined undefined",
+          "isCorrect": false
+        },
+        {
+          "text": "ReferenceError",
+          "isCorrect": true
+        },
+        {
+          "text": "TypeError",
+          "isCorrect": false
+        },
+        {
+          "text": "SyntaxError",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Las variables var se crean «initialized to undefined when created», de modo que a vale undefined al leerla. Las declaradas con let «may not be accessed in any way until the variable's LexicalBinding is evaluated»: leer b antes de su declaración lanza una excepción ReferenceError, que es lo que muestra el catch. No es un error de sintaxis, porque la declaración es correcta.",
+      "legalReference": "ECMA-262 (2026), §14.3.1, §14.3.2 y §9.1.1.1.6"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0022",
+      "statement": "En JavaScript (ECMA-262), ¿qué muestra este código?\nconst o = { n: 0, m: null };\nconsole.log(o.n ?? 10, o.m ?? 10, o.x?.y ?? 10);",
+      "options": [
+        {
+          "text": "0 10 10",
+          "isCorrect": true
+        },
+        {
+          "text": "10 10 10",
+          "isCorrect": false
+        },
+        {
+          "text": "0 10 undefined",
+          "isCorrect": false
+        },
+        {
+          "text": "0 null 10",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El operador ?? devuelve el operando izquierdo salvo que sea undefined o null: «If lVal is neither undefined nor null, return lVal». Por eso o.n da 0 (que no es null) y o.m da 10. En o.x?.y, como o.x es undefined, la cadena opcional devuelve undefined y ?? la sustituye por 10.",
+      "legalReference": "ECMA-262 (2026), §13.13.1 y §13.3.9.1"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0023",
+      "statement": "En JavaScript (ECMA-262), ¿qué muestra este código?\nconsole.log(NaN === NaN, Object.is(NaN, NaN), 0 === -0, Object.is(0, -0));",
+      "options": [
+        {
+          "text": "true true true false",
+          "isCorrect": false
+        },
+        {
+          "text": "false true true true",
+          "isCorrect": false
+        },
+        {
+          "text": "false true true false",
+          "isCorrect": true
+        },
+        {
+          "text": "true true true true",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En === (IsStrictlyEqual) se aplica Number::equal: «If x is NaN, return false», y +0 y -0 se consideran iguales. Object.is usa SameValue, que «differs from the IsStrictlyEqual Algorithm by treating all NaN values as equivalent and by differentiating +0𝔽 from -0𝔽». Resultado: false, true, true, false.",
+      "legalReference": "ECMA-262 (2026), §7.2.9, §7.2.14 y §20.1.2.15"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0024",
+      "statement": "En JavaScript (ECMA-262), ¿qué muestra este código?\nconsole.log([10, 9, 1].sort().join());",
+      "options": [
+        {
+          "text": "1,9,10",
+          "isCorrect": false
+        },
+        {
+          "text": "10,9,1",
+          "isCorrect": false
+        },
+        {
+          "text": "9,10,1",
+          "isCorrect": false
+        },
+        {
+          "text": "1,10,9",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Sin función de comparación, sort no ordena por valor numérico: CompareArrayElements convierte los elementos con «Let xString be ? ToString(x)» y «Let yString be ? ToString(y)» y los compara como cadenas. Así, \"1\" va antes que \"10\" y este antes que \"9\": 1,10,9.",
+      "legalReference": "ECMA-262 (2026), §23.1.3.30 y §23.1.3.30.2"
+    },
+    {
+      "key": "malaga-programador-c1/html-css-javascript/0025",
+      "statement": "Según el estándar DOM de WHATWG, ¿qué muestra este código?\n<ul id=\"l\"><li class=\"i\">1</li><li class=\"i\">2</li></ul>\n<script>\nconst l = document.getElementById('l');\nconst a = document.querySelectorAll('.i');\nconst b = document.getElementsByClassName('i');\nl.insertAdjacentHTML('beforeend', '<li class=\"i\">3</li>');\nconsole.log(a.length, b.length, l.children.length);\n</script>",
+      "options": [
+        {
+          "text": "3 3 3",
+          "isCorrect": false
+        },
+        {
+          "text": "2 3 3",
+          "isCorrect": true
+        },
+        {
+          "text": "2 2 3",
+          "isCorrect": false
+        },
+        {
+          "text": "2 2 2",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "querySelectorAll devuelve «the static result» de la búsqueda: una instantánea que no cambia al añadir el tercer li (2). getElementsByClassName y children devuelven un HTMLCollection, y «Unless otherwise stated, a collection must be live»: se actualizan con el árbol (3 y 3).",
+      "legalReference": "DOM Living Standard (WHATWG, 04-12-2026), §4.2.6, §4.2.10 y §4.5"
     }
   ]
 }

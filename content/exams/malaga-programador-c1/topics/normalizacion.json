@@ -241,6 +241,366 @@
       ],
       "explanation": "El artículo 53.1 dispone que el esquema podrá permitir la autoevaluación de la conformidad «bajo la responsabilidad exclusiva del fabricante o proveedor de productos, servicios o procesos de TIC o servicios de seguridad gestionados». La autoridad nacional de certificación solo recibe la declaración de conformidad y la documentación (art. 53.3), y ni los organismos de evaluación de la conformidad ni el Grupo Europeo asumen esa responsabilidad.",
       "legalReference": "Reglamento (UE) 2019/881, art. 53.1"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0011",
+      "statement": "Según el artículo 2.1 del Reglamento (UE) 1025/2012, se entiende por norma armonizada:",
+      "options": [
+        {
+          "text": "Una norma nacional adoptada por un organismo nacional de normalización y aplicable en los demás Estados miembros de la Unión",
+          "isCorrect": false
+        },
+        {
+          "text": "Una norma europea adoptada a raíz de una petición de la Comisión para la aplicación de la legislación de armonización de la Unión",
+          "isCorrect": true
+        },
+        {
+          "text": "Una norma internacional adoptada por un organismo internacional de normalización y publicada por la Comisión",
+          "isCorrect": false
+        },
+        {
+          "text": "Un documento europeo de normalización adoptado por una organización europea de normalización a iniciativa propia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 2.1.c) define la «norma armonizada» como «norma europea adoptada a raíz de una petición de la Comisión para la aplicación de la legislación de armonización de la Unión». La norma nacional es la que adopta un organismo nacional de normalización (art. 2.1.d)), la norma internacional, la que adopta un organismo internacional de normalización (art. 2.1.a)) y el documento europeo de normalización es una especificación técnica distinta de la norma europea (art. 2.2).",
+      "legalReference": "Reglamento (UE) 1025/2012, art. 2.1.c)"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0012",
+      "statement": "Según el artículo 3.6 del Reglamento (UE) 1025/2012, tras la publicación de una nueva norma armonizada se retirarán en un plazo razonable:",
+      "options": [
+        {
+          "text": "Todas las normas nacionales anteriores sobre esa materia",
+          "isCorrect": false
+        },
+        {
+          "text": "Todas las normas nacionales equivalentes a normas internacionales",
+          "isCorrect": false
+        },
+        {
+          "text": "Todas las normas nacionales contradictorias",
+          "isCorrect": true
+        },
+        {
+          "text": "Todas las normas europeas anteriores sobre esa materia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 3.6 dispone: «Tras la publicación de una nueva norma armonizada se retirarán en un plazo razonable todas las normas nacionales contradictorias». Solo se retiran las que contradicen la norma armonizada, no las normas nacionales anteriores sobre la materia que no la contradicen, ni las equivalentes a normas internacionales ni las normas europeas, que no son nacionales.",
+      "legalReference": "Reglamento (UE) 1025/2012, art. 3.6"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0013",
+      "statement": "Según el artículo 6.3 del Reglamento (UE) 1025/2012, los organismos nacionales de normalización remitirán anualmente un informe sobre las medidas adoptadas para mejorar las condiciones de las PYME a la hora de utilizar las normas y participar en su elaboración a:",
+      "options": [
+        {
+          "text": "Las organizaciones europeas de normalización",
+          "isCorrect": true
+        },
+        {
+          "text": "La Comisión y los Estados miembros",
+          "isCorrect": false
+        },
+        {
+          "text": "Los organismos internacionales de normalización",
+          "isCorrect": false
+        },
+        {
+          "text": "Los demás organismos nacionales de normalización",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 6.3 establece que los organismos nacionales de normalización «remitirán anualmente a las organizaciones europeas de normalización un informe» sobre esas actividades y medidas, y que además lo publicarán en su sitio web. La Comisión, los Estados miembros y los organismos internacionales no son los destinatarios del informe, y el intercambio de mejores prácticas entre organismos nacionales (art. 6.2) es otra obligación distinta.",
+      "legalReference": "Reglamento (UE) 1025/2012, art. 6.3"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0014",
+      "statement": "Según el artículo 11.1 del Reglamento (UE) 1025/2012, informarán a la Comisión, con una explicación pormenorizada, de que una norma armonizada no cumple del todo los requisitos que está previsto que regule:",
+      "options": [
+        {
+          "text": "Un organismo nacional de normalización o el Consejo",
+          "isCorrect": false
+        },
+        {
+          "text": "Una organización de consumidores o una PYME",
+          "isCorrect": false
+        },
+        {
+          "text": "Una autoridad de vigilancia o un organismo notificado",
+          "isCorrect": false
+        },
+        {
+          "text": "Un Estado miembro o el Parlamento Europeo",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 11.1 dispone: «Cuando un Estado miembro o el Parlamento Europeo consideren que una norma armonizada» no cumple del todo los requisitos que está previsto que regule, informarán de ello a la Comisión con una explicación pormenorizada, y la Comisión decidirá después sobre las referencias de la norma en el Diario Oficial. Los organismos de normalización, las organizaciones de consumidores, las PYME, las autoridades de vigilancia y los organismos notificados no figuran entre quienes pueden plantear esa objeción formal, y tampoco el Consejo.",
+      "legalReference": "Reglamento (UE) 1025/2012, art. 11.1"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0015",
+      "statement": "Según el artículo 8.5 de la Ley 21/1992, de Industria, se considera normalización:",
+      "options": [
+        {
+          "text": "La actividad por la que se unifican criterios respecto a determinadas materias y se posibilita la utilización de un lenguaje común en un campo de actividad concreto",
+          "isCorrect": true
+        },
+        {
+          "text": "El conjunto de la estructura, responsabilidades, actividades, recursos y procedimientos que una empresa establece para llevar a cabo la gestión de su calidad",
+          "isCorrect": false
+        },
+        {
+          "text": "El conjunto de propiedades y características de un producto o servicio que le confieren su aptitud para satisfacer unas necesidades expresadas o implícitas",
+          "isCorrect": false
+        },
+        {
+          "text": "La especificación técnica de aplicación repetitiva cuya observancia no es obligatoria, aprobada por un organismo reconocido por su actividad normativa",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 8.5 define la normalización como «La actividad por la que se unifican criterios respecto a determinadas materias y se posibilita la utilización de un lenguaje común en un campo de actividad concreto». El conjunto de estructura, responsabilidades y procedimientos de una empresa es el sistema de calidad (art. 8.13), las propiedades de un producto que le dan aptitud para satisfacer necesidades son la calidad (art. 8.12) y la especificación técnica de observancia no obligatoria es la norma (art. 8.3).",
+      "legalReference": "Ley 21/1992, art. 8.5"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0016",
+      "statement": "Según el artículo 19.2 de la Ley 21/1992, de Industria, los agentes de la infraestructura de la calidad que actúan en el ámbito de la calidad industrial, y por tanto voluntario, no estarán sometidos al régimen que rige en el ámbito de:",
+      "options": [
+        {
+          "text": "La propiedad industrial",
+          "isCorrect": false
+        },
+        {
+          "text": "La metrología legal",
+          "isCorrect": false
+        },
+        {
+          "text": "La seguridad",
+          "isCorrect": true
+        },
+        {
+          "text": "La política comercial",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 19.2 establece que esos agentes, «cuando actúan en el ámbito de la calidad industrial, y por tanto voluntario, no estarán sometidos al régimen que rige en el ámbito de la seguridad», aunque deben operar de forma que se garantice su imparcialidad y competencia técnica. La propiedad industrial, la metrología legal y la política comercial no son el régimen del que la ley los excluye.",
+      "legalReference": "Ley 21/1992, art. 19.2"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0017",
+      "statement": "Según el artículo 25 del Reglamento de la Infraestructura para la Calidad y la Seguridad Industrial (RD 2200/1995), las entidades de certificación no podrán certificar empresas, productos, procesos o servicios cuando hayan participado en:",
+      "options": [
+        {
+          "text": "Actividades de edición de las normas técnicas aplicables",
+          "isCorrect": false
+        },
+        {
+          "text": "Actividades de venta de equipos de ensayo y medida",
+          "isCorrect": false
+        },
+        {
+          "text": "Actividades de acreditación de otras entidades de certificación",
+          "isCorrect": false
+        },
+        {
+          "text": "Actividades de asesoría o consultoría previas relativas a esa certificación",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 25 dispone que las entidades de certificación «no podrán certificar empresas, productos, procesos o servicios, cuando hayan participado en las actividades de asesoría o consultoría previas relativas a tales certificaciones». Es una incompatibilidad para proteger su imparcialidad; editar normas, vender equipos o acreditar a otras entidades no figuran entre las actividades que la causan.",
+      "legalReference": "RD 2200/1995, art. 25"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0018",
+      "statement": "Según el artículo 41.6 del Reglamento de la Infraestructura para la Calidad y la Seguridad Industrial (RD 2200/1995), la remuneración de los máximos directivos y del personal de evaluación de un organismo de control en ningún caso dependerá:",
+      "options": [
+        {
+          "text": "De la antigüedad de cada persona en el organismo",
+          "isCorrect": false
+        },
+        {
+          "text": "Del resultado de las actividades que realicen",
+          "isCorrect": true
+        },
+        {
+          "text": "De la formación técnica y profesional de cada persona",
+          "isCorrect": false
+        },
+        {
+          "text": "De la categoría profesional de cada persona en el organismo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 41.6 establece que «La remuneración de los máximos directivos y del personal de evaluación de un organismo de control no debe influir en el resultado de las actividades de evaluación y en ningún caso dependerá de los resultados de dichas evaluaciones». La antigüedad, la formación y la categoría profesional no son criterios que el precepto excluya.",
+      "legalReference": "RD 2200/1995, art. 41.6"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0019",
+      "statement": "Según el artículo 2.16 del Reglamento (CE) 765/2008, la «evaluación por pares» consiste en la evaluación de:",
+      "options": [
+        {
+          "text": "Un organismo nacional de acreditación por otros organismos nacionales de acreditación",
+          "isCorrect": true
+        },
+        {
+          "text": "Un organismo de evaluación de la conformidad por el organismo nacional de acreditación",
+          "isCorrect": false
+        },
+        {
+          "text": "Un organismo nacional de acreditación por la Comisión y los Estados miembros",
+          "isCorrect": false
+        },
+        {
+          "text": "Un Estado miembro por otros Estados miembros en materia de vigilancia del mercado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 2.16 define la evaluación por pares como el «proceso de evaluación de un organismo nacional de acreditación por otros organismos nacionales de acreditación», conforme a los requisitos del Reglamento. Que un organismo de evaluación de la conformidad sea evaluado por el organismo nacional de acreditación es la acreditación (art. 5.1), y a la Comisión solo le corresponde controlar el buen funcionamiento del sistema (art. 10.7).",
+      "legalReference": "Reglamento (CE) 765/2008, art. 2.16"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0020",
+      "statement": "Según el artículo 30.1 del Reglamento (CE) 765/2008, el marcado CE será colocado únicamente por:",
+      "options": [
+        {
+          "text": "El importador o un distribuidor",
+          "isCorrect": false
+        },
+        {
+          "text": "Una entidad de certificación o un laboratorio de ensayo",
+          "isCorrect": false
+        },
+        {
+          "text": "El fabricante o un representante autorizado",
+          "isCorrect": true
+        },
+        {
+          "text": "La autoridad de vigilancia del mercado o el organismo nacional de acreditación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 30.1 dispone: «El marcado CE será colocado únicamente por el fabricante o por un representante autorizado». Con él, el fabricante asume la responsabilidad de la conformidad del producto (art. 30.3); los importadores, los distribuidores, las entidades de evaluación, las autoridades de vigilancia y el organismo de acreditación no lo colocan.",
+      "legalReference": "Reglamento (CE) 765/2008, art. 30.1"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0021",
+      "statement": "Según el anexo II de la Decisión 768/2008/CE, en el módulo B (examen CE de tipo), el organismo notificado:",
+      "options": [
+        {
+          "text": "Realiza periódicamente auditorías para asegurarse de que el fabricante mantiene y aplica su sistema de gestión de la calidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Examina el diseño técnico de un producto y verifica y da fe de que cumple los requisitos del instrumento legislativo aplicable",
+          "isCorrect": true
+        },
+        {
+          "text": "Efectúa los exámenes y ensayos de cada producto o de una muestra estadística para verificar su conformidad con el tipo aprobado",
+          "isCorrect": false
+        },
+        {
+          "text": "Realiza los exámenes y ensayos de la unidad fabricada y emite un certificado de conformidad para ella",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En el módulo B, el examen CE de tipo es la parte del procedimiento «mediante la cual un organismo notificado examina el diseño técnico de un producto y verifica y da fe de que su diseño técnico cumple los requisitos del instrumento legislativo que se le aplican». Las auditorías periódicas del sistema de calidad corresponden a módulos como el H, los exámenes y ensayos de cada producto o por muestreo al módulo F y la verificación de la unidad con certificado de conformidad al módulo G.",
+      "legalReference": "Decisión 768/2008/CE, anexo II, módulo B"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0022",
+      "statement": "Según el artículo R10 del anexo I de la Decisión 768/2008/CE, la declaración CE de conformidad se traducirá a la lengua o las lenguas requeridas por:",
+      "options": [
+        {
+          "text": "El Estado miembro en el que esté establecido el fabricante",
+          "isCorrect": false
+        },
+        {
+          "text": "El Estado miembro en el que tenga su sede el organismo notificado",
+          "isCorrect": false
+        },
+        {
+          "text": "El Estado miembro en el que se emita el certificado de examen CE de tipo",
+          "isCorrect": false
+        },
+        {
+          "text": "El Estado miembro en el que se introduzca o se comercialice el producto",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo R10.2 dispone: «Se traducirá a la lengua o las lenguas requeridas por el Estado miembro en el que se introduzca o se comercialice el producto». No importa, por tanto, dónde esté establecido el fabricante, ni dónde tenga su sede el organismo notificado, ni dónde se emita el certificado de examen CE de tipo.",
+      "legalReference": "Decisión 768/2008/CE, anexo I, art. R10.2"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0023",
+      "statement": "Según el artículo 2, punto 14 bis, del Reglamento (UE) 2019/881 (añadido por el Reglamento (UE) 2025/37), un «servicio de seguridad gestionado» es un servicio prestado a un tercero que consiste en llevar a cabo o prestar asistencia para actividades relacionadas con:",
+      "options": [
+        {
+          "text": "La gestión de riesgos de ciberseguridad",
+          "isCorrect": true
+        },
+        {
+          "text": "La explotación de la infraestructura de TIC",
+          "isCorrect": false
+        },
+        {
+          "text": "El diseño de productos de TIC seguros",
+          "isCorrect": false
+        },
+        {
+          "text": "La emisión de certificados de ciberseguridad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La definición añadida por el Reglamento (UE) 2025/37 es «servicio prestado a un tercero que consiste en llevar a cabo o prestar asistencia para actividades relacionadas con la gestión de riesgos de ciberseguridad, como, por ejemplo, la gestión de incidentes, las pruebas de penetración, las auditorías de seguridad y la consultoría relacionada con la asistencia técnica». No se define por la explotación de la infraestructura de TIC, por el desarrollo de productos ni por la emisión de certificados.",
+      "legalReference": "Reglamento (UE) 2019/881, art. 2, punto 14 bis (Reglamento (UE) 2025/37)"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0024",
+      "statement": "Según el artículo 52.1 del Reglamento (UE) 2019/881, el nivel de garantía de un esquema europeo de certificación de la ciberseguridad deberá reflejar:",
+      "options": [
+        {
+          "text": "El grado de madurez de la tecnología empleada, en términos de antigüedad y soporte del fabricante",
+          "isCorrect": false
+        },
+        {
+          "text": "El nivel del riesgo asociado al uso previsto, en términos de probabilidad y repercusiones de un incidente",
+          "isCorrect": true
+        },
+        {
+          "text": "El coste de la evaluación, en términos de recursos humanos y plazos del organismo evaluador",
+          "isCorrect": false
+        },
+        {
+          "text": "El número de usuarios afectados, en términos de alcance geográfico y volumen de datos tratados",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 52.1 establece que «El nivel de garantía deberá reflejar el nivel del riesgo asociado al uso previsto del producto, servicio o proceso de TIC o servicio de seguridad gestionado, en términos de probabilidad y repercusiones de un incidente». Los niveles posibles son «básico», «sustancial» y «elevado»; la madurez de la tecnología, el coste de la evaluación y el número de usuarios no son el criterio que fija la norma.",
+      "legalReference": "Reglamento (UE) 2019/881, art. 52.1"
+    },
+    {
+      "key": "malaga-programador-c1/normalizacion/0025",
+      "statement": "Según el artículo 62.5 del Reglamento (UE) 2019/881, presidirá el Grupo Europeo de Certificación de la Ciberseguridad (GECC) y se hará cargo de su secretaría:",
+      "options": [
+        {
+          "text": "ENISA, asistida por la Comisión",
+          "isCorrect": false
+        },
+        {
+          "text": "Un miembro elegido por las autoridades nacionales de certificación",
+          "isCorrect": false
+        },
+        {
+          "text": "La Comisión, con la asistencia de ENISA",
+          "isCorrect": true
+        },
+        {
+          "text": "El Estado miembro que ejerza la Presidencia del Consejo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 62.5 dispone: «Con la asistencia de ENISA, la Comisión presidirá el GECC y se hará cargo de su secretaría». Los representantes de las autoridades nacionales integran el GECC (art. 62.2), pero no lo presiden, y la preside la Comisión, no ENISA ni el Estado miembro que ejerza la Presidencia del Consejo.",
+      "legalReference": "Reglamento (UE) 2019/881, art. 62.5"
     }
   ]
 }
