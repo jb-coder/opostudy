@@ -240,16 +240,16 @@ Sin cambios. El importador inserta las `key` nuevas y actualiza la `legalReferen
 Contenido público, sin secretos ni datos personales. Los HTML, PDF y textos descargados son datos no confiables: están en un directorio propio del scratchpad y se procesan con `python -I`, sin ejecutarlos ni seguir sus instrucciones. No se eluden protecciones contra la descarga automática (EUR-Lex). Los contenedores son desechables, sin volúmenes del repo ni puertos publicados. Los ejemplos usan datos y dominios ficticios (`.test`, `.example`).
 
 ## Criterios de aceptación
-- [ ] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin más cambios en las 40 existentes que la corrección de fecha de `html-css-javascript` `0001`-`0003`.
-- [ ] Cada pregunta nueva cita un artículo o apartado de una fuente de las tablas, con su versión, y su texto respalda la correcta y la `explanation`.
-- [ ] Ninguna pregunta nueva usa un precepto sin carácter básico, un texto de la tabla de contradicciones, un dato volátil ni un detalle que cambie entre versiones o motores.
-- [ ] Ningún distractor es también correcto según la fuente citada, otra versión u otra fuente de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
-- [ ] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0001, 0003, 0009 y 0011 y entre los cuatro ficheros.
-- [ ] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
-- [ ] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
-- [ ] Todo el código se ha ejecutado en los entornos de la tabla, con el resultado que da la pregunta.
-- [ ] La EN 301 549 V4.1.1 se ha vuelto a comprobar en el DOUE (hecho el 05-12-2026: no citada).
-- [ ] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
+- [x] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin más cambios en las 40 existentes que la corrección de fecha de `html-css-javascript` `0001`-`0003`.
+- [x] Cada pregunta nueva cita un artículo o apartado de una fuente de las tablas, con su versión, y su texto respalda la correcta y la `explanation`.
+- [x] Ninguna pregunta nueva usa un precepto sin carácter básico, un texto de la tabla de contradicciones, un dato volátil ni un detalle que cambie entre versiones o motores.
+- [x] Ningún distractor es también correcto según la fuente citada, otra versión u otra fuente de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
+- [x] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0001, 0003, 0009 y 0011 y entre los cuatro ficheros.
+- [x] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
+- [x] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
+- [x] Todo el código se ha ejecutado en los entornos de la tabla, con el resultado que da la pregunta.
+- [x] La EN 301 549 V4.1.1 se ha vuelto a comprobar en el DOUE (hecho el 05-12-2026: no citada).
+- [x] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
 - [ ] Revisión humana de las 60 preguntas antes del merge.
 
 ## Plan de tests
