@@ -21,6 +21,9 @@ public interface IOpoStudyApi
     [Get("/api/v1/version")]
     Task<VersionResponse> GetVersionAsync(CancellationToken cancellationToken = default);
 
+    [Get("/api/v1/app-version")]
+    Task<AppVersionResponse> GetAppVersionAsync(CancellationToken cancellationToken = default);
+
     [Get("/api/v1/me")]
     Task<UserProfileResponse> GetMeAsync(CancellationToken cancellationToken = default);
 

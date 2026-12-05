@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 using OpoStudy.Api.Authentication;
 using OpoStudy.Api.Errors;
@@ -31,6 +32,10 @@ builder.AddFirebaseAuthentication();
 builder.AddPerUserRateLimiting();
 
 builder.Services.AddGradingOptions(builder.Configuration);
+builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<AppVersionOptions>, AppVersionOptionsValidator>());
+builder.Services.AddOptions<AppVersionOptions>()
+    .Bind(builder.Configuration.GetSection(AppVersionOptions.SectionName))
+    .ValidateOnStart();
 builder.Services.AddHttpContextAccessor();
 builder.Services.TryAddSingleton(TimeProvider.System);
 builder.Services.AddScoped<CurrentUserService>();

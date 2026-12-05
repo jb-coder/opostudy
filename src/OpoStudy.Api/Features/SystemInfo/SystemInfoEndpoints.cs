@@ -1,5 +1,7 @@
 using System.Reflection;
 
+using Microsoft.Extensions.Options;
+
 using OpoStudy.Contracts.SystemInfo;
 
 namespace OpoStudy.Api.Features.SystemInfo;
@@ -14,7 +16,19 @@ internal static class SystemInfoEndpoints
             .WithSummary("Deployed API version")
             .AllowAnonymous();
 
+        api.MapGet("/app-version", GetAppVersion)
+            .WithName("GetAppVersion")
+            .WithTags("SystemInfo")
+            .WithSummary("Minimum and latest supported app versions")
+            .AllowAnonymous();
+
         return api;
+    }
+
+    private static AppVersionResponse GetAppVersion(IOptionsMonitor<AppVersionOptions> options)
+    {
+        var current = options.CurrentValue;
+        return new AppVersionResponse(current.MinimumVersion, current.LatestVersion, new Uri(current.DownloadUrl));
     }
 
     private static VersionResponse GetVersion()

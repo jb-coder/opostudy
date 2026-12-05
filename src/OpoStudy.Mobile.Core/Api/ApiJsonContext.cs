@@ -22,6 +22,7 @@ namespace OpoStudy.Mobile.Core.Api;
 /// </summary>
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
 [JsonSerializable(typeof(VersionResponse))]
+[JsonSerializable(typeof(AppVersionResponse))]
 [JsonSerializable(typeof(UserProfileResponse))]
 [JsonSerializable(typeof(IReadOnlyList<ExamResponse>))]
 [JsonSerializable(typeof(IReadOnlyList<TopicResponse>))]

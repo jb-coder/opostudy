@@ -4,6 +4,7 @@ using NSubstitute.ExceptionExtensions;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Services;
+using OpoStudy.Mobile.Core.Updates;
 using OpoStudy.Mobile.Core.ViewModels;
 
 using Shouldly;
@@ -14,13 +15,41 @@ public sealed class StartupViewModelTests
 {
     private readonly IAuthService _auth = Substitute.For<IAuthService>();
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
+    private readonly IAppUpdateService _updates = Substitute.For<IAppUpdateService>();
+
+    private StartupViewModel CreateSut() => new(_auth, _navigation, _updates);
+
+    [Fact]
+    public async Task OnAppearingAsync_UpdateRequired_NavigatesToUpdateRequiredWithoutRestoringSession()
+    {
+        _updates.CheckAsync(Arg.Any<CancellationToken>()).Returns(UpdateRequirement.Required);
+
+        await CreateSut().OnAppearingAsync();
+
+        await _navigation.Received(1).GoToAsync("//update-required");
+        await _auth.DidNotReceive().RestoreSessionAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Theory]
+    [InlineData(UpdateRequirement.None)]
+    [InlineData(UpdateRequirement.Recommended)]
+    public async Task OnAppearingAsync_NoBlockingUpdate_RestoresSessionAndGoesHome(UpdateRequirement requirement)
+    {
+        _updates.CheckAsync(Arg.Any<CancellationToken>()).Returns(requirement);
+        _auth.IsSignedIn.Returns(true);
+
+        await CreateSut().OnAppearingAsync();
+
+        await _auth.Received(1).RestoreSessionAsync(Arg.Any<CancellationToken>());
+        await _navigation.Received(1).GoToAsync("//home");
+    }
 
     [Fact]
     public async Task OnAppearingAsync_SessionRestored_NavigatesToHome()
     {
         _auth.IsSignedIn.Returns(true);
 
-        await new StartupViewModel(_auth, _navigation).OnAppearingAsync();
+        await CreateSut().OnAppearingAsync();
 
         await _auth.Received(1).RestoreSessionAsync(Arg.Any<CancellationToken>());
         await _navigation.Received(1).GoToAsync("//home");
@@ -31,7 +60,7 @@ public sealed class StartupViewModelTests
     {
         _auth.IsSignedIn.Returns(false);
 
-        await new StartupViewModel(_auth, _navigation).OnAppearingAsync();
+        await CreateSut().OnAppearingAsync();
 
         await _navigation.Received(1).GoToAsync("//login");
     }

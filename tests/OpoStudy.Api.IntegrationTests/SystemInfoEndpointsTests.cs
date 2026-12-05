@@ -1,6 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
 
+using Microsoft.Extensions.Options;
+
 using OpoStudy.Contracts.SystemInfo;
 
 using Shouldly;
@@ -35,6 +37,59 @@ public sealed class SystemInfoEndpointsTests(ApiFactory factory)
 
         version.ShouldNotBeNull();
         version.Version.ShouldNotBeNullOrWhiteSpace();
+    }
+
+    [Fact]
+    public async Task AppVersion_Anonymous_ReturnsDefaultValues()
+    {
+        var response = await _client.GetFromJsonAsync<AppVersionResponse>(
+            new Uri("/api/v1/app-version", UriKind.Relative), TestContext.Current.CancellationToken);
+
+        response.ShouldNotBeNull();
+        response.MinimumVersion.ShouldBe("0.0.0");
+        response.LatestVersion.ShouldBe("0.0.0");
+        response.DownloadUrl.ShouldBe(new Uri("https://github.com/jb-coder/opostudy/releases"));
+    }
+
+    [Fact]
+    public async Task AppVersion_ConfigurationOverride_ReturnsConfiguredValues()
+    {
+        await using var custom = factory.WithWebHostBuilder(b =>
+        {
+            b.UseSetting("AppVersion:MinimumVersion", "0.8.0");
+            b.UseSetting("AppVersion:LatestVersion", "0.9.1");
+            b.UseSetting("AppVersion:DownloadUrl", "https://example.com/download");
+        });
+        using var client = custom.CreateClient();
+
+        var response = await client.GetFromJsonAsync<AppVersionResponse>(
+            new Uri("/api/v1/app-version", UriKind.Relative), TestContext.Current.CancellationToken);
+
+        response.ShouldNotBeNull();
+        response.MinimumVersion.ShouldBe("0.8.0");
+        response.LatestVersion.ShouldBe("0.9.1");
+        response.DownloadUrl.ShouldBe(new Uri("https://example.com/download"));
+    }
+
+    [Theory]
+    [InlineData("1.0.0", "0.9.0", "https://example.com/d")]
+    [InlineData("1.0", "1.0.0", "https://example.com/d")]
+    [InlineData("1.0.0-rc.1", "1.0.0", "https://example.com/d")]
+    [InlineData("0.0.0", "abc", "https://example.com/d")]
+    [InlineData("0.0.0", "", "https://example.com/d")]
+    [InlineData("0.0.0", "1.0.0", "http://example.com/d")]
+    [InlineData("0.0.0", "1.0.0", "/relative")]
+    [InlineData("0.0.0", "1.0.0", "")]
+    public void AppVersion_InvalidConfiguration_FailsAtStartup(string minimum, string latest, string url)
+    {
+        using var custom = factory.WithWebHostBuilder(b =>
+        {
+            b.UseSetting("AppVersion:MinimumVersion", minimum);
+            b.UseSetting("AppVersion:LatestVersion", latest);
+            b.UseSetting("AppVersion:DownloadUrl", url);
+        });
+
+        Should.Throw<OptionsValidationException>(() => custom.CreateClient().Dispose());
     }
 
     [Fact]
