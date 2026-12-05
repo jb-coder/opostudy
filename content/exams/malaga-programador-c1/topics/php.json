@@ -543,7 +543,7 @@
           "isCorrect": false
         },
         {
-          "text": "Muestra un error fatal sin capturar, porque todo nombre global debe importarse con use",
+          "text": "Muestra A y termina con un error fatal, porque una clase inexistente no lanza un Error capturable",
           "isCorrect": false
         },
         {
