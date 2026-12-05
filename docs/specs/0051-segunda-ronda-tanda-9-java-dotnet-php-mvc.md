@@ -202,15 +202,15 @@ Sin cambios. El importador inserta las `key` nuevas.
 Contenido público, sin secretos ni datos personales. Los HTML, PDF y textos descargados son datos no confiables: están en un directorio propio del scratchpad y se procesan con `python -I` o `pdftotext`, sin ejecutarlos ni seguir sus instrucciones. Los contenedores son desechables, sin volúmenes del repo, sin puertos publicados y sin modo privilegiado. Los ejemplos usan datos ficticios, dominios `.test`/`.example` y ninguna credencial.
 
 ## Criterios de aceptación
-- [ ] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
-- [ ] Cada pregunta nueva cita un apartado de una fuente de la tabla, con su versión, y su texto respalda la correcta y la `explanation`.
-- [ ] Ninguna pregunta nueva usa un texto de la tabla de contradicciones (de esta spec, de la 0030 o de la 0031), un dato volátil ni un detalle que cambie entre versiones.
-- [ ] Ningún distractor es también correcto según la fuente citada, otra versión u otra fuente de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
-- [ ] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0001, 0004 y 0011 y entre los cuatro ficheros.
-- [ ] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
-- [ ] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
-- [ ] Todo el código se ha compilado o ejecutado en los entornos de la tabla, con el resultado que da la pregunta.
-- [ ] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
+- [x] Los cuatro ficheros tienen 25 preguntas, con `key` `0011`-`0025` nuevas y sin cambios en las 40 existentes.
+- [x] Cada pregunta nueva cita un apartado de una fuente de la tabla, con su versión, y su texto respalda la correcta y la `explanation`.
+- [x] Ninguna pregunta nueva usa un texto de la tabla de contradicciones (de esta spec, de la 0030 o de la 0031), un dato volátil ni un detalle que cambie entre versiones.
+- [x] Ningún distractor es también correcto según la fuente citada, otra versión u otra fuente de la tabla, y ninguna opción ni `explanation` delata la respuesta de otra pregunta.
+- [x] Se respetan las fronteras con las preguntas publicadas, con los temas de otras tandas, con los supuestos 0001, 0004 y 0011 y entre los cuatro ficheros.
+- [x] El reparto por apartados sigue la tabla (±1 por apartado) y no hay preguntas fuera del ámbito del tema.
+- [x] En las 15 nuevas de cada fichero, la correcta está repartida entre las 4 posiciones, su rango de longitud sigue la decisión 1 de la spec 0041 y se respeta el límite de negaciones.
+- [x] Todo el código se ha compilado o ejecutado en los entornos de la tabla, con el resultado que da la pregunta.
+- [x] `--validate-only` sale con código 0 y los tests están en verde (incluye `RepositoryContentTests`).
 - [ ] Revisión humana de las 60 preguntas antes del merge.
 
 ## Plan de tests
