@@ -241,6 +241,366 @@
       ],
       "explanation": "Un servicio singleton se crea una vez y la misma instancia atiende todas las solicitudes; el contenedor lo libera automáticamente cuando se libera el ServiceProvider al cerrar la aplicación, y hasta entonces su memoria no se libera. Terminar la solicitud libera los servicios transient y scoped. Los servicios no deben liberarse desde el código que los resolvió del contenedor, porque lo hace el propio contenedor.",
       "legalReference": "Microsoft Learn (.NET 10), «Service lifetimes», «Singleton»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0011",
+      "statement": "En .NET, ¿para qué sirve el fichero global.json?",
+      "options": [
+        {
+          "text": "Para fijar la configuración de compilación, Debug o Release, que usan las órdenes de la CLI",
+          "isCorrect": false
+        },
+        {
+          "text": "Para fijar la versión del runtime de .NET con la que se ejecuta la aplicación del proyecto",
+          "isCorrect": false
+        },
+        {
+          "text": "Para fijar la versión del SDK de .NET que usan las órdenes de la CLI, como dotnet build",
+          "isCorrect": true
+        },
+        {
+          "text": "Para fijar la carpeta de salida donde las órdenes de la CLI dejan los ficheros generados",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación indica que «The global.json file allows you to define which .NET SDK version is used when you run .NET CLI commands.» y que «Selecting the .NET SDK version is independent from specifying the runtime version a project targets.» Por eso no fija el runtime con el que se ejecuta la aplicación (eso depende del marco de destino del proyecto). Tampoco establece la configuración de compilación ni la carpeta de salida: el fichero solo selecciona el SDK, y sin él se usa el último SDK instalado.",
+      "legalReference": "Microsoft Learn (.NET 10), «global.json overview»; «Select the .NET version to use», «The SDK uses the latest installed version»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0012",
+      "statement": "En un proyecto de estilo SDK de .NET, ¿qué se especifica con el moniker de la plataforma de destino (TFM), como net10.0?",
+      "options": [
+        {
+          "text": "El conjunto de API que quedan disponibles para la aplicación o la biblioteca",
+          "isCorrect": true
+        },
+        {
+          "text": "La arquitectura de CPU, como x64 o Arm64, para la que se publica la aplicación",
+          "isCorrect": false
+        },
+        {
+          "text": "El nombre y la carpeta de salida del ensamblado que se genera al compilar el proyecto",
+          "isCorrect": false
+        },
+        {
+          "text": "El tipo de proyecto, consola o biblioteca de clases, que genera la compilación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según la documentación, «you're specifying the set of APIs that you'd like to make available to the app or library» y el marco de destino se indica en el fichero de proyecto con un moniker (TFM). La arquitectura de CPU corresponde a un identificador de entorno de ejecución (RID) que se elige al publicar, el nombre y la carpeta de salida del ensamblado son otras propiedades del proyecto, y el tipo de salida (consola o biblioteca) tampoco lo fija el TFM.",
+      "legalReference": "Microsoft Learn (.NET 10), «Target frameworks in SDK-style projects»; «Select the .NET version to use», «Target framework monikers define build time APIs»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0013",
+      "statement": "En la CLI de .NET, ¿qué opción de dotnet build evita la restauración implícita de los paquetes de NuGet?",
+      "options": [
+        {
+          "text": "--no-dependencies",
+          "isCorrect": false
+        },
+        {
+          "text": "--no-restore",
+          "isCorrect": true
+        },
+        {
+          "text": "--no-incremental",
+          "isCorrect": false
+        },
+        {
+          "text": "--nologo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación de dotnet build explica que la restauración se ejecuta implícitamente y que «To disable implicit restore, use the --no-restore option.» La opción --no-dependencies ignora las referencias entre proyectos y solo compila el proyecto raíz, --no-incremental desactiva la compilación incremental y fuerza una reconstrucción, y --nologo solo oculta el banner de inicio y el aviso de copyright.",
+      "legalReference": "Microsoft Learn (.NET 10), «dotnet build», Description y Options; «dotnet restore»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0014",
+      "statement": "En .NET, ¿qué contiene un ensamblado compilado con el formato ReadyToRun (R2R)?",
+      "options": [
+        {
+          "text": "Código IL del que se han eliminado los miembros que la aplicación no utiliza",
+          "isCorrect": false
+        },
+        {
+          "text": "Código nativo en lugar de código IL, porque se compila por completo al publicar",
+          "isCorrect": false
+        },
+        {
+          "text": "Código IL en lugar de código nativo, que el compilador JIT genera al ejecutarlo",
+          "isCorrect": false
+        },
+        {
+          "text": "Código IL y también la versión nativa de ese mismo código, generada antes de la ejecución",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Según la documentación, «R2R binaries are larger because they contain both intermediate language (IL) code, which is still needed for some scenarios, and the native version of the same code.» R2R es una forma de compilación anticipada (AOT) que se aplica al publicar y reduce el trabajo del JIT. Quitar los miembros sin uso es el recorte (trimming), y un ensamblado solo con código nativo sin compilador JIT en ejecución corresponde a Native AOT, no a R2R.",
+      "legalReference": "Microsoft Learn (.NET 10), «ReadyToRun Compilation», «Impact of using the ReadyToRun feature»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0015",
+      "statement": "En .NET, ¿cuándo hace falta implementar un finalizador (una sobrescritura de Object.Finalize) en una clase?",
+      "options": [
+        {
+          "text": "Si la clase implementa el patrón de liberación y el recolector debe llamar a Dispose",
+          "isCorrect": false
+        },
+        {
+          "text": "Si la clase referencia directamente recursos no administrados",
+          "isCorrect": true
+        },
+        {
+          "text": "Si la clase referencia objetos administrados que implementan IDisposable",
+          "isCorrect": false
+        },
+        {
+          "text": "Si la clase no está sellada y otras clases pueden derivar de ella",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación indica que «A finalizer (a Object.Finalize override) is only required if you directly reference unmanaged resources.» y que «If your class references only managed objects, it's still possible for the class to implement the dispose pattern. There's no need to implement a finalizer.» Para los recursos no administrados recomienda envolverlos en un SafeHandle, que ya aporta su finalizador. Que la clase sea heredable no obliga a escribir un finalizador.",
+      "legalReference": "Microsoft Learn (.NET 10), «Implement a Dispose method», «Implement the dispose pattern»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0016",
+      "statement": "En C#, ¿qué muestra este programa de consola con instrucciones de nivel superior (el tipo se declara al final del fichero)?\nvar a = new P(\"x\", 1);\nvar b = a with { N = \"y\" };\nvar c = b with { N = \"x\" };\nConsole.WriteLine($\"{a == c} {ReferenceEquals(a, c)} {a == b}\");\nrecord P(string N, int V);",
+      "options": [
+        {
+          "text": "True False False",
+          "isCorrect": true
+        },
+        {
+          "text": "False False False",
+          "isCorrect": false
+        },
+        {
+          "text": "True True False",
+          "isCorrect": false
+        },
+        {
+          "text": "False False True",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Cada expresión with crea una instancia nueva: «A with expression creates a new record instance that's a copy of an existing record instance, but with specified properties and fields modified.» Por eso a y c son objetos distintos y ReferenceEquals da False. Pero «two objects are equal if they are of the same type and store the same values», así que a == c da True (mismos valores) y a == b da False (N difiere). Las demás salidas suponen igualdad por referencia o que with devuelve el mismo objeto.",
+      "legalReference": "Microsoft Learn (.NET 10), «Records (C# reference)», «Value equality», «Nondestructive mutation»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0017",
+      "statement": "En C#, ¿qué muestra este programa de consola con instrucciones de nivel superior?\nint a = 1, b = 1;\nAdd(a, ref b);\nConsole.WriteLine($\"{a} {b}\");\nstatic void Add(int x, ref int y) { x += 10; y += 10; }",
+      "options": [
+        {
+          "text": "11 1",
+          "isCorrect": false
+        },
+        {
+          "text": "1 1",
+          "isCorrect": false
+        },
+        {
+          "text": "1 11",
+          "isCorrect": true
+        },
+        {
+          "text": "11 11",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«By default, C# passes arguments to functions by value. This approach passes a copy of the variable to the method.» Por eso x es una copia y el cambio no afecta a a, que sigue valiendo 1. Con el modificador ref, en cambio, se pasa una referencia a la variable b: «To pass arguments by reference instead of by value, use one of the following modifiers in a parameter declaration». El cambio de y se ve en b, que vale 11.",
+      "legalReference": "Microsoft Learn (.NET 10), «Method parameters and modifiers», «Pass by value and pass by reference», «Reference parameters»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0018",
+      "statement": "En C#, ¿qué muestra este programa de consola con instrucciones de nivel superior?\nint m = int.MaxValue;\ntry { Console.Write(checked(m + 1)); }\ncatch (OverflowException) { Console.Write(\"E \"); }\nConsole.Write(unchecked(m + 1));",
+      "options": [
+        {
+          "text": "-2147483648 E",
+          "isCorrect": false
+        },
+        {
+          "text": "E E",
+          "isCorrect": false
+        },
+        {
+          "text": "-2147483648 -2147483648",
+          "isCorrect": false
+        },
+        {
+          "text": "E -2147483648",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "«In a checked context, a System.OverflowException is thrown.», así que checked(m + 1) lanza la excepción y el catch escribe E. «In an unchecked context, the operation result is truncated by discarding any high-order bits that don't fit in the destination type. For example, addition wraps from the maximum value to the minimum value.» Por eso unchecked(m + 1) da -2147483648 sin excepción. La salida es E -2147483648.",
+      "legalReference": "Microsoft Learn (.NET 10), «The checked and unchecked statements (C# reference)»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0019",
+      "statement": "En C#, ¿qué declaración de restricciones para el parámetro de tipo T de una clase genérica compila?",
+      "options": [
+        {
+          "text": "where T : new(), IDisposable",
+          "isCorrect": false
+        },
+        {
+          "text": "where T : class, IDisposable, new()",
+          "isCorrect": true
+        },
+        {
+          "text": "where T : struct, new()",
+          "isCorrect": false
+        },
+        {
+          "text": "where T : class, struct",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La restricción new() «must be the last constraint for that type parameter», por lo que class, IDisposable, new() es válida y new(), IDisposable no. Además, «The new() constraint can't be combined with the struct or unmanaged constraint.» (struct ya implica un constructor sin parámetros) y «You can apply at most one of the struct, class, class?, notnull, and unmanaged constraints.», de modo que class, struct tampoco compila. Las cuatro declaraciones se han compilado.",
+      "legalReference": "Microsoft Learn (.NET 10), «Constraints on type parameters (C# Programming Guide)», «Some constraints are mutually exclusive, and some constraints must be in a specified order»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0020",
+      "statement": "En C#, ¿qué muestra este programa de consola con instrucciones de nivel superior (los tipos se declaran al final del fichero)?\nvar t = new T();\nConsole.WriteLine($\"{t.Hi(1)} {t.Hi(\"a\")}\");\nclass T { public string Hi(int x) => \"inst\"; }\nstatic class E {\n    public static string Hi(this T t, int x) => \"ext\";\n    public static string Hi(this T t, string s) => \"ext\";\n}",
+      "options": [
+        {
+          "text": "ext ext",
+          "isCorrect": false
+        },
+        {
+          "text": "ext inst",
+          "isCorrect": false
+        },
+        {
+          "text": "inst ext",
+          "isCorrect": true
+        },
+        {
+          "text": "inst inst",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "«At compile time, extension members always have lower priority than instance (or static) members defined in the type itself.» Hi(1) coincide con el método de instancia, que se llama y devuelve inst; el de extensión con int nunca se invoca. Con Hi(\"a\") no hay método de instancia compatible, y «When the compiler can't find an instance method with a matching signature, it binds to a matching extension method if one exists.», así que se llama al de extensión y devuelve ext.",
+      "legalReference": "Microsoft Learn (.NET 10), «Extension members (C# Programming Guide)», «Binding extension members at compile time»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0021",
+      "statement": "En C#, ¿qué modificador de acceso limita un miembro al tipo que lo contiene y a los tipos derivados de él dentro del mismo ensamblado?",
+      "options": [
+        {
+          "text": "private protected",
+          "isCorrect": true
+        },
+        {
+          "text": "protected internal",
+          "isCorrect": false
+        },
+        {
+          "text": "protected",
+          "isCorrect": false
+        },
+        {
+          "text": "internal",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación define «private protected: Access is limited to the containing class or types derived from the containing class within the current assembly.» Con protected el acceso se limita al tipo y a sus derivados, estén o no en el ensamblado; con protected internal, «Access is limited to the current assembly or types derived from the containing class», es decir, se une el ensamblado entero con los derivados de cualquier ensamblado; y con internal basta con estar en el ensamblado.",
+      "legalReference": "Microsoft Learn (.NET 10), «Access modifiers (C# reference)»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0022",
+      "statement": "En C#, ¿qué muestra este programa de consola con instrucciones de nivel superior?\nvar log = \"\";\nAction a = () => log += \"A\";\nAction b = () => log += \"B\";\nAction? c = a + b + a;\nc -= a;\nc?.Invoke();\nConsole.WriteLine(log);",
+      "options": [
+        {
+          "text": "BA",
+          "isCorrect": false
+        },
+        {
+          "text": "ABA",
+          "isCorrect": false
+        },
+        {
+          "text": "B",
+          "isCorrect": false
+        },
+        {
+          "text": "AB",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El delegado multidifusión contiene la lista a, b, a, y «When you call the multicast delegate, it invokes the delegates in the list, in order.» Al restar a se quita una sola entrada: «When you remove a delegate from a multicast delegate, it removes the rightmost matching entry, so only one instance is removed if there are multiple copies.» Queda a, b y la salida es AB. BA supone quitar la primera entrada, B quitar todas las copias y ABA no quitar ninguna.",
+      "legalReference": "Microsoft Learn (.NET 10), «How to combine delegates (Multicast Delegates) (C# Programming Guide)»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0023",
+      "statement": "En C#, dentro de un bloque catch que ha capturado la excepción e, ¿qué diferencia hay entre las instrucciones throw; y throw e;?",
+      "options": [
+        {
+          "text": "throw; no ejecuta el bloque finally del try y throw e; sí lo ejecuta",
+          "isCorrect": false
+        },
+        {
+          "text": "throw; relanza una copia de la excepción y throw e; relanza la propia excepción original",
+          "isCorrect": false
+        },
+        {
+          "text": "throw; conserva la traza de la pila original y throw e; actualiza la propiedad StackTrace de e",
+          "isCorrect": true
+        },
+        {
+          "text": "throw; borra la traza de la pila de la excepción y throw e; la conserva intacta",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación explica que «throw; preserves the original stack trace of the exception, which is stored in the Exception.StackTrace property. In contrast, throw e; updates the StackTrace property of e.» Por eso conviene relanzar con throw; si se quiere conservar el origen del error. Ninguna de las dos relanza una copia ni evita el bloque finally, y la conservación de la traza es la de throw;, no la de throw e;.",
+      "legalReference": "Microsoft Learn (.NET 10), «Exception-handling statements - throw, try-catch, try-finally, and try-catch-finally»; «Best practices for exceptions», «Capture and rethrow exceptions properly»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0024",
+      "statement": "En ASP.NET Core, con la configuración predeterminada de WebApplication.CreateBuilder(args) y en el entorno Production, la clave Tema está definida en el fichero appsettings.json, en el fichero appsettings.Production.json, en una variable de entorno y en los parámetros que recibe la aplicación al arrancar. ¿De dónde sale el valor de builder.Configuration[\"Tema\"]?",
+      "options": [
+        {
+          "text": "Del argumento --Tema de la línea de comandos",
+          "isCorrect": true
+        },
+        {
+          "text": "De la variable de entorno",
+          "isCorrect": false
+        },
+        {
+          "text": "Del fichero appsettings.Production.json",
+          "isCorrect": false
+        },
+        {
+          "text": "Del fichero appsettings.json",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La configuración predeterminada se carga «in the following order, from highest to lowest priority» y la lista empieza por los argumentos de la línea de comandos, seguidos de las variables de entorno, los secretos de usuario, appsettings.{ENVIRONMENT}.json y appsettings.json. Es la regla de que «the value from the last provider added is used»: la línea de comandos se añade la última, de modo que prevalece sobre las demás fuentes. El resultado se ha comprobado ejecutando la aplicación.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «Configuration in ASP.NET Core», «Default app configuration sources»; «Configuration providers»"
+    },
+    {
+      "key": "malaga-programador-c1/dotnet/0025",
+      "statement": "En ASP.NET Core, en un proyecto creado con la plantilla web, ¿qué cuerpo de respuesta devuelve una petición GET a este programa (WriteAsync escribe texto en el cuerpo)?\nvar app = WebApplication.CreateBuilder().Build();\napp.Use(async (c, next) => { await c.Response.WriteAsync(\"1\"); await next(); await c.Response.WriteAsync(\"2\"); });\napp.Run(async c => await c.Response.WriteAsync(\"3\"));\napp.Run(async c => await c.Response.WriteAsync(\"4\"));\napp.Run();",
+      "options": [
+        {
+          "text": "1342",
+          "isCorrect": false
+        },
+        {
+          "text": "132",
+          "isCorrect": true
+        },
+        {
+          "text": "1234",
+          "isCorrect": false
+        },
+        {
+          "text": "13",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El primer delegado escribe 1 y llama a next. El primer Run termina la tubería: «The first Run delegate always terminates the pipeline.» y «Any Use or Run delegates after the first Run delegate aren't called.», así que escribe 3 y el segundo Run (4) no se ejecuta. Después, el código del Use situado tras next sigue ejecutándose: «Middleware added to the pipeline before the terminal middleware still processes code after their next.Invoke statements.» Se escribe 2 y el cuerpo es 132.",
+      "legalReference": "Microsoft Learn (ASP.NET Core 10), «ASP.NET Core middleware», «Create a middleware pipeline with WebApplication», «Run delegate»"
     }
   ]
 }
