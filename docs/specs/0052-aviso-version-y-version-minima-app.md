@@ -43,7 +43,7 @@ Reglas:
 | GET | `/api/v1/app-version` | Anónima | — → `AppVersionResponse` |
 
 - DTO en `OpoStudy.Contracts/SystemInfo/AppVersionResponse.cs`: `public sealed record AppVersionResponse(string MinimumVersion, string LatestVersion, Uri DownloadUrl);`. Añádelo a `ApiJsonContext` de la app.
-- Endpoint en `Features/SystemInfo/SystemInfoEndpoints.cs` (junto a `/version`): `.WithName("GetAppVersion")`, `.WithTags("SystemInfo")`, `.AllowAnonymous()`. Devuelve los valores de `IOptionsMonitor<AppVersionOptions>.CurrentValue` (así un cambio de configuración recargable no exige reinicio). Anónimo porque una app bloqueada puede no ser capaz ya de iniciar sesión.
+- Endpoint en `Features/SystemInfo/SystemInfoEndpoints.cs` (junto a `/version`): `.WithName("GetAppVersion")`, `.WithTags("SystemInfo")`, `.AllowAnonymous()`. Devuelve los valores de `IOptionsMonitor<AppVersionOptions>.CurrentValue` (un cambio en `appsettings.json` se recoge sin reiniciar; las variables de entorno `AppVersion__*` del VPS solo se leen al arrancar, así que cambiarlas exige recrear el contenedor, sin desplegar código nuevo). Anónimo porque una app bloqueada puede no ser capaz ya de iniciar sesión.
 - Opciones `AppVersionOptions` (sección `AppVersion`) en `src/OpoStudy.Api/Features/SystemInfo/`, registradas con `AddOptions<>().Bind(...).ValidateOnStart()` y un `IValidateOptions<AppVersionOptions>` (mismo patrón que `GradingOptions`):
   - `MinimumVersion` y `LatestVersion`: obligatorias, formato `X.Y.Z` (enteros no negativos, sin sufijos), y `MinimumVersion <= LatestVersion`.
   - `DownloadUrl`: obligatoria, URL absoluta `https`.
@@ -65,7 +65,7 @@ Sin cambios en la base de datos.
 
 **Servicio de comprobación** (`Mobile.Core/Updates/`):
 - `IAppUpdateService` (singleton) con:
-  - `Task<UpdateRequirement> CheckAsync(CancellationToken)`: llama a `GetAppVersionAsync` con un tiempo máximo de **3 s** (CTS enlazado), evalúa contra `IAppInfoProvider.Version` y guarda el resultado. Cualquier excepción (sin red, timeout, 5xx, JSON inválido) se registra con `LoggerMessage` y devuelve `None`. Si cancela el token del llamante, propaga la cancelación.
+  - `Task<UpdateRequirement> CheckAsync(CancellationToken)`: llama a `GetAppVersionAsync` con un tiempo máximo de **5 s** (CTS enlazado), evalúa contra `IAppInfoProvider.Version` y guarda el resultado. Cualquier excepción (sin red, timeout, 5xx, JSON inválido) se registra con `LoggerMessage` y devuelve `None`. Si cancela el token del llamante, propaga la cancelación.
   - Propiedades con el último resultado: `Requirement`, `LatestVersion`, `DownloadUrl`.
   - `bool ShouldShowUpdateNotice`: `Requirement == Recommended` y `LatestVersion` distinta de la versión descartada.
   - `void DismissUpdateNotice()`: guarda `LatestVersion` en preferencias (clave `update.dismissedVersion`) usando la abstracción de preferencias que ya use la app (la de `ISelectedExamStore` o equivalente).
@@ -86,7 +86,7 @@ Sin cambios en la base de datos.
 
 ## Seguridad
 - Endpoint anónimo y de solo lectura: no expone datos de usuario ni secretos; los valores son públicos (versión y enlace a GitHub).
-- `DownloadUrl` validada como `https` absoluta al arrancar la API: la app nunca abre esquemas arbitrarios.
+- `DownloadUrl` validada como `https` absoluta al arrancar la API, y la app descarta cualquier enlace que no lo sea: nunca abre esquemas arbitrarios.
 - Sin secretos nuevos. En el VPS se configuran con `AppVersion__MinimumVersion`, `AppVersion__LatestVersion` y `AppVersion__DownloadUrl`.
 
 ## Criterios de aceptación
@@ -94,7 +94,7 @@ Sin cambios en la base de datos.
 - [ ] La API no arranca con `MinimumVersion > LatestVersion`, versiones mal formadas o `DownloadUrl` que no sea `https` absoluta.
 - [ ] Con una versión de la app inferior a la mínima configurada, la app muestra «Actualización necesaria» y no deja continuar; el botón abre el enlace de descarga.
 - [ ] Con una versión inferior a la última (y no inferior a la mínima), Inicio muestra el aviso; al cerrarlo desaparece y no vuelve en el siguiente arranque mientras la última versión no cambie.
-- [ ] Sin conexión (o si la API no responde en 3 s), la app arranca con normalidad y no muestra ni bloqueo ni aviso.
+- [ ] Sin conexión (o si la API no responde en 5 s), la app arranca con normalidad y no muestra ni bloqueo ni aviso.
 - [ ] Tests de integración del endpoint y tests del ViewModel/servicio.
 
 ## Plan de tests

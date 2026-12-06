@@ -50,6 +50,19 @@ public sealed class AppUpdateServiceTests
     }
 
     [Fact]
+    public async Task CheckAsync_DownloadUrlNotHttps_DiscardsTheLink()
+    {
+        _api.GetAppVersionAsync(Arg.Any<CancellationToken>())
+            .Returns(new AppVersionResponse("0.9.0", "0.9.0", new Uri("http://example.com/releases")));
+        var sut = CreateSut();
+
+        var result = await sut.CheckAsync(TestContext.Current.CancellationToken);
+
+        result.ShouldBe(UpdateRequirement.Required);
+        sut.DownloadUrl.ShouldBeNull();
+    }
+
+    [Fact]
     public async Task CheckAsync_NetworkError_ReturnsNone()
     {
         _api.GetAppVersionAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException("offline"));

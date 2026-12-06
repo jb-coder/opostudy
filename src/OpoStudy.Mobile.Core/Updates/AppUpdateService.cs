@@ -16,7 +16,7 @@ public sealed partial class AppUpdateService(
 {
     internal const string DismissedVersionKey = "update.dismissedVersion";
 
-    private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(5);
 
     public UpdateRequirement Requirement { get; private set; }
 
@@ -38,7 +38,7 @@ public sealed partial class AppUpdateService(
             var response = await api.GetAppVersionAsync(limit.Token);
             Requirement = AppVersionPolicy.Evaluate(appInfo.Version, response.MinimumVersion, response.LatestVersion);
             LatestVersion = response.LatestVersion;
-            DownloadUrl = response.DownloadUrl;
+            DownloadUrl = IsHttps(response.DownloadUrl) ? response.DownloadUrl : null;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -53,6 +53,10 @@ public sealed partial class AppUpdateService(
 
         return Requirement;
     }
+
+    // The server validates the link at startup; the app double-checks so it never opens another scheme.
+    private static bool IsHttps(Uri? uri) =>
+        uri is { IsAbsoluteUri: true } && string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
 
     public void DismissUpdateNotice()
     {
