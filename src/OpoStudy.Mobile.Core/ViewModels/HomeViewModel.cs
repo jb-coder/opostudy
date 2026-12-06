@@ -15,6 +15,7 @@ using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
+using OpoStudy.Mobile.Core.Updates;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
@@ -31,6 +32,8 @@ public sealed partial class HomeViewModel(
     IOfflineSynchronizer synchronizer,
     OfflineState offlineState,
     IScreenReaderAnnouncer announcer,
+    IAppUpdateService updates,
+    IExternalLinkOpener linkOpener,
     ILogger<HomeViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
     private const string NoDueReviewsCode = "quiz.no_due_reviews";
@@ -47,6 +50,41 @@ public sealed partial class HomeViewModel(
     public partial string? DiscardedNotice { get; set; }
 
     public bool HasDiscardedNotice => DiscardedNotice is not null;
+
+    /// <summary>Whether the "new version" notice is shown (read from the update service each time Home appears).</summary>
+    [ObservableProperty]
+    public partial bool ShowUpdateNotice { get; set; }
+
+    public string UpdateNoticeText => $"Hay una versión nueva de OpoStudy ({updates.LatestVersion}).";
+
+    [RelayCommand]
+    private async Task DownloadUpdateAsync()
+    {
+        if (updates.DownloadUrl is not { } url)
+        {
+            return;
+        }
+
+        try
+        {
+            await linkOpener.OpenAsync(url);
+        }
+        catch (Exception ex)
+        {
+            LogOpenUpdateLinkFailed(ex, ex.GetType().FullName);
+            ErrorMessage = "No se ha podido abrir el enlace de descarga.";
+        }
+    }
+
+    [RelayCommand]
+    private void DismissUpdateNotice()
+    {
+        updates.DismissUpdateNotice();
+        ShowUpdateNotice = false;
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not open the update link ({ExceptionType})")]
+    private partial void LogOpenUpdateLinkFailed(Exception exception, string? exceptionType);
 
     partial void OnDiscardedNoticeChanged(string? value) => Announce(value);
 
@@ -151,6 +189,8 @@ public sealed partial class HomeViewModel(
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+        ShowUpdateNotice = updates.ShouldShowUpdateNotice;
+        OnPropertyChanged(nameof(UpdateNoticeText));
 
         // The page is cached by Shell: another account must not see the previous one's data while loading.
         if (auth.UserId != _loadedUserId)

@@ -496,7 +496,7 @@ public sealed class HomeOfflineViewModelTests
     private static StreakResponse Streak() => new(10, new DateOnly(2026, 11, 20), 0, false, 0, 0, [], 0, 2, 200, 0);
 
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), Substitute.For<OpoStudy.Mobile.Core.Updates.IAppUpdateService>(), Substitute.For<IExternalLinkOpener>(), NullLogger<HomeViewModel>.Instance);
 
     private static QuizSummaryResponse ServerQuiz(DateTimeOffset startedAt) =>
         new(Guid.NewGuid(), Guid.NewGuid(), null, null, "Random", startedAt, null, 10, 3, 1);

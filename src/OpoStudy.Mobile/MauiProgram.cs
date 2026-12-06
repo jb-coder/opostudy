@@ -12,6 +12,7 @@ using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
+using OpoStudy.Mobile.Core.Updates;
 using OpoStudy.Mobile.Core.ViewModels;
 using OpoStudy.Mobile.Services;
 using OpoStudy.Mobile.Views;
@@ -69,6 +70,8 @@ public static class MauiProgram
         services.AddSingleton<IReminderStore, PreferencesReminderStore>();
         services.AddSingleton<ISelectedExamStore, PreferencesSelectedExamStore>();
         services.AddSingleton<IAppInfoProvider, MauiAppInfoProvider>();
+        services.AddSingleton<IExternalLinkOpener, MauiExternalLinkOpener>();
+        services.AddSingleton<IAppUpdateService, AppUpdateService>();
         services.AddSingleton<IPracticalCaseDraftStore, PreferencesPracticalCaseDraftStore>();
 #if ANDROID
         services.AddSingleton<IReminderScheduler, Platforms.Android.Reminders.AndroidReminderScheduler>();
@@ -120,6 +123,8 @@ public static class MauiProgram
 
         services.AddTransient<StartupViewModel>();
         services.AddTransient<StartupPage>();
+        services.AddTransient<UpdateRequiredViewModel>();
+        services.AddTransient<UpdateRequiredPage>();
         services.AddTransient<LoginViewModel>();
         services.AddTransient<LoginPage>();
         services.AddTransient<RegisterViewModel>();

@@ -19,6 +19,7 @@ using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
+using OpoStudy.Mobile.Core.Updates;
 using OpoStudy.Mobile.Core.ViewModels;
 
 using Refit;
@@ -364,8 +365,73 @@ public sealed class HomeViewModelTests
 
     private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
 
+    private readonly IAppUpdateService _updates = Substitute.For<IAppUpdateService>();
+
+    private readonly IExternalLinkOpener _linkOpener = Substitute.For<IExternalLinkOpener>();
+
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, _auth, _selectedExams, _dialogs, _time, new ReminderService(_reminderStore, _scheduler, _time), _offline.Quizzes, _offline.Synchronizer, _offline.State, _announcer, NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, _selectedExams, _dialogs, _time, new ReminderService(_reminderStore, _scheduler, _time), _offline.Quizzes, _offline.Synchronizer, _offline.State, _announcer, _updates, _linkOpener, NullLogger<HomeViewModel>.Instance);
+
+    [Fact]
+    public async Task OnAppearingAsync_UpdateRecommended_ShowsNoticeWithLatestVersion()
+    {
+        _updates.ShouldShowUpdateNotice.Returns(true);
+        _updates.LatestVersion.Returns("0.9.0");
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.ShowUpdateNotice.ShouldBeTrue();
+        sut.UpdateNoticeText.ShouldBe("Hay una versión nueva de OpoStudy (0.9.0).");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoUpdate_HidesNotice()
+    {
+        _updates.ShouldShowUpdateNotice.Returns(false);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.ShowUpdateNotice.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task DismissUpdateNoticeCommand_Executed_HidesNoticeAndRemembersIt()
+    {
+        _updates.ShouldShowUpdateNotice.Returns(true);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.DismissUpdateNoticeCommand.Execute(null);
+
+        sut.ShowUpdateNotice.ShouldBeFalse();
+        _updates.Received(1).DismissUpdateNotice();
+    }
+
+    [Fact]
+    public async Task DownloadUpdateCommand_Executed_OpensDownloadLink()
+    {
+        var url = new Uri("https://example.com/releases");
+        _updates.DownloadUrl.Returns(url);
+        var sut = CreateSut();
+
+        await sut.DownloadUpdateCommand.ExecuteAsync(null);
+
+        await _linkOpener.Received(1).OpenAsync(url);
+    }
+
+    [Fact]
+    public async Task DownloadUpdateCommand_OpenFails_ShowsError()
+    {
+        _updates.DownloadUrl.Returns(new Uri("https://example.com/releases"));
+        _linkOpener.OpenAsync(Arg.Any<Uri>()).ThrowsAsync(new InvalidOperationException());
+        var sut = CreateSut();
+
+        await sut.DownloadUpdateCommand.ExecuteAsync(null);
+
+        sut.ErrorMessage.ShouldBe("No se ha podido abrir el enlace de descarga.");
+    }
 
     [Fact]
     public async Task RefreshCommand_StreakLoaded_SavesSnapshotAndEnsuresSchedule()

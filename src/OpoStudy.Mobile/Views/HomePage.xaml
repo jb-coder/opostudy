@@ -17,6 +17,12 @@
         <ScrollView>
             <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceXl}">
 
+                <controls:UpdateNotice
+                    IsVisible="{Binding ShowUpdateNotice}"
+                    Text="{Binding UpdateNoticeText}"
+                    DownloadCommand="{Binding DownloadUpdateCommand}"
+                    DismissCommand="{Binding DismissUpdateNoticeCommand}" />
+
                 <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
 
                 <controls:OfflineBanner IsVisible="{Binding HasDiscardedNotice}" Text="{Binding DiscardedNotice}" />
