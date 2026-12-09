@@ -2,7 +2,7 @@
 
 - **Issue:** #188
 - **Milestone:** v0.11.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Convertir el README en el escaparate del proyecto: en 10 segundos tiene que quedar claro qué hace la app, cómo se ve y con qué está hecha. La configuración local, que hoy ocupa la mitad del README, pasa a `docs/desarrollo.md`. Se añade la doble licencia (MIT para el código, CC BY-NC 4.0 para el contenido).
@@ -10,7 +10,7 @@ Convertir el README en el escaparate del proyecto: en 10 segundos tiene que qued
 ## Alcance
 **Incluye:**
 - Cabecera con icono, nombre, lema de una línea y fila de badges.
-- Capturas reales en tema claro y oscuro (Inicio, test con aclaración, simulacro, supuesto corregido, estadísticas) y un GIF corto de un test, en `docs/assets/readme/`.
+- Capturas reales en tema claro y oscuro (Inicio, test con aclaración, simulacro y estadísticas) y un GIF corto de un test, en `docs/assets/readme/`.
 - Funcionalidades en bloques con emoji.
 - Cifras del contenido (temas, preguntas y supuestos), comprobadas por un test contra `content/`.
 - Diagrama de arquitectura en Mermaid.
@@ -23,6 +23,7 @@ Convertir el README en el escaparate del proyecto: en 10 segundos tiene que qued
 - **Ninguna mención a la oposición concreta del contenido actual** (ni su nombre, ni el organismo, ni el grupo, ni la provincia) en el README, en `docs/desarrollo.md`, en las capturas ni en los metadatos de GitHub. El README habla de «oposiciones» en genérico. Tampoco hay cifra de «oposiciones» ni lista de tipos de oposición.
 - Cambios en `content/`, en otros docs (ADR, specs) ni en el código de la app o la API.
 - Una web del proyecto o GitHub Pages.
+- Captura del supuesto corregido: en local no hay proveedor LLM configurado y las correcciones guardadas son del corrector de prueba. Se añadirá cuando haya una corrección real por IA.
 
 ## Diseño
 ### Estructura del README
@@ -33,8 +34,8 @@ En este orden:
    - `# OpoStudy` y el lema: «Prepara tus oposiciones con tests explicados, simulacros reales y supuestos prácticos corregidos por IA.»
    - Badges de shields.io, en una fila: CI (`ci.yml`), CodeQL (`codeql.yml`), última release (`github/v/release/jb-coder/opostudy`), .NET 10, .NET MAUI, Android, licencia MIT y contenido CC BY-NC 4.0. Cada uno enlaza a su destino (workflow, releases, `LICENSE`, `content/LICENSE`).
    - Una línea de estado: «Proyecto personal en desarrollo (0.x)».
-2. **Capturas**: una tabla de 3 columnas con Inicio, test con aclaración y simulacro, y debajo otra con supuesto corregido, estadísticas y el GIF. Cada captura va en un `<picture>` con `<source media="(prefers-color-scheme: dark)" srcset="...-dark.png">` y `<img src="...-light.png" alt="..." width="250">`. El `alt` describe la pantalla en español.
-   - Ficheros: `docs/assets/readme/{home,quiz,mock-exam,practical-case,stats}-{light,dark}.png` y `docs/assets/readme/quiz.gif`.
+2. **Capturas**: una tabla de 3 columnas con Inicio, test con aclaración y simulacro, y debajo otra de 2 con estadísticas y el GIF. Cada captura va en un `<picture>` con `<source media="(prefers-color-scheme: dark)" srcset="...-dark.png">` y `<img src="...-light.png" alt="..." width="250">`. El `alt` describe la pantalla en español.
+   - Ficheros: `docs/assets/readme/{home,quiz,mock-exam,stats}-{light,dark}.png` y `docs/assets/readme/quiz.gif`.
 3. **Funcionalidades**: una tabla de 2 columnas con bloques «emoji + título en negrita + una frase»:
    - 📝 Tests con aclaración y fuente legal de cada respuesta.
    - ⏱️ Simulacros con tiempo y penalización por error, como en el examen.

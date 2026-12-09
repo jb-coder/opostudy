@@ -27,9 +27,9 @@
 |:---:|:---:|:---:|
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/home-dark.png"><img src="docs/assets/readme/home-light.png" alt="Pantalla de inicio con el resumen de estudio" width="250"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/quiz-dark.png"><img src="docs/assets/readme/quiz-light.png" alt="Test con la aclaración de una respuesta" width="250"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/mock-exam-dark.png"><img src="docs/assets/readme/mock-exam-light.png" alt="Simulacro con tiempo y penalización" width="250"></picture> |
 
-| Supuesto corregido | Estadísticas | Un test en acción |
-|:---:|:---:|:---:|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/practical-case-dark.png"><img src="docs/assets/readme/practical-case-light.png" alt="Supuesto práctico corregido con su rúbrica" width="250"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/stats-dark.png"><img src="docs/assets/readme/stats-light.png" alt="Estadísticas de estudio y racha" width="250"></picture> | <img src="docs/assets/readme/quiz.gif" alt="Animación de la resolución de un test" width="250"> |
+| Estadísticas | Un test en acción |
+|:---:|:---:|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/stats-dark.png"><img src="docs/assets/readme/stats-light.png" alt="Estadísticas de estudio y racha" width="250"></picture> | <img src="docs/assets/readme/quiz.gif" alt="Animación de la resolución de un test" width="250"> |
 
 ## Funcionalidades
 
