@@ -2,7 +2,7 @@
 
 - **Issue:** #171
 - **Milestone:** v0.9.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Hoy un test se crea para un tema o para toda la oposición (`CreateQuizRequest` admite un solo `TopicId`). Para preparar el examen hace falta combinar temas (o un bloque entero) y centrarse en lo que aún no se ha visto. Se añade una pantalla de configuración del test que elige temas, filtro y número de preguntas, y que funciona sin conexión con el contenido en caché.
@@ -72,7 +72,7 @@ Sin cambios de esquema: `Mode` se guarda como texto (`HasMaxLength(20)`) y el in
 
 **Offline** (`IOfflineQuizService` / `OfflineQuizService`):
 - `CreateCustomAsync(Guid examId, IReadOnlyCollection<Guid>? topicIds, int questionCount, CustomQuizFilter filter, CancellationToken)`, con `CustomQuizFilter { All, Unseen, Mistakes }`. `null` = toda la oposición. Reutiliza la lógica de `CreateAsync`/`CreateReviewAsync`. Modo local: `Review` con `Mistakes`; con `All` y un tema, `ByTopic`; con `All` y toda la oposición, `Random`; en el resto, `Custom`. `TopicId` solo si hay un tema.
-- `SaveAnsweredAsync(Guid examId, AnsweredQuestionsResponse response, CancellationToken)`: guarda la copia de preguntas vistas, con el mismo patrón y almacenamiento que la copia de falladas (`KnownMistakeStore`). `DeleteUserDataAsync` también la borra.
+- `SaveAnsweredAsync(Guid examId, AnsweredQuestionsResponse response, CancellationToken)`: guarda la copia de preguntas vistas, con el mismo patrón y almacenamiento que la copia de falladas (`KnownMistakeStore`). Esquema SQLite local v3: tablas `known_answered_snapshots` y `known_answered` (la copia local, no la BD del servidor), gestionadas por `KnownMistakeStore`. `DeleteUserDataAsync` también la borra.
 - Vistas sin conexión = copia del servidor ∪ preguntas respondidas en los tests locales del usuario ∪ respuestas online registradas con `RecordAnswerAsync` (añádelas también a la copia). Sin copia → `OfflineQuizException` «Para elegir solo preguntas no vistas sin conexión, abre antes esta pantalla con conexión.» Sin preguntas → «Ya has respondido todas las preguntas de los temas elegidos.»
 - `QuizSyncService` ya envía `quiz.Mode`: con el servidor aceptando `Custom` no cambia nada más.
 

@@ -19,4 +19,7 @@ public enum QuizMode
 
     /// <summary>Test of a practical case: every active question of the case, in key order.</summary>
     PracticalCase,
+
+    /// <summary>Test of several topics or with only the questions the user has not answered yet; the topic is optional.</summary>
+    Custom,
 }

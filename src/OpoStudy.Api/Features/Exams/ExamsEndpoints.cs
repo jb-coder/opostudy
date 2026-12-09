@@ -44,6 +44,12 @@ internal static class ExamsEndpoints
             .WithSummary("Cuenta las preguntas falladas pendientes del usuario, en total y por tema")
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        api.MapGet("/exams/{examId:guid}/answered-questions", GetAnsweredQuestions)
+            .WithName("GetExamAnsweredQuestions")
+            .WithTags("Exams")
+            .WithSummary("Ids de las preguntas de la oposición que el usuario ya ha respondido en algún test")
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         return api;
     }
 
@@ -183,5 +189,27 @@ internal static class ExamsEndpoints
                 }),
         ];
         return TypedResults.Ok(new MistakeSummaryResponse(topics.Sum(t => t.Count), topics));
+    }
+
+    private static async Task<Results<Ok<AnsweredQuestionsResponse>, ProblemHttpResult>> GetAnsweredQuestions(
+        Guid examId,
+        CurrentUserService currentUser,
+        OpoStudyDbContext db,
+        CancellationToken cancellationToken)
+    {
+        if (!await db.Exams.AnyAsync(e => e.Id == examId && e.IsActive, cancellationToken))
+        {
+            return DomainErrors.Problem(DomainErrors.ExamNotFound);
+        }
+
+        var user = await currentUser.GetOrCreateAsync(cancellationToken);
+        var answered = AnsweredQuestionQueries.AnsweredQuestionIds(db, user.Id);
+
+        IReadOnlyList<Guid> ids = await db.Questions
+            .Where(q => q.IsActive && answered.Contains(q.Id) && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId))
+            .Select(q => q.Id)
+            .OrderBy(id => id)
+            .ToListAsync(cancellationToken);
+        return TypedResults.Ok(new AnsweredQuestionsResponse(ids));
     }
 }

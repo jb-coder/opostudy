@@ -27,6 +27,7 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(IReadOnlyList<ExamResponse>))]
 [JsonSerializable(typeof(IReadOnlyList<TopicResponse>))]
 [JsonSerializable(typeof(MistakeSummaryResponse))]
+[JsonSerializable(typeof(AnsweredQuestionsResponse))]
 [JsonSerializable(typeof(IReadOnlyList<QuizSummaryResponse>))]
 [JsonSerializable(typeof(CreateQuizRequest))]
 [JsonSerializable(typeof(CreateQuestionReportRequest))]
