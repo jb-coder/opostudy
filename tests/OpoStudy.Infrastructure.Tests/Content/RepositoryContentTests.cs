@@ -58,12 +58,14 @@ public sealed class RepositoryContentTests
         var examSchema = LoadSchema("exam.schema.json");
         var topicSchema = LoadSchema("topic.schema.json");
         var caseSchema = LoadSchema("practical-case.schema.json");
+        var officialExamSchema = LoadSchema("official-exam.schema.json");
         var problems = new List<string>();
 
         foreach (var file in Directory.EnumerateFiles(Path.Combine(ContentRoot, "exams"), "*.json", SearchOption.AllDirectories))
         {
             var schema = Path.GetFileName(file) == "exam.json" ? examSchema
-                : Path.GetFileName(Path.GetDirectoryName(file)) == "practical-cases" ? caseSchema : topicSchema;
+                : Path.GetFileName(Path.GetDirectoryName(file)) == "practical-cases" ? caseSchema
+                : Path.GetFileName(Path.GetDirectoryName(file)) == "official-exams" ? officialExamSchema : topicSchema;
             using var document = JsonDocument.Parse(File.ReadAllText(file));
             var result = schema.Evaluate(document.RootElement, new EvaluationOptions { OutputFormat = OutputFormat.List });
             if (!result.IsValid)
@@ -175,6 +177,78 @@ public sealed class RepositoryContentTests
         using var document = JsonDocument.Parse(json.ToJsonString());
 
         schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_ValidOfficialExam_IsAccepted()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        using var document = JsonDocument.Parse(TempContent.OfficialExamNode("junta-test-2025").ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void JsonSchema_OfficialExamWithNonHttpsSource_IsRejected()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var json = TempContent.OfficialExamNode("junta-test-2025");
+        json["sources"]![0]!["url"] = "http://example.org/a.pdf";
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Theory]
+    [InlineData("durationMinutes", 241)]
+    [InlineData("durationMinutes", 0)]
+    [InlineData("passScore", 0)]
+    [InlineData("passScore", 48.005)]
+    public void JsonSchema_OfficialExamWithInvalidNumber_IsRejected(string property, double value)
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var json = TempContent.OfficialExamNode("junta-test-2025");
+        json[property] = value;
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_OfficialExamQuestionWithTwoCorrectOptions_IsRejected()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var json = TempContent.OfficialExamNode("junta-test-2025");
+        json["questions"]![0]!["options"]![1]!["isCorrect"] = true;
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_OfficialExamQuestionWithoutReserveFlag_IsRejected()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var json = TempContent.OfficialExamNode("junta-test-2025");
+        json["questions"]![0]!.AsObject().Remove("reserve");
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_OfficialExamWithBadCaseCodeOrExtraProperty_IsRejected()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var badCode = TempContent.OfficialExamNode("junta-test-2025");
+        badCode["cases"]![0]!["code"] = "a";
+        var extra = TempContent.OfficialExamNode("junta-test-2025");
+        extra["questions"]![0]!["key"] = "x";
+        using var first = JsonDocument.Parse(badCode.ToJsonString());
+        using var second = JsonDocument.Parse(extra.ToJsonString());
+
+        schema.Evaluate(first.RootElement).IsValid.ShouldBeFalse();
+        schema.Evaluate(second.RootElement).IsValid.ShouldBeFalse();
     }
 
     private static JsonSchema LoadSchema(string name) =>

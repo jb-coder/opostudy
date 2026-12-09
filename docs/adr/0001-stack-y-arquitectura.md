@@ -162,6 +162,17 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Test personalizado (varios temas o solo no vistas) | `QuizAttempt` con `Mode = Custom` |
   | Pregunta vista (ya respondida alguna vez por el usuario) | `AnsweredQuestion` |
   | Pregunta no vista | `UnseenQuestion` (filtro `UnseenOnly`) |
+  | Examen oficial (de una convocatoria anterior) | `OfficialExam` |
+  | Parte (de un examen oficial) | `OfficialExamPart` |
+  | Supuesto (de un examen oficial) | `OfficialExamCase` |
+  | Fuente (del examen oficial) | `OfficialExamSource` |
+  | Pregunta de reserva | `IsReserve` |
+  | Pregunta anulada | `IsAnnulled` |
+  | Pregunta evaluable | `Evaluable` |
+  | Reserva no usada | `UnusedReserve` |
+  | Aviso de cambio normativo | `OutdatedNote` |
+  | Intento de examen oficial | `QuizAttempt` con `Mode = OfficialExam` |
+  | Mejor intento | `BestAttempt` |
 
 ### Calidad
 - **Tests**:

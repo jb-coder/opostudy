@@ -154,4 +154,72 @@ public sealed class AbandonedMockExamCleanerTests(PostgresFixture postgres)
         (await StateAsync(old2.Id)).AttemptExists.ShouldBeFalse();
         (await StateAsync(recent.Id)).AttemptExists.ShouldBeTrue();
     }
+
+    private async Task<QuizAttempt> SeedOfficialExamAttemptAsync(DateTimeOffset startedAt, bool submitted = false)
+    {
+        var exam = Exam.Create(Unique("exam"), "Programador", "Diputación de Málaga", "C1");
+        var official = OfficialExam.Create(
+            exam.Id,
+            Unique("official"),
+            "Examen oficial",
+            "Junta de Andalucía",
+            "Acceso libre",
+            new DateOnly(2025, 2, 22),
+            90,
+            1m,
+            [new OfficialExamSource("Cuestionario", "https://example.org/a.pdf")],
+            [new OfficialExamPart(1, "Primera parte", 3, 3m, null, 3)],
+            []);
+        var questions = Enumerable.Range(1, 3)
+            .Select(_ => Question.CreateForOfficialExam(official.Id, Unique("official/key"), "Statement?", "Explanation", "Plantilla", [new("A", true), new("B", false)]))
+            .ToList();
+        official.SetQuestions([.. questions.Select((q, i) => new OfficialExamQuestionData(q.Id, i + 1, 1, false, false, null, null))]);
+        var user = await SeedUserAsync();
+        var attempt = QuizAttempt.CreateOfficialExam(user.Id, official, startedAt);
+        if (submitted)
+        {
+            attempt.SubmitOfficialExam(official, questions, new Dictionary<Guid, Guid>(), startedAt.AddMinutes(10));
+        }
+
+        await using var db = postgres.CreateContext();
+        db.Add(exam);
+        db.Add(official);
+        db.AddRange(questions);
+        db.QuizAttempts.Add(attempt);
+        await db.SaveChangesAsync(Ct);
+        return attempt;
+    }
+
+    [Fact]
+    public async Task DeleteExpiredAsync_UnsubmittedOfficialExamPastRetention_DeletesAttemptAndAnswers()
+    {
+        var attempt = await SeedOfficialExamAttemptAsync(Start);
+        (await StateAsync(attempt.Id)).ShouldBe((true, 3));
+
+        await RunAsync(attempt.DeadlineAt!.Value + TimeSpan.FromHours(24) + TimeSpan.FromMinutes(1));
+
+        (await StateAsync(attempt.Id)).ShouldBe((false, 0));
+    }
+
+    [Theory]
+    [InlineData(-30)]
+    [InlineData(24 * 60)]
+    public async Task DeleteExpiredAsync_UnsubmittedOfficialExamWithinRetention_KeepsIt(int minutesPastDeadline)
+    {
+        var attempt = await SeedOfficialExamAttemptAsync(Start);
+
+        await RunAsync(attempt.DeadlineAt!.Value + TimeSpan.FromMinutes(minutesPastDeadline));
+
+        (await StateAsync(attempt.Id)).ShouldBe((true, 3));
+    }
+
+    [Fact]
+    public async Task DeleteExpiredAsync_SubmittedOfficialExam_KeepsIt()
+    {
+        var attempt = await SeedOfficialExamAttemptAsync(Start, submitted: true);
+
+        await RunAsync(Start.AddDays(30));
+
+        (await StateAsync(attempt.Id)).ShouldBe((true, 3));
+    }
 }

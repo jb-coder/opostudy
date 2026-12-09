@@ -47,7 +47,9 @@ internal sealed class QuizAttemptConfiguration : IEntityTypeConfiguration<QuizAt
         builder.HasOne<Exam>().WithMany().HasForeignKey(a => a.ExamId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Topic>().WithMany().HasForeignKey(a => a.TopicId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<PracticalCase>().WithMany().HasForeignKey(a => a.PracticalCaseId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<OfficialExam>().WithMany().HasForeignKey(a => a.OfficialExamId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(a => a.PracticalCaseId);
+        builder.HasIndex(a => a.OfficialExamId);
         builder.HasIndex(a => new { a.UserId, a.StartedAt });
 
         builder.HasMany(a => a.Answers).WithOne().HasForeignKey(a => a.QuizAttemptId).OnDelete(DeleteBehavior.Cascade);

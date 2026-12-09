@@ -146,6 +146,64 @@ internal static class ContentSeeder
         return new SeededTestCase(practicalCase, questions, inactive);
     }
 
+    /// <summary>
+    /// Adds an official exam (spec 0060) to <c>content.Exam</c>, 90 minutes, 14 points, pass score 8:
+    /// part 1 (questions 1-4, reserve 51, out of 8, minimum 4, a wrong answer subtracts 1/2 of a correct one) and
+    /// part 2 (questions 5-7, reserves 52 and 53, out of 6, no minimum, penalty 1/3). Question 6 is annulled, so reserve 52 replaces it
+    /// and reserve 53 is not used. Questions 5 and 6 belong to case "A"; question 2 has an outdated note.
+    /// The correct option of question <c>n</c> is the one with order <c>n % 4</c>.
+    /// </summary>
+    public static async Task<SeededOfficialExam> SeedOfficialExamAsync(IServiceProvider services, SeededContent content, bool isActive = true)
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var official = OfficialExam.Create(
+            content.Exam.Id,
+            $"official-{id}",
+            $"Official exam {id}",
+            "Junta de Andalucía",
+            "Acceso libre, OEP 2023",
+            new DateOnly(2025, 2, 22),
+            90,
+            8m,
+            [new OfficialExamSource("Cuestionario", "https://example.org/cuestionario.pdf"), new OfficialExamSource("Plantilla definitiva", "https://example.org/plantilla.pdf")],
+            [new OfficialExamPart(1, "Primera parte", 4, 8m, 4m, 2), new OfficialExamPart(2, "Segunda parte", 3, 6m, null, 3)],
+            [new OfficialExamCase("A", "Supuesto A", "COMMON-CASE-STATEMENT of the case A")]);
+        if (!isActive)
+        {
+            official.Deactivate();
+        }
+
+        (int Number, int Part, bool Reserve, bool Annulled)[] layout =
+        [
+            (1, 1, false, false), (2, 1, false, false), (3, 1, false, false), (4, 1, false, false), (51, 1, true, false),
+            (5, 2, false, false), (6, 2, false, true), (7, 2, false, false), (52, 2, true, false), (53, 2, true, false),
+        ];
+        var questions = layout.ToDictionary(
+            q => q.Number,
+            q => Question.CreateForOfficialExam(
+                official.Id,
+                $"official/{official.Slug}/{q.Number:D3}",
+                $"Official statement {q.Number}?",
+                $"SECRET-EXPLANATION {q.Number}",
+                $"SECRET-LEGAL-REFERENCE {q.Number}",
+                [.. Enumerable.Range(0, 4).Select(o => new AnswerOptionData($"Official option {o}", o == q.Number % 4))]));
+        official.SetQuestions([.. layout.Select(q => new OfficialExamQuestionData(
+            questions[q.Number].Id,
+            q.Number,
+            q.Part,
+            q.Reserve,
+            q.Annulled,
+            q.Number is 5 or 6 ? "A" : null,
+            q.Number == 2 ? "SECRET-OUTDATED-NOTE" : null))]);
+
+        using var scope = services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+        db.Add(official);
+        db.AddRange(questions.Values);
+        await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+        return new SeededOfficialExam(official, questions);
+    }
+
     private static Question NewQuestion(Topic topic, string id, string prefix, int index, int correctIndex) =>
         Question.Create(
             topic.Id,
@@ -167,6 +225,16 @@ internal static class ContentSeeder
                 $"Part {i} of {suffix}",
                 $"SECRET-MODEL-ANSWER {i}",
                 [new GradingCriterionData($"SECRET-CRITERION {i}", 2), new GradingCriterionData("Another criterion", 3)]))]);
+}
+
+/// <summary>An official exam and its questions by their number in the questionnaire (see <see cref="ContentSeeder.SeedOfficialExamAsync"/>).</summary>
+internal sealed record SeededOfficialExam(OfficialExam Exam, IReadOnlyDictionary<int, Question> Questions)
+{
+    public Guid Id(int number) => Questions[number].Id;
+
+    public Guid CorrectOption(int number) => Questions[number].CorrectOption.Id;
+
+    public Guid WrongOption(int number) => Questions[number].Options.First(o => !o.IsCorrect).Id;
 }
 
 internal sealed record SeededPracticalCases(
