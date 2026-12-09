@@ -8,6 +8,7 @@ using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Stats;
+using OpoStudy.Contracts.StudyPlans;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
@@ -1154,5 +1155,96 @@ public sealed class StatsViewModelTests
         sut.VisibleTopics.ShouldNotBeEmpty();
         pending.SetResult(FullStats());
         await reload;
+    }
+
+    // ---- Preparation section ----
+
+    private static TopicReadinessResponse PlanTopic(int number, int seen, int available, int readiness, string level) =>
+        new(Guid.NewGuid(), number, $"Tema {number}. Título {number}", null, available, seen, seen, seen, available == 0 ? 0 : 100 * seen / available, readiness, level);
+
+    private static StudyPlanResponse PlanWith(int topicCount = 7) =>
+        new(
+            ExamA.Id,
+            Today,
+            null,
+            null,
+            null,
+            10,
+            70,
+            14,
+            56,
+            20,
+            15,
+            "Low",
+            [.. Enumerable.Range(1, topicCount).Select(n => PlanTopic(n, seen: 8 - n, available: 10, readiness: 10 * (8 - n), level: n == 1 ? "High" : "Low"))]);
+
+    [Fact]
+    public async Task OnAppearingAsync_PlanLoads_ShowsCoverageAndReadiness()
+    {
+        _api.GetStudyPlanAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(PlanWith());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        await _api.Received(1).GetStudyPlanAsync(ExamA.Id, Arg.Any<CancellationToken>());
+        sut.HasPlan.ShouldBeTrue();
+        sut.CoverageText.ShouldBe("Cobertura: 20 % (14 de 70 preguntas vistas)");
+        sut.CoverageProgress.ShouldBe(0.2);
+        sut.ReadinessText.ShouldBe("Preparación: 15 %");
+        sut.ReadinessLevelText.ShouldBe("Baja");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_PlanWithSevenTopics_ShowsFiveLeastPreparedThenAllByNumber()
+    {
+        _api.GetStudyPlanAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(PlanWith(7));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        // Readiness grows with the number of the topic's inverse: topic 7 has the least.
+        sut.VisiblePlanTopics.Select(t => t.Topic.Number).ShouldBe([7, 6, 5, 4, 3]);
+        sut.CanTogglePlanTopics.ShouldBeTrue();
+        sut.TogglePlanTopicsText.ShouldBe("Ver todos (7)");
+
+        sut.TogglePlanTopicsCommand.Execute(null);
+        sut.VisiblePlanTopics.Select(t => t.Topic.Number).ShouldBe([1, 2, 3, 4, 5, 6, 7]);
+        sut.TogglePlanTopicsText.ShouldBe("Ver menos");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_PlanWithFiveTopics_HasNoToggle()
+    {
+        _api.GetStudyPlanAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(PlanWith(5));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.VisiblePlanTopics.Count.ShouldBe(5);
+        sut.CanTogglePlanTopics.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_PlanFails_HidesSectionButShowsTheRest()
+    {
+        _api.GetStudyPlanAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasPlan.ShouldBeFalse();
+        sut.HasStats.ShouldBeTrue();
+        sut.HasError.ShouldBeFalse();
+        sut.VisibleTopics.Count.ShouldBe(5);
+    }
+
+    [Fact]
+    public void TopicReadinessItem_Topic_ShowsNameSeenAndLevelAsText()
+    {
+        var item = new TopicReadinessItem(PlanTopic(3, 2, 4, 38, "Low"));
+
+        item.Name.ShouldBe("Tema 3 · Título 3");
+        item.SeenText.ShouldBe("2/4 vistas");
+        item.LevelText.ShouldBe("Baja");
+        item.Coverage.ShouldBe(0.5);
     }
 }

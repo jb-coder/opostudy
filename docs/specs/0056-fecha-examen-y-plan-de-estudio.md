@@ -2,7 +2,7 @@
 
 - **Issue:** #172
 - **Milestone:** v0.9.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 El usuario no puede indicar cuándo es su examen y la app no le dice si va bien o mal de tiempo. Se guarda una fecha del examen por usuario y oposición, Inicio muestra la cuenta atrás y un objetivo diario sugerido, y Estadísticas muestra la cobertura (preguntas vistas / disponibles) y la preparación por tema.
@@ -124,16 +124,16 @@ Registra los DTOs nuevos en `ApiJsonContext` de la app y añade los métodos a `
 - No hacen falta secretos.
 
 ## Criterios de aceptación
-- [ ] `PUT exam-date` guarda la fecha; un segundo `PUT` la cambia; `DELETE` la borra y `GET study-plan` devuelve `ExamDate = null`.
-- [ ] `PUT` con una fecha pasada o a más de 1095 días → 400; con una oposición inexistente → 404.
-- [ ] Las fechas son por usuario y oposición: la de un usuario no aparece en el plan de otro ni en otra oposición.
-- [ ] `GET study-plan` devuelve `DaysLeft` y `SuggestedDailyGoal` según la fecha y las preguntas pendientes; sin fecha, ambos `null`.
-- [ ] Cobertura y preparación por tema incluyen los temas sin empezar (`NotStarted`, 0 %) y cuentan solo las preguntas del usuario actual.
-- [ ] `DELETE /me` borra la fecha del examen.
-- [ ] Inicio muestra los días que faltan, el objetivo sugerido o, sin fecha, la invitación a ponerla.
-- [ ] La pantalla de la fecha permite ponerla, cambiarla y quitarla.
-- [ ] Estadísticas muestra la cobertura y la preparación global y por tema.
-- [ ] `StudyPlan` y `ExamDate` tienen tests unitarios en el dominio.
+- [x] `PUT exam-date` guarda la fecha; un segundo `PUT` la cambia; `DELETE` la borra y `GET study-plan` devuelve `ExamDate = null`.
+- [x] `PUT` con una fecha pasada o a más de 1095 días → 400; con una oposición inexistente → 404.
+- [x] Las fechas son por usuario y oposición: la de un usuario no aparece en el plan de otro ni en otra oposición.
+- [x] `GET study-plan` devuelve `DaysLeft` y `SuggestedDailyGoal` según la fecha y las preguntas pendientes; sin fecha, ambos `null`.
+- [x] Cobertura y preparación por tema incluyen los temas sin empezar (`NotStarted`, 0 %) y cuentan solo las preguntas del usuario actual.
+- [x] `DELETE /me` borra la fecha del examen.
+- [x] Inicio muestra los días que faltan, el objetivo sugerido o, sin fecha, la invitación a ponerla.
+- [x] La pantalla de la fecha permite ponerla, cambiarla y quitarla.
+- [x] Estadísticas muestra la cobertura y la preparación global y por tema.
+- [x] `StudyPlan` y `ExamDate` tienen tests unitarios en el dominio.
 
 ## Plan de tests
 - Unitarios:
@@ -142,3 +142,12 @@ Registra los DTOs nuevos en `ApiJsonContext` de la app y añade los métodos a `
   - `OpoStudy.Mobile.Core.Tests`: `StudyPlanTextsTests` (cada caso de días y de objetivo); `HomeViewModelTests` (tarjeta sin fecha, con fecha, plan que falla → oculta); `ExamDateViewModelTests` (guardar, quitar con confirmación, cancelar la confirmación no borra, error en `ErrorMessage`); `StatsViewModelTests` (sección con 5 temas y «Ver todos», plan que falla → resto visible).
 - Integración (`tests/OpoStudy.Api.IntegrationTests/StudyPlansEndpointsTests.cs`): un caso por criterio de aceptación de la API, con dos usuarios y dos oposiciones; `DELETE /me` en `UsersEndpointsTests` o aquí.
 - Manual: en el emulador, poner la fecha desde Inicio, ver la cuenta atrás y el objetivo; cambiarla y quitarla; revisar la sección de Estadísticas en tema claro y oscuro.
+
+## Decisiones de implementación
+- `ExamDate.IsValid(date, today)` (estático) comparte la regla entre el dominio y la validación 400 del endpoint, con aritmética de `DayNumber` para no desbordar `AddDays`.
+- Constraint `pk_exam_dates` en `DbConstraintNames`, mapeada a 409 `concurrency.conflict` en el manejador de excepciones.
+- La preparación global suma solo los temas listados (con preguntas disponibles); las respuestas de preguntas inactivas de esos temas sí cuentan en respondidas/acertadas, como en `GET /me/stats`.
+- La lista de preparación en Estadísticas usa `BindableLayout` dentro de la cabecera (como mucho una fila por tema) en vez de un segundo `CollectionView`, porque la página ya es un `CollectionView` de temas.
+- La fecha viaja a la pantalla como texto `yyyy-MM-dd` (`QueryKeys.ExamDate`); si la fecha guardada ya pasó, el selector arranca en hoy.
+- Los 5 temas de menor preparación se ordenan por preparación, cobertura y número.
+- Revisión visual en emulador pendiente (la hace la sesión principal).

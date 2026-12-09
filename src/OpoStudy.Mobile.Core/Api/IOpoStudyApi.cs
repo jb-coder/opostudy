@@ -8,6 +8,7 @@ using OpoStudy.Contracts.Questions;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Reviews;
 using OpoStudy.Contracts.Stats;
+using OpoStudy.Contracts.StudyPlans;
 using OpoStudy.Contracts.SystemInfo;
 using OpoStudy.Contracts.Users;
 
@@ -132,4 +133,13 @@ public interface IOpoStudyApi
         [Query(Format = "yyyy-MM-dd"), AliasAs("from")] DateOnly startDate,
         [Query(Format = "yyyy-MM-dd"), AliasAs("to")] DateOnly endDate,
         CancellationToken cancellationToken = default);
+
+    [Get("/api/v1/me/exams/{examId}/study-plan")]
+    Task<StudyPlanResponse> GetStudyPlanAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    [Put("/api/v1/me/exams/{examId}/exam-date")]
+    Task<StudyPlanResponse> UpdateExamDateAsync(Guid examId, [Body] UpdateExamDateRequest request, CancellationToken cancellationToken = default);
+
+    [Delete("/api/v1/me/exams/{examId}/exam-date")]
+    Task DeleteExamDateAsync(Guid examId, CancellationToken cancellationToken = default);
 }

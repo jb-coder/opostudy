@@ -11,6 +11,7 @@ using OpoStudy.Contracts.Questions;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Reviews;
 using OpoStudy.Contracts.Stats;
+using OpoStudy.Contracts.StudyPlans;
 using OpoStudy.Contracts.SystemInfo;
 using OpoStudy.Contracts.Users;
 
@@ -51,6 +52,8 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(GradingQuotaResponse))]
 [JsonSerializable(typeof(StatsResponse))]
 [JsonSerializable(typeof(ActivityResponse))]
+[JsonSerializable(typeof(StudyPlanResponse))]
+[JsonSerializable(typeof(UpdateExamDateRequest))]
 [JsonSerializable(typeof(IReadOnlyList<ExamExerciseResponse>))]
 [JsonSerializable(typeof(CreateMockExamRequest))]
 [JsonSerializable(typeof(MockExamResponse))]

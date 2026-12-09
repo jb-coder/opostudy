@@ -12,6 +12,7 @@ using OpoStudy.Api.Features.Quizzes;
 using OpoStudy.Api.Features.Questions;
 using OpoStudy.Api.Features.Reviews;
 using OpoStudy.Api.Features.Stats;
+using OpoStudy.Api.Features.StudyPlans;
 using OpoStudy.Api.Features.SystemInfo;
 using OpoStudy.Api.Features.Users;
 using OpoStudy.Api.OpenApi;
@@ -79,6 +80,7 @@ api.MapMockExamsEndpoints();
 api.MapProgressEndpoints();
 api.MapGradingsEndpoints();
 api.MapStatsEndpoints();
+api.MapStudyPlansEndpoints();
 
 app.Run();
 

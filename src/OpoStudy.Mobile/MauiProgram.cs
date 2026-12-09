@@ -161,6 +161,8 @@ public static class MauiProgram
         services.AddTransient<GradingsPage>();
         services.AddTransient<StatsViewModel>();
         services.AddTransient<StatsPage>();
+        services.AddTransient<ExamDateViewModel>();
+        services.AddTransient<ExamDatePage>();
         services.AddTransient<MockExamsViewModel>();
         services.AddTransient<MockExamsPage>();
         services.AddTransient<MockExamViewModel>();

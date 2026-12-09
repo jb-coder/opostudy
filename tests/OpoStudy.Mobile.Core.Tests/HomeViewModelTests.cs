@@ -13,6 +13,7 @@ using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Reviews;
 using OpoStudy.Contracts.SystemInfo;
 using OpoStudy.Contracts.Users;
+using OpoStudy.Contracts.StudyPlans;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
@@ -887,5 +888,144 @@ public sealed class HomeViewModelTests
         sut.HasLevel.ShouldBeTrue();
         pending.SetResult(StreakWith());
         await reload;
+    }
+
+    // ---- Study plan card ----
+
+    private static StudyPlanResponse Plan(DateOnly? examDate, int? daysLeft, int? suggested, int pending = 40, int dailyGoal = 10) =>
+        new(Guid.NewGuid(), new DateOnly(2026, 11, 20), examDate, daysLeft, suggested, dailyGoal, 100, 100 - pending, pending, 60, 40, "Medium", []);
+
+    private void GivenPlan(StudyPlanResponse plan, Guid? examId = null)
+    {
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns(new SelectedExam(examId ?? Guid.NewGuid(), "Programador C1"));
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        _api.GetStudyPlanAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(plan);
+    }
+
+    [Fact]
+    public async Task RefreshCommand_PlanWithoutDate_ShowsInvitationAndSetDateButton()
+    {
+        GivenPlan(Plan(null, null, null));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.HasStudyPlan.ShouldBeTrue();
+        sut.HasExamDate.ShouldBeFalse();
+        sut.HasNoExamDate.ShouldBeTrue();
+        sut.ExamDateButtonText.ShouldBe("Poner fecha");
+        sut.HasExamGoalText.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_PlanWithDate_ShowsCountdownAndGoal()
+    {
+        GivenPlan(Plan(new DateOnly(2026, 12, 20), 30, 2, pending: 40));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.HasStudyPlan.ShouldBeTrue();
+        sut.HasExamDate.ShouldBeTrue();
+        sut.ExamCountdownText.ShouldBe("Faltan 30 días");
+        sut.ExamGoalText.ShouldBe("Para ver las 40 preguntas pendientes a tiempo: unas 2 al día.");
+        sut.HasExamDateButton.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_SuggestedGoalAboveCurrent_MentionsSettings()
+    {
+        GivenPlan(Plan(new DateOnly(2026, 11, 30), 10, 15, pending: 150, dailyGoal: 10));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.ExamGoalText.ShouldBe("Para ver las 150 preguntas pendientes a tiempo: unas 15 al día. Tu objetivo actual es 10: puedes subirlo en Ajustes.");
+    }
+
+    [Fact]
+    public async Task RefreshCommand_DatePassed_OffersChangeDate()
+    {
+        GivenPlan(Plan(new DateOnly(2026, 11, 10), -10, null));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.ExamCountdownText.ShouldBe("Tu examen ya pasó. ¿Tienes nueva fecha?");
+        sut.ExamDateButtonText.ShouldBe("Cambiar fecha");
+        sut.HasExamGoalText.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_PlanFails_HidesCardWithoutError()
+    {
+        GivenPlan(Plan(null, null, null));
+        _api.GetStudyPlanAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.HasStudyPlan.ShouldBeFalse();
+        sut.HasError.ShouldBeFalse();
+        sut.HasStreak.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_NoSelectedExam_HidesCardWithoutCallingTheApi()
+    {
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns((SelectedExam?)null);
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        var sut = CreateSut();
+
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        sut.HasStudyPlan.ShouldBeFalse();
+        await _api.DidNotReceive().GetStudyPlanAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_AlreadyLoaded_ReloadsThePlan()
+    {
+        GivenPlan(Plan(null, null, null));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.OnAppearingAsync();
+
+        await _api.Received(2).GetStudyPlanAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task OpenExamDateCommand_WithDate_NavigatesWithExamAndDate()
+    {
+        var examId = Guid.NewGuid();
+        GivenPlan(Plan(new DateOnly(2026, 12, 20), 30, 2), examId);
+        var sut = CreateSut();
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        await sut.OpenExamDateCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync(
+            Routes.ExamDate,
+            Arg.Is<IReadOnlyDictionary<string, object>>(p =>
+                (Guid)p[QueryKeys.ExamId] == examId
+                && (string)p[QueryKeys.ExamName] == "Programador C1"
+                && (string)p[QueryKeys.ExamDate] == "2026-12-20"));
+    }
+
+    [Fact]
+    public async Task OpenExamDateCommand_WithoutDate_NavigatesWithoutDate()
+    {
+        GivenPlan(Plan(null, null, null));
+        var sut = CreateSut();
+        await sut.RefreshCommand.ExecuteAsync(null);
+
+        await sut.OpenExamDateCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync(
+            Routes.ExamDate,
+            Arg.Is<IReadOnlyDictionary<string, object>>(p => !p.ContainsKey(QueryKeys.ExamDate)));
     }
 }

@@ -20,6 +20,7 @@ public static class Routes
     public const string Grading = "grading";
     public const string Gradings = "gradings";
     public const string Stats = "stats";
+    public const string ExamDate = "exam-date";
     public const string MockExams = "mock-exams";
     public const string MockExam = "mock-exam";
 
