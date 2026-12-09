@@ -53,6 +53,26 @@ public sealed class RepositoryContentTests
     }
 
     [Fact]
+    public void Read_JuntaAndaluciaC12003Exam_MatchesFinalAnswerKey()
+    {
+        var officialExam = ContentReader.Read(ContentRoot).Exams
+            .SelectMany(e => e.OfficialExamItems)
+            .Single(o => o.Slug == "junta-andalucia-c12003-libre-2025");
+
+        officialExam.Questions.Select(q => q.Number)
+            .ShouldBe(Enumerable.Range(1, 100).Concat(Enumerable.Range(151, 7)));
+        officialExam.Questions.Where(q => q.IsReserve).Select(q => q.Number)
+            .ShouldBe(Enumerable.Range(151, 7));
+        officialExam.Questions.Where(q => q.IsAnnulled).Select(q => q.Number).ShouldBe([77, 82, 155]);
+        officialExam.Cases.Select(c => c.Code).ShouldBe(["A", "B", "C"]);
+        officialExam.Sources.Count.ShouldBe(4);
+
+        // The final answer key (agreement of 18-03-2025) changed question 26 to B.
+        var question26 = officialExam.Questions.Single(q => q.Number == 26).Question;
+        question26.Options.Select(o => o.IsCorrect).ShouldBe([false, true, false, false]);
+    }
+
+    [Fact]
     public void JsonSchema_RepositoryFiles_AreValid()
     {
         var examSchema = LoadSchema("exam.schema.json");

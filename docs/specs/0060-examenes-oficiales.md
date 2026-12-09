@@ -249,3 +249,16 @@ Sigue la skill `content-author` (fuentes primarias, nada inventado) con estas re
   - Resultado: notas por parte con formato es-ES, motivo de no apto, resultados en texto y aviso.
 - **Contenido:** `dotnet run --project src/OpoStudy.ContentImporter -- --validate-only` y un test que comprueba en el fichero real los 107 números, las 3 anuladas y la 26 = B.
 - **Manual:** AppHost + emulador: hacer el examen entero dejando blancos y respondiendo una anulada; dejar que se agote el tiempo con una copia local del fichero de 1 minuto, sin versionar; TalkBack en la cabecera de la pregunta y el aviso; capturas en claro, oscuro y al 200 %.
+
+## Discrepancias con la plantilla
+Ninguna respuesta oficial no anulada contradice la fuente consultada, así que no hay nada que decidir. Hay matices que la aclaración explica sin cambiar la respuesta:
+
+| Nº | Oficial | Matiz |
+|---|---|---|
+| 26 | B (TAR) | TAR agrupa sin comprimir, pero «ZAR» tampoco es un formato de compresión conocido. |
+| 40 | D | El enunciado llama «punto de corte» al *join point*; en AOP, *pointcut* es el predicado que selecciona los *join points*. |
+| 44 | B (2-4 semanas) | La Guía Scrum solo fija el máximo («un mes o menos»), no una duración típica. |
+| 84 | D (BandeJA) | No hay documentación pública del circuito de solicitud de permisos; la aclaración se limita a lo comprobable. |
+| 90 | C (`tracert`) | Válida sin cortafuegos, aunque lo habitual sería `ping`. |
+
+Avisos de cambio normativo: solo la **11**. El Decreto 203/2026 (BOJA extraordinario n.º 15, de 31-07-2026) cambia el art. 11.2 de los Estatutos de la Agencia Digital de Andalucía. WSUS (92) está obsoleto, pero sigue soportado: se menciona en la aclaración, sin aviso.
