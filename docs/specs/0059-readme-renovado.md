@@ -109,13 +109,13 @@ Con confirmación del usuario antes de aplicarlo:
 
 ## Criterios de aceptación
 - [ ] El README sigue la estructura de arriba y se ve bien en GitHub en modo claro y oscuro (`<picture>` en las capturas; icono legible en ambos).
-- [ ] Ni el README, ni `docs/desarrollo.md`, ni las capturas, ni la descripción ni los topics mencionan la oposición concreta: `grep -niE "málaga|malaga|diputaci|programador|C1\b" README.md docs/desarrollo.md` no devuelve nada.
-- [ ] Las capturas usan una cuenta de prueba, sin datos personales.
-- [ ] Todos los enlaces relativos del README y de `docs/desarrollo.md` apuntan a ficheros que existen.
-- [ ] `docs/desarrollo.md` conserva completa la configuración que sale del README.
-- [ ] `Readme_ContentStatsBlock_MatchesContentFolder` pasa.
+- [x] Ni el README, ni `docs/desarrollo.md`, ni las capturas, ni la descripción ni los topics mencionan la oposición concreta: `grep -niE "málaga|malaga|diputaci|programador|C1\b" README.md docs/desarrollo.md` no devuelve nada.
+- [x] Las capturas usan una cuenta de prueba, sin datos personales.
+- [x] Todos los enlaces relativos del README y de `docs/desarrollo.md` apuntan a ficheros que existen.
+- [x] `docs/desarrollo.md` conserva completa la configuración que sale del README.
+- [x] `Readme_ContentStatsBlock_MatchesContentFolder` pasa.
 - [ ] `LICENSE` (MIT) y `content/LICENSE` (CC BY-NC 4.0) añadidos; tras el merge, GitHub detecta MIT.
-- [ ] Descripción y topics del repositorio actualizados.
+- [x] Descripción y topics del repositorio actualizados.
 
 ## Plan de tests
 - Unitarios: `Readme_ContentStatsBlock_MatchesContentFolder` (Infrastructure.Tests).

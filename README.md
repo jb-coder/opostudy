@@ -62,10 +62,12 @@ flowchart LR
     Importer --> Db
 ```
 
+### Stack
+
 - App: .NET 10 MAUI (Android primero, iOS después)
 - API: ASP.NET Core 10 (Minimal APIs) + Worker, orquestado en local con .NET Aspire
 - Datos: PostgreSQL 17 + EF Core 10
-- Auth: Firebase Authentication (Google, Facebook, correo)
+- Auth: Firebase Authentication (Google y correo)
 - IA (solo supuestos prácticos): proveedor configurable (Gemini / Claude)
 - Observabilidad: OpenTelemetry + Aspire Dashboard
 - Despliegue: Docker Compose en VPS
