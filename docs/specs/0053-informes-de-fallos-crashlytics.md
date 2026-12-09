@@ -69,7 +69,7 @@ Se lanza en `From(exception)` solo cuando la clasificación es `null` (resultado
 - **Fallo de prueba:** con `-p:CrashTest=true` se define la constante `CRASH_TEST`. Con ella, Ajustes muestra un botón «Forzar fallo» que lanza `InvalidOperationException("Crash test")`. Los botones se añaden desde `SettingsPage.xaml.cs` bajo `#if CRASH_TEST` con manejadores de clic, porque la constante solo existe en el proyecto Mobile (Mobile.Core no la recibe). Sin la propiedad, ni el botón ni el código llegan al APK.
 
 **Ajustes (`SettingsViewModel` + `SettingsPage`):**
-- Sección «Privacidad», después de la de recordatorio y siguiendo el patrón de su fila con `Switch`: título «Enviar informes de fallos» y texto secundario «Si la app se cierra de forma inesperada, envía un informe técnico (qué ha fallado y en qué versión) para poder arreglarlo.»
+- Sección «Privacidad», después de la de recordatorio y siguiendo el patrón de su fila con `Switch`: título «Enviar informes de fallos» y texto secundario «Si la app se cierra de forma inesperada, envía un informe técnico (qué ha fallado, la versión de la app y el modelo del móvil) para poder arreglarlo.»
 - `CrashReportsEnabled` (bool) se inicializa desde `ICrashReportSettings`. Al cambiar: guarda la preferencia y llama a `CrashReportingService` para que lo aplique.
 - Visible también en Debug (no hace nada) para poder revisar la pantalla en el emulador.
 

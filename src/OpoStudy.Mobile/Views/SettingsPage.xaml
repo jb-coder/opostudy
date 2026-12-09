@@ -128,7 +128,7 @@
                         </Grid>
                         <Label
                             Style="{StaticResource CaptionLabel}"
-                            Text="Si la app se cierra de forma inesperada, envía un informe técnico (qué ha fallado y en qué versión) para poder arreglarlo." />
+                            Text="Si la app se cierra de forma inesperada, envía un informe técnico (qué ha fallado, la versión de la app y el modelo del móvil) para poder arreglarlo." />
                     </VerticalStackLayout>
                 </Border>
 
