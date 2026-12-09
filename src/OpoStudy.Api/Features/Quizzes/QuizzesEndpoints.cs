@@ -141,8 +141,8 @@ internal static class QuizzesEndpoints
         if (request.MistakesOnly)
         {
             mode = QuizMode.Review;
-            var mistakes = MistakeQueries.PendingMistakes(db, user.Id);
-            candidates = scoped.Where(q => mistakes.Any(m => m.QuestionId == q.Id)).Select(q => q.Id);
+            candidates = MistakeQueries.PendingMistakes(db, user.Id)
+                .Join(scoped, m => m.QuestionId, q => q.Id, (m, q) => q.Id);
         }
         else if (request.BookmarkedOnly)
         {

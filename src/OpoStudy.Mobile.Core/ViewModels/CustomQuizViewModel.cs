@@ -330,12 +330,13 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         }
 
         IsBusy = true;
+        var online = false;
         try
         {
             var topics = await _api.GetTopicsAsync(_examId, cancellationToken);
             OfflineState.ReportSuccess();
             ShowTopics(topics);
-            await SaveAnsweredCopyAsync(cancellationToken);
+            online = true;
         }
         catch (ApiException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {
@@ -357,6 +358,12 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         finally
         {
             IsBusy = false;
+        }
+
+        // After IsBusy, so the screen is usable while the copy downloads.
+        if (online)
+        {
+            await SaveAnsweredCopyAsync(cancellationToken);
         }
     }
 
