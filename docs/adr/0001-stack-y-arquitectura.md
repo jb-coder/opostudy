@@ -79,7 +79,8 @@ Milestones de GitHub (título y descripción tal como figuran allí):
 | `v0.7.0` | Rediseño visual de la app MAUI y accesibilidad WCAG 2.2 AA |
 | `v0.8.0` | Contenido 2.ª ronda (2.ª parte): tandas 3 a 10 de preguntas por tema |
 | `v0.9.0` | Mejoras antes del despliegue: aviso de versión, informes de fallos, tests personalizados, fecha del examen y limpieza de simulacros |
-| `v0.10.0` | Despliegue en VPS (Tailscale, Compose, backups, observabilidad) |
+| `v0.10.0` | Mejoras de la app: selectores rediseñados y dependencias |
+| Sin versión | Despliegue en VPS (Tailscale, Compose, backups, observabilidad) |
 | `v1.0.0` | Producción y publicación en Play Store: dominio, App Check, anuncios y premium |
 | `v1.1.0` | iOS |
 
