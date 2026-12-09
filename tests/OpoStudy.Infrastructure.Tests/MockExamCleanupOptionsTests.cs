@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
 using OpoStudy.Infrastructure.MockExams;
@@ -10,33 +11,53 @@ namespace OpoStudy.Infrastructure.Tests;
 
 public sealed class MockExamCleanupOptionsTests
 {
-    private static MockExamCleanupOptions Resolve(Dictionary<string, string?> settings)
+    private static IHost BuildHost(Dictionary<string, string?> settings)
     {
-        var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
-        using var provider = new ServiceCollection().AddMockExamCleanup(configuration).BuildServiceProvider();
-        return provider.GetRequiredService<IOptions<MockExamCleanupOptions>>().Value;
+        var builder = Host.CreateEmptyApplicationBuilder(new HostApplicationBuilderSettings());
+        builder.Configuration.AddInMemoryCollection(settings);
+        builder.Services.AddMockExamCleanup(builder.Configuration);
+        return builder.Build();
     }
 
     [Fact]
-    public void Validate_DefaultValues_AreAccepted()
+    public async Task StartAsync_DefaultValues_StartsHost()
     {
-        var options = Resolve([]);
+        using var host = BuildHost([]);
 
+        await host.StartAsync(TestContext.Current.CancellationToken);
+
+        var options = host.Services.GetRequiredService<IOptions<MockExamCleanupOptions>>().Value;
         options.Retention.ShouldBe(TimeSpan.FromHours(24));
         options.Interval.ShouldBe(TimeSpan.FromHours(1));
+        await host.StopAsync(TestContext.Current.CancellationToken);
     }
 
     [Theory]
     [InlineData("00:00:00")]
     [InlineData("-01:00:00")]
-    public void Validate_NonPositiveInterval_IsRejected(string interval)
+    [InlineData("1.00:00:01")]
+    [InlineData("30.00:00:00")]
+    public async Task StartAsync_IntervalOutOfRange_ThrowsOptionsValidationException(string interval)
     {
-        Should.Throw<OptionsValidationException>(() => Resolve(new() { ["MockExamCleanup:Interval"] = interval }));
+        using var host = BuildHost(new() { ["MockExamCleanup:Interval"] = interval });
+
+        await Should.ThrowAsync<OptionsValidationException>(() => host.StartAsync(TestContext.Current.CancellationToken));
     }
 
     [Fact]
-    public void Validate_RetentionBelowSubmissionGrace_IsRejected()
+    public async Task StartAsync_IntervalOfOneDay_StartsHost()
     {
-        Should.Throw<OptionsValidationException>(() => Resolve(new() { ["MockExamCleanup:Retention"] = "00:01:00" }));
+        using var host = BuildHost(new() { ["MockExamCleanup:Interval"] = "1.00:00:00" });
+
+        await host.StartAsync(TestContext.Current.CancellationToken);
+        await host.StopAsync(TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task StartAsync_RetentionBelowSubmissionGrace_ThrowsOptionsValidationException()
+    {
+        using var host = BuildHost(new() { ["MockExamCleanup:Retention"] = "00:01:00" });
+
+        await Should.ThrowAsync<OptionsValidationException>(() => host.StartAsync(TestContext.Current.CancellationToken));
     }
 }

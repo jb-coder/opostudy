@@ -19,6 +19,8 @@ public sealed class MockExamCleanupOptions
 /// <summary>Fails the startup when the settings make no sense.</summary>
 internal sealed class MockExamCleanupOptionsValidator : IValidateOptions<MockExamCleanupOptions>
 {
+    private static readonly TimeSpan MaxInterval = TimeSpan.FromDays(1);
+
     public ValidateOptionsResult Validate(string? name, MockExamCleanupOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);
@@ -29,9 +31,10 @@ internal sealed class MockExamCleanupOptionsValidator : IValidateOptions<MockExa
             errors.Add($"MockExamCleanup:Retention must be at least the submission grace ({Limits.MockExamSubmissionGrace}).");
         }
 
-        if (options.Interval <= TimeSpan.Zero)
+        // PeriodicTimer throws for periods above ~49 days, which would crash the host after startup.
+        if (options.Interval <= TimeSpan.Zero || options.Interval > MaxInterval)
         {
-            errors.Add("MockExamCleanup:Interval must be positive.");
+            errors.Add($"MockExamCleanup:Interval must be positive and at most {MaxInterval}.");
         }
 
         return errors.Count == 0 ? ValidateOptionsResult.Success : ValidateOptionsResult.Fail(errors);

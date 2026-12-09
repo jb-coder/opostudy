@@ -2,7 +2,7 @@
 
 - **Issue:** #106
 - **Milestone:** v0.9.0
-- **Estado:** en curso
+- **Estado:** implementada
 
 ## Objetivo
 Un simulacro que se empieza y no se entrega (la app se cierra o el usuario sale) se queda en `quiz_attempts` sin terminar para siempre, con 55 a 75 filas en `quiz_answers`. La app no guarda el simulacro en curso, así que, cerrada la pantalla, ese intento ya no se puede retomar ni entregar: son filas muertas. El Worker los borra periódicamente cuando su plazo ha vencido hace más de 24 horas.
@@ -40,7 +40,7 @@ Se borra con `ExecuteDeleteAsync` (una sola sentencia, sin cargar entidades). Si
 - `MockExamCleanupOptions` (sección `MockExamCleanup`):
   - `Retention`: `TimeSpan`, por defecto 24 h. Margen tras el plazo antes de borrar.
   - `Interval`: `TimeSpan`, por defecto 1 h. Cada cuánto se ejecuta.
-- `MockExamCleanupOptionsValidator` (`IValidateOptions`, `ValidateOnStart`): `Retention` ≥ `Limits.MockExamSubmissionGrace` y `Interval` > 0. Falla el arranque si no.
+- `MockExamCleanupOptionsValidator` (`IValidateOptions`, `ValidateOnStart`): `Retention` ≥ `Limits.MockExamSubmissionGrace` y `Interval` entre 0 (excluido) y 1 día. Falla el arranque si no.
 - `AbandonedMockExamCleaner` (scoped, recibe `OpoStudyDbContext`, `TimeProvider` e `IOptions<MockExamCleanupOptions>`): `Task<int> DeleteExpiredAsync(CancellationToken)` devuelve las filas de `quiz_attempts` borradas.
 - `services.AddMockExamCleanup(IConfiguration)`: registra opciones, validador y limpiador, igual que `AddGrading`.
 
@@ -58,11 +58,11 @@ Sin cambios.
 - Solo se borran simulacros sin entregar, que no cuentan para XP, estadísticas ni repaso: no se pierde nada del usuario. Los simulacros entregados y los demás tests nunca se tocan.
 
 ## Criterios de aceptación
-- [ ] Un simulacro sin entregar cuyo plazo venció hace más de 24 h desaparece, junto con sus `quiz_answers`, en la siguiente ejecución del Worker.
-- [ ] Un simulacro sin entregar dentro del plazo, o vencido hace menos de 24 h, no se borra.
-- [ ] Un simulacro entregado no se borra, por antiguo que sea.
-- [ ] Un test que no es simulacro sin terminar no se borra, por antiguo que sea.
-- [ ] Una configuración inválida (`Interval` ≤ 0 o `Retention` < gracia de entrega) impide arrancar el Worker.
+- [x] Un simulacro sin entregar cuyo plazo venció hace más de 24 h desaparece, junto con sus `quiz_answers`, en la siguiente ejecución del Worker.
+- [x] Un simulacro sin entregar dentro del plazo, o vencido hace menos de 24 h, no se borra.
+- [x] Un simulacro entregado no se borra, por antiguo que sea.
+- [x] Un test que no es simulacro sin terminar no se borra, por antiguo que sea.
+- [x] Una configuración inválida (`Interval` ≤ 0 o > 1 día, o `Retention` < gracia de entrega) impide arrancar el Worker.
 
 ## Plan de tests
 - **Infraestructura (Infrastructure.Tests, Postgres real con `PostgresFixture`, `FakeTimeProvider`):**
@@ -71,12 +71,13 @@ Sin cambios.
   - `DeleteExpiredAsync_SubmittedMockExam_KeepsIt`
   - `DeleteExpiredAsync_UnfinishedRegularQuiz_KeepsIt`
   - `DeleteExpiredAsync_SeveralUsers_ReturnsDeletedCount`
-- **Unitarios (Infrastructure.Tests):** `MockExamCleanupOptionsValidator` acepta los valores por defecto y rechaza `Interval` ≤ 0 y `Retention` < gracia.
+- **Unitarios (Infrastructure.Tests):** `MockExamCleanupOptionsValidator` acepta los valores por defecto y rechaza `Interval` ≤ 0, `Interval` > 1 día y `Retention` < gracia; los tests construyen un host y comprueban que `StartAsync` lanza `OptionsValidationException`.
 - **Arquitectura:** los tests existentes deben seguir pasando.
 - **Manual:** AppHost arriba, el log del Worker muestra el arranque de la limpieza sin errores.
 
 ## Decisiones de implementación
 - Npgsql traduce `StartedAt + MockExam.Duration < límite` dentro de `ExecuteDeleteAsync`, así que no hizo falta la alternativa con `Limits.MaxMockExamMinutes`.
 - `AddMockExamCleanup` registra también `TimeProvider.System` con `TryAddSingleton`, como `AddGrading`.
-- El validador es `internal`: sus tests lo ejercitan a través de `AddMockExamCleanup` y `IOptions` (`OptionsValidationException`), sin `InternalsVisibleTo`.
+- El validador es `internal`: sus tests lo ejercitan a través de `AddMockExamCleanup` y el arranque de un host (`OptionsValidationException`), sin `InternalsVisibleTo`.
 - Los tests de Postgres usan un reloj falso en el pasado (marzo de 2026) para no borrar simulacros de otras clases de test, que se crean con el reloj real.
+- `Interval` tiene un máximo de 1 día: `PeriodicTimer` lanza una excepción con periodos enormes, lo que tumbaría el host después de arrancar en lugar de fallar en `ValidateOnStart`.
