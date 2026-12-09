@@ -16,6 +16,7 @@ public partial class SelectField : ContentView
 
     private View? _inner;
     private View? _host;
+    private View? _frame;
     private Label? _icon;
 
     public SelectField()
@@ -39,6 +40,7 @@ public partial class SelectField : ContentView
             _icon.SizeChanged -= OnIconSizeChanged;
         }
 
+        _frame = GetTemplateChild("Frame") as View;
         _host = GetTemplateChild("ContentHost") as View;
         _icon = GetTemplateChild("IconLabel") as Label;
         if (_icon is not null)
@@ -47,6 +49,7 @@ public partial class SelectField : ContentView
         }
 
         UpdateContentMargin();
+        UpdateDimming();
     }
 
     protected override void OnPropertyChanged(string? propertyName = null)
@@ -78,8 +81,14 @@ public partial class SelectField : ContentView
         }
     }
 
-    private void UpdateDimming() =>
-        Opacity = _inner is { IsEnabled: false } ? (double)Application.Current!.Resources["DimmedOpacity"] : 1;
+    // Only the templated frame is dimmed, so an Opacity set on the SelectField by its user is left alone.
+    private void UpdateDimming()
+    {
+        if (_frame is not null)
+        {
+            _frame.Opacity = _inner is { IsEnabled: false } ? (double)Application.Current!.Resources["DimmedOpacity"] : 1;
+        }
+    }
 
     // A tap outside the native control (icon or padding) opens it as a tap on the control would.
     private void OnFieldTapped(object? sender, TappedEventArgs e)

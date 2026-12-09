@@ -127,6 +127,9 @@
                 <controls:SelectField Icon="{x:Static res:Icons.Clock}">
                     <TimePicker Format="HH:mm" SemanticProperties.Description="Hora del aviso" />
                 </controls:SelectField>
+                <controls:SelectField>
+                    <Picker Title="No disponible" IsEnabled="False" SemanticProperties.Description="Selector deshabilitado" />
+                </controls:SelectField>
             </VerticalStackLayout>
 
             <Label Style="{StaticResource TitleLabel}" Text="Opciones de respuesta" SemanticProperties.HeadingLevel="Level1" />

@@ -12,7 +12,7 @@
         <ControlTemplate>
             <!-- The frame itself opens the selector, so a tap on the icon or the padding works too. It stays out of the accessibility tree:
                  the native control inside is the single accessible node. -->
-            <Border Style="{StaticResource SelectFieldBorder}" AutomationProperties.IsInAccessibleTree="False">
+            <Border x:Name="Frame" Style="{StaticResource SelectFieldBorder}" AutomationProperties.IsInAccessibleTree="False">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnFieldTapped" />
                 </Border.GestureRecognizers>
