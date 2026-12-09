@@ -51,6 +51,49 @@
                         IsVisible="{Binding IsEmpty}" />
                 </VerticalStackLayout>
             </CollectionView.Header>
+            <CollectionView.Footer>
+                <!-- Official exams: below the exercises. Their own error and retry; the section is hidden when there are none. -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="0,12,0,0" IsVisible="{Binding ShowOfficialSection}">
+                    <Label
+                        Style="{StaticResource TitleLabel}"
+                        Text="{x:Static texts:OfficialExamTexts.SectionTitle}"
+                        SemanticProperties.HeadingLevel="Level2" />
+                    <Label Style="{StaticResource CaptionLabel}" Text="{x:Static texts:OfficialExamTexts.SectionDescription}" />
+
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasOfficialError}">
+                        <Label Style="{StaticResource ErrorLabel}" Text="{Binding OfficialErrorMessage}" />
+                        <Button Style="{StaticResource SecondaryButton}" Text="Reintentar" Command="{Binding RefreshCommand}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding OfficialExams}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:OfficialExamItem">
+                                <Border>
+                                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
+                                            <Label
+                                                Style="{StaticResource SubtitleLabel}"
+                                                Text="{Binding Title}"
+                                                SemanticProperties.HeadingLevel="Level3" />
+                                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding Subtitle}" />
+                                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding Details}" />
+                                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding PenaltyText}" />
+                                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding PassText}" />
+                                            <Label Style="{StaticResource BodyLabel}" FontFamily="AppBold" Text="{Binding BestAttemptText}" />
+                                        </VerticalStackLayout>
+                                        <Button
+                                            Style="{StaticResource SecondaryButton}"
+                                            Text="Empezar"
+                                            Command="{Binding StartOfficialCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamsViewModel}}}"
+                                            CommandParameter="{Binding .}"
+                                            SemanticProperties.Description="{Binding StartDescription}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </CollectionView.Footer>
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="{StaticResource SpaceM}" />
             </CollectionView.ItemsLayout>
