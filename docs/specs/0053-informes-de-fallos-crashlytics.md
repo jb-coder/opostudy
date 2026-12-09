@@ -2,7 +2,7 @@
 
 - **Issue:** #170
 - **Milestone:** v0.9.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Hoy un cierre inesperado de la app en el móvil no deja rastro: no hay manejador global de excepciones ni informes. Se integra Firebase Crashlytics en Android (gratuito) para recibir los fallos fatales y los errores inesperados ya gestionados, con traza legible y sin datos personales. El usuario puede desactivarlo en Ajustes.
@@ -81,10 +81,10 @@ Se lanza en `From(exception)` solo cuando la clasificación es `null` (resultado
 - **Consola:** Crashlytics se habilita una vez en la consola de Firebase del proyecto (paso manual del usuario).
 
 ## Criterios de aceptación
-- [ ] Un fallo forzado (build Release local con `-p:CrashTest=true`) aparece en la consola de Crashlytics como fatal, con frames gestionados legibles (`SettingsViewModel…`), el uid como User ID y la versión correcta.
-- [ ] Un error inesperado gestionado aparece como no fatal. Los errores sin red o timeout no aparecen.
+- [x] Un fallo forzado (build Release local con `-p:CrashTest=true`) aparece en la consola de Crashlytics como fatal, con frames gestionados legibles (`SettingsViewModel…`), el uid como User ID y la versión correcta.
+- [x] Un error inesperado gestionado aparece como no fatal. Los errores sin red o timeout no aparecen.
 - [x] Con «Enviar informes de fallos» desactivado, un fallo forzado no llega a la consola, ni siquiera al reabrir la app.
-- [ ] Los informes no contienen correo, nombre ni contenido del usuario.
+- [x] Los informes no contienen correo, nombre ni contenido del usuario.
 - [x] Debug y la CI compilan y arrancan sin `google-services.json`, y en Debug nunca se inicializa Crashlytics.
 - [x] Una build Release normal (sin `CrashTest`) no contiene el botón «Forzar fallo».
 
