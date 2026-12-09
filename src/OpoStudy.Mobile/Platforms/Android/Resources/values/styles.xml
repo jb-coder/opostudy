@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Redefines MAUI's Maui.MainTheme.NoActionBar (parent Maui.MainTheme, the theme of the activity after the splash): keeps its items and
+         adds the dialog theming. colorPrimary and colorPrimaryDark stay untouched: they paint the status bar. -->
+    <style name="Maui.MainTheme.NoActionBar" parent="Maui.MainTheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionModeOverlay">true</item>
+        <item name="android:actionModeBackground">?attr/colorPrimary</item>
+        <item name="android:actionModeStyle">@style/ActionMode</item>
+        <item name="alertDialogTheme">@style/OpoStudy.AlertDialog</item>
+        <item name="materialAlertDialogTheme">@style/OpoStudy.AlertDialog</item>
+        <item name="android:datePickerDialogTheme">@style/OpoStudy.PickerDialog</item>
+        <item name="android:timePickerDialogTheme">@style/OpoStudy.PickerDialog</item>
+    </style>
+
+    <!-- List dialog of the Picker (and the alerts): Surface, OnSurface and Primary, 12 dp corners. -->
+    <style name="OpoStudy.AlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorSurface">@color/dialogSurface</item>
+        <item name="colorOnSurface">@color/dialogOnSurface</item>
+        <item name="colorPrimary">@color/dialogAccent</item>
+        <item name="colorAccent">@color/dialogAccent</item>
+        <item name="shapeAppearanceOverlay">@style/OpoStudyDialogShape</item>
+    </style>
+
+    <style name="OpoStudyDialogShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <!-- Calendar and clock dialogs (android.app.DatePickerDialog / TimePickerDialog): colorAccent paints the header and the selected day or hour. -->
+    <style name="OpoStudy.PickerDialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="colorAccent">@color/dialogAccent</item>
+        <item name="colorPrimary">@color/dialogAccent</item>
+        <item name="colorControlActivated">@color/dialogAccent</item>
+        <item name="android:colorAccent">@color/dialogAccent</item>
+        <item name="android:colorBackground">@color/dialogSurface</item>
+        <item name="android:windowBackground">@color/dialogSurface</item>
+        <item name="android:textColorPrimary">@color/dialogOnSurface</item>
+        <item name="android:textColorSecondary">@color/dialogOnSurface</item>
+        <item name="android:textColor">@color/dialogOnSurface</item>
+        <item name="android:textColorPrimaryInverse">@color/dialogOnAccent</item>
+        <item name="android:datePickerStyle">@style/OpoStudy.DatePicker</item>
+        <item name="android:timePickerStyle">@style/OpoStudy.TimePicker</item>
+    </style>
+
+    <!-- The framework header falls back to grey in the dark theme: it is set explicitly. dialogHeader is Primary in light and PrimaryContainer
+         in dark, where the framework keeps the header text light (OnPrimary is dark there, so a Primary header would need dark text). -->
+    <style name="OpoStudy.DatePicker" parent="android:Widget.Material.DatePicker">
+        <item name="android:headerBackground">@color/dialogHeader</item>
+    </style>
+
+    <!-- Clock: the selected number is drawn on the Primary circle, so it takes OnPrimary (dialog_clock_numbers.xml). -->
+    <style name="OpoStudy.TimePicker" parent="android:Widget.Material.TimePicker">
+        <item name="android:headerBackground">@color/dialogHeader</item>
+        <item name="android:numbersSelectorColor">@color/dialogAccent</item>
+        <item name="android:numbersTextColor">@color/dialog_clock_numbers</item>
+        <item name="android:numbersInnerTextColor">@color/dialog_clock_numbers</item>
+    </style>
+</resources>

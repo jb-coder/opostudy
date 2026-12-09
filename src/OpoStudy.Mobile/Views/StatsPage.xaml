@@ -28,13 +28,14 @@
                 <VerticalStackLayout Spacing="{StaticResource SpaceL}" Padding="{StaticResource ListHeaderPadding}">
                     <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
 
-                    <Picker
-                        Title="{x:Static stats:StatsTexts.ExamLabel}"
-                        ItemsSource="{Binding Exams}"
-                        ItemDisplayBinding="{Binding Name, x:DataType=vm:ExamItem}"
-                        SelectedItem="{Binding SelectedExam}"
-                        IsVisible="{Binding ShowExamPicker}"
-                        SemanticProperties.Description="{x:Static stats:StatsTexts.ExamLabel}" />
+                    <controls:SelectField IsVisible="{Binding ShowExamPicker}">
+                        <Picker
+                            Title="{x:Static stats:StatsTexts.ExamLabel}"
+                            ItemsSource="{Binding Exams}"
+                            ItemDisplayBinding="{Binding Name, x:DataType=vm:ExamItem}"
+                            SelectedItem="{Binding SelectedExam}"
+                            SemanticProperties.Description="{x:Static stats:StatsTexts.ExamLabel}" />
+                    </controls:SelectField>
 
                     <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowInitialLoading}">
                         <ActivityIndicator IsRunning="{Binding ShowInitialLoading}" />

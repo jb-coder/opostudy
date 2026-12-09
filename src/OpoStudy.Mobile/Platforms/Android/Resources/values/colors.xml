@@ -7,4 +7,11 @@
     <color name="colorAccent">#2447C9</color>
     <!-- Mirrors the Background design token (Colors.xaml); values-night overrides it. -->
     <color name="appBackground">#F5F6FA</color>
+    <!-- Mirror the light Surface, OnSurface, Primary and OnPrimary design tokens (Colors.xaml); used by the native dialogs (styles.xml). -->
+    <color name="dialogSurface">#FFFFFF</color>
+    <color name="dialogOnSurface">#151922</color>
+    <color name="dialogAccent">#2447C9</color>
+    <color name="dialogOnAccent">#FFFFFF</color>
+    <!-- Mirrors the light Primary design token (Colors.xaml): header of the calendar and clock dialogs (styles.xml). -->
+    <color name="dialogHeader">#2447C9</color>
 </resources>

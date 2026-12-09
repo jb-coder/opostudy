@@ -2,7 +2,7 @@
 
 - **Issue:** #181
 - **Milestone:** v0.10.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Los selectores (`Picker`, `DatePicker`, `TimePicker`) se ven como el control nativo de Android: texto con subrayado y sin marca de que se despliegan. No encajan con el rediseño de la v0.7.0 (spec 0042). Hay que darles un aspecto propio del sistema de diseño con un componente compartido, sin perder la accesibilidad del control nativo.
@@ -114,21 +114,29 @@ Sin cambios.
 - Una nota sobre los colores de los diálogos nativos: dónde están los recursos y que reflejan los tokens.
 - `StyleGuidePage` con un ejemplo de cada tipo: lista, fecha y hora.
 
+### Decisiones de implementación
+- El tema de la actividad se cambia redefiniendo `Maui.MainTheme.NoActionBar`, con su padre real `Maui.MainTheme`. No hace falta tocar `MainActivity`.
+- Al revisarlo en el emulador hubo que añadir estilos propios para el calendario y el reloj: `OpoStudy.DatePicker` y `OpoStudy.TimePicker`. En tema oscuro, la cabecera nativa salía gris y el número elegido del reloj quedaba claro sobre `Primary`. Ahora:
+  - la cabecera usa `dialogHeader`, que es `Primary` en claro y `PrimaryContainer` en oscuro, porque el sistema mantiene claro el texto de la cabecera;
+  - el número elegido del reloj va en `OnPrimary` sobre `Primary`.
+- Solo el `EditText` recibía el toque. Ahora el marco abre el control con `IsOpen` cuando se toca el icono o el relleno, y queda fuera del árbol de accesibilidad.
+- Limitación conocida: si el tema del sistema cambia con la app abierta, los diálogos nativos mantienen el tema con el que se abrió la app hasta reiniciarla. La actividad gestiona `UiMode` por sí misma.
+
 ## Seguridad
 No toca autorización, datos ni secretos. No hay que configurar nada.
 
 ## Criterios de aceptación
-- [ ] `SelectField` existe en `Views/Controls`:
+- [x] `SelectField` existe en `Views/Controls`:
   - marco `Surface` con trazo de 1 dp en `OnSurfaceVariant` y esquinas de 12 dp;
   - icono a la derecha que no recibe el toque ni el foco;
   - campo entero tocable, de al menos 48 dp de alto.
-- [ ] Los 6 selectores de la tabla usan `SelectField` con su icono (`ExpandMore`, `Calendar` o `Clock`), y ninguno muestra el subrayado nativo de Android.
-- [ ] Al abrirlos, la lista del `Picker`, el calendario y el reloj usan `Surface`, `OnSurface` y `Primary` en tema claro y oscuro. La barra de estado no cambia.
+- [x] Los 6 selectores de la tabla usan `SelectField` con su icono (`ExpandMore`, `Calendar` o `Clock`), y ninguno muestra el subrayado nativo de Android.
+- [x] Al abrirlos, la lista del `Picker`, el calendario y el reloj usan `Surface`, `OnSurface` y `Primary` en tema claro y oscuro. La barra de estado no cambia.
 - [ ] TalkBack anuncia la etiqueta y el valor actual de los 6 controles y dice que se pueden activar. El icono no recibe foco.
-- [ ] Con letra al 200 % no se corta ni se solapa nada en las 4 pantallas afectadas ni en la guía de estilo.
-- [ ] `AuditUiDump` no da hallazgos (`unlabeled`, `small-target`) en las 4 pantallas, y `ContrastCheck` termina con código 0.
-- [ ] `sistema-diseno.md` y `StyleGuidePage` documentan el componente, los iconos y los diálogos.
-- [ ] `dotnet build OpoStudy.Backend.slnf -v q` y `dotnet build src/OpoStudy.Mobile -f net10.0-android` sin warnings, y los tests existentes en verde.
+- [x] Con letra al 200 % no se corta ni se solapa nada en las 4 pantallas afectadas ni en la guía de estilo.
+- [x] `AuditUiDump` no da hallazgos (`unlabeled`, `small-target`) en las 4 pantallas, y `ContrastCheck` termina con código 0.
+- [x] `sistema-diseno.md` y `StyleGuidePage` documentan el componente, los iconos y los diálogos.
+- [x] `dotnet build OpoStudy.Backend.slnf -v q` y `dotnet build src/OpoStudy.Mobile -f net10.0-android` sin warnings, y los tests existentes en verde.
 
 ## Plan de tests
 - Unitarios: no hay lógica nueva en `Mobile.Core`. Los tests de los ViewModels afectados (`SettingsViewModel`, `StatsViewModel`, `TopicsViewModel`, `CustomQuizViewModel`, `ExamDateViewModel`) siguen en verde sin cambios.

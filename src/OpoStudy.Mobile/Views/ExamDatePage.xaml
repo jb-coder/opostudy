@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:plans="clr-namespace:OpoStudy.Mobile.Core.StudyPlans;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:ExamDateViewModel"
@@ -22,13 +23,14 @@
 
             <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
                 <Label Style="{StaticResource FieldLabel}" Text="{x:Static plans:StudyPlanTexts.DatePickerLabel}" />
-                <DatePicker
-                    Date="{Binding Date}"
-                    MinimumDate="{Binding MinimumDate}"
-                    MaximumDate="{Binding MaximumDate}"
-                    Format="dd/MM/yyyy"
-                    MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                    SemanticProperties.Description="{x:Static plans:StudyPlanTexts.DatePickerLabel}" />
+                <controls:SelectField Icon="{x:Static res:Icons.Calendar}">
+                    <DatePicker
+                        Date="{Binding Date}"
+                        MinimumDate="{Binding MinimumDate}"
+                        MaximumDate="{Binding MaximumDate}"
+                        Format="dd/MM/yyyy"
+                        SemanticProperties.Description="{x:Static plans:StudyPlanTexts.DatePickerLabel}" />
+                </controls:SelectField>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">

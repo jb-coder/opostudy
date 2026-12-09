@@ -28,6 +28,7 @@
     <Thickness x:Key="ListRowPadding">12</Thickness>
     <Thickness x:Key="CatalogItemMargin">8</Thickness>
     <Thickness x:Key="ChipPadding">12,4</Thickness>
+    <Thickness x:Key="SelectFieldPadding">12,0</Thickness>
     <x:Double x:Key="MinTouchTarget">48</x:Double>
     <x:Double x:Key="ListRowMinHeight">64</x:Double>
     <x:Double x:Key="IconContainerSize">40</x:Double>

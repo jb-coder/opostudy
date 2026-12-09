@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Numbers of the clock dialog: OnPrimary on the selected one (drawn on the Primary circle), OnSurface on the rest. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:color="@color/dialogOnAccent" />
+    <item android:color="@color/dialogOnSurface" />
+</selector>

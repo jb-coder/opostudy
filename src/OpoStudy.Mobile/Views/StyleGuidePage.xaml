@@ -116,6 +116,19 @@
                 <controls:ListRow Icon="{x:Static res:Icons.PracticalCase}" Title="Supuestos prácticos con un título largo que ocupa varias líneas" Detail="3 pendientes de corregir" />
             </VerticalStackLayout>
 
+            <Label Style="{StaticResource TitleLabel}" Text="Selectores" SemanticProperties.HeadingLevel="Level1" />
+            <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                <controls:SelectField>
+                    <Picker Title="Elige una oposición" SemanticProperties.Description="Oposición" />
+                </controls:SelectField>
+                <controls:SelectField Icon="{x:Static res:Icons.Calendar}">
+                    <DatePicker Format="dd/MM/yyyy" SemanticProperties.Description="Fecha del examen" />
+                </controls:SelectField>
+                <controls:SelectField Icon="{x:Static res:Icons.Clock}">
+                    <TimePicker Format="HH:mm" SemanticProperties.Description="Hora del aviso" />
+                </controls:SelectField>
+            </VerticalStackLayout>
+
             <Label Style="{StaticResource TitleLabel}" Text="Opciones de respuesta" SemanticProperties.HeadingLevel="Level1" />
             <VerticalStackLayout Spacing="{StaticResource SpaceS}">
                 <Border Style="{StaticResource AnswerOptionBorder}">
