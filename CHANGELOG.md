@@ -6,6 +6,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Añadido
+
+- Historial de tests en Estadísticas («Ver historial de tests»): lista los tests empezados y permite abrir su resumen o retomarlos (#184).
+
+### Cambiado
+
+- El resumen de un test muestra tu respuesta y la respuesta correcta de cada pregunta, y marca como «Sin responder» las que quedaron en blanco (#184).
+
 ## [0.9.0] - 2026-12-09
 
 Mejoras previas al despliegue: la app avisa de versiones nuevas, informa de sus fallos, permite tests a medida y planifica el estudio hasta la fecha del examen.
