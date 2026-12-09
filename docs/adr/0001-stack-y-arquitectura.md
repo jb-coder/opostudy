@@ -148,6 +148,10 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Fecha de repaso | `DueOn` |
   | Ajustes | `Settings` |
   | Oposición elegida (la que se recuerda entre sesiones) | `SelectedExam` |
+  | Bloque (agrupación de temas del temario) | `Section` |
+  | Test personalizado (varios temas o solo no vistas) | `QuizAttempt` con `Mode = Custom` |
+  | Pregunta vista (ya respondida alguna vez por el usuario) | `AnsweredQuestion` |
+  | Pregunta no vista | `UnseenQuestion` (filtro `UnseenOnly`) |
 
 ### Calidad
 - **Tests**:
