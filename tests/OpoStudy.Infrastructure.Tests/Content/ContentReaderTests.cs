@@ -170,6 +170,28 @@ public sealed class ContentReaderTests
     }
 
     [Fact]
+    public void Read_LicenseAtContentRoot_ReturnsNoErrors()
+    {
+        using var content = new TempContent();
+        content.WriteExam(Exam);
+        content.Write("LICENSE", "CC BY-NC 4.0");
+
+        ContentReader.Read(content.Root).Errors.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Read_LicenseInsideExamFolder_ReportsError()
+    {
+        using var content = new TempContent();
+        content.WriteExam(Exam);
+        content.Write($"exams/{Exam}/LICENSE", "x");
+
+        var error = ContentReader.Read(content.Root).Errors.ShouldHaveSingleItem();
+
+        error.File.ShouldBe($"exams/{Exam}/LICENSE");
+    }
+
+    [Fact]
     public void Read_ExamFolderWithoutExamJson_ReportsError()
     {
         using var content = new TempContent();

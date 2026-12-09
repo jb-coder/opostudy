@@ -125,7 +125,9 @@ public static partial class ContentReader
         foreach (var file in files.Order(StringComparer.Ordinal))
         {
             var parts = Relative(root, file).Split('/');
-            var valid = parts[0] == "schema"
+            // The content license lives at the root of the content folder and is not content itself.
+            var valid = (parts.Length == 1 && parts[0] == "LICENSE")
+                || parts[0] == "schema"
                 || (parts[0] == "exams"
                     && ((parts.Length == 3 && parts[2] == "exam.json")
                         || (parts.Length == 4 && parts[2] is "topics" or "practical-cases" && parts[3].EndsWith(".json", StringComparison.Ordinal))));
