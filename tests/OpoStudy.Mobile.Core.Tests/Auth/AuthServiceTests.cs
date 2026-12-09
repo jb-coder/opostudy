@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 
 using Microsoft.Extensions.Logging.Abstractions;
@@ -7,6 +8,7 @@ using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Diagnostics;
 
 using Shouldly;
 
@@ -19,6 +21,7 @@ public sealed class AuthServiceTests
     private readonly IFirebaseAuthClient _firebase = Substitute.For<IFirebaseAuthClient>();
     private readonly ISecureStore _store = Substitute.For<ISecureStore>();
     private readonly IGoogleSignInProvider _google = Substitute.For<IGoogleSignInProvider>();
+    private readonly ICrashReporter _crashReporter = Substitute.For<ICrashReporter>();
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 1, 1, 10, 0, 0, TimeSpan.Zero));
 
     [Fact]
@@ -300,9 +303,97 @@ public sealed class AuthServiceTests
         sut.IsSignedIn.ShouldBeFalse();
     }
 
+    private static string Jwt(string uid)
+    {
+        static string B64(string text) =>
+            Convert.ToBase64String(Encoding.UTF8.GetBytes(text)).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        return $"{B64("""{"alg":"RS256"}""")}.{B64($$"""{"user_id":"{{uid}}"}""")}.signature";
+    }
+
+    [Fact]
+    public async Task SignInWithEmailAsync_Success_SetsCrashReporterUserId()
+    {
+        _firebase.SignInWithPasswordAsync("a@b.com", "secret1", Arg.Any<CancellationToken>())
+            .Returns(new FirebaseTokens(Jwt("uid-1"), "refresh-1", 3600, "a@b.com"));
+        var sut = CreateSut();
+
+        await sut.SignInWithEmailAsync("a@b.com", "secret1", TestContext.Current.CancellationToken);
+
+        _crashReporter.Received(1).SetUserId("uid-1");
+    }
+
+    [Fact]
+    public async Task RestoreSessionAsync_StoredSession_SetsCrashReporterUserId()
+    {
+        var session = new AuthSession(Jwt("uid-2"), "refresh", _time.GetUtcNow().AddHours(1), "a@b.com", "password");
+        _store.GetAsync(Key).Returns(Serialize(session));
+        var sut = CreateSut();
+
+        await sut.RestoreSessionAsync(TestContext.Current.CancellationToken);
+
+        _crashReporter.Received(1).SetUserId("uid-2");
+    }
+
+    [Fact]
+    public async Task SignOutAsync_WithSession_ClearsCrashReporterUserId()
+    {
+        var sut = await CreateRestoredAsync(TimeSpan.FromHours(1));
+        _crashReporter.ClearReceivedCalls();
+
+        await sut.SignOutAsync();
+
+        _crashReporter.Received(1).SetUserId(null);
+    }
+
+    [Fact]
+    public async Task GetIdTokenAsync_RefreshRejected_ClearsCrashReporterUserId()
+    {
+        var sut = await CreateRestoredAsync(TimeSpan.FromMinutes(1));
+        _firebase.RefreshAsync(Arg.Any<string>(), Arg.Any<CancellationToken>()).ThrowsAsync(new FirebaseAuthException("TOKEN_EXPIRED"));
+        _crashReporter.ClearReceivedCalls();
+
+        await sut.GetIdTokenAsync(TestContext.Current.CancellationToken);
+
+        _crashReporter.Received(1).SetUserId(null);
+    }
+
+    [Fact]
+    public async Task DeleteFirebaseAccountAsync_Success_ClearsCrashReporterUserId()
+    {
+        var sut = await CreateRestoredAsync(TimeSpan.FromHours(1));
+        _crashReporter.ClearReceivedCalls();
+
+        await sut.DeleteFirebaseAccountAsync(TestContext.Current.CancellationToken);
+
+        _crashReporter.Received(1).SetUserId(null);
+    }
+
+    [Fact]
+    public async Task RestoreSessionAsync_ThrowingCrashReporter_KeepsSession()
+    {
+        _crashReporter.When(r => r.SetUserId(Arg.Any<string?>())).Do(_ => throw new InvalidOperationException("boom"));
+        var sut = await CreateRestoredAsync(TimeSpan.FromHours(1));
+
+        sut.IsSignedIn.ShouldBeTrue();
+        _store.DidNotReceive().Remove(Key);
+    }
+
+    [Fact]
+    public async Task SignInWithEmailAsync_ThrowingCrashReporter_DoesNotFail()
+    {
+        _crashReporter.When(r => r.SetUserId(Arg.Any<string?>())).Do(_ => throw new InvalidOperationException("boom"));
+        _firebase.SignInWithPasswordAsync("a@b.com", "secret1", Arg.Any<CancellationToken>())
+            .Returns(new FirebaseTokens(Jwt("uid-1"), "refresh-1", 3600, "a@b.com"));
+        var sut = CreateSut();
+
+        await sut.SignInWithEmailAsync("a@b.com", "secret1", TestContext.Current.CancellationToken);
+
+        sut.IsSignedIn.ShouldBeTrue();
+    }
+
     private static string Serialize(AuthSession session) => JsonSerializer.Serialize(session, JsonSerializerOptions.Web);
 
-    private AuthService CreateSut() => new(_firebase, _store, _google, _time, NullLogger<AuthService>.Instance);
+    private AuthService CreateSut() => new(_firebase, _store, _google, _time, _crashReporter, NullLogger<AuthService>.Instance);
 
     private AuthSession StoredSession(TimeSpan validFor) =>
         new("id-old", "refresh-old", _time.GetUtcNow().Add(validFor), "a@b.com", "password");

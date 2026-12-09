@@ -3,6 +3,8 @@ using System.Text.Json.Serialization;
 
 using Microsoft.Extensions.Logging;
 
+using OpoStudy.Mobile.Core.Diagnostics;
+
 namespace OpoStudy.Mobile.Core.Auth;
 
 /// <summary>Source-generated JSON metadata for the persisted session.</summary>
@@ -19,6 +21,7 @@ public sealed partial class AuthService(
     ISecureStore store,
     IGoogleSignInProvider google,
     TimeProvider time,
+    ICrashReporter crashReporter,
     ILogger<AuthService> logger) : IAuthService, IDisposable
 {
     private const string SessionKey = "auth.session";
@@ -74,6 +77,12 @@ public sealed partial class AuthService(
             LogRestoreFailed(ex.GetType().Name);
             _session = null;
             store.Remove(SessionKey);
+            return;
+        }
+
+        if (_session is not null)
+        {
+            TrySetCrashUserId(UserId);
         }
     }
 
@@ -232,12 +241,28 @@ public sealed partial class AuthService(
     {
         await store.SetAsync(SessionKey, JsonSerializer.Serialize(session, AuthSessionJsonContext.Default.AuthSession));
         _session = session;
+        TrySetCrashUserId(UserId);
     }
 
     private void ClearSession()
     {
         _session = null;
         store.Remove(SessionKey);
+        TrySetCrashUserId(null);
+    }
+
+    /// <summary>Telemetry must never clear the session nor fail a sign-in: a throwing reporter is ignored.</summary>
+    private void TrySetCrashUserId(string? userId)
+    {
+        try
+        {
+            crashReporter.SetUserId(userId);
+        }
+#pragma warning disable CA1031 // Intentional: a failing crash reporter must never affect authentication.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
+        }
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Stored session could not be restored ({ExceptionType})")]

@@ -9,6 +9,7 @@ using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Users;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Diagnostics;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Reminders;
@@ -49,6 +50,10 @@ public sealed class SettingsViewModelTests
 
     private readonly FakeTimeProvider _time = new();
 
+    private readonly ICrashReporter _crashReporter = Substitute.For<ICrashReporter>();
+
+    private readonly FakePreferencesStore _preferences = new();
+
     public SettingsViewModelTests()
     {
         _auth.UserId.Returns("u1");
@@ -71,6 +76,7 @@ public sealed class SettingsViewModelTests
             _auth,
             _dialogs,
             new ReminderService(_reminderStore, _scheduler, _time),
+            new CrashReportingService(_crashReporter, new PreferencesCrashReportSettings(_preferences)),
             _selectedExams,
             _offline.Quizzes,
             _appInfo,
@@ -218,6 +224,40 @@ public sealed class SettingsViewModelTests
         await sut.OnAppearingAsync();
 
         _scheduler.DidNotReceive().Schedule(Arg.Any<DateTimeOffset>());
+    }
+
+    [Fact]
+    public void CrashReportsEnabled_NothingSaved_IsTrue() => CreateSut().CrashReportsEnabled.ShouldBeTrue();
+
+    [Fact]
+    public void CrashReportsEnabled_SavedAsFalse_IsFalse()
+    {
+        _preferences.Values[PreferencesCrashReportSettings.EnabledKey] = "false";
+
+        CreateSut().CrashReportsEnabled.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void CrashReportsEnabled_Disabled_SavesAndApplies()
+    {
+        var sut = CreateSut();
+
+        sut.CrashReportsEnabled = false;
+
+        _preferences.Values[PreferencesCrashReportSettings.EnabledKey].ShouldBe("false");
+        _crashReporter.Received(1).SetCollectionEnabled(false);
+    }
+
+    [Fact]
+    public void CrashReportsEnabled_ReEnabled_SavesAndApplies()
+    {
+        _preferences.Values[PreferencesCrashReportSettings.EnabledKey] = "false";
+        var sut = CreateSut();
+
+        sut.CrashReportsEnabled = true;
+
+        _preferences.Values[PreferencesCrashReportSettings.EnabledKey].ShouldBe("true");
+        _crashReporter.Received(1).SetCollectionEnabled(true);
     }
 
     [Fact]

@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using OpoStudy.Mobile.Core;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Diagnostics;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
@@ -69,6 +70,13 @@ public static class MauiProgram
         services.AddSingleton<IPreferencesStore, MauiPreferencesStore>();
         services.AddSingleton<IReminderStore, PreferencesReminderStore>();
         services.AddSingleton<ISelectedExamStore, PreferencesSelectedExamStore>();
+        services.AddSingleton<ICrashReportSettings, PreferencesCrashReportSettings>();
+#if ANDROID && !DEBUG
+        services.AddSingleton<ICrashReporter, Platforms.Android.Diagnostics.AndroidCrashReporter>();
+#else
+        services.AddSingleton<ICrashReporter, NullCrashReporter>();
+#endif
+        services.AddSingleton<CrashReportingService>();
         services.AddSingleton<IAppInfoProvider, MauiAppInfoProvider>();
         services.AddSingleton<IExternalLinkOpener, MauiExternalLinkOpener>();
         services.AddSingleton<IAppUpdateService, AppUpdateService>();
@@ -160,6 +168,10 @@ public static class MauiProgram
 #endif
 
         var app = builder.Build();
+
+        app.Services.GetRequiredService<CrashReportingService>().Initialize();
+        var crashReporter = app.Services.GetRequiredService<ICrashReporter>();
+        ApiErrorMessages.UnexpectedErrorObserved += crashReporter.RecordNonFatal;
 
         // Flushes the offline queue every time the Internet comes back.
         app.Services.GetRequiredService<OfflineSynchronizer>().Start();

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Without the Crashlytics Gradle plugin there is no build ID, and the SDK aborts at startup.
+         Mappings are not uploaded, so a fixed value is enough. -->
+    <string name="com.google.firebase.crashlytics.mapping_file_id" translatable="false">none</string>
+</resources>

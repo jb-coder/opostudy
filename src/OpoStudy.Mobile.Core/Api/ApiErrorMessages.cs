@@ -16,11 +16,47 @@ public static class ApiErrorMessages
     public const string Timeout = "El servidor tarda demasiado en responder. Inténtalo de nuevo.";
     public const string Unexpected = "Ha ocurrido un error inesperado.";
 
+    /// <summary>
+    /// Raised when <see cref="From"/> gets an exception it cannot classify (the result is <see cref="Unexpected"/>).
+    /// Cancellations are not reported: leaving a screen is not a failure.
+    /// </summary>
+    public static event Action<Exception>? UnexpectedErrorObserved;
+
     public static string From(Exception exception)
     {
         ArgumentNullException.ThrowIfNull(exception);
 
-        return Classify(exception) ?? Unexpected;
+        var message = Classify(exception);
+        if (message is null && exception is not OperationCanceledException)
+        {
+            RaiseUnexpectedErrorObserved(exception);
+        }
+
+        return message ?? Unexpected;
+    }
+
+    /// <summary>True when <see cref="From"/> would report the exception as unexpected (not classified, not a cancellation).</summary>
+    public static bool IsUnexpected(Exception exception)
+    {
+        ArgumentNullException.ThrowIfNull(exception);
+        return exception is not OperationCanceledException && Classify(exception) is null;
+    }
+
+    private static void RaiseUnexpectedErrorObserved(Exception exception)
+    {
+        // Each subscriber runs on its own: a throwing one must never escape From nor starve the others.
+        foreach (var handler in UnexpectedErrorObserved?.GetInvocationList() ?? [])
+        {
+            try
+            {
+                ((Action<Exception>)handler)(exception);
+            }
+#pragma warning disable CA1031 // Intentional: telemetry subscribers must never break error handling.
+            catch (Exception)
+#pragma warning restore CA1031
+            {
+            }
+        }
     }
 
     /// <summary>Walks the exception tree (inner exceptions and aggregates) and returns the first known classification.</summary>
