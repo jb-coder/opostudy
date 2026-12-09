@@ -14,7 +14,7 @@
         Command="{Binding RefreshCommand}"
         IsRefreshing="{Binding ShowRefreshIndicator, Mode=OneWay}">
         <ScrollView>
-            <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceL}">
+            <VerticalStackLayout x:Name="ContentStack" Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceL}">
 
                 <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowInitialLoading}">
                     <ActivityIndicator IsRunning="{Binding ShowInitialLoading}" AutomationProperties.IsInAccessibleTree="False" />
@@ -107,6 +107,28 @@
                             <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
                             <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{Binding ReminderNotice}" VerticalOptions="Center" />
                         </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                        <Label
+                            Style="{StaticResource SubtitleLabel}"
+                            Text="Privacidad"
+                            SemanticProperties.HeadingLevel="Level2" />
+                        <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
+                            <Label Text="Enviar informes de fallos" FontFamily="AppBold" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False" />
+                            <Switch
+                                Grid.Column="1"
+                                IsToggled="{Binding CrashReportsEnabled}"
+                                MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                                MinimumWidthRequest="{StaticResource MinTouchTarget}"
+                                VerticalOptions="Center"
+                                SemanticProperties.Description="Enviar informes de fallos" />
+                        </Grid>
+                        <Label
+                            Style="{StaticResource CaptionLabel}"
+                            Text="Si la app se cierra de forma inesperada, envía un informe técnico para poder arreglarlo. No incluye tu correo ni tus respuestas." />
                     </VerticalStackLayout>
                 </Border>
 

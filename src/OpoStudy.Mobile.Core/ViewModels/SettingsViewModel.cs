@@ -9,6 +9,7 @@ using Microsoft.Extensions.Logging;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Diagnostics;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
@@ -24,6 +25,7 @@ public sealed partial class SettingsViewModel(
     IAuthService auth,
     IDialogService dialogs,
     ReminderService reminders,
+    CrashReportingService crashReporting,
     ISelectedExamStore selectedExams,
     IOfflineQuizService offlineQuizzes,
     IAppInfoProvider appInfo,
@@ -95,6 +97,12 @@ public sealed partial class SettingsViewModel(
     /// <summary>False while the toggle command runs, so the switch cannot be flipped again meanwhile.</summary>
     [ObservableProperty]
     public partial bool IsReminderToggleEnabled { get; set; } = true;
+
+    /// <summary>Whether crash reports are sent. Changing it saves the preference and applies it.</summary>
+    [ObservableProperty]
+    public partial bool CrashReportsEnabled { get; set; } = crashReporting.Enabled;
+
+    partial void OnCrashReportsEnabledChanged(bool value) => crashReporting.SetEnabled(value);
 
     public string? Email => auth.Email;
 

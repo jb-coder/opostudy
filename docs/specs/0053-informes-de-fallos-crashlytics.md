@@ -58,7 +58,7 @@ Se lanza en `From(exception)` solo cuando la clasificación es `null` (resultado
 **Implementación Android (`Platforms/Android/Diagnostics/`):**
 - `AndroidCrashReporter : ICrashReporter` sobre `Firebase.Crashlytics.FirebaseCrashlytics.Instance`. `IsAvailable` = `FirebaseApp.GetApps(context).Count > 0`. Si no hay `FirebaseApp`, se comporta como el nulo y nunca toca `FirebaseCrashlytics.Instance`, que lanzaría `IllegalStateException`. `RecordNonFatal` usa `Java.Lang.Throwable.FromException(ex)`: desde .NET 8, `JavaProxyThrowable` traduce los frames gestionados a `StackTraceElement`, y por eso la traza es legible (tipo y método; sin números de línea en Release, es aceptable). Si la recolección está desactivada, no hace nada.
 - Registro en `MauiProgram`: `#if ANDROID && !DEBUG` → `AndroidCrashReporter`; si no, `NullCrashReporter`.
-- **Fatales .NET** en `MainApplication.OnCreate`, solo en Release y si `IsAvailable`: suscribirse a `AppDomain.CurrentDomain.UnhandledException` y reenviar la excepción una sola vez (guarda con `Interlocked`) a `Java.Lang.Thread.DefaultUncaughtExceptionHandler?.UncaughtException(Java.Lang.Thread.CurrentThread(), Throwable.FromException(ex))`. El manejador de Crashlytics la guarda como fatal de forma síncrona y encadena con el de Android, que cierra la app. `TaskScheduler.UnobservedTaskException` → `RecordNonFatal` (no cierra la app). No se toca `AndroidEnvironment.UnhandledExceptionRaiser`: si no se gestiona, la excepción ya llega al manejador de Java como `JavaProxyThrowable`.
+- **Fatales .NET:** no hace falta código propio. El runtime de .NET para Android ya pasa las excepciones .NET no controladas al manejador de Java por defecto, que es el de Crashlytics, como `JavaProxyThrowable`; Crashlytics las guarda como fatales y encadena con el de Android, que cierra la app. En `MainApplication.OnCreate`, solo en Release y si `IsAvailable`, se suscribe únicamente `TaskScheduler.UnobservedTaskException` → `RecordNonFatal` (no cierra la app). No se toca `AndroidEnvironment.UnhandledExceptionRaiser`.
 
 **Build (`OpoStudy.Mobile.csproj` y `Directory.Packages.props`):**
 - Paquete `Xamarin.Firebase.Crashlytics` (121.0.1 o la última estable con `net10.0-android`), en el `ItemGroup` condicionado a Android. Versión en CPM.
@@ -83,10 +83,10 @@ Se lanza en `From(exception)` solo cuando la clasificación es `null` (resultado
 ## Criterios de aceptación
 - [ ] Un fallo forzado (build Release local con `-p:CrashTest=true`) aparece en la consola de Crashlytics como fatal, con frames gestionados legibles (`SettingsViewModel…`), el uid como User ID y la versión correcta.
 - [ ] Un error inesperado gestionado aparece como no fatal. Los errores sin red o timeout no aparecen.
-- [ ] Con «Enviar informes de fallos» desactivado, un fallo forzado no llega a la consola, ni siquiera al reabrir la app.
+- [x] Con «Enviar informes de fallos» desactivado, un fallo forzado no llega a la consola, ni siquiera al reabrir la app.
 - [ ] Los informes no contienen correo, nombre ni contenido del usuario.
-- [ ] Debug y la CI compilan y arrancan sin `google-services.json`, y en Debug nunca se inicializa Crashlytics.
-- [ ] Una build Release normal (sin `CrashTest`) no contiene el botón «Forzar fallo».
+- [x] Debug y la CI compilan y arrancan sin `google-services.json`, y en Debug nunca se inicializa Crashlytics.
+- [x] Una build Release normal (sin `CrashTest`) no contiene el botón «Forzar fallo».
 
 ## Plan de tests
 - **Unitarios (Mobile.Core.Tests):**
@@ -100,3 +100,12 @@ Se lanza en `From(exception)` solo cuando la clasificación es `null` (resultado
   - Build Release local con `google-services.json` y `-p:CrashTest=true` en el emulador: fatal, no fatal y desactivado, revisando la consola.
   - Build Debug: la app arranca y el logcat no muestra inicialización de Crashlytics.
   - Ajustes en tema claro y oscuro, al 200 % y con TalkBack en el interruptor.
+
+## Decisiones de implementación
+- **`minSdk` de 21 a 24 (Android 7.0).** Las dependencias de Crashlytics `androidx.tracing` (23) y `androidx.datastore` (24) lo exigen. Decisión del usuario (2026-12-06): los móviles con Android 5.0-6.0 dejan de poder instalar la app. Hay que indicarlo en el CHANGELOG de v0.9.0.
+- **Versiones transitivas fijadas en `Directory.Packages.props`** (NU1608 al restaurar): `Xamarin.AndroidX.Collection.Ktx`, `Fragment.Ktx`, `Lifecycle.LiveData`, `Lifecycle.LiveData.Core.Ktx` y `Lifecycle.Process`.
+- **El build ID (`com.google.firebase.crashlytics.mapping_file_id` = `none`) se añade desde el principio**, sin esperar a ver si la app aborta.
+- **`AndroidCrashReporter` guarda el estado de activación en un campo estático**, porque `MainApplication` usa su propia instancia para `UnobservedTaskException` y la preferencia tiene que aplicarse a todo el proceso.
+- **Sin reenvío desde `AppDomain.UnhandledException`.** La primera versión reenviaba las excepciones al manejador de Java y en el emulador cada fallo se registraba dos veces, porque el runtime ya lo hace. Se quitó.
+- **API key de Firebase:** sus restricciones de API tienen que incluir **Firebase Installations API** y **Firebase Crashlytics API**, además de Identity Toolkit y Token Service. Sin ellas, Firebase Installations responde 403 y Crashlytics no envía nada. Configurado el 2026-12-09. Las restricciones por app Android siguen pendientes (#100), porque el login por REST no envía `X-Android-Package` ni `X-Android-Cert`.
+- **La build `CrashTest` también tiene «Forzar error no fatal»**, que pasa una `InvalidOperationException` por `ApiErrorMessages.From`, el mismo camino que un error inesperado real.

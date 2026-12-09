@@ -3,6 +3,8 @@ using System.Text.Json.Serialization;
 
 using Microsoft.Extensions.Logging;
 
+using OpoStudy.Mobile.Core.Diagnostics;
+
 namespace OpoStudy.Mobile.Core.Auth;
 
 /// <summary>Source-generated JSON metadata for the persisted session.</summary>
@@ -19,6 +21,7 @@ public sealed partial class AuthService(
     ISecureStore store,
     IGoogleSignInProvider google,
     TimeProvider time,
+    ICrashReporter crashReporter,
     ILogger<AuthService> logger) : IAuthService, IDisposable
 {
     private const string SessionKey = "auth.session";
@@ -67,6 +70,10 @@ public sealed partial class AuthService(
             if (_session is null)
             {
                 store.Remove(SessionKey);
+            }
+            else
+            {
+                crashReporter.SetUserId(UserId);
             }
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
@@ -232,12 +239,14 @@ public sealed partial class AuthService(
     {
         await store.SetAsync(SessionKey, JsonSerializer.Serialize(session, AuthSessionJsonContext.Default.AuthSession));
         _session = session;
+        crashReporter.SetUserId(UserId);
     }
 
     private void ClearSession()
     {
         _session = null;
         store.Remove(SessionKey);
+        crashReporter.SetUserId(null);
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Stored session could not be restored ({ExceptionType})")]

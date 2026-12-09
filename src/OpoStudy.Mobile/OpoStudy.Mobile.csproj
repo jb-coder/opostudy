@@ -33,7 +33,7 @@
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
@@ -64,6 +64,7 @@
 		<PackageReference Include="Xamarin.AndroidX.Credentials" />
 		<PackageReference Include="Xamarin.AndroidX.Credentials.PlayServicesAuth" />
 		<PackageReference Include="Xamarin.GoogleAndroid.Libraries.Identity.GoogleId" />
+		<PackageReference Include="Xamarin.Firebase.Crashlytics" />
 	</ItemGroup>
 
 	<!-- Firebase configuration (not versioned: .gitignore + gitleaks). Copy it by hand locally; release.yml writes it from a secret.
@@ -75,6 +76,17 @@
 	<ItemGroup Condition="Exists('$(GoogleServicesFile)')">
 		<EmbeddedResource Include="$(GoogleServicesFile)" LogicalName="google-services.json" />
 	</ItemGroup>
+
+	<!-- Generates the Android resources (google_app_id...) that FirebaseInitProvider needs to start FirebaseApp, hence Crashlytics.
+	     Release only: Debug and CI builds have no FirebaseApp and run with the null crash reporter. -->
+	<ItemGroup Condition="'$(Configuration)' == 'Release' And Exists('$(GoogleServicesFile)')">
+		<GoogleServicesJson Include="$(GoogleServicesFile)" />
+	</ItemGroup>
+
+	<!-- Local crash test: -p:CrashTest=true compiles the "Forzar fallo" button in Settings. Never set in normal builds. -->
+	<PropertyGroup Condition="'$(CrashTest)' == 'true'">
+		<DefineConstants>$(DefineConstants);CRASH_TEST</DefineConstants>
+	</PropertyGroup>
 
 	<Target Name="RequireGoogleServices" BeforeTargets="BeforeBuild" Condition="'$(Configuration)' == 'Release' And !Exists('$(GoogleServicesFile)')">
 		<Error Text="Missing Platforms/Android/google-services.json (required in Release). Download it from the Firebase console, or in CI set the GOOGLE_SERVICES_JSON_BASE64 secret." />

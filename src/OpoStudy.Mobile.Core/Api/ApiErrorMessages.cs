@@ -16,11 +16,23 @@ public static class ApiErrorMessages
     public const string Timeout = "El servidor tarda demasiado en responder. Inténtalo de nuevo.";
     public const string Unexpected = "Ha ocurrido un error inesperado.";
 
+    /// <summary>
+    /// Raised when <see cref="From"/> gets an exception it cannot classify (the result is <see cref="Unexpected"/>).
+    /// Cancellations are not reported: leaving a screen is not a failure.
+    /// </summary>
+    public static event Action<Exception>? UnexpectedErrorObserved;
+
     public static string From(Exception exception)
     {
         ArgumentNullException.ThrowIfNull(exception);
 
-        return Classify(exception) ?? Unexpected;
+        var message = Classify(exception);
+        if (message is null && exception is not OperationCanceledException)
+        {
+            UnexpectedErrorObserved?.Invoke(exception);
+        }
+
+        return message ?? Unexpected;
     }
 
     /// <summary>Walks the exception tree (inner exceptions and aggregates) and returns the first known classification.</summary>
