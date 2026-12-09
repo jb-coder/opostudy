@@ -79,12 +79,13 @@ public sealed record SummaryItem(
     string Explanation,
     string LegalReference,
     string? SelectedAnswer = null,
-    string? CorrectAnswer = null)
+    string? CorrectAnswer = null,
+    bool IsAnswered = true)
 {
     public const string UnansweredText = "Sin responder";
 
-    /// <summary>The question has no answer (a finished quiz synchronized with gaps).</summary>
-    public bool IsUnanswered => SelectedAnswer is null;
+    /// <summary>The question has no answer (a finished quiz synchronized with gaps): it has no feedback.</summary>
+    public bool IsUnanswered => !IsAnswered;
 
     public string ResultText => IsUnanswered ? UnansweredText : IsCorrect ? "Acertada" : "Fallada";
 
@@ -92,8 +93,8 @@ public sealed record SummaryItem(
 
     public string CorrectAnswerText => $"Respuesta correcta: {CorrectAnswer}";
 
-    /// <summary>The user's answer is shown whenever there is one.</summary>
-    public bool ShowSelectedAnswer => !IsUnanswered;
+    /// <summary>The user's answer is shown whenever there is one and its text is known.</summary>
+    public bool ShowSelectedAnswer => IsAnswered && SelectedAnswer is not null;
 
     /// <summary>The correct answer is shown only after a wrong answer, where it differs from the user's.</summary>
     public bool ShowCorrectAnswer => !IsUnanswered && !IsCorrect && CorrectAnswer is not null;
@@ -1001,7 +1002,8 @@ public sealed partial class QuizViewModel(
                 q.Feedback?.Explanation ?? string.Empty,
                 q.Feedback?.LegalReference ?? string.Empty,
                 OptionText(q, q.Feedback?.SelectedOptionId),
-                OptionText(q, q.Feedback?.CorrectOptionId))),
+                OptionText(q, q.Feedback?.CorrectOptionId),
+                IsAnswered: q.Feedback is not null)),
         ];
         QuizXpText = IsOffline ? PendingSyncText : _quizXp > 0 ? LevelCard.QuizTotalText(_quizXp) : string.Empty;
         Progress = 1;

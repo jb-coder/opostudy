@@ -8,6 +8,7 @@ using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.QuizHistory;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
 
@@ -19,7 +20,8 @@ public sealed class QuizHistoryViewModelTests
 {
     private const int PageSize = 20;
 
-    private static readonly DateTimeOffset Started = new(2026, 11, 24, 12, 0, 0, TimeSpan.Zero);
+    // Noon in the local time zone: the displayed date is the same in every zone the tests run in.
+    private static readonly DateTimeOffset Started = new(new DateTime(2026, 11, 24, 12, 0, 0, DateTimeKind.Local));
 
     private readonly IOpoStudyApi _api = Substitute.For<IOpoStudyApi>();
 
@@ -88,6 +90,70 @@ public sealed class QuizHistoryViewModelTests
         sut.Items.Count.ShouldBe(PageSize + 2);
         sut.CanLoadMore.ShouldBeFalse();
         await _api.Received(1).GetQuizzesAsync(PageSize, PageSize, true, Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task LoadMoreCommand_PageWithAlreadyShownQuiz_SkipsItAndKeepsTheServerOffset()
+    {
+        var first = Page(PageSize);
+        GivenPage(0, first);
+        // A quiz started between pages pushes the last one of the first page into the second.
+        List<QuizSummaryResponse> second = [first[^1], .. Page(PageSize - 1)];
+        GivenPage(PageSize, second);
+        GivenPage(PageSize * 2, Page(1));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.LoadMoreCommand.ExecuteAsync(null);
+        await sut.LoadMoreCommand.ExecuteAsync(null);
+
+        sut.Items.Count.ShouldBe(PageSize * 2);
+        sut.Items.Select(i => i.Id).ShouldBeUnique();
+        await _api.Received(1).GetQuizzesAsync(PageSize * 2, PageSize, true, Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task LoadMoreCommand_Offline_KeepsItemsAndShowsConnectionMessage()
+    {
+        GivenPage(0, Page(PageSize));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _offline.State.ReportConnectivityFailure();
+
+        await sut.LoadMoreCommand.ExecuteAsync(null);
+
+        sut.Items.Count.ShouldBe(PageSize);
+        sut.ErrorMessage.ShouldBe(QuizHistoryTexts.NeedsConnection);
+        await _api.DidNotReceive().GetQuizzesAsync(PageSize, PageSize, true, Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task LoadMoreCommand_ConnectivityFailure_KeepsItemsAndShowsConnectionMessage()
+    {
+        GivenPage(0, Page(PageSize));
+        _api.GetQuizzesAsync(PageSize, PageSize, true, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException("down"));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.LoadMoreCommand.ExecuteAsync(null);
+
+        sut.Items.Count.ShouldBe(PageSize);
+        sut.ErrorMessage.ShouldBe(QuizHistoryTexts.NeedsConnection);
+    }
+
+    [Fact]
+    public async Task LoadMoreCommand_ServerError_KeepsItemsAndShowsError()
+    {
+        GivenPage(0, Page(PageSize));
+        _api.GetQuizzesAsync(PageSize, PageSize, true, Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException("boom"));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.LoadMoreCommand.ExecuteAsync(null);
+
+        sut.Items.Count.ShouldBe(PageSize);
+        sut.HasError.ShouldBeTrue();
+        sut.CanLoadMore.ShouldBeTrue();
     }
 
     [Fact]
@@ -175,7 +241,7 @@ public sealed class QuizHistoryViewModelTests
         item.DateText.ShouldBe("24 nov 2026");
         item.ScoreText.ShouldBe("7 aciertos · 3 fallos");
         item.StatusText.ShouldBe("Terminado");
-        item.AccessibleText.ShouldBe("Tema 1. 24 nov 2026 · 7 aciertos · 3 fallos · Terminado");
+        item.DetailText.ShouldBe("24 nov 2026 · 7 aciertos · 3 fallos · Terminado");
     }
 
     [Fact]

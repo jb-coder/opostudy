@@ -946,7 +946,7 @@ public sealed class QuizViewModelTests
     [Fact]
     public void SummaryItem_QuestionWithoutAnswer_ShowsSinResponder()
     {
-        var item = new SummaryItem(2, "Statement 2", false, string.Empty, string.Empty);
+        var item = new SummaryItem(2, "Statement 2", false, string.Empty, string.Empty, IsAnswered: false);
 
         item.ResultText.ShouldBe("Sin responder");
         item.IsUnanswered.ShouldBeTrue();
@@ -954,6 +954,19 @@ public sealed class QuizViewModelTests
         item.ShowSelectedAnswer.ShouldBeFalse();
         item.ShowCorrectAnswer.ShouldBeFalse();
         item.ShowDetails.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void SummaryItem_AnsweredWithUnknownOptionText_IsNotShownAsUnanswered()
+    {
+        var item = new SummaryItem(3, "Statement 3", false, "Explanation", "Art. 1 CE", SelectedAnswer: null, CorrectAnswer: "Option 1");
+
+        item.IsUnanswered.ShouldBeFalse();
+        item.ResultText.ShouldBe("Fallada");
+        item.IsIncorrect.ShouldBeTrue();
+        item.ShowDetails.ShouldBeTrue();
+        item.ShowSelectedAnswer.ShouldBeFalse();
+        item.ShowCorrectAnswer.ShouldBeTrue();
     }
 
     [Fact]

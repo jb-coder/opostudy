@@ -2,7 +2,7 @@
 
 - **Issue:** #184
 - **Milestone:** v0.10.0
-- **Estado:** borrador
+- **Estado:** implementada
 
 ## Objetivo
 Hoy la app solo enseña el último test sin terminar (Inicio, `GET /quizzes?take=1`). No hay forma de volver a un test anterior para repasar qué se respondió y por qué se falló. Esta feature añade una pantalla **Historial de tests** con los tests realizados. Al pulsar uno se abre su resumen, con tu respuesta, la correcta, la aclaración y la fuente de cada pregunta.
@@ -41,14 +41,14 @@ Sin cambios ni migración.
 ### App
 - **`QuizHistoryViewModel`** (`Mobile.Core/ViewModels`): copia el patrón de `GradingsViewModel`:
   - `PageSize = 20`, `Items`, `IsEmpty`, `NeedsConnection`, `CanLoadMore`.
-  - `LoadCommand` y `LoadMoreCommand` (`skip = Items.Count`), siempre con `startedOnly: true`.
+  - `RefreshCommand` y `LoadMoreCommand`, siempre con `startedOnly: true`. El `skip` cuenta los tests recibidos del servidor, no `Items.Count`: los ids repetidos entre páginas se descartan sin desplazar el offset. Sin conexión, «Cargar más» avisa y conserva lo cargado.
   - `OpenCommand(item)` → `navigation.GoToAsync(Routes.Quiz, { [QueryKeys.QuizId] = item.Id })`.
 - **`QuizHistoryItem`** (record de presentación):
   - `Title` = `QuizTitles.For(summary)`.
   - `DateText`: fecha local de `StartedAt` en formato `d MMM yyyy`, cultura es-ES.
   - `ScoreText` = «X aciertos · Y fallos», reutilizando el formato de `QuizViewModel`; extráelo a `QuizTitles` si hace falta compartirlo.
   - `StatusText` = «Terminado» si `FinishedAt != null`; si no, «En curso · N de M respondidas».
-  - `AccessibleText` que une todo lo anterior para TalkBack.
+  - `DetailText` une fecha, resultado y estado. La fila (`ListRow`) se lee en TalkBack como «Título. DetailText».
 - **`QuizHistoryPage`** (`Mobile/Views`):
   - `CollectionView` con cabecera y estados, como `GradingsPage`, usando los estilos del sistema de diseño (`docs/diseno/sistema-diseno.md`).
   - Cada fila es una tarjeta pulsable con área táctil ≥ 48 dp.
@@ -58,7 +58,7 @@ Sin cambios ni migración.
 - **Resumen de `QuizPage`:**
   - `SummaryItem` gana `SelectedAnswer` y `CorrectAnswer` (texto de la opción). Se buscan en `QuestionState.Options` por `Feedback.SelectedOptionId` y `Feedback.CorrectOptionId`.
   - En una acertada se muestra solo «Tu respuesta: …». En una fallada se muestran las dos.
-  - Una pregunta sin responder en un test terminado (puede pasar en los sincronizados) muestra «Sin responder».
+  - Una pregunta sin `Feedback` en un test terminado (puede pasar en los sincronizados) muestra «Sin responder».
 - Textos de usuario en español, en una clase `QuizHistoryTexts`, como `StatsTexts`.
 
 ## Seguridad
@@ -68,16 +68,16 @@ Sin cambios ni migración.
 - No hacen falta secretos.
 
 ## Criterios de aceptación
-- [ ] `GET /quizzes?startedOnly=true` no devuelve tests sin respuestas y pagina bien (`skip/take` sobre los ya filtrados).
-- [ ] Sin `startedOnly`, la respuesta es idéntica a la actual (Inicio no cambia).
-- [ ] Estadísticas muestra «Ver historial de tests» cuando hay datos y abre la pantalla.
-- [ ] El historial lista los tests del más reciente al más antiguo, con título, fecha, aciertos/fallos y estado.
-- [ ] «Cargar más» añade la página siguiente y desaparece cuando no hay más.
-- [ ] Sin conexión se muestra el aviso de conexión con «Reintentar». Sin tests, un estado vacío con acción para hacer un test.
-- [ ] Al pulsar un test terminado se ve su resumen con tu respuesta, la correcta (si fallaste), la aclaración y la fuente. Al pulsar uno en curso, se retoma.
+- [x] `GET /quizzes?startedOnly=true` no devuelve tests sin respuestas y pagina bien (`skip/take` sobre los ya filtrados).
+- [x] Sin `startedOnly`, la respuesta es idéntica a la actual (Inicio no cambia).
+- [x] Estadísticas muestra «Ver historial de tests» cuando hay datos y abre la pantalla.
+- [x] El historial lista los tests del más reciente al más antiguo, con título, fecha, aciertos/fallos y estado.
+- [x] «Cargar más» añade la página siguiente y desaparece cuando no hay más.
+- [x] Sin conexión se muestra el aviso de conexión con «Reintentar». Sin tests, un estado vacío con acción para hacer un test.
+- [x] Al pulsar un test terminado se ve su resumen con tu respuesta, la correcta (si fallaste), la aclaración y la fuente. Al pulsar uno en curso, se retoma.
 - [ ] TalkBack lee cada fila como una sola unidad con título, fecha, resultado y estado.
-- [ ] Tema claro, tema oscuro y fuente al 200 % sin cortes ni solapes.
-- [ ] Roadmap del ADR y CHANGELOG (`[Unreleased]`) actualizados.
+- [x] Tema claro, tema oscuro y fuente al 200 % sin cortes ni solapes.
+- [x] Roadmap del ADR y CHANGELOG (`[Unreleased]`) actualizados.
 
 ## Plan de tests
 - **Unitarios** (`OpoStudy.Mobile.Core.Tests`):

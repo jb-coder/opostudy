@@ -38,9 +38,6 @@ public sealed record QuizHistoryItem(QuizSummaryResponse Quiz)
 
     /// <summary>Date, score and status joined with " · ": the detail line of the row.</summary>
     public string DetailText => $"{DateText} · {ScoreText} · {StatusText}";
-
-    /// <summary>Everything the row says, in one sentence for the screen reader.</summary>
-    public string AccessibleText => $"{Title}. {DetailText}";
 }
 
 /// <summary>History of the quizzes the user has started (newest first), paginated.</summary>
@@ -56,6 +53,9 @@ public sealed partial class QuizHistoryViewModel(
     internal const int PageSize = 20;
 
     public ObservableCollection<QuizHistoryItem> Items { get; } = [];
+
+    // Quizzes received from the server so far: the next skip. Items.Count falls behind it when duplicates are dropped.
+    private int _loadedCount;
 
     [ObservableProperty]
     public partial bool IsEmpty { get; set; }
@@ -107,6 +107,7 @@ public sealed partial class QuizHistoryViewModel(
             var page = await api.GetQuizzesAsync(0, PageSize, startedOnly: true, cancellationToken);
             NeedsConnection = false;
             Items.Clear();
+            _loadedCount = page.Count;
             Append(page);
         }
         catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
@@ -135,15 +136,28 @@ public sealed partial class QuizHistoryViewModel(
     private async Task LoadMoreAsync(CancellationToken cancellationToken)
     {
         ErrorMessage = null;
+        if (OfflineState.IsOffline)
+        {
+            // What is already loaded stays on screen.
+            ErrorMessage = QuizHistoryTexts.NeedsConnection;
+            return;
+        }
+
         IsBusy = true;
         try
         {
-            var page = await api.GetQuizzesAsync(Items.Count, PageSize, startedOnly: true, cancellationToken);
+            var page = await api.GetQuizzesAsync(_loadedCount, PageSize, startedOnly: true, cancellationToken);
+            _loadedCount += page.Count;
 
             // A quiz started between pages shifts the offset: ids already shown are skipped.
             var known = Items.Select(i => i.Id).ToHashSet();
             Append([.. page.Where(q => !known.Contains(q.Id))]);
             CanLoadMore = page.Count >= PageSize;
+        }
+        catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
+        {
+            LogLoadFailed(ex, ex.GetType().FullName);
+            ErrorMessage = QuizHistoryTexts.NeedsConnection;
         }
         catch (OperationCanceledException)
         {
@@ -201,6 +215,7 @@ public sealed partial class QuizHistoryViewModel(
     private void ShowNeedsConnection()
     {
         Items.Clear();
+        _loadedCount = 0;
         IsEmpty = false;
         CanLoadMore = false;
         NeedsConnection = true;
