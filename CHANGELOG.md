@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-09
+
+Repaso y pulido de la app: historial de tests con el detalle de cada respuesta y selectores con el aspecto del sistema de diseño.
+
 ### Añadido
 
 - Historial de tests en Estadísticas («Ver historial de tests»): lista los tests empezados y permite abrir su resumen o retomarlos (#184).
@@ -13,6 +17,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Cambiado
 
 - El resumen de un test muestra tu respuesta y la respuesta correcta de cada pregunta, y marca como «Sin responder» las que quedaron en blanco (#184).
+- Selectores rediseñados (oposición, preguntas por test, hora del aviso y fecha del examen): marco de campo con icono de despliegue y diálogos con los colores de la app en tema claro y oscuro (#181).
+
+### Mantenimiento
+
+- Refit.HttpClientFactory alineado con Refit 17.1.0 (#168).
 
 ## [0.9.0] - 2026-12-09
 
@@ -221,7 +230,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/jb-coder/opostudy/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/jb-coder/opostudy/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/jb-coder/opostudy/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/jb-coder/opostudy/compare/v0.6.0...v0.7.0
