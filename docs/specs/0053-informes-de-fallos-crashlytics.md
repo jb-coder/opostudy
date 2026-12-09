@@ -66,10 +66,10 @@ Se lanza en `From(exception)` solo cuando la clasificación es `null` (resultado
 - Debug y la CI (`-c Debug`, sin secrets) no procesan `google-services.json` → no hay `FirebaseApp` → `NullCrashReporter`. La CI no cambia.
 - `AndroidManifest.xml`: `<meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />`. Así no se envía nada hasta que la app decida según la preferencia.
 - **Build ID:** sin el plugin de Gradle, Crashlytics puede abortar al arrancar con «The Crashlytics build ID is missing». Si pasa, se añade el string resource `com.google.firebase.crashlytics.mapping_file_id` (valor fijo, p. ej. `none`; no se suben mappings) en `Platforms/Android/Resources/values/`. Se comprueba en la prueba manual en Release y se documenta en el PR lo que hizo falta.
-- **Fallo de prueba:** con `-p:CrashTest=true` se define la constante `CRASH_TEST`. Con ella, Ajustes muestra un botón «Forzar fallo» que lanza `InvalidOperationException("Crash test")` desde un comando. Sin la propiedad, ni el botón ni el código llegan al APK.
+- **Fallo de prueba:** con `-p:CrashTest=true` se define la constante `CRASH_TEST`. Con ella, Ajustes muestra un botón «Forzar fallo» que lanza `InvalidOperationException("Crash test")`. Los botones se añaden desde `SettingsPage.xaml.cs` bajo `#if CRASH_TEST` con manejadores de clic, porque la constante solo existe en el proyecto Mobile (Mobile.Core no la recibe). Sin la propiedad, ni el botón ni el código llegan al APK.
 
 **Ajustes (`SettingsViewModel` + `SettingsPage`):**
-- Sección «Privacidad», después de la de recordatorio y siguiendo el patrón de su fila con `Switch`: título «Enviar informes de fallos» y texto secundario «Si la app se cierra de forma inesperada, envía un informe técnico para poder arreglarlo. No incluye tu correo ni tus respuestas.»
+- Sección «Privacidad», después de la de recordatorio y siguiendo el patrón de su fila con `Switch`: título «Enviar informes de fallos» y texto secundario «Si la app se cierra de forma inesperada, envía un informe técnico (qué ha fallado y en qué versión) para poder arreglarlo.»
 - `CrashReportsEnabled` (bool) se inicializa desde `ICrashReportSettings`. Al cambiar: guarda la preferencia y llama a `CrashReportingService` para que lo aplique.
 - Visible también en Debug (no hace nada) para poder revisar la pantalla en el emulador.
 

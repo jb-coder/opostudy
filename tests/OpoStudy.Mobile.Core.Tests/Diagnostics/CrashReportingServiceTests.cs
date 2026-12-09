@@ -35,6 +35,25 @@ public sealed class CrashReportingServiceTests
     }
 
     [Fact]
+    public void Initialize_ThrowingReporter_DoesNotPropagate()
+    {
+        _reporter.When(r => r.SetCollectionEnabled(Arg.Any<bool>())).Do(_ => throw new InvalidOperationException("boom"));
+
+        Should.NotThrow(() => new CrashReportingService(_reporter, _settings).Initialize());
+    }
+
+    [Fact]
+    public void SetEnabled_ThrowingReporter_SavesAndDoesNotPropagate()
+    {
+        _reporter.When(r => r.SetCollectionEnabled(Arg.Any<bool>())).Do(_ => throw new InvalidOperationException("boom"));
+        var sut = new CrashReportingService(_reporter, _settings);
+
+        Should.NotThrow(() => sut.SetEnabled(false));
+
+        _settings.Enabled.ShouldBeFalse();
+    }
+
+    [Fact]
     public void Enabled_ReflectsSettings()
     {
         _settings.Enabled.Returns(false);

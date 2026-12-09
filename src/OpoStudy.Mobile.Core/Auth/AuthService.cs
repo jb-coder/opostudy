@@ -71,16 +71,18 @@ public sealed partial class AuthService(
             {
                 store.Remove(SessionKey);
             }
-            else
-            {
-                crashReporter.SetUserId(UserId);
-            }
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             LogRestoreFailed(ex.GetType().Name);
             _session = null;
             store.Remove(SessionKey);
+            return;
+        }
+
+        if (_session is not null)
+        {
+            TrySetCrashUserId(UserId);
         }
     }
 
@@ -239,14 +241,28 @@ public sealed partial class AuthService(
     {
         await store.SetAsync(SessionKey, JsonSerializer.Serialize(session, AuthSessionJsonContext.Default.AuthSession));
         _session = session;
-        crashReporter.SetUserId(UserId);
+        TrySetCrashUserId(UserId);
     }
 
     private void ClearSession()
     {
         _session = null;
         store.Remove(SessionKey);
-        crashReporter.SetUserId(null);
+        TrySetCrashUserId(null);
+    }
+
+    /// <summary>Telemetry must never clear the session nor fail a sign-in: a throwing reporter is ignored.</summary>
+    private void TrySetCrashUserId(string? userId)
+    {
+        try
+        {
+            crashReporter.SetUserId(userId);
+        }
+#pragma warning disable CA1031 // Intentional: a failing crash reporter must never affect authentication.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
+        }
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Stored session could not be restored ({ExceptionType})")]

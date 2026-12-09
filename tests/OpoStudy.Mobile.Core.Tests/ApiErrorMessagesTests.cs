@@ -123,6 +123,40 @@ public sealed class ApiErrorMessagesTests
     }
 
     [Fact]
+    public void From_ThrowingSubscriber_DoesNotThrowAndReturnsUnexpected()
+    {
+        var observed = new List<Exception>();
+        var exception = new InvalidOperationException("boom");
+        static void Throwing(Exception e) => throw new InvalidOperationException("subscriber");
+        void Recording(Exception e) => observed.Add(e);
+        ApiErrorMessages.UnexpectedErrorObserved += Throwing;
+        ApiErrorMessages.UnexpectedErrorObserved += Recording;
+        try
+        {
+            ApiErrorMessages.From(exception).ShouldBe(ApiErrorMessages.Unexpected);
+        }
+        finally
+        {
+            ApiErrorMessages.UnexpectedErrorObserved -= Throwing;
+            ApiErrorMessages.UnexpectedErrorObserved -= Recording;
+        }
+
+        observed.ShouldBe([exception]);
+    }
+
+    [Fact]
+    public void IsUnexpected_UnclassifiedException_IsTrue() =>
+        ApiErrorMessages.IsUnexpected(new InvalidOperationException("boom")).ShouldBeTrue();
+
+    [Fact]
+    public void IsUnexpected_ExpectedFailures_IsFalse()
+    {
+        ApiErrorMessages.IsUnexpected(new OperationCanceledException()).ShouldBeFalse();
+        ApiErrorMessages.IsUnexpected(new HttpRequestException("down")).ShouldBeFalse();
+        ApiErrorMessages.IsUnexpected(new AggregateException(new TaskCanceledException())).ShouldBeFalse();
+    }
+
+    [Fact]
     public async Task From_ClassifiedOrCancelledExceptions_DoNotRaiseUnexpectedErrorObserved()
     {
         var apiException = await CreateApiExceptionAsync(HttpStatusCode.InternalServerError, null);

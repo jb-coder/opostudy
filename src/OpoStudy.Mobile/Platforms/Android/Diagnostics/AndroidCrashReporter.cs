@@ -16,42 +16,84 @@ public sealed class AndroidCrashReporter : ICrashReporter
     /// <summary>Static: <c>MainApplication</c> records from its own instance, and the preference applies process-wide.</summary>
     private static volatile bool _enabled;
 
-    public bool IsAvailable => IsFirebaseAvailable(global::Android.App.Application.Context);
+    /// <summary>
+    /// Telemetry must never affect the app: every member swallows any Java or .NET exception on purpose.
+    /// </summary>
+    public bool IsAvailable
+    {
+        get
+        {
+            try
+            {
+                return IsFirebaseAvailable(global::Android.App.Application.Context);
+            }
+#pragma warning disable CA1031 // Intentional: a failing telemetry call must never reach the app.
+            catch (Exception)
+#pragma warning restore CA1031
+            {
+                return false;
+            }
+        }
+    }
 
     /// <summary>True when Firebase was initialized from <c>google-services.json</c>.</summary>
     public static bool IsFirebaseAvailable(Context context) => FirebaseApp.GetApps(context).Count > 0;
 
     public void SetCollectionEnabled(bool enabled)
     {
-        if (!IsAvailable)
+        try
         {
-            return;
-        }
+            if (!IsAvailable)
+            {
+                return;
+            }
 
-        _enabled = enabled;
-        var crashlytics = FirebaseCrashlytics.Instance;
-        crashlytics.SetCrashlyticsCollectionEnabled(Java.Lang.Boolean.ValueOf(enabled));
-        if (!enabled)
+            _enabled = enabled;
+            var crashlytics = FirebaseCrashlytics.Instance;
+            crashlytics.SetCrashlyticsCollectionEnabled(Java.Lang.Boolean.ValueOf(enabled));
+            if (!enabled)
+            {
+                crashlytics.DeleteUnsentReports();
+            }
+        }
+#pragma warning disable CA1031 // Intentional: a failing telemetry call must never reach the app.
+        catch (Exception)
+#pragma warning restore CA1031
         {
-            crashlytics.DeleteUnsentReports();
         }
     }
 
     public void SetUserId(string? userId)
     {
-        if (IsAvailable)
+        try
         {
-            FirebaseCrashlytics.Instance.SetUserId(userId ?? string.Empty);
+            if (IsAvailable)
+            {
+                FirebaseCrashlytics.Instance.SetUserId(userId ?? string.Empty);
+            }
+        }
+#pragma warning disable CA1031 // Intentional: a failing telemetry call must never reach the app.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
         }
     }
 
     public void RecordNonFatal(Exception exception)
     {
-        if (!IsAvailable || !_enabled)
+        try
         {
-            return;
-        }
+            if (!IsAvailable || !_enabled)
+            {
+                return;
+            }
 
-        FirebaseCrashlytics.Instance.RecordException(Java.Lang.Throwable.FromException(exception));
+            FirebaseCrashlytics.Instance.RecordException(Java.Lang.Throwable.FromException(exception));
+        }
+#pragma warning disable CA1031 // Intentional: a failing telemetry call must never reach the app.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
+        }
     }
 }

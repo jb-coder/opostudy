@@ -249,6 +249,18 @@ public sealed class SettingsViewModelTests
     }
 
     [Fact]
+    public void CrashReportsEnabled_ReEnabled_SavesAndApplies()
+    {
+        _preferences.Values[PreferencesCrashReportSettings.EnabledKey] = "false";
+        var sut = CreateSut();
+
+        sut.CrashReportsEnabled = true;
+
+        _preferences.Values[PreferencesCrashReportSettings.EnabledKey].ShouldBe("true");
+        _crashReporter.Received(1).SetCollectionEnabled(true);
+    }
+
+    [Fact]
     public async Task ReminderEnabled_SwitchedOnWithPermission_EnablesAndSchedules()
     {
         var sut = CreateSut();

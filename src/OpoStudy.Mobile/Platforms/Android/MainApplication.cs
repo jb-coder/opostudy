@@ -36,7 +36,13 @@ public class MainApplication : MauiApplication
         }
 
         TaskScheduler.UnobservedTaskException += (_, args) =>
-            new AndroidCrashReporter().RecordNonFatal(args.Exception);
+        {
+            // Same rule as ApiErrorMessages: expected failures (cancellation, network, HTTP, Firebase auth) are not reported.
+            if (OpoStudy.Mobile.Core.Api.ApiErrorMessages.IsUnexpected(args.Exception))
+            {
+                new AndroidCrashReporter().RecordNonFatal(args.Exception);
+            }
+        };
     }
 #endif
 
