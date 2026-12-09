@@ -221,12 +221,17 @@
                                             <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Wrong}" IsVisible="{Binding IsIncorrect}" />
                                             <Label Text="{Binding ResultText}" Style="{StaticResource AnswerCorrectLabel}" VerticalOptions="Center">
                                                 <Label.Triggers>
-                                                    <DataTrigger TargetType="Label" Binding="{Binding IsCorrect}" Value="False">
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsIncorrect}" Value="True">
                                                         <Setter Property="Style" Value="{StaticResource AnswerWrongLabel}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsUnanswered}" Value="True">
+                                                        <Setter Property="Style" Value="{StaticResource CaptionLabel}" />
                                                     </DataTrigger>
                                                 </Label.Triggers>
                                             </Label>
                                         </HorizontalStackLayout>
+                                        <Label Text="{Binding SelectedAnswerText}" IsVisible="{Binding ShowSelectedAnswer}" />
+                                        <Label Text="{Binding CorrectAnswerText}" IsVisible="{Binding ShowCorrectAnswer}" />
                                         <VerticalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding ShowDetails}">
                                             <Label Text="{Binding Explanation}" />
                                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding ReferenceText}" />

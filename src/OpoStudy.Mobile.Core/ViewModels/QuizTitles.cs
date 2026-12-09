@@ -60,6 +60,12 @@ public static class QuizTitles
         return quiz.TopicTitle is { } topic ? ForTopic(topic, review) : ForExam(review);
     }
 
+    /// <summary>"{n} aciertos · {m} fallos", with the singular for one.</summary>
+    public static string ScoreText(int correct, int incorrect) =>
+        string.Create(
+            CultureInfo.InvariantCulture,
+            $"{correct} {(correct == 1 ? "acierto" : "aciertos")} · {incorrect} {(incorrect == 1 ? "fallo" : "fallos")}");
+
     /// <summary>"1 pregunta fallada" / "{n} preguntas falladas".</summary>
     public static string MistakeTotalText(int count) => count == 1
         ? "1 pregunta fallada"

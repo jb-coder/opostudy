@@ -439,6 +439,58 @@ public sealed class QuizzesEndpointsTests(ApiFactory factory)
         page.Select(p => p.Id).ShouldBe([second.Id]);
     }
 
+    [Fact]
+    public async Task ListQuizzes_StartedOnly_ExcludesQuizzesWithoutAnswers()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var started = await CreateQuizAsync(client, content.Exam.Id, null, 2);
+        await CreateQuizAsync(client, content.Exam.Id, null, 2);
+        await AnswerFirstQuestionAsync(client, content, started);
+
+        var history = await client.GetFromJsonAsync<List<QuizSummaryResponse>>(new Uri("/api/v1/quizzes?startedOnly=true", UriKind.Relative), Ct);
+
+        history.ShouldNotBeNull();
+        history.Select(h => h.Id).ShouldBe([started.Id]);
+    }
+
+    [Fact]
+    public async Task ListQuizzes_StartedOnlyWithPaging_PagesOverFilteredQuizzes()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var oldest = await CreateQuizAsync(client, content.Exam.Id, null, 2);
+        var middle = await CreateQuizAsync(client, content.Exam.Id, null, 2);
+        await CreateQuizAsync(client, content.Exam.Id, null, 2);
+        var newest = await CreateQuizAsync(client, content.Exam.Id, null, 2);
+        await AnswerFirstQuestionAsync(client, content, oldest);
+        await AnswerFirstQuestionAsync(client, content, middle);
+        await AnswerFirstQuestionAsync(client, content, newest);
+
+        var first = await client.GetFromJsonAsync<List<QuizSummaryResponse>>(new Uri("/api/v1/quizzes?startedOnly=true&skip=0&take=2", UriKind.Relative), Ct);
+        var second = await client.GetFromJsonAsync<List<QuizSummaryResponse>>(new Uri("/api/v1/quizzes?startedOnly=true&skip=2&take=2", UriKind.Relative), Ct);
+
+        first.ShouldNotBeNull();
+        second.ShouldNotBeNull();
+        first.Select(p => p.Id).ShouldBe([newest.Id, middle.Id]);
+        second.Select(p => p.Id).ShouldBe([oldest.Id]);
+    }
+
+    [Fact]
+    public async Task ListQuizzes_WithoutStartedOnly_IncludesQuizzesWithoutAnswers()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var started = await CreateQuizAsync(client, content.Exam.Id, null, 2);
+        var untouched = await CreateQuizAsync(client, content.Exam.Id, null, 2);
+        await AnswerFirstQuestionAsync(client, content, started);
+
+        var history = await client.GetFromJsonAsync<List<QuizSummaryResponse>>(QuizzesUri, Ct);
+
+        history.ShouldNotBeNull();
+        history.Select(h => h.Id).ShouldBe([untouched.Id, started.Id]);
+    }
+
     [Theory]
     [InlineData("take=0")]
     [InlineData("take=51")]
@@ -454,6 +506,13 @@ public sealed class QuizzesEndpointsTests(ApiFactory factory)
     }
 
     // ---- Helpers ----
+
+    private static async Task AnswerFirstQuestionAsync(HttpClient client, SeededContent content, QuizResponse quiz)
+    {
+        var question = content.Questions[quiz.Questions[0].QuestionId];
+        var option = question.Options.First(o => !o.IsCorrect);
+        (await AnswerAsync(client, quiz.Id, question.Id, option.Id)).StatusCode.ShouldBe(HttpStatusCode.OK);
+    }
 
     private static async Task<QuizResponse> CreateQuizAsync(HttpClient client, Guid examId, Guid? topicId, int questionCount)
     {

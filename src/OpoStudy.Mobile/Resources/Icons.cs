@@ -31,4 +31,7 @@ public static class Icons
     public const string Offline = "\uE648";        // wifi_off
     public const string Warning = "\uF083";        // warning
     public const string Partial = "\uEB37";        // contrast
+    public const string ExpandMore = "\uE5CF";     // expand_more
+    public const string Calendar = "\uE935";       // calendar_today
+    public const string Clock = "\uEFD6";          // schedule
 }

@@ -1091,6 +1091,16 @@ public sealed class StatsViewModelTests
     }
 
     [Fact]
+    public async Task OpenQuizHistoryCommand_Executed_NavigatesToTheQuizHistory()
+    {
+        var sut = CreateSut();
+
+        await sut.OpenQuizHistoryCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync(Routes.QuizHistory);
+    }
+
+    [Fact]
     public async Task OpenGradingCommand_BestScore_NavigatesWithTheBestGradingId()
     {
         var sut = CreateSut();

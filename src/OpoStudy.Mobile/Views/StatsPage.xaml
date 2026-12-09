@@ -6,6 +6,7 @@
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    xmlns:history="clr-namespace:OpoStudy.Mobile.Core.QuizHistory;assembly=OpoStudy.Mobile.Core"
     xmlns:stats="clr-namespace:OpoStudy.Mobile.Core.Stats;assembly=OpoStudy.Mobile.Core"
     xmlns:plans="clr-namespace:OpoStudy.Mobile.Core.StudyPlans;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
@@ -28,13 +29,14 @@
                 <VerticalStackLayout Spacing="{StaticResource SpaceL}" Padding="{StaticResource ListHeaderPadding}">
                     <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
 
-                    <Picker
-                        Title="{x:Static stats:StatsTexts.ExamLabel}"
-                        ItemsSource="{Binding Exams}"
-                        ItemDisplayBinding="{Binding Name, x:DataType=vm:ExamItem}"
-                        SelectedItem="{Binding SelectedExam}"
-                        IsVisible="{Binding ShowExamPicker}"
-                        SemanticProperties.Description="{x:Static stats:StatsTexts.ExamLabel}" />
+                    <controls:SelectField IsVisible="{Binding ShowExamPicker}">
+                        <Picker
+                            Title="{x:Static stats:StatsTexts.ExamLabel}"
+                            ItemsSource="{Binding Exams}"
+                            ItemDisplayBinding="{Binding Name, x:DataType=vm:ExamItem}"
+                            SelectedItem="{Binding SelectedExam}"
+                            SemanticProperties.Description="{x:Static stats:StatsTexts.ExamLabel}" />
+                    </controls:SelectField>
 
                     <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowInitialLoading}">
                         <ActivityIndicator IsRunning="{Binding ShowInitialLoading}" />
@@ -139,6 +141,12 @@
                             </VerticalStackLayout>
                         </FlexLayout>
                     </Border>
+
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static history:QuizHistoryTexts.OpenHistory}"
+                        Command="{Binding OpenQuizHistoryCommand}"
+                        IsVisible="{Binding ShowStatsBlocks}" />
 
                     <!-- Preparation: coverage (seen / available) and readiness, overall and by topic. The level is always text; colour only reinforces it. -->
                     <Border IsVisible="{Binding HasPlan}">

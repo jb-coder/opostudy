@@ -77,18 +77,36 @@ public sealed record SummaryItem(
     string Statement,
     bool IsCorrect,
     string Explanation,
-    string LegalReference)
+    string LegalReference,
+    string? SelectedAnswer = null,
+    string? CorrectAnswer = null,
+    bool IsAnswered = true)
 {
-    public string ResultText => IsCorrect ? "Acertada" : "Fallada";
+    public const string UnansweredText = "Sin responder";
 
-    public bool IsIncorrect => !IsCorrect;
+    /// <summary>The question has no answer (a finished quiz synchronized with gaps): it has no feedback.</summary>
+    public bool IsUnanswered => !IsAnswered;
+
+    public string ResultText => IsUnanswered ? UnansweredText : IsCorrect ? "Acertada" : "Fallada";
+
+    public string SelectedAnswerText => $"Tu respuesta: {SelectedAnswer}";
+
+    public string CorrectAnswerText => $"Respuesta correcta: {CorrectAnswer}";
+
+    /// <summary>The user's answer is shown whenever there is one and its text is known.</summary>
+    public bool ShowSelectedAnswer => IsAnswered && SelectedAnswer is not null;
+
+    /// <summary>The correct answer is shown only after a wrong answer, where it differs from the user's.</summary>
+    public bool ShowCorrectAnswer => !IsUnanswered && !IsCorrect && CorrectAnswer is not null;
+
+    public bool IsIncorrect => !IsCorrect && !IsUnanswered;
 
     public string NumberedStatement => $"{Number}. {Statement}";
 
     public string ReferenceText => $"Fuente: {LegalReference}";
 
     /// <summary>Failed questions show their explanation and legal reference.</summary>
-    public bool ShowDetails => !IsCorrect;
+    public bool ShowDetails => !IsCorrect && !IsUnanswered;
 }
 
 /// <summary>Quiz screen: one question at a time with immediate feedback, then a summary.</summary>
@@ -963,8 +981,10 @@ public sealed partial class QuizViewModel(
         ScoreText = FormatScore(_correctCount, _incorrectCount);
     }
 
-    private static string FormatScore(int correct, int incorrect) =>
-        $"{correct} {(correct == 1 ? "acierto" : "aciertos")} · {incorrect} {(incorrect == 1 ? "fallo" : "fallos")}";
+    private static string FormatScore(int correct, int incorrect) => QuizTitles.ScoreText(correct, incorrect);
+
+    private static string? OptionText(QuestionState question, Guid? optionId) =>
+        optionId is { } id ? question.Options.FirstOrDefault(o => o.Id == id)?.Text : null;
 
     private void ShowSummary()
     {
@@ -980,7 +1000,10 @@ public sealed partial class QuizViewModel(
                 q.Statement,
                 q.Feedback?.IsCorrect ?? false,
                 q.Feedback?.Explanation ?? string.Empty,
-                q.Feedback?.LegalReference ?? string.Empty)),
+                q.Feedback?.LegalReference ?? string.Empty,
+                OptionText(q, q.Feedback?.SelectedOptionId),
+                OptionText(q, q.Feedback?.CorrectOptionId),
+                IsAnswered: q.Feedback is not null)),
         ];
         QuizXpText = IsOffline ? PendingSyncText : _quizXp > 0 ? LevelCard.QuizTotalText(_quizXp) : string.Empty;
         Progress = 1;

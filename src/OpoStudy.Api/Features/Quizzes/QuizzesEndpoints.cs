@@ -204,7 +204,8 @@ internal static class QuizzesEndpoints
         OpoStudyDbContext db,
         CancellationToken cancellationToken,
         int skip = 0,
-        int take = DefaultTake)
+        int take = DefaultTake,
+        bool startedOnly = false)
     {
         var errors = new Dictionary<string, string[]>();
         if (skip < 0)
@@ -226,11 +227,19 @@ internal static class QuizzesEndpoints
         var userId = user.Id;
 
         // Projection straight from the query: attempts and answers are never materialized.
-        var rows = await db.QuizAttempts
+        var query = db.QuizAttempts
             .AsNoTracking()
             .Where(a => a.UserId == userId)
             // Mock exams have their own routes and cannot be resumed as a quiz (spec 0033).
-            .Where(a => a.Mode != QuizMode.MockExam)
+            .Where(a => a.Mode != QuizMode.MockExam);
+
+        if (startedOnly)
+        {
+            // Applied before Skip/Take so that paging runs over the filtered quizzes (spec 0058).
+            query = query.Where(a => a.Answers.Any(x => x.IsCorrect != null));
+        }
+
+        var rows = await query
             .OrderByDescending(a => a.StartedAt)
             .ThenByDescending(a => a.Id)
             .Skip(skip)

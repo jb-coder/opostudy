@@ -43,6 +43,7 @@ public static class MauiProgram
 #if ANDROID
         ProgressBarTrack.Register();
         ButtonInsets.Register();
+        SelectFieldPlatform.Register();
         CollectionItemFocus.Register();
         PasswordEntrySemantics.Register();
         SelectableLabelSupport.Register();
@@ -159,6 +160,8 @@ public static class MauiProgram
         services.AddTransient<GradingPage>();
         services.AddTransient<GradingsViewModel>();
         services.AddTransient<GradingsPage>();
+        services.AddTransient<QuizHistoryViewModel>();
+        services.AddTransient<QuizHistoryPage>();
         services.AddTransient<StatsViewModel>();
         services.AddTransient<StatsPage>();
         services.AddTransient<ExamDateViewModel>();

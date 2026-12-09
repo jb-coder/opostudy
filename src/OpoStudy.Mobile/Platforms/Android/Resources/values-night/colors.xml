@@ -6,4 +6,11 @@
     <color name="colorPrimaryDark">@color/appBackground</color>
     <!-- Mirrors the dark Primary design token (Colors.xaml). -->
     <color name="colorAccent">#A8BBFF</color>
+    <!-- Mirror the dark Surface, OnSurface, Primary and OnPrimary design tokens (Colors.xaml); used by the native dialogs (styles.xml). -->
+    <color name="dialogSurface">#191C23</color>
+    <color name="dialogOnSurface">#E6E8EE</color>
+    <color name="dialogAccent">#A8BBFF</color>
+    <color name="dialogOnAccent">#0E1F66</color>
+    <!-- Mirrors the dark PrimaryContainer design token (Colors.xaml): header of the calendar and clock dialogs (styles.xml). -->
+    <color name="dialogHeader">#22306B</color>
 </resources>

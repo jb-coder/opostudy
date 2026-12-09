@@ -64,6 +64,10 @@ public interface IOpoStudyApi
     [Get("/api/v1/quizzes")]
     Task<IReadOnlyList<QuizSummaryResponse>> GetQuizzesAsync(int skip, int take, CancellationToken cancellationToken = default);
 
+    /// <summary>Quizzes of the history; with <paramref name="startedOnly"/>, only those with at least one answer.</summary>
+    [Get("/api/v1/quizzes")]
+    Task<IReadOnlyList<QuizSummaryResponse>> GetQuizzesAsync(int skip, int take, bool startedOnly, CancellationToken cancellationToken = default);
+
     [Post("/api/v1/quizzes")]
     Task<QuizResponse> CreateQuizAsync([Body] CreateQuizRequest request, CancellationToken cancellationToken = default);
 

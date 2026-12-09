@@ -757,6 +757,9 @@ public sealed partial class StatsViewModel(
             new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = _examName });
 
     [RelayCommand]
+    private Task OpenQuizHistoryAsync() => navigation.GoToAsync(Routes.QuizHistory);
+
+    [RelayCommand]
     private Task OpenGradingAsync(BestScoreItem item)
     {
         ArgumentNullException.ThrowIfNull(item);
