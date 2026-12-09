@@ -117,6 +117,12 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Sincronización (de un test hecho sin conexión) | `QuizSync` |
   | Supuesto práctico | `PracticalCase` |
   | Formato de un supuesto (de desarrollo o tipo test) | `PracticalCaseFormat` (`Developed`, `Test`) |
+  | Fecha del examen (de un usuario en una oposición) | `ExamDate` |
+  | Días que faltan (para el examen) | `DaysLeft` |
+  | Plan de estudio | `StudyPlan` |
+  | Objetivo diario sugerido | `SuggestedDailyGoal` |
+  | Cobertura (preguntas vistas / disponibles) | `Coverage` |
+  | Preparación (cobertura × acierto) | `Readiness` (`NotStarted`, `Low`, `Medium`, `High`) |
   | Supuesto tipo test | `PracticalCase` con `Format = Test`; sus preguntas son `Question` con `PracticalCaseId` |
   | Test de un supuesto | `QuizAttempt` con `Mode = PracticalCase` |
   | Apartado (de un supuesto) | `PracticalCasePart` |

@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Reviews;
+using OpoStudy.Contracts.StudyPlans;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
@@ -15,6 +16,7 @@ using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
+using OpoStudy.Mobile.Core.StudyPlans;
 using OpoStudy.Mobile.Core.Updates;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
@@ -217,6 +219,7 @@ public sealed partial class HomeViewModel(
                 await LoadLevelAsync(CancellationToken.None);
                 await LoadUnfinishedQuizAsync(CancellationToken.None);
                 await LoadDueReviewsAsync(CancellationToken.None);
+                await LoadStudyPlanAsync(CancellationToken.None);
             }
 
             return;
@@ -236,6 +239,7 @@ public sealed partial class HomeViewModel(
         _levelVersion++;
         _quizVersion++;
         _dueReviewsVersion++;
+        _studyPlanVersion++;
 
         ApiVersion = null;
         ErrorMessage = null;
@@ -267,6 +271,7 @@ public sealed partial class HomeViewModel(
         UnfinishedQuizProgressText = string.Empty;
 
         ApplyDueReviews(null);
+        ApplyStudyPlan(null, null);
         DueReviewErrorMessage = null;
         BuyStreakFreezeCommand.NotifyCanExecuteChanged();
     }
@@ -325,10 +330,14 @@ public sealed partial class HomeViewModel(
             await SyncTimeZoneAsync(me.TimeZone, cancellationToken);
             await synchronizer.SyncAsync(cancellationToken);
             ShowDiscardedNotice();
+
+            // The plan never throws and does not depend on the rest: it loads alongside them.
+            var studyPlan = LoadStudyPlanAsync(cancellationToken);
             await LoadStreakAsync(cancellationToken);
             await LoadLevelAsync(cancellationToken);
             await LoadUnfinishedQuizAsync(cancellationToken);
             await LoadDueReviewsAsync(cancellationToken);
+            await studyPlan;
         }
         catch (Exception ex)
         {
@@ -514,6 +523,125 @@ public sealed partial class HomeViewModel(
             return null;
         }
     }
+
+    /// <summary>Bumped by every study plan load, so a slower, older response never overwrites a newer one.</summary>
+    private int _studyPlanVersion;
+
+    private Guid _planExamId;
+
+    private string _planExamName = string.Empty;
+
+    private DateOnly? _planExamDate;
+
+    private DateOnly _planToday;
+
+    /// <summary>Whether the "Tu examen" card is shown: only when the plan loaded.</summary>
+    [ObservableProperty]
+    public partial bool HasStudyPlan { get; set; }
+
+    /// <summary>Whether the exam has a date (otherwise the card invites the user to set one).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNoExamDate))]
+    public partial bool HasExamDate { get; set; }
+
+    public bool HasNoExamDate => !HasExamDate;
+
+    [ObservableProperty]
+    public partial string ExamCountdownText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasExamGoalText))]
+    public partial string ExamGoalText { get; set; } = string.Empty;
+
+    public bool HasExamGoalText => ExamGoalText.Length > 0;
+
+    /// <summary>Text of the card button: "Poner fecha" without date, "Cambiar fecha" with one.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasExamDateButton))]
+    public partial string ExamDateButtonText { get; set; } = string.Empty;
+
+    public bool HasExamDateButton => ExamDateButtonText.Length > 0;
+
+    /// <summary>
+    /// Loads the study plan of the selected exam. It never throws: without a selected exam, offline or on any failure the
+    /// card stays hidden (the failure is only logged).
+    /// </summary>
+    private async Task LoadStudyPlanAsync(CancellationToken cancellationToken)
+    {
+        var version = ++_studyPlanVersion;
+        var selected = auth.UserId is { } userId ? selectedExams.Find(userId) : null;
+        if (selected is null)
+        {
+            ApplyStudyPlan(null, null);
+            return;
+        }
+
+        try
+        {
+            var plan = await api.GetStudyPlanAsync(selected.ExamId, cancellationToken);
+            OfflineState.ReportSuccess();
+            if (version == _studyPlanVersion)
+            {
+                ApplyStudyPlan(plan, selected);
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogStudyPlanFailed(ex, ex.GetType().FullName);
+            ReportIfConnectivity(ex, cancellationToken);
+            if (version == _studyPlanVersion)
+            {
+                ApplyStudyPlan(null, null);
+            }
+        }
+    }
+
+    private void ApplyStudyPlan(StudyPlanResponse? plan, SelectedExam? exam)
+    {
+        HasStudyPlan = plan is not null;
+        _planExamId = exam?.ExamId ?? Guid.Empty;
+        _planExamName = exam?.ExamName ?? string.Empty;
+        _planExamDate = plan?.ExamDate;
+        _planToday = plan?.Today ?? default;
+        HasExamDate = plan?.ExamDate is not null;
+
+        var countdown = plan is null ? null : StudyPlanTexts.Countdown(plan.DaysLeft);
+        var goal = plan is null ? null : StudyPlanTexts.Goal(plan);
+        ExamCountdownText = countdown ?? string.Empty;
+        ExamGoalText = goal ?? string.Empty;
+        ExamDateButtonText = plan is null ? string.Empty
+            : plan.ExamDate is null ? StudyPlanTexts.SetDate
+            : StudyPlanTexts.ChangeDate;
+    }
+
+    [RelayCommand]
+    private Task OpenExamDateAsync()
+    {
+        if (_planExamId == Guid.Empty)
+        {
+            return Task.CompletedTask;
+        }
+
+        var parameters = new Dictionary<string, object>
+        {
+            [QueryKeys.ExamId] = _planExamId,
+            [QueryKeys.ExamName] = _planExamName,
+        };
+        if (_planToday != default)
+        {
+            parameters[QueryKeys.Today] = _planToday.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
+
+        if (_planExamDate is { } date)
+        {
+            parameters[QueryKeys.ExamDate] = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
+
+        return navigation.GoToAsync(Routes.ExamDate, parameters);
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the study plan ({ExceptionType})")]
+    private partial void LogStudyPlanFailed(Exception exception, string? exceptionType);
 
     /// <summary>Bumped by every load, so a slower, older response never overwrites a newer one.</summary>
     private int _dueReviewsVersion;

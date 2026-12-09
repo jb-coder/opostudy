@@ -50,6 +50,9 @@ public static class Limits
     /// <summary>Longest date range (both ends included) of the activity statistics.</summary>
     public const int MaxActivityRangeDays = 92;
 
+    /// <summary>Furthest an exam date can be set, in days after today.</summary>
+    public const int MaxExamDateDaysAhead = 1095;
+
     /// <summary>Gradings listed as recent scores in the statistics.</summary>
     public const int RecentScoresCount = 10;
 

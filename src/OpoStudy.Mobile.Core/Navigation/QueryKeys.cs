@@ -6,6 +6,8 @@ public static class QueryKeys
     public const string Email = "email";
     public const string ExamId = "examId";
     public const string ExamName = "examName";
+    public const string ExamDate = "examDate";
+    public const string Today = "today";
     public const string PracticalCaseId = "practicalCaseId";
     public const string GradingId = "gradingId";
     public const string QuizId = "quizId";

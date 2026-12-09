@@ -5,6 +5,7 @@ using OpoStudy.Domain.Gradings;
 using OpoStudy.Domain.PracticalCases;
 using OpoStudy.Domain.Questions;
 using OpoStudy.Domain.Quizzes;
+using OpoStudy.Domain.StudyPlans;
 using OpoStudy.Domain.Users;
 
 namespace OpoStudy.Infrastructure.Persistence;
@@ -23,6 +24,7 @@ public sealed class OpoStudyDbContext(DbContextOptions<OpoStudyDbContext> option
     public DbSet<ReviewSchedule> ReviewSchedules => Set<ReviewSchedule>();
     public DbSet<QuestionBookmark> QuestionBookmarks => Set<QuestionBookmark>();
     public DbSet<QuestionReport> QuestionReports => Set<QuestionReport>();
+    public DbSet<ExamDate> ExamDates => Set<ExamDate>();
 
     /// <summary>
     /// Shared conventions (snake_case tables and columns). Applied when registering the context because Aspire
