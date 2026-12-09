@@ -13,9 +13,13 @@ Mejoras previas al despliegue: la app avisa de versiones nuevas, informa de sus 
 ### Añadido
 
 - Aviso de versión nueva y versión mínima de la app, que bloquea las versiones no compatibles (#174).
-- Informes de fallos de la app con Firebase Crashlytics (#175).
+- Informes de fallos de la app con Firebase Crashlytics, sin datos personales y con la opción de desactivarlos en Ajustes (#175).
 - Tests personalizados con varios temas a la vez y la opción de incluir solo preguntas no vistas (#177).
 - Fecha del examen con cuenta atrás y plan de estudio (#178).
+
+### Cambiado
+
+- La app exige Android 7.0 (API 24) o superior, antes Android 5.0 (API 21), porque las dependencias de Crashlytics lo requieren. Los móviles con Android 5.0 a 6.0 ya no pueden instalarla (#175).
 
 ### Mantenimiento
 
