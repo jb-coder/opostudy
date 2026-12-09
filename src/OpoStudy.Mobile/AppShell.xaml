@@ -24,6 +24,11 @@
         ContentTemplate="{DataTemplate views:LoginPage}"
         Route="login" />
 
+    <ShellContent
+        Title="Actualización necesaria"
+        ContentTemplate="{DataTemplate views:UpdateRequiredPage}"
+        Route="update-required" />
+
     <!-- The tab bar only shows on the three tab roots: each page sets Shell.TabBarIsVisible="True". -->
     <TabBar>
         <ShellContent

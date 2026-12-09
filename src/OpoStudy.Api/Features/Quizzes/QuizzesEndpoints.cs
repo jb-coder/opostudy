@@ -79,19 +79,31 @@ internal static class QuizzesEndpoints
             errors["topicId"] = ["El tema no es válido."];
         }
 
+        var topicIds = request.TopicIds is { Count: > 0 } requestedTopics ? requestedTopics.Distinct().ToList() : null;
+        if (topicIds is not null && request.TopicId is not null)
+        {
+            errors["topicIds"] = ["Elige un tema o varios, no los dos."];
+        }
+        else if (topicIds is not null && (topicIds.Count > Limits.MaxTopicsPerQuiz || topicIds.Contains(Guid.Empty)))
+        {
+            errors["topicIds"] = [$"Los temas no son válidos (máximo {Limits.MaxTopicsPerQuiz})."];
+        }
+
         if (request.QuestionCount is < 1 or > Limits.MaxQuestionsPerQuiz)
         {
             errors["questionCount"] = [$"El número de preguntas debe estar entre 1 y {Limits.MaxQuestionsPerQuiz}."];
         }
 
-        if (request is { MistakesOnly: true, DueOnly: true })
+        var filters = new (bool Enabled, string Key)[]
         {
-            errors["dueOnly"] = ["Elige solo un tipo de repaso."];
-        }
-
-        if (request is { BookmarkedOnly: true } and ({ MistakesOnly: true } or { DueOnly: true }))
+            (request.MistakesOnly, "mistakesOnly"),
+            (request.DueOnly, "dueOnly"),
+            (request.BookmarkedOnly, "bookmarkedOnly"),
+            (request.UnseenOnly, "unseenOnly"),
+        }.Where(f => f.Enabled).ToList();
+        if (filters.Count > 1)
         {
-            errors["bookmarkedOnly"] = ["Elige solo un tipo de repaso."];
+            errors[filters[^1].Key] = ["Elige solo un tipo de repaso."];
         }
 
         if (errors.Count > 0)
@@ -107,44 +119,38 @@ internal static class QuizzesEndpoints
         }
 
         var examId = request.ExamId;
-        IQueryable<Guid> candidates;
-        QuizMode mode;
-        var overdueFirst = false;
-        if (request.TopicId is { } topicId
-            && !await db.Topics.AnyAsync(t => t.Id == topicId && t.ExamId == examId, cancellationToken))
+
+        // Scope: the topic, the topics or (neither) the whole exam.
+        List<Guid>? scopeTopicIds = request.TopicId is { } singleTopic ? [singleTopic] : topicIds;
+        if (scopeTopicIds is not null
+            && await db.Topics.CountAsync(t => t.ExamId == examId && scopeTopicIds.Contains(t.Id), cancellationToken) != scopeTopicIds.Count)
         {
             return DomainErrors.Problem(DomainErrors.TopicNotFound);
         }
 
+        Guid? attemptTopicId = scopeTopicIds is { Count: 1 } ? scopeTopicIds[0] : null;
+        var scoped = db.Questions.Where(q => q.IsActive && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId));
+        if (scopeTopicIds is not null)
+        {
+            scoped = scoped.Where(q => scopeTopicIds.Contains(q.TopicId!.Value));
+        }
+
+        IQueryable<Guid> candidates;
+        QuizMode mode;
+        var overdueFirst = false;
         if (request.MistakesOnly)
         {
             mode = QuizMode.Review;
-            var mistakes = MistakeQueries.PendingMistakes(db, user.Id)
-                .Where(m => db.Topics.Any(t => t.Id == m.TopicId && t.ExamId == examId));
-            if (request.TopicId is { } reviewTopicId)
-            {
-                mistakes = mistakes.Where(m => m.TopicId == reviewTopicId);
-            }
-
-            candidates = mistakes.Select(m => m.QuestionId);
+            candidates = MistakeQueries.PendingMistakes(db, user.Id)
+                .Join(scoped, m => m.QuestionId, q => q.Id, (m, q) => q.Id);
         }
         else if (request.BookmarkedOnly)
         {
             mode = QuizMode.Bookmarks;
             var bookmarkUserId = user.Id;
-            var bookmarkedQuestions = db.QuestionBookmarks
-                .Where(b => b.UserId == bookmarkUserId)
-                .Join(
-                    db.Questions.Where(q => q.IsActive && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId)),
-                    b => b.QuestionId,
-                    q => q.Id,
-                    (b, q) => new { q.Id, q.TopicId });
-            if (request.TopicId is { } bookmarkTopicId)
-            {
-                bookmarkedQuestions = bookmarkedQuestions.Where(q => q.TopicId == bookmarkTopicId);
-            }
-
-            candidates = bookmarkedQuestions.Select(q => q.Id);
+            candidates = scoped
+                .Where(q => db.QuestionBookmarks.Any(b => b.UserId == bookmarkUserId && b.QuestionId == q.Id))
+                .Select(q => q.Id);
         }
         else if (request.DueOnly)
         {
@@ -154,30 +160,21 @@ internal static class QuizzesEndpoints
             var today = user.TodayAt(timeProvider.GetUtcNow());
             var due = db.ReviewSchedules
                 .Where(r => r.UserId == userId && r.DueOn <= today)
-                .Join(
-                    db.Questions.Where(q => q.IsActive && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId)),
-                    r => r.QuestionId,
-                    q => q.Id,
-                    (r, q) => new { r.QuestionId, q.TopicId, r.DueOn });
-            if (request.TopicId is { } dueTopicId)
-            {
-                due = due.Where(r => r.TopicId == dueTopicId);
-            }
+                .Join(scoped, r => r.QuestionId, q => q.Id, (r, q) => new { r.QuestionId, r.DueOn });
 
             // Most overdue first, then random among the same day.
             candidates = due.OrderBy(r => r.DueOn).ThenBy(_ => EF.Functions.Random()).Select(r => r.QuestionId);
         }
-        else if (request.TopicId is { } byTopicId)
+        else if (request.UnseenOnly)
         {
-            mode = QuizMode.ByTopic;
-            candidates = db.Questions.Where(q => q.IsActive && q.TopicId == byTopicId).Select(q => q.Id);
+            mode = QuizMode.Custom;
+            var answered = AnsweredQuestionQueries.AnsweredQuestionIds(db, user.Id);
+            candidates = scoped.Where(q => !answered.Contains(q.Id)).Select(q => q.Id);
         }
         else
         {
-            mode = QuizMode.Random;
-            candidates = db.Questions
-                .Where(q => q.IsActive && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId))
-                .Select(q => q.Id);
+            mode = scopeTopicIds is null ? QuizMode.Random : scopeTopicIds.Count == 1 ? QuizMode.ByTopic : QuizMode.Custom;
+            candidates = scoped.Select(q => q.Id);
         }
 
         var questionIds = await (overdueFirst ? candidates : candidates.OrderBy(_ => EF.Functions.Random()))
@@ -189,10 +186,11 @@ internal static class QuizzesEndpoints
                 request.MistakesOnly ? DomainErrors.QuizNoMistakes
                 : request.BookmarkedOnly ? DomainErrors.QuizNoBookmarks
                 : request.DueOnly ? DomainErrors.QuizNoDueReviews
+                : request.UnseenOnly ? DomainErrors.QuizNoUnseenQuestions
                 : DomainErrors.QuizNoQuestionsAvailable);
         }
 
-        var attempt = QuizAttempt.Create(user.Id, examId, request.TopicId, mode, questionIds, timeProvider.GetUtcNow());
+        var attempt = QuizAttempt.Create(user.Id, examId, attemptTopicId, mode, questionIds, timeProvider.GetUtcNow());
         db.QuizAttempts.Add(attempt);
         await db.SaveChangesAsync(cancellationToken);
 
@@ -399,13 +397,13 @@ internal static class QuizzesEndpoints
         else
         {
             if (!Enum.TryParse<QuizMode>(request.Mode, ignoreCase: true, out var mode)
-                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review)
+                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom)
                 || (mode == QuizMode.ByTopic && request.TopicId is null)
                 || (mode == QuizMode.Random && request.TopicId is not null))
             {
                 return TypedResults.ValidationProblem(new Dictionary<string, string[]>
                 {
-                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios o repasos de falladas."],
+                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados o repasos de falladas."],
                 });
             }
 

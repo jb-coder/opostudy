@@ -20,4 +20,7 @@ public static class DbConstraintNames
 
     /// <summary>Partial unique index of gradings: a violation means the user already has a grading in progress (also under concurrent submissions).</summary>
     public const string GradingsOneInProgressPerUserIndex = "ux_gradings_one_in_progress_per_user";
+
+    /// <summary>Primary key of exam_dates: a violation means two requests set the same user's date of an exam at once.</summary>
+    public const string ExamDatesPrimaryKey = "pk_exam_dates";
 }

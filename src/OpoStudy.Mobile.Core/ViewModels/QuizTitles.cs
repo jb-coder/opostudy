@@ -14,8 +14,10 @@ public static class QuizTitles
     public const string SpacedReviewMode = "SpacedReview";
     public const string BookmarksMode = "Bookmarks";
     public const string PracticalCaseMode = "PracticalCase";
+    public const string CustomMode = "Custom";
     public const string Bookmarks = "Preguntas marcadas";
     public const string MockExam = "Simulacro";
+    public const string Custom = "Test personalizado";
 
     /// <summary>Title of a quiz about one topic; a review of that topic when <paramref name="mistakesOnly"/>.</summary>
     public static string ForTopic(string topicTitle, bool mistakesOnly) =>
@@ -42,6 +44,11 @@ public static class QuizTitles
         if (quiz.Mode == BookmarksMode)
         {
             return Bookmarks;
+        }
+
+        if (quiz.Mode == CustomMode)
+        {
+            return Custom;
         }
 
         if (quiz.Mode == PracticalCaseMode && quiz.PracticalCaseTitle is { } caseTitle)

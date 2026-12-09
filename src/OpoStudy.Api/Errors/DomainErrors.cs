@@ -26,6 +26,7 @@ internal static class DomainErrors
     public const string QuizNoMistakes = "quiz.no_mistakes";
     public const string QuizNoDueReviews = "quiz.no_due_reviews";
     public const string QuizNoBookmarks = "quiz.no_bookmarks";
+    public const string QuizNoUnseenQuestions = "quiz.no_unseen_questions";
     public const string QuestionNotFound = "question.not_found";
     public const string QuestionAlreadyReported = "question.already_reported";
     public const string QuizConcurrentUpdate = "quiz.concurrent_update";
@@ -68,6 +69,7 @@ internal static class DomainErrors
             [QuizNoQuestionsAvailable] = (StatusCodes.Status422UnprocessableEntity, "No hay preguntas disponibles para este test."),
             [QuizNoDueReviews] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas para repasar hoy."),
             [QuizNoMistakes] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas falladas pendientes de repasar aquí."),
+            [QuizNoUnseenQuestions] = (StatusCodes.Status422UnprocessableEntity, "Ya has respondido todas las preguntas de los temas elegidos."),
             [QuizNoBookmarks] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas marcadas aquí."),
             [QuestionAlreadyReported] = (StatusCodes.Status409Conflict, "Ya reportaste esta pregunta. La revisaremos pronto."),
             [QuestionNotFound] = (StatusCodes.Status404NotFound, "La pregunta no existe."),

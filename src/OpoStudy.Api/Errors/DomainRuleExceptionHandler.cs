@@ -47,6 +47,8 @@ internal sealed class DomainRuleExceptionHandler : IExceptionHandler
             DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: DbConstraintNames.ReviewSchedulesPrimaryKey } } => DomainErrors.ConcurrencyConflict,
             // Two concurrent reports of the same question by the same user: the partial unique index allows one open report.
             DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: DbConstraintNames.QuestionReportsOneOpenPerUserIndex } } => DomainErrors.QuestionAlreadyReported,
+            // Two concurrent first saves of the same exam date insert the same exam_dates row.
+            DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: DbConstraintNames.ExamDatesPrimaryKey } } => DomainErrors.ConcurrencyConflict,
             _ => null,
         };
         if (code is null)

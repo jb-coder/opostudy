@@ -78,7 +78,8 @@ Milestones de GitHub (título y descripción tal como figuran allí):
 | `v0.6.0` | Contenido 2.ª ronda (1.ª parte): supuestos tipo test, más supuestos prácticos y tandas 1 y 2 de preguntas |
 | `v0.7.0` | Rediseño visual de la app MAUI y accesibilidad WCAG 2.2 AA |
 | `v0.8.0` | Contenido 2.ª ronda (2.ª parte): tandas 3 a 10 de preguntas por tema |
-| `v0.9.0` | Despliegue en VPS (Tailscale, Compose, backups, observabilidad) |
+| `v0.9.0` | Mejoras antes del despliegue: aviso de versión, informes de fallos, tests personalizados, fecha del examen y limpieza de simulacros |
+| `v0.10.0` | Despliegue en VPS (Tailscale, Compose, backups, observabilidad) |
 | `v1.0.0` | Producción y publicación en Play Store: dominio, App Check, anuncios y premium |
 | `v1.1.0` | iOS |
 
@@ -116,6 +117,12 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Sincronización (de un test hecho sin conexión) | `QuizSync` |
   | Supuesto práctico | `PracticalCase` |
   | Formato de un supuesto (de desarrollo o tipo test) | `PracticalCaseFormat` (`Developed`, `Test`) |
+  | Fecha del examen (de un usuario en una oposición) | `ExamDate` |
+  | Días que faltan (para el examen) | `DaysLeft` |
+  | Plan de estudio | `StudyPlan` |
+  | Objetivo diario sugerido | `SuggestedDailyGoal` |
+  | Cobertura (preguntas vistas / disponibles) | `Coverage` |
+  | Preparación (cobertura × acierto) | `Readiness` (`NotStarted`, `Low`, `Medium`, `High`) |
   | Supuesto tipo test | `PracticalCase` con `Format = Test`; sus preguntas son `Question` con `PracticalCaseId` |
   | Test de un supuesto | `QuizAttempt` con `Mode = PracticalCase` |
   | Apartado (de un supuesto) | `PracticalCasePart` |
@@ -147,6 +154,10 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Fecha de repaso | `DueOn` |
   | Ajustes | `Settings` |
   | Oposición elegida (la que se recuerda entre sesiones) | `SelectedExam` |
+  | Bloque (agrupación de temas del temario) | `Section` |
+  | Test personalizado (varios temas o solo no vistas) | `QuizAttempt` con `Mode = Custom` |
+  | Pregunta vista (ya respondida alguna vez por el usuario) | `AnsweredQuestion` |
+  | Pregunta no vista | `UnseenQuestion` (filtro `UnseenOnly`) |
 
 ### Calidad
 - **Tests**:

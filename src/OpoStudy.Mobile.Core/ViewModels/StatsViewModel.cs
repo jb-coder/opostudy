@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Stats;
+using OpoStudy.Contracts.StudyPlans;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
@@ -15,6 +16,7 @@ using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.Stats;
+using OpoStudy.Mobile.Core.StudyPlans;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
@@ -70,12 +72,49 @@ public sealed partial class StatsViewModel(
 
     private bool _showAllTopics;
 
+    private readonly List<TopicReadinessItem> _planTopics = [];
+
+    private bool _showAllPlanTopics;
+
+    /// <summary>Bumped by every study plan load: only the response of the latest one is applied.</summary>
+    private int _planVersion;
+
     public ObservableCollection<ExamItem> Exams { get; } = [];
 
     /// <summary>Topics shown in the list: the weakest ones or all of them.</summary>
     public ObservableCollection<TopicStatItem> VisibleTopics { get; } = [];
 
+    /// <summary>Topics of the preparation list: the five least prepared ones or all of them by number.</summary>
+    public ObservableCollection<TopicReadinessItem> VisiblePlanTopics { get; } = [];
+
     public bool ShowExamPicker => Exams.Count > 1;
+
+    /// <summary>The study plan of the current exam was loaded: the "Preparación" section shows.</summary>
+    [ObservableProperty]
+    public partial bool HasPlan { get; set; }
+
+    [ObservableProperty]
+    public partial string CoverageText { get; set; } = string.Empty;
+
+    /// <summary>Share of seen questions (0 to 1) for the coverage bar.</summary>
+    [ObservableProperty]
+    public partial double CoverageProgress { get; set; }
+
+    [ObservableProperty]
+    public partial string ReadinessText { get; set; } = string.Empty;
+
+    /// <summary>Overall readiness name sent by the API; the view colours its label from it.</summary>
+    [ObservableProperty]
+    public partial string ReadinessLevel { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string ReadinessLevelText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool CanTogglePlanTopics { get; set; }
+
+    [ObservableProperty]
+    public partial string TogglePlanTopicsText { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial ExamItem? SelectedExam { get; set; }
@@ -294,7 +333,10 @@ public sealed partial class StatsViewModel(
             var activity = LoadActivityAsync(token);
             if (await EnsureExamsAsync(token) && _examId != Guid.Empty)
             {
+                // The plan never throws: a failure only hides its section.
+                var plan = LoadPlanAsync(_examId, token);
                 await LoadStatsAsync(_examId, token);
+                await plan;
             }
 
             await activity;
@@ -384,12 +426,15 @@ public sealed partial class StatsViewModel(
 
         // Another exam's numbers must never be shown under this one.
         ClearStats();
+        ClearPlan();
         ErrorMessage = null;
         _showAllTopics = false;
         BeginBusy();
         try
         {
+            var plan = LoadPlanAsync(exam.Exam.Id, linked.Token);
             await LoadStatsAsync(exam.Exam.Id, linked.Token);
+            await plan;
         }
         finally
         {
@@ -445,6 +490,96 @@ public sealed partial class StatsViewModel(
         }
     }
 
+    /// <summary>Loads the study plan of an exam. It never throws; any failure hides the section and a newer load drops this response.</summary>
+    private async Task LoadPlanAsync(Guid examId, CancellationToken cancellationToken)
+    {
+        var version = ++_planVersion;
+        if (!OfflineState.HasInternet)
+        {
+            ClearPlan();
+            return;
+        }
+
+        try
+        {
+            var plan = await api.GetStudyPlanAsync(examId, cancellationToken);
+            OfflineState.ReportSuccess();
+            if (version == _planVersion)
+            {
+                ApplyPlan(plan);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // The page went away, or a newer load took over.
+        }
+        catch (Exception ex)
+        {
+            LogPlanFailed(ex, ex.GetType().FullName);
+            if (version == _planVersion)
+            {
+                ClearPlan();
+            }
+        }
+    }
+
+    private void ApplyPlan(StudyPlanResponse plan)
+    {
+        CoverageText = StudyPlanTexts.Coverage(plan);
+        CoverageProgress = Math.Clamp(plan.CoveragePercent / 100d, 0, 1);
+        ReadinessText = StudyPlanTexts.Readiness(plan);
+        ReadinessLevel = plan.Readiness;
+        ReadinessLevelText = StudyPlanTexts.LevelName(plan.Readiness);
+
+        _planTopics.Clear();
+        _planTopics.AddRange(plan.Topics.Select(t => new TopicReadinessItem(t)));
+        _showAllPlanTopics = false;
+        RebuildPlanTopics();
+        HasPlan = true;
+    }
+
+    private void ClearPlan()
+    {
+        HasPlan = false;
+        _planTopics.Clear();
+        VisiblePlanTopics.Clear();
+        CanTogglePlanTopics = false;
+        _showAllPlanTopics = false;
+        CoverageText = string.Empty;
+        CoverageProgress = 0;
+        ReadinessText = string.Empty;
+        ReadinessLevel = string.Empty;
+        ReadinessLevelText = string.Empty;
+        TogglePlanTopicsText = string.Empty;
+    }
+
+    /// <summary>The five least prepared topics (least readiness, then least coverage, then number), or every topic by number.</summary>
+    private void RebuildPlanTopics()
+    {
+        IEnumerable<TopicReadinessItem> shown = _showAllPlanTopics
+            ? _planTopics.OrderBy(t => t.Topic.Number)
+            : _planTopics
+                .OrderBy(t => t.Topic.ReadinessPercent)
+                .ThenBy(t => t.Topic.CoveragePercent)
+                .ThenBy(t => t.Topic.Number)
+                .Take(StudyPlanTexts.CollapsedTopicCount);
+        VisiblePlanTopics.Clear();
+        foreach (var topic in shown)
+        {
+            VisiblePlanTopics.Add(topic);
+        }
+
+        CanTogglePlanTopics = _planTopics.Count > StudyPlanTexts.CollapsedTopicCount;
+        TogglePlanTopicsText = _showAllPlanTopics ? StudyPlanTexts.ShowFewer : StudyPlanTexts.ShowAll(_planTopics.Count);
+    }
+
+    [RelayCommand]
+    private void TogglePlanTopics()
+    {
+        _showAllPlanTopics = !_showAllPlanTopics;
+        RebuildPlanTopics();
+    }
+
     private void ApplyStats(StatsResponse stats)
     {
         var quizzes = stats.Quizzes;
@@ -479,8 +614,10 @@ public sealed partial class StatsViewModel(
         // Responses still in flight for the previous account are discarded.
         _statsVersion++;
         _activityVersion++;
+        _planVersion++;
 
         ClearStats();
+        ClearPlan();
         ErrorMessage = null;
         _showAllTopics = false;
         AnsweredText = string.Empty;
@@ -757,6 +894,9 @@ public sealed partial class StatsViewModel(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the statistics ({ExceptionType})")]
     private partial void LogLoadFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the study plan ({ExceptionType})")]
+    private partial void LogPlanFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the activity ({ExceptionType})")]
     private partial void LogActivityFailed(Exception exception, string? exceptionType);

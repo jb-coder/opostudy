@@ -6,6 +6,7 @@
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:plans="clr-namespace:OpoStudy.Mobile.Core.StudyPlans;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:HomeViewModel"
     Title="OpoStudy"
@@ -16,6 +17,12 @@
         IsRefreshing="{Binding IsBusy, Mode=OneWay}">
         <ScrollView>
             <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceXl}">
+
+                <controls:UpdateNotice
+                    IsVisible="{Binding ShowUpdateNotice}"
+                    Text="{Binding UpdateNoticeText}"
+                    DownloadCommand="{Binding DownloadUpdateCommand}"
+                    DismissCommand="{Binding DismissUpdateNoticeCommand}" />
 
                 <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
 
@@ -81,6 +88,29 @@
                             Text="{Binding PrimaryActionText}"
                             Command="{Binding PrimaryActionCommand}"
                             SemanticProperties.Hint="Hace un test o retoma el último en la primera pregunta pendiente" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Exam countdown and suggested daily goal. Hidden without connection or when the plan fails. The button opens the date screen. -->
+                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding HasStudyPlan}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                        <Label
+                            Style="{StaticResource SubtitleLabel}"
+                            Text="{x:Static plans:StudyPlanTexts.CardTitle}"
+                            SemanticProperties.HeadingLevel="Level2" />
+                        <Label
+                            Text="{x:Static plans:StudyPlanTexts.Invitation}"
+                            IsVisible="{Binding HasNoExamDate}" />
+                        <VerticalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding HasExamDate}">
+                            <Label FontFamily="AppBold" Text="{Binding ExamCountdownText}" />
+                            <Label Text="{Binding ExamGoalText}" IsVisible="{Binding HasExamGoalText}" />
+                        </VerticalStackLayout>
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{Binding ExamDateButtonText}"
+                            Command="{Binding OpenExamDateCommand}"
+                            HorizontalOptions="Start"
+                            IsVisible="{Binding HasExamDateButton}" />
                     </VerticalStackLayout>
                 </Border>
 

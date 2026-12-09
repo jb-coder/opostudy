@@ -23,11 +23,13 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.ForgotPassword, typeof(ForgotPasswordPage));
         Routing.RegisterRoute(Routes.Exams, typeof(ExamsPage));
         Routing.RegisterRoute(Routes.Topics, typeof(TopicsPage));
+        Routing.RegisterRoute(Routes.CustomQuiz, typeof(CustomQuizPage));
         Routing.RegisterRoute(Routes.Quiz, typeof(QuizPage));
         Routing.RegisterRoute(Routes.PracticalCases, typeof(PracticalCasesPage));
         Routing.RegisterRoute(Routes.PracticalCase, typeof(PracticalCasePage));
         Routing.RegisterRoute(Routes.Grading, typeof(GradingPage));
         Routing.RegisterRoute(Routes.Gradings, typeof(GradingsPage));
+        Routing.RegisterRoute(Routes.ExamDate, typeof(ExamDatePage));
         Routing.RegisterRoute(Routes.MockExams, typeof(MockExamsPage));
         Routing.RegisterRoute(Routes.MockExam, typeof(MockExamPage));
 #if DEBUG

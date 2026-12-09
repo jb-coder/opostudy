@@ -779,6 +779,33 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("review_schedules", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.StudyPlans.ExamDate", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("ExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("exam_id");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date")
+                        .HasColumnName("date");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("UserId", "ExamId")
+                        .HasName("pk_exam_dates");
+
+                    b.HasIndex("ExamId")
+                        .HasDatabaseName("ix_exam_dates_exam_id");
+
+                    b.ToTable("exam_dates", (string)null);
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Users.DailyActivity", b =>
                 {
                     b.Property<Guid>("UserId")
@@ -1170,6 +1197,23 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_review_schedules_users_user_id");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.StudyPlans.ExamDate", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Exams.Exam", null)
+                        .WithMany()
+                        .HasForeignKey("ExamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_exam_dates_exams_exam_id");
+
+                    b.HasOne("OpoStudy.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_exam_dates_users_user_id");
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Users.DailyActivity", b =>

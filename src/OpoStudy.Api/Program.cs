@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 using OpoStudy.Api.Authentication;
 using OpoStudy.Api.Errors;
@@ -11,6 +12,7 @@ using OpoStudy.Api.Features.Quizzes;
 using OpoStudy.Api.Features.Questions;
 using OpoStudy.Api.Features.Reviews;
 using OpoStudy.Api.Features.Stats;
+using OpoStudy.Api.Features.StudyPlans;
 using OpoStudy.Api.Features.SystemInfo;
 using OpoStudy.Api.Features.Users;
 using OpoStudy.Api.OpenApi;
@@ -31,6 +33,10 @@ builder.AddFirebaseAuthentication();
 builder.AddPerUserRateLimiting();
 
 builder.Services.AddGradingOptions(builder.Configuration);
+builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<AppVersionOptions>, AppVersionOptionsValidator>());
+builder.Services.AddOptions<AppVersionOptions>()
+    .Bind(builder.Configuration.GetSection(AppVersionOptions.SectionName))
+    .ValidateOnStart();
 builder.Services.AddHttpContextAccessor();
 builder.Services.TryAddSingleton(TimeProvider.System);
 builder.Services.AddScoped<CurrentUserService>();
@@ -74,6 +80,7 @@ api.MapMockExamsEndpoints();
 api.MapProgressEndpoints();
 api.MapGradingsEndpoints();
 api.MapStatsEndpoints();
+api.MapStudyPlansEndpoints();
 
 app.Run();
 

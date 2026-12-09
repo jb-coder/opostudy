@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:ViewModelPage
+    x:Class="OpoStudy.Mobile.Views.CustomQuizPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="vm:CustomQuizViewModel"
+    Title="Test personalizado">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Spacing="{StaticResource SpaceM}" Margin="{StaticResource PagePadding}">
+                <Label
+                    Style="{StaticResource TitleLabel}"
+                    Text="Test personalizado"
+                    SemanticProperties.HeadingLevel="Level1" />
+                <Label Style="{StaticResource CaptionLabel}" Text="{Binding ExamName}" />
+
+                <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
+
+                <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsBusy}">
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" />
+                    <Label Text="Cargando temas…" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
+                    <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Reintentar"
+                        Command="{Binding RefreshCommand}"
+                        SemanticProperties.Hint="Vuelve a cargar los temas" />
+                </VerticalStackLayout>
+
+                <Label
+                    Style="{StaticResource SubtitleLabel}"
+                    Text="Tipo de preguntas"
+                    SemanticProperties.HeadingLevel="Level2" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Filters}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CustomFilterOption">
+                            <RadioButton
+                                GroupName="CustomQuizFilter"
+                                Content="{Binding Label}"
+                                IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                IsEnabled="{Binding IsEnabled}"
+                                MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                                SemanticProperties.Description="{Binding Label}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{Binding FilterHint}"
+                    IsVisible="{Binding ServerFiltersDisabled}" />
+
+                <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
+                    <Label Text="Preguntas por test" AutomationProperties.IsInAccessibleTree="False" />
+                    <Picker
+                        Title="Preguntas por test"
+                        ItemsSource="{Binding QuestionCountOptions}"
+                        SelectedItem="{Binding SelectedQuestionCount}"
+                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                        SemanticProperties.Description="Preguntas por test" />
+                </VerticalStackLayout>
+
+                <Label
+                    Style="{StaticResource SubtitleLabel}"
+                    Text="Temas"
+                    SemanticProperties.HeadingLevel="Level2" />
+                <HorizontalStackLayout Spacing="{StaticResource SpaceM}">
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Todos"
+                        Command="{Binding SelectAllCommand}"
+                        SemanticProperties.Hint="Elige todos los temas" />
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Ninguno"
+                        Command="{Binding SelectNoneCommand}"
+                        SemanticProperties.Hint="Quita todos los temas elegidos" />
+                </HorizontalStackLayout>
+
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="Esta oposición aún no tiene temas."
+                    IsVisible="{Binding IsEmpty}" />
+
+                <VerticalStackLayout Spacing="{StaticResource SpaceL}" BindableLayout.ItemsSource="{Binding Groups}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CustomTopicGroup">
+                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
+                                <Label
+                                    Style="{StaticResource SubtitleLabel}"
+                                    Text="{Binding Name}"
+                                    SemanticProperties.HeadingLevel="Level3" />
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                                    <CheckBox
+                                        IsChecked="{Binding IsAllSelected, Mode=TwoWay}"
+                                        MinimumWidthRequest="{StaticResource MinTouchTarget}"
+                                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                                        SemanticProperties.Description="{Binding Name, StringFormat='Todo el bloque: {0}'}" />
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="Todo el bloque"
+                                        FontFamily="AppBold"
+                                        VerticalOptions="Center"
+                                        AutomationProperties.IsInAccessibleTree="False" />
+                                </Grid>
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding .}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:CustomTopicItem">
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}">
+                                                <CheckBox
+                                                    IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                    MinimumWidthRequest="{StaticResource MinTouchTarget}"
+                                                    MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                                                    SemanticProperties.Description="{Binding Title}" />
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False">
+                                                    <Label Text="{Binding Title}" />
+                                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding QuestionCountText}" />
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="{StaticResource PagePadding}">
+            <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                <Label Text="{Binding SelectedTopicsText}" FontFamily="AppBold" />
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{Binding AvailableQuestionsText}"
+                    IsVisible="{Binding ShowAvailableQuestions}" />
+                <Button
+                    Style="{StaticResource PrimaryButton}"
+                    Text="Empezar"
+                    Command="{Binding StartCommand}"
+                    SemanticProperties.Hint="Crea el test con los temas elegidos" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</views:ViewModelPage>

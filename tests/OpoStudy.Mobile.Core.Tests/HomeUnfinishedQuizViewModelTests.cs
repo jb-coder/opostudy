@@ -43,7 +43,7 @@ public sealed class HomeUnfinishedQuizViewModelTests
     }
 
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, Substitute.For<ISelectedExamStore>(), _dialogs, _time, ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), Substitute.For<OpoStudy.Mobile.Core.Updates.IAppUpdateService>(), Substitute.For<IExternalLinkOpener>(), NullLogger<HomeViewModel>.Instance);
 
     private static QuizSummaryResponse Summary(string mode, string? topicTitle, DateTimeOffset? finishedAt, int correct, int incorrect, int total = 10) =>
         new(Guid.NewGuid(), Guid.NewGuid(), topicTitle is null ? null : Guid.NewGuid(), topicTitle, mode, DateTimeOffset.UtcNow, finishedAt, total, correct, incorrect);

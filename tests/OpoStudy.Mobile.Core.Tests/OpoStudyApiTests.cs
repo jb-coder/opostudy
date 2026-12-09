@@ -25,6 +25,21 @@ public sealed class OpoStudyApiTests
     }
 
     [Fact]
+    public async Task GetAppVersionAsync_ValidResponse_CallsAppVersionRouteAndDeserializes()
+    {
+        using var handler = new StubHandler("""{"minimumVersion":"0.8.0","latestVersion":"0.9.0","downloadUrl":"https://example.com/releases"}""");
+        using var client = new HttpClient(handler) { BaseAddress = new Uri("http://localhost:5054") };
+        var api = RestService.ForGenerated<IOpoStudyApi>(client, ApiJsonContext.Default);
+
+        var response = await api.GetAppVersionAsync(TestContext.Current.CancellationToken);
+
+        response.MinimumVersion.ShouldBe("0.8.0");
+        response.LatestVersion.ShouldBe("0.9.0");
+        response.DownloadUrl.ShouldBe(new Uri("https://example.com/releases"));
+        handler.LastRequestUri.ShouldBe(new Uri("http://localhost:5054/api/v1/app-version"));
+    }
+
+    [Fact]
     public async Task GetActivityAsync_Dates_AreSentAsIsoWithFromAndToNames()
     {
         using var handler = new StubHandler("""{"today":"2026-11-24","dailyGoal":10,"days":[{"date":"2026-11-03","answeredCount":12,"goal":10,"goalMet":true,"protected":false,"xpEarned":160}]}""");

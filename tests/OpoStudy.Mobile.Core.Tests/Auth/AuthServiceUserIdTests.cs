@@ -7,6 +7,7 @@ using Microsoft.Extensions.Time.Testing;
 using NSubstitute;
 
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Diagnostics;
 
 using Shouldly;
 
@@ -31,6 +32,7 @@ public sealed class AuthServiceUserIdTests
             _store,
             Substitute.For<IGoogleSignInProvider>(),
             _time,
+            Substitute.For<ICrashReporter>(),
             NullLogger<AuthService>.Instance);
         await sut.RestoreSessionAsync(TestContext.Current.CancellationToken);
         return sut;
@@ -80,6 +82,7 @@ public sealed class AuthServiceUserIdTests
             _store,
             Substitute.For<IGoogleSignInProvider>(),
             _time,
+            Substitute.For<ICrashReporter>(),
             NullLogger<AuthService>.Instance);
 
         sut.UserId.ShouldBeNull();

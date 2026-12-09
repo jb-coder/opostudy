@@ -7,17 +7,20 @@ public static class Routes
     public const string Login = "login";
     public const string Register = "register";
     public const string ForgotPassword = "forgot-password";
+    public const string UpdateRequired = "update-required";
     public const string Home = "home";
     public const string StyleGuide = "styleguide";
     public const string Settings = "settings";
     public const string Exams = "exams";
     public const string Topics = "topics";
+    public const string CustomQuiz = "custom-quiz";
     public const string Quiz = "quiz";
     public const string PracticalCases = "practical-cases";
     public const string PracticalCase = "practical-case";
     public const string Grading = "grading";
     public const string Gradings = "gradings";
     public const string Stats = "stats";
+    public const string ExamDate = "exam-date";
     public const string MockExams = "mock-exams";
     public const string MockExam = "mock-exam";
 

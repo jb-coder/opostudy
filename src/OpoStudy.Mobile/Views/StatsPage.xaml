@@ -7,6 +7,7 @@
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:stats="clr-namespace:OpoStudy.Mobile.Core.Stats;assembly=OpoStudy.Mobile.Core"
+    xmlns:plans="clr-namespace:OpoStudy.Mobile.Core.StudyPlans;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:StatsViewModel"
     Title="Progreso"
@@ -137,6 +138,97 @@
                                 </VerticalStackLayout>
                             </VerticalStackLayout>
                         </FlexLayout>
+                    </Border>
+
+                    <!-- Preparation: coverage (seen / available) and readiness, overall and by topic. The level is always text; colour only reinforces it. -->
+                    <Border IsVisible="{Binding HasPlan}">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                            <Label
+                                Style="{StaticResource SubtitleLabel}"
+                                Text="{x:Static plans:StudyPlanTexts.PreparationSection}"
+                                SemanticProperties.HeadingLevel="Level2" />
+                            <VerticalStackLayout Spacing="{StaticResource SpaceS}" SemanticProperties.Description="{Binding CoverageText}">
+                                <Label AutomationProperties.IsInAccessibleTree="False" Text="{Binding CoverageText}" />
+                                <ProgressBar Progress="{Binding CoverageProgress}" AutomationProperties.IsInAccessibleTree="False" />
+                            </VerticalStackLayout>
+                            <FlexLayout
+                                Wrap="Wrap"
+                                JustifyContent="SpaceBetween"
+                                AlignItems="Center"
+                                SemanticProperties.Description="{Binding ReadinessText}">
+                                <Label
+                                    AutomationProperties.IsInAccessibleTree="False"
+                                    Text="{Binding ReadinessText}" />
+                                <Label
+                                    Style="{StaticResource CaptionLabel}"
+                                    FontFamily="AppBold"
+                                    Text="{Binding ReadinessLevelText}"
+                                    AutomationProperties.IsInAccessibleTree="False">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding ReadinessLevel}" Value="High">
+                                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding ReadinessLevel}" Value="Medium">
+                                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding ReadinessLevel}" Value="Low">
+                                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </FlexLayout>
+                            <BoxView Style="{StaticResource DividerLine}" AutomationProperties.IsInAccessibleTree="False" />
+                            <!-- At most one row per topic of the exam; a plain layout is enough for this list. -->
+                            <VerticalStackLayout Spacing="{StaticResource SpaceXl}" BindableLayout.ItemsSource="{Binding VisiblePlanTopics}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TopicReadinessItem">
+                                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}" SemanticProperties.Description="{Binding AccessibilityText}">
+                                            <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center">
+                                                <Label
+                                                    FlexLayout.Grow="1"
+                                                    FlexLayout.Basis="60%"
+                                                    FontFamily="AppBold"
+                                                    Text="{Binding Name}"
+                                                    AutomationProperties.IsInAccessibleTree="False" />
+                                                <Label
+                                                    Style="{StaticResource CaptionLabel}"
+                                                    FontFamily="AppBold"
+                                                    Text="{Binding LevelText}"
+                                                    AutomationProperties.IsInAccessibleTree="False">
+                                                    <Label.Triggers>
+                                                        <DataTrigger TargetType="Label" Binding="{Binding Level}" Value="High">
+                                                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Label" Binding="{Binding Level}" Value="Medium">
+                                                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Label" Binding="{Binding Level}" Value="Low">
+                                                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorLight}, Dark={StaticResource ErrorDark}}" />
+                                                        </DataTrigger>
+                                                    </Label.Triggers>
+                                                </Label>
+                                            </FlexLayout>
+                                            <!-- Bar and count on one row, so the count reads as part of its own topic. -->
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceM}">
+                                                <ProgressBar Progress="{Binding Coverage}" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False" />
+                                                <Label
+                                                    Grid.Column="1"
+                                                    Style="{StaticResource CaptionLabel}"
+                                                    Text="{Binding SeenText}"
+                                                    VerticalOptions="Center"
+                                                    AutomationProperties.IsInAccessibleTree="False" />
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <Button
+                                Style="{StaticResource TextButton}"
+                                Text="{Binding TogglePlanTopicsText}"
+                                Command="{Binding TogglePlanTopicsCommand}"
+                                IsVisible="{Binding CanTogglePlanTopics}"
+                                HorizontalOptions="Start" />
+                        </VerticalStackLayout>
                     </Border>
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowStatsBlocks}">

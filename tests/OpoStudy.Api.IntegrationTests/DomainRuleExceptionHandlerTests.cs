@@ -79,6 +79,17 @@ public sealed class DomainRuleExceptionHandlerTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task TryHandleAsync_UniqueViolationOnExamDatesPrimaryKey_Returns409ConcurrencyConflict()
+    {
+        var postgres = new PostgresException("duplicate key", "ERROR", "ERROR", PostgresErrorCodes.UniqueViolation, constraintName: DbConstraintNames.ExamDatesPrimaryKey);
+
+        var (status, problem) = await HandleAsync(new DbUpdateException("duplicate", postgres));
+
+        status.ShouldBe(HttpStatusCode.Conflict);
+        problem.GetProperty("code").GetString().ShouldBe("concurrency.conflict");
+    }
+
+    [Fact]
     public async Task TryHandleAsync_UniqueViolationOnOtherConstraint_ReturnsFalse()
     {
         var postgres = new PostgresException("duplicate key", "ERROR", "ERROR", PostgresErrorCodes.UniqueViolation, constraintName: "ix_other");
