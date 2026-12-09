@@ -484,6 +484,18 @@ public sealed class MistakesSerializationTests
         handler.LastRequestUri.ShouldBe(new Uri("http://localhost:5054/api/v1/quizzes?skip=0&take=1"));
     }
 
+    [Fact]
+    public async Task GetQuizzesAsync_StartedOnly_AddsTheStartedOnlyQuery()
+    {
+        using var handler = new StubHandler("[]");
+        using var client = new HttpClient(handler) { BaseAddress = new Uri("http://localhost:5054") };
+        var api = RestService.ForGenerated<IOpoStudyApi>(client, ApiJsonContext.Default);
+
+        await api.GetQuizzesAsync(20, 20, true, TestContext.Current.CancellationToken);
+
+        handler.LastRequestUri.ShouldBe(new Uri("http://localhost:5054/api/v1/quizzes?skip=20&take=20&startedOnly=True"));
+    }
+
     private sealed class StubHandler(string json) : HttpMessageHandler
     {
         public Uri? LastRequestUri { get; private set; }

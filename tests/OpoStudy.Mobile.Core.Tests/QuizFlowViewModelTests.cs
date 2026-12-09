@@ -936,6 +936,48 @@ public sealed class QuizViewModelTests
         sut.SummaryItems[2].ShowDetails.ShouldBeTrue();
         sut.SummaryItems[2].ReferenceText.ShouldBe("Fuente: Art. 1 CE");
         sut.SummaryItems[0].ShowDetails.ShouldBeFalse();
+        sut.SummaryItems[0].SelectedAnswer.ShouldBe("Option 1");
+        sut.SummaryItems[0].ShowCorrectAnswer.ShouldBeFalse();
+        sut.SummaryItems[2].SelectedAnswer.ShouldBe("Option 2");
+        sut.SummaryItems[2].CorrectAnswer.ShouldBe("Option 1");
+        sut.SummaryItems[2].ShowCorrectAnswer.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void SummaryItem_QuestionWithoutAnswer_ShowsSinResponder()
+    {
+        var item = new SummaryItem(2, "Statement 2", false, string.Empty, string.Empty, IsAnswered: false);
+
+        item.ResultText.ShouldBe("Sin responder");
+        item.IsUnanswered.ShouldBeTrue();
+        item.IsIncorrect.ShouldBeFalse();
+        item.ShowSelectedAnswer.ShouldBeFalse();
+        item.ShowCorrectAnswer.ShouldBeFalse();
+        item.ShowDetails.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void SummaryItem_AnsweredWithUnknownOptionText_IsNotShownAsUnanswered()
+    {
+        var item = new SummaryItem(3, "Statement 3", false, "Explanation", "Art. 1 CE", SelectedAnswer: null, CorrectAnswer: "Option 1");
+
+        item.IsUnanswered.ShouldBeFalse();
+        item.ResultText.ShouldBe("Fallada");
+        item.IsIncorrect.ShouldBeTrue();
+        item.ShowDetails.ShouldBeTrue();
+        item.ShowSelectedAnswer.ShouldBeFalse();
+        item.ShowCorrectAnswer.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void SummaryItem_WrongAnswer_ShowsBothAnswers()
+    {
+        var item = new SummaryItem(1, "Statement 1", false, "Explanation", "Art. 1 CE", "Option 2", "Option 1");
+
+        item.SelectedAnswerText.ShouldBe("Tu respuesta: Option 2");
+        item.CorrectAnswerText.ShouldBe("Respuesta correcta: Option 1");
+        item.ShowSelectedAnswer.ShouldBeTrue();
+        item.ShowCorrectAnswer.ShouldBeTrue();
     }
 
     [Fact]
