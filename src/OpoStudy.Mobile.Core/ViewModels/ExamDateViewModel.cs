@@ -30,6 +30,9 @@ public sealed partial class ExamDateViewModel(
 
     private DateOnly? _savedDate;
 
+    /// <summary>Today in the user's time zone as the server sees it; null falls back to the device date.</summary>
+    private DateOnly? _serverToday;
+
     [ObservableProperty]
     public partial string ExamName { get; set; } = string.Empty;
 
@@ -41,8 +44,8 @@ public sealed partial class ExamDateViewModel(
     [ObservableProperty]
     public partial DateTime Date { get; set; }
 
-    /// <summary>First date the picker allows: today.</summary>
-    public DateTime MinimumDate => time.GetLocalNow().Date;
+    /// <summary>First date the picker allows: today (the server's when it was passed, otherwise the device's).</summary>
+    public DateTime MinimumDate => _serverToday?.ToDateTime(TimeOnly.MinValue) ?? time.GetLocalNow().Date;
 
     /// <summary>Last date the picker allows: today plus the server limit.</summary>
     public DateTime MaximumDate => MinimumDate.AddDays(StudyPlanTexts.MaxDaysAhead);
@@ -63,18 +66,22 @@ public sealed partial class ExamDateViewModel(
             ExamName = examName;
         }
 
-        _savedDate = query.TryGetValue(QueryKeys.ExamDate, out var date)
-            ? date switch
+        _savedDate = ReadDate(query, QueryKeys.ExamDate);
+        _serverToday = ReadDate(query, QueryKeys.Today);
+        HasSavedDate = _savedDate is not null;
+        Date = DefaultDate();
+        RemoveDateCommand.NotifyCanExecuteChanged();
+    }
+
+    private static DateOnly? ReadDate(IReadOnlyDictionary<string, object> query, string key) =>
+        query.TryGetValue(key, out var value)
+            ? value switch
             {
                 DateOnly only => only,
                 string text when DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed) => parsed,
                 _ => null,
             }
             : null;
-        HasSavedDate = _savedDate is not null;
-        Date = DefaultDate();
-        RemoveDateCommand.NotifyCanExecuteChanged();
-    }
 
     public override Task OnAppearingAsync()
     {

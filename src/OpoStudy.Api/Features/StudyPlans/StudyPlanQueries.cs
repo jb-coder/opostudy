@@ -76,8 +76,8 @@ internal static class StudyPlanQueries
 
         var totalAvailable = rows.Sum(r => r.AvailableQuestionCount);
         var totalSeen = rows.Sum(r => r.SeenQuestionCount);
-        var totalAnswered = answers.Values.Where(a => rows.Any(r => r.TopicId == a.TopicId)).Sum(a => a.Answered);
-        var totalCorrect = answers.Values.Where(a => rows.Any(r => r.TopicId == a.TopicId)).Sum(a => a.Correct);
+        var totalAnswered = rows.Sum(r => r.AnsweredCount);
+        var totalCorrect = rows.Sum(r => r.CorrectCount);
         var pending = totalAvailable - totalSeen;
         var readinessPercent = StudyPlan.ReadinessPercent(totalSeen, totalAvailable, totalCorrect, totalAnswered);
 

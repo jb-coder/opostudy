@@ -30,13 +30,18 @@ public sealed class ExamDateViewModelTests
 
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 24, 10, 0, 0, TimeSpan.Zero));
 
-    private ExamDateViewModel CreateSut(string? savedDate = null)
+    private ExamDateViewModel CreateSut(string? savedDate = null, string? today = null)
     {
         var sut = new ExamDateViewModel(_api, _navigation, _dialogs, _time, _offline.State, _announcer, NullLogger<ExamDateViewModel>.Instance);
         var query = new Dictionary<string, object> { [QueryKeys.ExamId] = ExamId, [QueryKeys.ExamName] = "Programador C1" };
         if (savedDate is not null)
         {
             query[QueryKeys.ExamDate] = savedDate;
+        }
+
+        if (today is not null)
+        {
+            query[QueryKeys.Today] = today;
         }
 
         sut.ApplyQuery(query);
@@ -53,6 +58,32 @@ public sealed class ExamDateViewModelTests
         sut.RemoveDateCommand.CanExecute(null).ShouldBeFalse();
         sut.MinimumDate.ShouldBe(new DateTime(2026, 11, 24));
         sut.MaximumDate.ShouldBe(new DateTime(2026, 11, 24).AddDays(1095));
+    }
+
+    [Fact]
+    public void ApplyQuery_ServerTodayDiffersFromDevice_UsesServerToday()
+    {
+        var sut = CreateSut(today: "2026-11-20");
+
+        sut.MinimumDate.ShouldBe(new DateTime(2026, 11, 20));
+        sut.MaximumDate.ShouldBe(new DateTime(2026, 11, 20).AddDays(1095));
+        sut.Date.ShouldBe(new DateTime(2026, 11, 20).AddDays(90));
+    }
+
+    [Fact]
+    public void ApplyQuery_SavedDateBeforeServerToday_ClampsToServerToday()
+    {
+        var sut = CreateSut("2026-11-22", "2026-11-25");
+
+        sut.Date.ShouldBe(new DateTime(2026, 11, 25));
+    }
+
+    [Fact]
+    public void ApplyQuery_InvalidServerToday_FallsBackToDeviceDate()
+    {
+        var sut = CreateSut(today: "not-a-date");
+
+        sut.MinimumDate.ShouldBe(new DateTime(2026, 11, 24));
     }
 
     [Fact]

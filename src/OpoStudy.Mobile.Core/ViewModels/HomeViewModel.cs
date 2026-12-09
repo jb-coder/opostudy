@@ -533,6 +533,8 @@ public sealed partial class HomeViewModel(
 
     private DateOnly? _planExamDate;
 
+    private DateOnly _planToday;
+
     /// <summary>Whether the "Tu examen" card is shown: only when the plan loaded.</summary>
     [ObservableProperty]
     public partial bool HasStudyPlan { get; set; }
@@ -600,6 +602,7 @@ public sealed partial class HomeViewModel(
         _planExamId = exam?.ExamId ?? Guid.Empty;
         _planExamName = exam?.ExamName ?? string.Empty;
         _planExamDate = plan?.ExamDate;
+        _planToday = plan?.Today ?? default;
         HasExamDate = plan?.ExamDate is not null;
 
         var countdown = plan is null ? null : StudyPlanTexts.Countdown(plan.DaysLeft);
@@ -624,6 +627,11 @@ public sealed partial class HomeViewModel(
             [QueryKeys.ExamId] = _planExamId,
             [QueryKeys.ExamName] = _planExamName,
         };
+        if (_planToday != default)
+        {
+            parameters[QueryKeys.Today] = _planToday.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
+
         if (_planExamDate is { } date)
         {
             parameters[QueryKeys.ExamDate] = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);

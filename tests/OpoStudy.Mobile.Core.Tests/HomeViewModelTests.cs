@@ -1012,7 +1012,8 @@ public sealed class HomeViewModelTests
             Arg.Is<IReadOnlyDictionary<string, object>>(p =>
                 (Guid)p[QueryKeys.ExamId] == examId
                 && (string)p[QueryKeys.ExamName] == "Programador C1"
-                && (string)p[QueryKeys.ExamDate] == "2026-12-20"));
+                && (string)p[QueryKeys.ExamDate] == "2026-12-20"
+                && (string)p[QueryKeys.Today] == "2026-11-20"));
     }
 
     [Fact]
@@ -1026,6 +1027,6 @@ public sealed class HomeViewModelTests
 
         await _navigation.Received(1).GoToAsync(
             Routes.ExamDate,
-            Arg.Is<IReadOnlyDictionary<string, object>>(p => !p.ContainsKey(QueryKeys.ExamDate)));
+            Arg.Is<IReadOnlyDictionary<string, object>>(p => !p.ContainsKey(QueryKeys.ExamDate) && (string)p[QueryKeys.Today] == "2026-11-20"));
     }
 }

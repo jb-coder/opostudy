@@ -149,6 +149,7 @@ Registra los DTOs nuevos en `ApiJsonContext` de la app y añade los métodos a `
 - La preparación global suma solo los temas listados (con preguntas disponibles); las respuestas de preguntas inactivas de esos temas sí cuentan en respondidas/acertadas, como en `GET /me/stats`.
 - La lista de preparación en Estadísticas usa `BindableLayout` dentro de la cabecera (como mucho una fila por tema) en vez de un segundo `CollectionView`, porque la página ya es un `CollectionView` de temas.
 - La fecha viaja a la pantalla como texto `yyyy-MM-dd` (`QueryKeys.ExamDate`); si la fecha guardada ya pasó, el selector arranca en hoy.
+- El selector usa el «hoy» del servidor (`StudyPlanResponse.Today`, zona horaria del usuario, `QueryKeys.Today`) para el mínimo, el máximo y la fecha por defecto; solo si falta o no es válido cae a la fecha del dispositivo.
 - Los 5 temas de menor preparación se ordenan por preparación, cobertura y número.
 - Revisión en emulador (claro, oscuro, 200 %, `AuditUiDump` sin hallazgos; poner, cambiar y quitar la fecha):
   - La tarjeta de Inicio deja de abrirse al tocarla entera (un `Border` con `TapGestureRecognizer` no se expone como pulsable a TalkBack y anidaba el botón): el botón se muestra siempre, «Poner fecha» o «Cambiar fecha».
