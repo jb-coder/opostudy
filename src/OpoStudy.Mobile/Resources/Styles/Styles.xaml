@@ -320,12 +320,20 @@
         <Setter Property="Padding" Value="{StaticResource SpaceM}" />
     </Style>
 
+    <!-- Frame of a SelectField (Picker, DatePicker, TimePicker): the control inside is interactive, so the stroke is OnSurfaceVariant (3:1), never Outline. Horizontal padding only: the native control sets the height (48 dp minimum). -->
+    <Style x:Key="SelectFieldBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="StrokeThickness" Value="{StaticResource AnswerOptionStroke}" />
+        <Setter Property="Padding" Value="{StaticResource SelectFieldPadding}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
+    </Style>
+
     <Style TargetType="Picker">
         <Setter Property="FontFamily" Value="AppRegular" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
         <Setter Property="TitleColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
     </Style>
 
@@ -333,7 +341,15 @@
         <Setter Property="FontFamily" Value="AppRegular" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
+    </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="AppRegular" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
     </Style>
 

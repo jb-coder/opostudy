@@ -43,6 +43,7 @@ public static class MauiProgram
 #if ANDROID
         ProgressBarTrack.Register();
         ButtonInsets.Register();
+        SelectFieldPlatform.Register();
         CollectionItemFocus.Register();
         PasswordEntrySemantics.Register();
         SelectableLabelSupport.Register();

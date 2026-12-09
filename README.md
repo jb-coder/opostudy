@@ -18,7 +18,7 @@ Oposición inicial: **Programador Informático (C1) — Diputación de Málaga**
 ## Flujo de trabajo
 Gitflow (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`). Todo cambio entra por Pull Request con CI en verde.
 
-Hoja de ruta: `v0.7.0` es el rediseño accesible de la app (WCAG 2.2 AA, ver `docs/diseno/sistema-diseno.md`), `v0.8.0` completa la segunda ronda de preguntas, `v0.9.0` trae mejoras previas al despliegue (aviso de versión, informes de fallos, tests personalizados y fecha del examen), `v0.10.0` es el despliegue en VPS y `v1.0.0`, la publicación en tienda (Google Play). Detalle en `docs/adr/0001-stack-y-arquitectura.md`.
+Hoja de ruta: `v0.7.0` es el rediseño accesible de la app (WCAG 2.2 AA, ver `docs/diseno/sistema-diseno.md`), `v0.8.0` completa la segunda ronda de preguntas, `v0.9.0` trae mejoras previas al despliegue (aviso de versión, informes de fallos, tests personalizados y fecha del examen), `v0.10.0` rediseña los selectores y actualiza dependencias, y `v1.0.0` es la publicación en tienda (Google Play). El despliegue en VPS aún no tiene versión asignada. Detalle en `docs/adr/0001-stack-y-arquitectura.md`.
 
 ## Secretos
 Este repositorio es **público**. Nunca se commitean secretos:

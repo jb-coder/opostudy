@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="OpoStudy.Mobile.Views.Controls.SelectField"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls">
+
+    <!-- Frame with the native control (Picker, DatePicker or TimePicker) as content and a decorative icon over its right edge. The icon is
+         input transparent and a tap on the frame opens the control, so the whole field is the touch target; SelectField.xaml.cs keeps the
+         text clear of the icon. -->
+    <ContentView.ControlTemplate>
+        <ControlTemplate>
+            <!-- The frame itself opens the selector, so a tap on the icon or the padding works too. It stays out of the accessibility tree:
+                 the native control inside is the single accessible node. -->
+            <Border x:Name="Frame" Style="{StaticResource SelectFieldBorder}" AutomationProperties.IsInAccessibleTree="False">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFieldTapped" />
+                </Border.GestureRecognizers>
+                <Grid>
+                    <ContentPresenter x:Name="ContentHost" VerticalOptions="Center" />
+                    <Label
+                        x:Name="IconLabel"
+                        Style="{StaticResource IconLabel}"
+                        Text="{TemplateBinding Icon}"
+                        TextColor="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        InputTransparent="True" />
+                </Grid>
+            </Border>
+        </ControlTemplate>
+    </ContentView.ControlTemplate>
+</ContentView>

@@ -26,13 +26,14 @@
                     <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
 
                     <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
-                        <Label Text="Preguntas por test" AutomationProperties.IsInAccessibleTree="False" />
-                        <Picker
-                            Title="Preguntas por test"
-                            ItemsSource="{Binding QuestionCountOptions}"
-                            SelectedItem="{Binding SelectedQuestionCount}"
-                            MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                            SemanticProperties.Description="Preguntas por test" />
+                        <Label Style="{StaticResource FieldLabel}" Text="Preguntas por test" />
+                        <controls:SelectField>
+                            <Picker
+                                Title="Preguntas por test"
+                                ItemsSource="{Binding QuestionCountOptions}"
+                                SelectedItem="{Binding SelectedQuestionCount}"
+                                SemanticProperties.Description="Preguntas por test" />
+                        </controls:SelectField>
                     </VerticalStackLayout>
 
                     <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsBusy}">

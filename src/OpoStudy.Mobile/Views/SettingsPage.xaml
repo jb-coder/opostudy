@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:SettingsViewModel"
@@ -42,13 +43,14 @@
                             SemanticProperties.HeadingLevel="Level2" />
                         <!-- Read only without the picker: the picker already says «Oposición». -->
                         <Label Style="{StaticResource CaptionLabel}" Text="Oposición" AutomationProperties.IsInAccessibleTree="{Binding HasNoExams}" />
-                        <Picker
-                            Title="Elige una oposición"
-                            ItemsSource="{Binding Exams}"
-                            ItemDisplayBinding="{Binding Name, x:DataType=vm:ExamItem}"
-                            SelectedItem="{Binding SelectedExam}"
-                            IsVisible="{Binding ShowExamPicker}"
-                            SemanticProperties.Description="Oposición" />
+                        <controls:SelectField IsVisible="{Binding ShowExamPicker}">
+                            <Picker
+                                Title="Elige una oposición"
+                                ItemsSource="{Binding Exams}"
+                                ItemDisplayBinding="{Binding Name, x:DataType=vm:ExamItem}"
+                                SelectedItem="{Binding SelectedExam}"
+                                SemanticProperties.Description="Oposición" />
+                        </controls:SelectField>
                         <Label
                             Text="{x:Static vm:SettingsViewModel.NoExamsText}"
                             IsVisible="{Binding HasNoExams}" />
@@ -95,11 +97,12 @@
                                 SemanticProperties.Description="Avisarme cada día" />
                         </Grid>
                         <Label Style="{StaticResource CaptionLabel}" Text="Hora del aviso" AutomationProperties.IsInAccessibleTree="False" />
-                        <TimePicker
-                            Time="{Binding ReminderTime}"
-                            Format="HH:mm"
-                            MinimumHeightRequest="{StaticResource MinTouchTarget}"
-                            SemanticProperties.Description="Hora del aviso" />
+                        <controls:SelectField Icon="{x:Static res:Icons.Clock}">
+                            <TimePicker
+                                Time="{Binding ReminderTime}"
+                                Format="HH:mm"
+                                SemanticProperties.Description="Hora del aviso" />
+                        </controls:SelectField>
                         <Label
                             Style="{StaticResource CaptionLabel}"
                             Text="Te avisaremos a esa hora si no has cumplido el objetivo" />
