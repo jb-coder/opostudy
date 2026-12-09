@@ -75,7 +75,7 @@ Sin cambios ni migración.
 - [x] «Cargar más» añade la página siguiente y desaparece cuando no hay más.
 - [x] Sin conexión se muestra el aviso de conexión con «Reintentar». Sin tests, un estado vacío con acción para hacer un test.
 - [x] Al pulsar un test terminado se ve su resumen con tu respuesta, la correcta (si fallaste), la aclaración y la fuente. Al pulsar uno en curso, se retoma.
-- [ ] TalkBack lee cada fila como una sola unidad con título, fecha, resultado y estado.
+- [x] TalkBack lee cada fila como una sola unidad con título, fecha, resultado y estado.
 - [x] Tema claro, tema oscuro y fuente al 200 % sin cortes ni solapes.
 - [x] Roadmap del ADR y CHANGELOG (`[Unreleased]`) actualizados.
 
