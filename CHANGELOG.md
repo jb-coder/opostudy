@@ -6,9 +6,25 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-09
+
+Mejoras previas al despliegue: la app avisa de versiones nuevas, informa de sus fallos, permite tests a medida y planifica el estudio hasta la fecha del examen.
+
+### Añadido
+
+- Aviso de versión nueva y versión mínima de la app, que bloquea las versiones no compatibles (#174).
+- Informes de fallos de la app con Firebase Crashlytics, sin datos personales y con la opción de desactivarlos en Ajustes (#175).
+- Tests personalizados con varios temas a la vez y la opción de incluir solo preguntas no vistas (#177).
+- Fecha del examen con cuenta atrás y plan de estudio (#178).
+
+### Cambiado
+
+- La app exige Android 7.0 (API 24) o superior, antes Android 5.0 (API 21), porque las dependencias de Crashlytics lo requieren. Los móviles con Android 5.0 a 6.0 ya no pueden instalarla (#175).
+
 ### Mantenimiento
 
-- Hoja de ruta: v0.9.0 trae mejoras previas al despliegue (aviso de versión, informes de fallos, tests personalizados, fecha del examen y limpieza de simulacros) y el despliegue en VPS pasa a v0.10.0.
+- Limpieza de los simulacros que se empezaron y no se entregaron (#176).
+- Hoja de ruta: v0.9.0 trae las mejoras previas al despliegue y el despliegue en VPS pasa a v0.10.0 (#173).
 
 ## [0.8.0] - 2026-12-05
 
@@ -197,7 +213,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/jb-coder/opostudy/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/jb-coder/opostudy/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/jb-coder/opostudy/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/jb-coder/opostudy/compare/v0.5.0...v0.6.0
