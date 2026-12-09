@@ -80,6 +80,9 @@ Milestones de GitHub (título y descripción tal como figuran allí):
 | `v0.8.0` | Contenido 2.ª ronda (2.ª parte): tandas 3 a 10 de preguntas por tema |
 | `v0.9.0` | Mejoras antes del despliegue: aviso de versión, informes de fallos, tests personalizados, fecha del examen y limpieza de simulacros |
 | `v0.10.0` | Mejoras de la app: selectores rediseñados, historial de tests y dependencias |
+| `v0.11.0` | Escaparate y entrenador diario: README renovado, exámenes oficiales, sesión «Estudiar hoy», enlaces al BOE, avisos de cambios normativos y estrategia con penalización |
+| `v0.12.0` | Ritmo y repaso: tiempo por pregunta, rehacer tests y configuraciones guardadas, modo tarjeta, FSRS, notas personales y buscador |
+| `v0.13.0` | Supuestos y extras: cuenta atrás y segundo intento en supuestos, widget de Android y fichas de repaso del Bloque I |
 | Sin versión | Despliegue en VPS (Tailscale, Compose, backups, observabilidad) |
 | `v1.0.0` | Producción y publicación en Play Store: dominio, App Check, anuncios y premium |
 | `v1.1.0` | iOS |
