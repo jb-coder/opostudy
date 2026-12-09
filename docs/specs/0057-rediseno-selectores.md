@@ -132,7 +132,7 @@ No toca autorización, datos ni secretos. No hay que configurar nada.
   - campo entero tocable, de al menos 48 dp de alto.
 - [x] Los 6 selectores de la tabla usan `SelectField` con su icono (`ExpandMore`, `Calendar` o `Clock`), y ninguno muestra el subrayado nativo de Android.
 - [x] Al abrirlos, la lista del `Picker`, el calendario y el reloj usan `Surface`, `OnSurface` y `Primary` en tema claro y oscuro. La barra de estado no cambia.
-- [ ] TalkBack anuncia la etiqueta y el valor actual de los 6 controles y dice que se pueden activar. El icono no recibe foco.
+- [x] TalkBack anuncia la etiqueta y el valor actual de los 6 controles y dice que se pueden activar. El icono no recibe foco.
 - [x] Con letra al 200 % no se corta ni se solapa nada en las 4 pantallas afectadas ni en la guía de estilo.
 - [x] `AuditUiDump` no da hallazgos (`unlabeled`, `small-target`) en las 4 pantallas, y `ContrastCheck` termina con código 0.
 - [x] `sistema-diseno.md` y `StyleGuidePage` documentan el componente, los iconos y los diálogos.
