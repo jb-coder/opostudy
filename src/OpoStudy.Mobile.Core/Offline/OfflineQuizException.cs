@@ -10,6 +10,11 @@ public sealed class OfflineQuizException : Exception
 
     public const string MistakesNeedConnection = "El repaso de falladas necesita conexión.";
 
+    public const string UnseenNeedsConnection = "Para elegir solo preguntas no vistas sin conexión, abre antes esta pantalla con conexión.";
+
+    /// <summary>The same text as the API's <c>quiz.no_unseen_questions</c>.</summary>
+    public const string NoUnseenQuestions = "Ya has respondido todas las preguntas de los temas elegidos.";
+
     public OfflineQuizException(string message)
         : base(message)
     {

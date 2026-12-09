@@ -534,6 +534,13 @@ public sealed partial class TopicsViewModel(
         }
     }
 
+    /// <summary>Opens the custom quiz screen (topics, filter and number of questions). Always available: it loads its own topics.</summary>
+    [RelayCommand]
+    private Task OpenCustomQuizAsync() =>
+        navigation.GoToAsync(
+            Routes.CustomQuiz,
+            new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
+
     /// <summary>Opens the practical cases of the exam. Always available: the list handles the empty and offline states.</summary>
     [RelayCommand]
     private Task OpenPracticalCasesAsync() =>

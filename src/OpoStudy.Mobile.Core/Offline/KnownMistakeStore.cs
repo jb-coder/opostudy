@@ -10,6 +10,7 @@ public sealed record KnownMistakes(DateTimeOffset FetchedAt, IReadOnlyDictionary
 /// <summary>
 /// SQL for <c>known_mistake_snapshots</c> and <c>known_mistakes</c>: the last mistakes the server reported, kept up to date
 /// with the answers given afterwards. A snapshot row means there is a copy, even with no mistakes. Always scoped by user.
+/// It also keeps, with the same pattern, the copy of the answered questions (<c>known_answered_snapshots</c> and <c>known_answered</c>).
 /// </summary>
 public sealed class KnownMistakeStore(OfflineDatabase database)
 {
@@ -166,8 +167,115 @@ public sealed class KnownMistakeStore(OfflineDatabase database)
         await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken);
         await ExecuteAsync(connection, transaction, "DELETE FROM known_mistakes WHERE user_id = $userId", [("$userId", userId)], cancellationToken);
         await ExecuteAsync(connection, transaction, "DELETE FROM known_mistake_snapshots WHERE user_id = $userId", [("$userId", userId)], cancellationToken);
+        await ExecuteAsync(connection, transaction, "DELETE FROM known_answered WHERE user_id = $userId", [("$userId", userId)], cancellationToken);
+        await ExecuteAsync(connection, transaction, "DELETE FROM known_answered_snapshots WHERE user_id = $userId", [("$userId", userId)], cancellationToken);
         await transaction.CommitAsync(cancellationToken);
     }
+
+    /// <summary>Replaces the copy of the questions the user has answered in the exam with the server's.</summary>
+    public async Task ReplaceAnsweredAsync(
+        string userId,
+        Guid examId,
+        IReadOnlyCollection<Guid> questionIds,
+        DateTimeOffset fetchedAt,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(questionIds);
+
+        await using var connection = await database.OpenAsync(cancellationToken);
+        await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken);
+        var exam = SqliteValues.ToText(examId);
+        await ExecuteAsync(
+            connection,
+            transaction,
+            "DELETE FROM known_answered WHERE user_id = $userId AND exam_id = $examId",
+            [("$userId", userId), ("$examId", exam)],
+            cancellationToken);
+        await ExecuteAsync(
+            connection,
+            transaction,
+            "INSERT OR REPLACE INTO known_answered_snapshots (user_id, exam_id, fetched_at) VALUES ($userId, $examId, $fetchedAt)",
+            [("$userId", userId), ("$examId", exam), ("$fetchedAt", SqliteValues.ToText(fetchedAt))],
+            cancellationToken);
+        foreach (var questionId in questionIds)
+        {
+            await InsertAnsweredAsync(connection, transaction, userId, exam, questionId, cancellationToken);
+        }
+
+        await transaction.CommitAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// The questions answered: the copy of the server plus the answers of the user's local quizzes (synced or not).
+    /// <c>null</c> when the answered questions of that exam were never loaded.
+    /// </summary>
+    public async Task<HashSet<Guid>?> GetAnsweredAsync(string userId, Guid examId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await database.OpenAsync(cancellationToken);
+        var exam = SqliteValues.ToText(examId);
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "SELECT 1 FROM known_answered_snapshots WHERE user_id = $userId AND exam_id = $examId";
+            command.Parameters.AddWithValue("$userId", userId);
+            command.Parameters.AddWithValue("$examId", exam);
+            if (await command.ExecuteScalarAsync(cancellationToken) is null)
+            {
+                return null;
+            }
+        }
+
+        var answered = new HashSet<Guid>();
+        await using var read = connection.CreateCommand();
+        read.CommandText = """
+            SELECT question_id FROM known_answered WHERE user_id = $userId AND exam_id = $examId
+            UNION
+            SELECT p.question_id FROM pending_answers p
+            JOIN local_quizzes q ON q.id = p.quiz_id
+            WHERE q.user_id = $userId AND q.exam_id = $examId
+            """;
+        read.Parameters.AddWithValue("$userId", userId);
+        read.Parameters.AddWithValue("$examId", exam);
+        await using var reader = await read.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            answered.Add(Guid.Parse(reader.GetString(0)));
+        }
+
+        return answered;
+    }
+
+    /// <summary>Adds an answered question to the copy. Does nothing without a copy.</summary>
+    public async Task AddAnsweredAsync(string userId, Guid examId, Guid questionId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await database.OpenAsync(cancellationToken);
+        await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken);
+        var exam = SqliteValues.ToText(examId);
+        await ExecuteAsync(
+            connection,
+            transaction,
+            """
+            INSERT OR IGNORE INTO known_answered (user_id, exam_id, question_id)
+            SELECT $userId, $examId, $questionId
+            WHERE EXISTS (SELECT 1 FROM known_answered_snapshots WHERE user_id = $userId AND exam_id = $examId)
+            """,
+            [("$userId", userId), ("$examId", exam), ("$questionId", SqliteValues.ToText(questionId))],
+            cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+    }
+
+    private static Task InsertAnsweredAsync(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string userId,
+        string exam,
+        Guid questionId,
+        CancellationToken cancellationToken) =>
+        ExecuteAsync(
+            connection,
+            transaction,
+            "INSERT OR IGNORE INTO known_answered (user_id, exam_id, question_id) VALUES ($userId, $examId, $questionId)",
+            [("$userId", userId), ("$examId", exam), ("$questionId", SqliteValues.ToText(questionId))],
+            cancellationToken);
 
     private static Task InsertAsync(
         SqliteConnection connection,

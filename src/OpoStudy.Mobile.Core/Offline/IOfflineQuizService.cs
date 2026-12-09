@@ -20,6 +20,22 @@ public interface IOfflineQuizService
     /// </summary>
     Task<QuizResponse> CreateReviewAsync(Guid examId, Guid? topicId, int questionCount, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Creates a custom quiz over the cached questions of <paramref name="topicIds"/> (the whole exam when <c>null</c>).
+    /// <see cref="CustomQuizFilter.Unseen"/> excludes the questions answered according to the local copy
+    /// (see <see cref="SaveAnsweredAsync"/>) and the user's local quizzes; <see cref="CustomQuizFilter.Mistakes"/> needs the mistakes copy.
+    /// Throws <see cref="OfflineQuizException"/> without content, without the needed copy or without questions.
+    /// </summary>
+    Task<QuizResponse> CreateCustomAsync(
+        Guid examId,
+        IReadOnlyCollection<Guid>? topicIds,
+        int questionCount,
+        CustomQuizFilter filter,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Stores the server's answered questions of the exam as the local copy.</summary>
+    Task SaveAnsweredAsync(Guid examId, AnsweredQuestionsResponse response, CancellationToken cancellationToken = default);
+
     /// <summary>Stores the server's mistakes of the exam as the local copy, keeping the answers not yet synced.</summary>
     Task SaveMistakesAsync(Guid examId, MistakeSummaryResponse summary, CancellationToken cancellationToken = default);
 

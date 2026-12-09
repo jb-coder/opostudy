@@ -10,7 +10,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 /// </summary>
 public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposable
 {
-    private const int CurrentVersion = 2;
+    private const int CurrentVersion = 3;
 
     // pending_answers.synced = 1 marks answers the server already has (adopted from an online quiz, or sent already);
     // they are kept only to know what was answered and are never sent again.
@@ -51,6 +51,19 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
             exam_id TEXT NOT NULL,
             question_id TEXT NOT NULL,
             topic_id TEXT NOT NULL,
+            PRIMARY KEY (user_id, exam_id, question_id));
+        """;
+
+    private const string SchemaV3 = """
+        CREATE TABLE IF NOT EXISTS known_answered_snapshots (
+            user_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            fetched_at TEXT NOT NULL,
+            PRIMARY KEY (user_id, exam_id));
+        CREATE TABLE IF NOT EXISTS known_answered (
+            user_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            question_id TEXT NOT NULL,
             PRIMARY KEY (user_id, exam_id, question_id));
         """;
 
@@ -111,6 +124,7 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
                 }
 
                 await ExecuteAsync(connection, SchemaV2, cancellationToken, transaction);
+                await ExecuteAsync(connection, SchemaV3, cancellationToken, transaction);
                 await ExecuteAsync(connection, $"PRAGMA user_version = {CurrentVersion};", cancellationToken, transaction);
                 await transaction.CommitAsync(cancellationToken);
             }

@@ -87,6 +87,74 @@ public sealed partial class OfflineQuizService(
             ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
     }
 
+    public async Task<QuizResponse> CreateCustomAsync(
+        Guid examId,
+        IReadOnlyCollection<Guid>? topicIds,
+        int questionCount,
+        CustomQuizFilter filter,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(questionCount);
+        var userId = RequireUser();
+        var offline = await content.GetAsync(examId, cancellationToken)
+            ?? throw new OfflineQuizException(OfflineQuizException.NoContentDownloaded);
+
+        var topics = topicIds is { Count: > 0 } ? [.. offline.Topics.Where(t => topicIds.Contains(t.Id))] : offline.Topics.ToList();
+        IEnumerable<Guid> candidates = topics.SelectMany(t => t.Questions).Select(q => q.Id);
+        string emptyMessage = OfflineQuizException.NoQuestionsAvailable;
+        switch (filter)
+        {
+            case CustomQuizFilter.Mistakes:
+                var known = await mistakes.GetAsync(userId, examId, cancellationToken)
+                    ?? throw new OfflineQuizException(OfflineQuizException.MistakesNeedConnection);
+                candidates = candidates.Where(known.TopicByQuestion.ContainsKey);
+                break;
+            case CustomQuizFilter.Unseen:
+                var answered = await mistakes.GetAnsweredAsync(userId, examId, cancellationToken)
+                    ?? throw new OfflineQuizException(OfflineQuizException.UnseenNeedsConnection);
+                candidates = candidates.Where(id => !answered.Contains(id));
+                emptyMessage = OfflineQuizException.NoUnseenQuestions;
+                break;
+        }
+
+        var pool = candidates.ToArray();
+        if (pool.Length == 0)
+        {
+            throw new OfflineQuizException(emptyMessage);
+        }
+
+        _random.Shuffle(pool);
+        var wholeExam = topicIds is not { Count: > 0 };
+        Guid? topicId = topics.Count == 1 && !wholeExam ? topics[0].Id : null;
+        var (mode, title) = filter switch
+        {
+            CustomQuizFilter.Mistakes => (ReviewMode, topicId is null ? QuizTitles.ReviewAll : QuizTitles.ForTopic(topics[0].Title, mistakesOnly: true)),
+            CustomQuizFilter.All when topicId is not null => (ByTopicMode, QuizTitles.ForTopic(topics[0].Title, mistakesOnly: false)),
+            CustomQuizFilter.All when wholeExam => (RandomMode, QuizTitles.RandomQuiz),
+            _ => (QuizTitles.CustomMode, QuizTitles.Custom),
+        };
+        var quiz = new LocalQuiz(
+            Guid.CreateVersion7(),
+            userId,
+            examId,
+            topicId,
+            mode,
+            title,
+            time.GetUtcNow(),
+            [.. pool.Take(questionCount)],
+            Finished: false);
+        await store.InsertAsync(quiz, [], cancellationToken);
+        return OfflineQuizBuilder.Build(quiz, [], offline)
+            ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
+    }
+
+    public Task SaveAnsweredAsync(Guid examId, AnsweredQuestionsResponse response, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(response);
+
+        return mistakes.ReplaceAnsweredAsync(RequireUser(), examId, [.. response.QuestionIds], time.GetUtcNow(), cancellationToken);
+    }
+
     public async Task SaveMistakesAsync(Guid examId, MistakeSummaryResponse summary, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(summary);
@@ -127,6 +195,7 @@ public sealed partial class OfflineQuizService(
         var offline = await content.GetAsync(examId, cancellationToken);
         Guid? topicId = offline?.Topics.FirstOrDefault(t => t.Questions.Any(q => q.Id == questionId))?.Id;
         await mistakes.ApplyAnswerAsync(userId, examId, questionId, topicId, isCorrect, cancellationToken);
+        await mistakes.AddAnsweredAsync(userId, examId, questionId, cancellationToken);
     }
 
     public async Task AdoptAsync(QuizResponse quiz, string title, CancellationToken cancellationToken = default)

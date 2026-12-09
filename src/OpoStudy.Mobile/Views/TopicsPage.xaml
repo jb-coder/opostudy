@@ -88,6 +88,12 @@
                         Command="{Binding StartRandomQuizCommand}" />
 
                     <controls:ListRow
+                        Icon="{x:Static res:Icons.Quiz}"
+                        Title="Test personalizado"
+                        Detail="Elige temas o bloques, solo no vistas y más"
+                        Command="{Binding OpenCustomQuizCommand}" />
+
+                    <controls:ListRow
                         Icon="{x:Static res:Icons.PracticalCase}"
                         Title="Supuestos prácticos"
                         Detail="Redacta y recibe una corrección"

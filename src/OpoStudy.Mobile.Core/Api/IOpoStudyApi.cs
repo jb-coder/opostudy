@@ -45,6 +45,9 @@ public interface IOpoStudyApi
     [Get("/api/v1/exams/{examId}/mistakes")]
     Task<MistakeSummaryResponse> GetMistakesAsync(Guid examId, CancellationToken cancellationToken = default);
 
+    [Get("/api/v1/exams/{examId}/answered-questions")]
+    Task<AnsweredQuestionsResponse> GetAnsweredQuestionsAsync(Guid examId, CancellationToken cancellationToken = default);
+
     [Put("/api/v1/questions/{questionId}/bookmark")]
     Task BookmarkQuestionAsync(Guid questionId, CancellationToken cancellationToken = default);
 
