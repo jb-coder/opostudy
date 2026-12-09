@@ -105,7 +105,7 @@ Registra los DTOs nuevos en `ApiJsonContext` de la app y añade los métodos a `
 - Sin fecha: «¿Cuándo es tu examen? Ponle fecha y te diremos cuánto estudiar cada día.» + botón «Poner fecha».
 - `DaysLeft > 1`: «Faltan N días» · `== 1`: «El examen es mañana» · `== 0`: «¡Hoy es el examen! Mucha suerte.» · `< 0`: «Tu examen ya pasó. ¿Tienes nueva fecha?» + «Cambiar fecha».
 - Con `SuggestedDailyGoal > 0`: «Para ver las P preguntas pendientes a tiempo: unas S al día.» Si `S > DailyGoal`, añade «Tu objetivo actual es D: puedes subirlo en Ajustes.». Con `0`: «Ya has visto todas las preguntas: dedica los días que quedan a repasar las falladas.»
-- Tocar la tarjeta con fecha navega a la pantalla de la fecha.
+- Con fecha, el botón de la tarjeta es «Cambiar fecha» y abre la pantalla de la fecha.
 - Textos en una clase `StudyPlanTexts` (`Mobile.Core`), con tests, como `StatsTexts`.
 
 **Pantalla de la fecha** (`ExamDateViewModel` + `ExamDatePage`, `Routes.ExamDate` con `ExamId`, `ExamName` y la fecha actual opcional):
@@ -150,4 +150,7 @@ Registra los DTOs nuevos en `ApiJsonContext` de la app y añade los métodos a `
 - La lista de preparación en Estadísticas usa `BindableLayout` dentro de la cabecera (como mucho una fila por tema) en vez de un segundo `CollectionView`, porque la página ya es un `CollectionView` de temas.
 - La fecha viaja a la pantalla como texto `yyyy-MM-dd` (`QueryKeys.ExamDate`); si la fecha guardada ya pasó, el selector arranca en hoy.
 - Los 5 temas de menor preparación se ordenan por preparación, cobertura y número.
-- Revisión visual en emulador pendiente (la hace la sesión principal).
+- Revisión en emulador (claro, oscuro, 200 %, `AuditUiDump` sin hallazgos; poner, cambiar y quitar la fecha):
+  - La tarjeta de Inicio deja de abrirse al tocarla entera (un `Border` con `TapGestureRecognizer` no se expone como pulsable a TalkBack y anidaba el botón): el botón se muestra siempre, «Poner fecha» o «Cambiar fecha».
+  - Estadísticas: la barra de cobertura y «V/A vistas» de cada tema van en la misma fila, con más separación entre temas y un divisor antes de la lista, para que el recuento no parezca del tema siguiente.
+  - La etiqueta del selector pasa a «Día del examen» para no repetir el título de la pantalla.

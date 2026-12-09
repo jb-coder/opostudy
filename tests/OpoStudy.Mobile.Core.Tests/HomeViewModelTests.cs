@@ -930,7 +930,7 @@ public sealed class HomeViewModelTests
         sut.HasExamDate.ShouldBeTrue();
         sut.ExamCountdownText.ShouldBe("Faltan 30 días");
         sut.ExamGoalText.ShouldBe("Para ver las 40 preguntas pendientes a tiempo: unas 2 al día.");
-        sut.HasExamDateButton.ShouldBeFalse();
+        sut.ExamDateButtonText.ShouldBe("Cambiar fecha");
     }
 
     [Fact]

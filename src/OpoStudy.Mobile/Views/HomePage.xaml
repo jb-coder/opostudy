@@ -91,15 +91,8 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- Exam countdown and suggested daily goal. Hidden without connection or when the plan fails. With a date the whole card opens the date screen. -->
-                <Border
-                    Style="{StaticResource CardBorder}"
-                    IsVisible="{Binding HasStudyPlan}"
-                    SemanticProperties.Description="{Binding StudyPlanDescription}"
-                    SemanticProperties.Hint="Abre la pantalla para cambiar o quitar la fecha del examen">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding OpenExamDateCommand}" />
-                    </Border.GestureRecognizers>
+                <!-- Exam countdown and suggested daily goal. Hidden without connection or when the plan fails. The button opens the date screen. -->
+                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding HasStudyPlan}">
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}">
                         <Label
                             Style="{StaticResource SubtitleLabel}"

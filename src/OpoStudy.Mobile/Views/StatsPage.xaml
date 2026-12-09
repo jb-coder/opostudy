@@ -153,17 +153,16 @@
                             </VerticalStackLayout>
                             <FlexLayout
                                 Wrap="Wrap"
+                                JustifyContent="SpaceBetween"
                                 AlignItems="Center"
                                 SemanticProperties.Description="{Binding ReadinessText}">
                                 <Label
                                     AutomationProperties.IsInAccessibleTree="False"
-                                    Text="{Binding ReadinessText}"
-                                    Margin="{StaticResource SpaceS}" />
+                                    Text="{Binding ReadinessText}" />
                                 <Label
                                     Style="{StaticResource CaptionLabel}"
                                     FontFamily="AppBold"
                                     Text="{Binding ReadinessLevelText}"
-                                    Margin="{StaticResource SpaceS}"
                                     AutomationProperties.IsInAccessibleTree="False">
                                     <Label.Triggers>
                                         <DataTrigger TargetType="Label" Binding="{Binding ReadinessLevel}" Value="High">
@@ -178,11 +177,12 @@
                                     </Label.Triggers>
                                 </Label>
                             </FlexLayout>
+                            <BoxView Style="{StaticResource DividerLine}" AutomationProperties.IsInAccessibleTree="False" />
                             <!-- At most one row per topic of the exam; a plain layout is enough for this list. -->
-                            <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding VisiblePlanTopics}">
+                            <VerticalStackLayout Spacing="{StaticResource SpaceXl}" BindableLayout.ItemsSource="{Binding VisiblePlanTopics}">
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate x:DataType="vm:TopicReadinessItem">
-                                        <VerticalStackLayout Spacing="{StaticResource SpaceS}" SemanticProperties.Description="{Binding AccessibilityText}">
+                                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}" SemanticProperties.Description="{Binding AccessibilityText}">
                                             <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center">
                                                 <Label
                                                     FlexLayout.Grow="1"
@@ -208,8 +208,16 @@
                                                     </Label.Triggers>
                                                 </Label>
                                             </FlexLayout>
-                                            <ProgressBar Progress="{Binding Coverage}" AutomationProperties.IsInAccessibleTree="False" />
-                                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding SeenText}" AutomationProperties.IsInAccessibleTree="False" />
+                                            <!-- Bar and count on one row, so the count reads as part of its own topic. -->
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceM}">
+                                                <ProgressBar Progress="{Binding Coverage}" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False" />
+                                                <Label
+                                                    Grid.Column="1"
+                                                    Style="{StaticResource CaptionLabel}"
+                                                    Text="{Binding SeenText}"
+                                                    VerticalOptions="Center"
+                                                    AutomationProperties.IsInAccessibleTree="False" />
+                                            </Grid>
                                         </VerticalStackLayout>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>

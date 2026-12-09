@@ -22,7 +22,7 @@ public static class StudyPlanTexts
 
     public const string ScreenTitle = "Fecha del examen";
 
-    public const string DatePickerLabel = "Fecha del examen";
+    public const string DatePickerLabel = "Día del examen";
 
     public const string PassedExam = "Tu examen ya pasó. ¿Tienes nueva fecha?";
 

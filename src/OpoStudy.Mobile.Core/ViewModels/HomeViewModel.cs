@@ -553,16 +553,12 @@ public sealed partial class HomeViewModel(
 
     public bool HasExamGoalText => ExamGoalText.Length > 0;
 
-    /// <summary>Text of the card button: "Poner fecha" without date, "Cambiar fecha" when it already passed.</summary>
+    /// <summary>Text of the card button: "Poner fecha" without date, "Cambiar fecha" with one.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasExamDateButton))]
     public partial string ExamDateButtonText { get; set; } = string.Empty;
 
     public bool HasExamDateButton => ExamDateButtonText.Length > 0;
-
-    /// <summary>Accessible description of the whole card.</summary>
-    [ObservableProperty]
-    public partial string StudyPlanDescription { get; set; } = string.Empty;
 
     /// <summary>
     /// Loads the study plan of the selected exam. It never throws: without a selected exam, offline or on any failure the
@@ -612,11 +608,7 @@ public sealed partial class HomeViewModel(
         ExamGoalText = goal ?? string.Empty;
         ExamDateButtonText = plan is null ? string.Empty
             : plan.ExamDate is null ? StudyPlanTexts.SetDate
-            : plan.DaysLeft < 0 ? StudyPlanTexts.ChangeDate
-            : string.Empty;
-        StudyPlanDescription = plan is null
-            ? string.Empty
-            : $"{StudyPlanTexts.CardTitle}. {countdown ?? StudyPlanTexts.Invitation} {goal}".Trim();
+            : StudyPlanTexts.ChangeDate;
     }
 
     [RelayCommand]
