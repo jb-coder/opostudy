@@ -184,8 +184,9 @@
                                 <Label
                                     Style="{StaticResource CaptionLabel}"
                                     Text="{x:Static stats:StatsTexts.PaceEvolution}"
+                                    IsVisible="{Binding HasPaceWeeks}"
                                     SemanticProperties.HeadingLevel="Level2" />
-                                <VerticalStackLayout Spacing="{StaticResource SpaceS}" BindableLayout.ItemsSource="{Binding PaceWeeks}">
+                                <VerticalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding HasPaceWeeks}" BindableLayout.ItemsSource="{Binding PaceWeeks}">
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="vm:PaceWeekItem">
                                             <VerticalStackLayout Spacing="{StaticResource SpaceXs}" SemanticProperties.Description="{Binding Text}">

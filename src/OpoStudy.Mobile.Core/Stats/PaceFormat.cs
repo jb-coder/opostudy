@@ -16,13 +16,16 @@ public static class PaceFormat
         var rest = total % 60;
         if (minutes == 0)
         {
-            return string.Create(CultureInfo.InvariantCulture, $"{rest} s");
+            return string.Create(CultureInfo.InvariantCulture, $"{rest}\u00A0s");
         }
 
         return rest == 0
-            ? string.Create(CultureInfo.InvariantCulture, $"{minutes} min")
-            : string.Create(CultureInfo.InvariantCulture, $"{minutes} min {rest} s");
+            ? string.Create(CultureInfo.InvariantCulture, $"{minutes}\u00A0min")
+            : string.Create(CultureInfo.InvariantCulture, $"{minutes}\u00A0min {rest}\u00A0s");
     }
+
+    /// <summary>A minute count with its unit, joined by a non-breaking space so large fonts never split them: <c>12 min</c>.</summary>
+    public static string Minutes(int minutes) => string.Create(CultureInfo.InvariantCulture, $"{minutes}\u00A0min");
 
     /// <summary>Whole milliseconds as <see cref="Duration(decimal)"/>.</summary>
     public static string Duration(int milliseconds) => Duration(milliseconds / 1000m);

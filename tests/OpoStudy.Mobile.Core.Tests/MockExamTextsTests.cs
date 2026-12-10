@@ -37,14 +37,14 @@ public sealed class MockExamTextsTests
     [Fact]
     public void PaceLine_ShowsYourPaceAndTheExamOne() =>
         MockExamTexts.PaceLine(48.4m, 60m, 100, 100)
-            .ShouldBe("Tu ritmo: 48 s por pregunta. Examen: 1 min por pregunta (100 preguntas en 100 min).");
+            .ShouldBe("Tu ritmo: 48\u00A0s por pregunta. Examen: 1\u00A0min por pregunta (100 preguntas en 100\u00A0min).");
 
     [Theory]
-    [InlineData(48.0, "A este ritmo harías las 100 preguntas en 80 min: te sobrarían 20 min.")]
-    [InlineData(69.0, "A este ritmo harías las 100 preguntas en 115 min: te faltarían 15 min.")]
-    [InlineData(60.0, "A este ritmo harías las 100 preguntas en 100 min: justo a tiempo.")]
-    [InlineData(59.4, "A este ritmo harías las 100 preguntas en 99 min: te sobraría 1 min.")]
-    [InlineData(60.6, "A este ritmo harías las 100 preguntas en 101 min: te faltaría 1 min.")]
+    [InlineData(48.0, "A este ritmo harías las 100 preguntas en 80\u00A0min: te sobrarían 20\u00A0min.")]
+    [InlineData(69.0, "A este ritmo harías las 100 preguntas en 115\u00A0min: te faltarían 15\u00A0min.")]
+    [InlineData(60.0, "A este ritmo harías las 100 preguntas en 100\u00A0min: justo a tiempo.")]
+    [InlineData(59.4, "A este ritmo harías las 100 preguntas en 99\u00A0min: te sobraría 1\u00A0min.")]
+    [InlineData(60.6, "A este ritmo harías las 100 preguntas en 101\u00A0min: te faltaría 1\u00A0min.")]
     public void ProjectionLine_WithEnoughAnswers_ComparesWithTheExamDuration(double average, string expected) =>
         MockExamTexts.ProjectionLine((decimal)average, 20, 100, 100).ShouldBe(expected);
 
@@ -55,25 +55,25 @@ public sealed class MockExamTextsTests
     [Fact]
     public void SlowestLine_MoreThanThree_ListsTheThreeSlowest() =>
         MockExamTexts.SlowestLine([(7, 90_000), (12, 130_000), (3, 20_000), (40, 115_000)])
-            .ShouldBe("Donde más tardaste: pregunta 12 (2 min 10 s), 40 (1 min 55 s) y 7 (1 min 30 s).");
+            .ShouldBe("Donde más tardaste: pregunta 12 (2\u00A0min 10\u00A0s), 40 (1\u00A0min 55\u00A0s) y 7 (1\u00A0min 30\u00A0s).");
 
     [Fact]
     public void SlowestLine_Tie_OrdersByQuestionNumber() =>
         MockExamTexts.SlowestLine([(9, 60_000), (2, 60_000), (5, 60_000), (1, 10_000)])
-            .ShouldBe("Donde más tardaste: pregunta 2 (1 min), 5 (1 min) y 9 (1 min).");
+            .ShouldBe("Donde más tardaste: pregunta 2 (1\u00A0min), 5 (1\u00A0min) y 9 (1\u00A0min).");
 
     [Fact]
     public void SlowestLine_TwoAnswers_JoinsWithY() =>
         MockExamTexts.SlowestLine([(4, 30_000), (8, 45_000)])
-            .ShouldBe("Donde más tardaste: pregunta 8 (45 s) y 4 (30 s).");
+            .ShouldBe("Donde más tardaste: pregunta 8 (45\u00A0s) y 4 (30\u00A0s).");
 
     [Fact]
     public void SlowestLine_OneAnswer_ListsIt() =>
-        MockExamTexts.SlowestLine([(4, 30_000)]).ShouldBe("Donde más tardaste: pregunta 4 (30 s).");
+        MockExamTexts.SlowestLine([(4, 30_000)]).ShouldBe("Donde más tardaste: pregunta 4 (30\u00A0s).");
 
     [Fact]
     public void SlowestLine_NoAnswers_IsEmpty() => MockExamTexts.SlowestLine([]).ShouldBeEmpty();
 
     [Fact]
-    public void QuestionTime_Formats_MinutesAndSeconds() => MockExamTexts.QuestionTime(70_000).ShouldBe("Tiempo: 1 min 10 s");
+    public void QuestionTime_Formats_MinutesAndSeconds() => MockExamTexts.QuestionTime(70_000).ShouldBe("Tiempo: 1\u00A0min 10\u00A0s");
 }

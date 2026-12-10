@@ -845,11 +845,11 @@ public sealed class MockExamViewModelTests
         await sut.SubmitCommand.ExecuteAsync(null);
 
         sut.HasPaceLine.ShouldBeTrue();
-        sut.PaceText.ShouldBe("Tu ritmo: 48 s por pregunta. Examen: 1 min por pregunta (3 preguntas en 1 min).");
-        sut.ProjectionText.ShouldBe("A este ritmo harías las 3 preguntas en 2 min: te faltaría 1 min.");
-        sut.SlowestText.ShouldBe("Donde más tardaste: pregunta 3 (2 min), 2 (1 min 20 s) y 1 (40 s).");
-        sut.ResultLines[0].TimeText.ShouldBe("Tiempo: 40 s");
-        sut.ResultLines[0].AccessibilityText.ShouldEndWith("Tiempo: 40 s");
+        sut.PaceText.ShouldBe("Tu ritmo: 48\u00A0s por pregunta. Examen: 1\u00A0min por pregunta (3 preguntas en 1\u00A0min).");
+        sut.ProjectionText.ShouldBe("A este ritmo harías las 3 preguntas en 2\u00A0min: te faltaría 1\u00A0min.");
+        sut.SlowestText.ShouldBe("Donde más tardaste: pregunta 3 (2\u00A0min), 2 (1\u00A0min 20\u00A0s) y 1 (40\u00A0s).");
+        sut.ResultLines[0].TimeText.ShouldBe("Tiempo: 40\u00A0s");
+        sut.ResultLines[0].AccessibilityText.ShouldEndWith("Tiempo: 40\u00A0s");
     }
 
     [Fact]

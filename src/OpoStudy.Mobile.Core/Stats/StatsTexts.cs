@@ -144,8 +144,8 @@ public static class StatsTexts
 
         var projected = PaceFormat.ProjectedMinutes(average, questions);
         return projected <= duration
-            ? $"Vas bien de tiempo: harías el examen en {projected} min de {duration}."
-            : $"Vas justo de tiempo: necesitarías {projected} min y tienes {duration}.";
+            ? $"Vas bien de tiempo: harías el examen en {PaceFormat.Minutes(projected)} de {duration}."
+            : $"Vas justo de tiempo: necesitarías {PaceFormat.Minutes(projected)} y tienes {duration}.";
     }
 
     /// <summary><c>Semana del 1 dic: 52 s</c>; <c>sin datos</c> for a week without answers.</summary>

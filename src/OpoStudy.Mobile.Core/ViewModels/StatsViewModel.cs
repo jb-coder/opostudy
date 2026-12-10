@@ -219,7 +219,11 @@ public sealed partial class StatsViewModel(
 
     /// <summary>The weeks of the chart, oldest first.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPaceWeeks))]
     public partial IReadOnlyList<PaceWeekItem> PaceWeeks { get; set; } = [];
+
+    /// <summary>A single week says nothing as a chart: the evolution only shows with two or more.</summary>
+    public bool HasPaceWeeks => PaceWeeks.Count > 1;
 
     /// <summary>Header of the card (title, average, exam pace and verdict) as one sentence group for the screen reader.</summary>
     [ObservableProperty]
@@ -661,7 +665,8 @@ public sealed partial class StatsViewModel(
         PaceVerdictText = HasPaceData ? StatsTexts.PaceVerdict(pace) : string.Empty;
         var weeks = pace.Weeks ?? [];
         var slowest = weeks.Where(w => w.TimedAnswerCount > 0 && w.AverageSeconds is not null).Select(w => w.AverageSeconds!.Value).DefaultIfEmpty(0m).Max();
-        PaceWeeks = HasPaceData ? [.. weeks.Select(w => new PaceWeekItem(w, slowest))] : [];
+        // The evolution starts at the first week with data; empty weeks after it stay (they read "sin datos").
+        PaceWeeks = HasPaceData ? [.. weeks.SkipWhile(w => w.TimedAnswerCount == 0).Select(w => new PaceWeekItem(w, slowest))] : [];
         PaceDescription = HasPaceData
             ? string.Join(' ', new[] { StatsTexts.PaceSection + ".", PaceAverageText, PaceExamText, PaceVerdictText }.Where(t => t.Length > 0))
             : $"{StatsTexts.PaceSection}. {StatsTexts.PaceEmpty}";

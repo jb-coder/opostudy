@@ -131,7 +131,7 @@ public static class MockExamTexts
     /// <summary><c>Tu ritmo: 48 s por pregunta. Examen: 1 min por pregunta (100 preguntas en 100 min).</c></summary>
     public static string PaceLine(decimal averageSeconds, decimal examSecondsPerQuestion, int questionCount, int durationMinutes) =>
         $"Tu ritmo: {PaceFormat.Duration(averageSeconds)} por pregunta. "
-        + $"Examen: {PaceFormat.Duration(examSecondsPerQuestion)} por pregunta ({questionCount} preguntas en {durationMinutes} min).";
+        + $"Examen: {PaceFormat.Duration(examSecondsPerQuestion)} por pregunta ({questionCount} preguntas en {PaceFormat.Minutes(durationMinutes)}).";
 
     /// <summary>The projection of the whole exam at the user's pace; empty below <see cref="PaceFormat.MinTimedAnswers"/> timed answers.</summary>
     public static string ProjectionLine(decimal averageSeconds, int timedAnswerCount, int questionCount, int durationMinutes)
@@ -143,12 +143,12 @@ public static class MockExamTexts
 
         var projected = PaceFormat.ProjectedMinutes(averageSeconds, questionCount);
         var spare = durationMinutes - projected;
-        var head = $"A este ritmo harías las {questionCount} preguntas en {projected} min";
+        var head = $"A este ritmo harías las {questionCount} preguntas en {PaceFormat.Minutes(projected)}";
         return spare switch
         {
             0 => $"{head}: justo a tiempo.",
-            > 0 => $"{head}: {(spare == 1 ? "te sobraría" : "te sobrarían")} {spare} min.",
-            _ => $"{head}: {(spare == -1 ? "te faltaría" : "te faltarían")} {-spare} min.",
+            > 0 => $"{head}: {(spare == 1 ? "te sobraría" : "te sobrarían")} {PaceFormat.Minutes(spare)}.",
+            _ => $"{head}: {(spare == -1 ? "te faltaría" : "te faltarían")} {PaceFormat.Minutes(-spare)}.",
         };
     }
 
