@@ -251,6 +251,7 @@ public sealed partial class MockExamViewModel(
 
     /// <summary>The question index: one group in a mock exam, one per part (with its title) in an official exam.</summary>
     public ObservableCollection<MockExamIndexGroup> IndexGroups { get; } = [];
+
     /// <summary>The screen shows an official exam (original numbers, parts and cases) instead of a mock exam.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowMockBreakdown))]

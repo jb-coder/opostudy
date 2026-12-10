@@ -229,6 +229,19 @@ public sealed class StatsViewModelTests
     }
 
     [Fact]
+    public async Task OnAppearingAsync_StatsWithoutConfidenceFromOlderApi_ShowsTheConfidenceEmptyState()
+    {
+        _api.GetStatsAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(FullStats() with { Confidence = null! });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasConfidenceData.ShouldBeFalse();
+        sut.ShowConfidenceEmpty.ShouldBeTrue();
+        sut.HasStats.ShouldBeTrue();
+    }
+
+    [Fact]
     public async Task OnAppearingAsync_NoDataAtAll_ShowsEmptyStateAndKeepsTheCalendar()
     {
         _api.GetStatsAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(EmptyStats());

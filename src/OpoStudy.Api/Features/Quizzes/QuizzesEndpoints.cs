@@ -485,7 +485,7 @@ internal static class QuizzesEndpoints
             }
             else
             {
-                var result = attempt.Answer(question, answer.OptionId, at, ConfidenceParser.TryParse(answer.Confidence, out var confidence) ? confidence : null);
+                var result = attempt.Answer(question, answer.OptionId, at, ConfidenceParser.ParseValidated(answer.Confidence));
                 var recorded = await progress.RecordAnswerAsync(
                     user, answer.QuestionId, result.IsCorrect, at, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
                 xp += recorded.Xp.Gained;

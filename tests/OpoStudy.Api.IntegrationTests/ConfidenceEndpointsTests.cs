@@ -53,15 +53,19 @@ public sealed class ConfidenceEndpointsTests(ApiFactory factory)
         (await GetConfidenceAsync(quiz.Id, question.Id)).ShouldBe(expected);
     }
 
-    [Fact]
-    public async Task SubmitAnswer_WithInvalidConfidence_Returns400AndDoesNotRecord()
+    [Theory]
+    [InlineData("Maybe")]
+    [InlineData("1")]
+    [InlineData("0")]
+    [InlineData("Sure,Unsure")]
+    public async Task SubmitAnswer_WithInvalidConfidence_Returns400AndDoesNotRecord(string value)
     {
         var content = await ContentSeeder.SeedAsync(factory.Services);
         using var client = factory.CreateClientFor(NewUid());
         var quiz = await CreateQuizAsync(client, content);
         var question = content.Questions[quiz.Questions[0].QuestionId];
 
-        var response = await client.PostAsJsonAsync(AnswersUri(quiz.Id), new SubmitAnswerRequest(question.Id, question.CorrectOption.Id, "Maybe"), Ct);
+        var response = await client.PostAsJsonAsync(AnswersUri(quiz.Id), new SubmitAnswerRequest(question.Id, question.CorrectOption.Id, value), Ct);
 
         var errors = await ReadValidationErrorsAsync(response);
         errors["confidence"].ShouldBe(["La confianza debe ser «Sure» o «Unsure»."]);

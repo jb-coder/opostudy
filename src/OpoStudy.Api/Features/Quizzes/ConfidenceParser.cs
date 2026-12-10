@@ -17,14 +17,24 @@ internal static class ConfidenceParser
             return true;
         }
 
-        if (Enum.TryParse<AnswerConfidence>(value, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed))
+        // Only the names are valid: Enum.TryParse would also accept numbers ("1") and flag lists ("Sure,Unsure").
+        foreach (var name in Enum.GetNames<AnswerConfidence>())
         {
-            confidence = parsed;
-            return true;
+            if (string.Equals(name, value, StringComparison.OrdinalIgnoreCase))
+            {
+                confidence = Enum.Parse<AnswerConfidence>(name);
+                return true;
+            }
         }
 
         return false;
     }
+
+    /// <summary>Parses a value that was already validated with <see cref="TryParse"/>; throws if it was not.</summary>
+    public static AnswerConfidence? ParseValidated(string? value)
+        => TryParse(value, out var confidence)
+            ? confidence
+            : throw new InvalidOperationException("The confidence was not validated before parsing it.");
 
     /// <summary>Validates the confidence of every answer and maps it by question; only the answers that have one are included.</summary>
     public static bool TryBuildMap(IEnumerable<MockExamAnswer> answers, out Dictionary<Guid, AnswerConfidence> map)
