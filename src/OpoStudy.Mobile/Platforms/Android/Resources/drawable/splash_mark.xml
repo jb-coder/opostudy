@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OpoStudy mark for the Android 12+ splash screen, animated by splash_animated.xml. Same paths and 108-unit canvas as the
+     launcher icon (Resources/AppIcon/appiconfg.svg). The system fits this 240 dp drawable to its icon box, masked by a 160 dp
+     circle: the 48.5-unit mark ends up about 108 dp wide, with margin inside the circle.
+     The static values are the complete mark, so it is what shows if the animation is cut short or animations are off. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ring: drawn clockwise from the end of the gap (72 degrees from 12 o'clock) to its start (18 degrees). -->
+    <path
+        android:name="ring"
+        android:pathData="M73.02,47.82 A20,20 0 1 1 60.18,34.98"
+        android:strokeColor="@color/splashMark"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:trimPathEnd="1" />
+    <!-- The pivot is the centre of the check's bounds, stroke included. -->
+    <group
+        android:name="check_group"
+        android:pivotX="54"
+        android:pivotY="54.5">
+        <path
+            android:name="check"
+            android:pathData="M46.5,55 L51.5,60 L61.5,49"
+            android:strokeColor="@color/splashMark"
+            android:strokeWidth="8.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:trimPathEnd="1" />
+    </group>
+</vector>

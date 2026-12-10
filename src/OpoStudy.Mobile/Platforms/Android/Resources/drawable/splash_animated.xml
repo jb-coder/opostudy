@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Entrance of the Android 12+ splash screen (1000 ms, values-v31/styles.xml): the ring is drawn (0-500 ms), then the check
+     (500-800 ms), which ends with a slight scale bounce (800-1000 ms). With animations off the animators jump to their end
+     values: the complete mark. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_mark">
+    <target
+        android:name="ring"
+        android:animation="@animator/splash_ring_draw" />
+    <target
+        android:name="check"
+        android:animation="@animator/splash_check_draw" />
+    <target
+        android:name="check_group"
+        android:animation="@animator/splash_check_bounce" />
+</animated-vector>
