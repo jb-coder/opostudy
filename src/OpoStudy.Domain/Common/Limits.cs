@@ -42,6 +42,8 @@ public static class Limits
     public const int CallReference = 500;
     public const int SourceLabel = 100;
     public const int SourceUrl = 500;
+    public const int LegalNormId = 30;
+    public const int LegalNormBlockId = 50;
     public const int PartTitle = 100;
     public const int CaseCode = 5;
     public const int OutdatedNote = 1000;

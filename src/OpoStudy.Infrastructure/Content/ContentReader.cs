@@ -399,7 +399,13 @@ public static partial class ContentReader
             var q = source[i];
             var path = $"$.questions[{i}]";
             var options = q.Options.Select(o => new AnswerOptionData(o.Text, o.IsCorrect)).ToList();
-            var ok = Guarded(() => Question.Create(Guid.Empty, q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl), file, path, errors);
+            var ok = Guarded(() => Question.Create(Guid.Empty, q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl, q.SourceVerifiedOn), file, path, errors);
+
+            if (q.SourceVerifiedOn > DateOnly.FromDateTime(DateTime.UtcNow))
+            {
+                errors.Add(new ContentError(file, $"{path}.sourceVerifiedOn", $"La fecha de verificación '{q.SourceVerifiedOn:yyyy-MM-dd}' es futura."));
+                ok = false;
+            }
 
             if (q.Key.Trim() != q.Key)
             {
@@ -437,7 +443,7 @@ public static partial class ContentReader
 
             if (ok)
             {
-                questions.Add(new QuestionContent(q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl));
+                questions.Add(new QuestionContent(q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl, q.SourceVerifiedOn));
             }
         }
 
@@ -501,6 +507,7 @@ public static partial class ContentReader
                 Explanation = q.Explanation,
                 LegalReference = q.LegalReference,
                 SourceUrl = q.SourceUrl,
+                SourceVerifiedOn = q.SourceVerifiedOn,
             })
             .ToList();
         var questions = ReadQuestions(file, fileQuestions, keys, null, errors);

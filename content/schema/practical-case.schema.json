@@ -76,7 +76,8 @@
         },
         "explanation": { "type": "string", "minLength": 1, "maxLength": 4000, "pattern": "\\S" },
         "legalReference": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "\\S" },
-        "sourceUrl": { "type": "string", "maxLength": 500, "pattern": "^https://(www\\.boe\\.es|eur-lex\\.europa\\.eu)/" }
+        "sourceUrl": { "type": "string", "maxLength": 500, "pattern": "^https://(www\\.boe\\.es|eur-lex\\.europa\\.eu)/" },
+        "sourceVerifiedOn": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
       }
     }
   }

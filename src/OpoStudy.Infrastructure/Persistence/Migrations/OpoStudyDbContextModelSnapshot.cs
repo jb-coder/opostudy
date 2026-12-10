@@ -428,6 +428,49 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("grading_answers", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.LegalNorms.LegalNorm", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("CheckedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("checked_at");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_legal_norms");
+
+                    b.ToTable("legal_norms", (string)null);
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.LegalNorms.LegalNormBlock", b =>
+                {
+                    b.Property<string>("NormId")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("norm_id");
+
+                    b.Property<string>("BlockId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("block_id");
+
+                    b.Property<DateOnly>("UpdatedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("updated_on");
+
+                    b.HasKey("NormId", "BlockId")
+                        .HasName("pk_legal_norm_blocks");
+
+                    b.ToTable("legal_norm_blocks", (string)null);
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.PracticalCases.PracticalCase", b =>
                 {
                     b.Property<Guid>("Id")
@@ -598,10 +641,18 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("practical_case_id");
 
+                    b.Property<DateOnly?>("SourceChangedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("source_changed_on");
+
                     b.Property<string>("SourceUrl")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
                         .HasColumnName("source_url");
+
+                    b.Property<DateOnly?>("SourceVerifiedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("source_verified_on");
 
                     b.Property<string>("Statement")
                         .IsRequired()
@@ -625,6 +676,10 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("PracticalCaseId")
                         .HasDatabaseName("ix_questions_practical_case_id");
+
+                    b.HasIndex("SourceChangedOn")
+                        .HasDatabaseName("ix_questions_source_changed_on")
+                        .HasFilter("source_changed_on IS NOT NULL");
 
                     b.HasIndex("TopicId")
                         .HasDatabaseName("ix_questions_topic_id");
@@ -1284,6 +1339,16 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.Navigation("Criteria");
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.LegalNorms.LegalNormBlock", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.LegalNorms.LegalNorm", null)
+                        .WithMany("Blocks")
+                        .HasForeignKey("NormId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_legal_norm_blocks_legal_norms_norm_id");
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.PracticalCases.PracticalCase", b =>
                 {
                     b.HasOne("OpoStudy.Domain.Exams.Exam", null)
@@ -1516,6 +1581,11 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("OpoStudy.Domain.Gradings.Grading", b =>
                 {
                     b.Navigation("Answers");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.LegalNorms.LegalNorm", b =>
+                {
+                    b.Navigation("Blocks");
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.PracticalCases.PracticalCase", b =>

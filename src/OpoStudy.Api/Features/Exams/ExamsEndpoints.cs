@@ -126,7 +126,8 @@ internal static class ExamsEndpoints
                             .OrderBy(o => o.Order)
                             .Select(o => new OfflineOptionResponse(o.Id, o.Order, o.Text, o.IsCorrect))
                             .ToList(),
-                        q.SourceUrl))
+                        q.SourceUrl,
+                        q.SourceChangedOn))
                     .ToList()))
             .ToListAsync(cancellationToken);
 

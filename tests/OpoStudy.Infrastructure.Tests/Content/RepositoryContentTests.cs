@@ -15,6 +15,19 @@ public sealed class RepositoryContentTests
 {
     private static readonly string ContentRoot = Path.Combine(FindRepositoryRoot(), "content");
 
+    [Theory]
+    [InlineData("2026-12-01", true)]
+    [InlineData("01/12/2026", false)]
+    [InlineData("2026-12-1", false)]
+    [InlineData("ayer", false)]
+    public void JsonSchema_QuestionSourceVerifiedOn_OnlyAllowsIsoDates(string value, bool valid)
+    {
+        var schema = LoadSchema("topic.schema.json");
+        using var document = JsonDocument.Parse(TempContent.TopicJson("tema-uno", TempContent.QuestionJson("a/tema-uno/0001", sourceVerifiedOn: value)));
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBe(valid);
+    }
+
     [Fact]
     public void Read_RepositoryContent_HasNoErrors()
     {

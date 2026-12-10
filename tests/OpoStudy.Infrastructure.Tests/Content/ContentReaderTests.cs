@@ -55,6 +55,49 @@ public sealed class ContentReaderTests
     }
 
     [Fact]
+    public void Read_QuestionWithSourceVerifiedOn_KeepsTheDate()
+    {
+        using var content = new TempContent();
+        content.WriteExam(Exam, ("uno", 1));
+        content.WriteTopic(Exam, "uno", TempContent.QuestionJson("exam-a/uno/0001", sourceVerifiedOn: "2026-12-01"));
+
+        var result = ContentReader.Read(content.Root);
+
+        result.Errors.ShouldBeEmpty();
+        result.Exams.Single().Topics[0].Questions[0].SourceVerifiedOn.ShouldBe(new DateOnly(2026, 12, 1));
+    }
+
+    [Fact]
+    public void Read_QuestionWithFutureSourceVerifiedOn_ReportsFileAndPath()
+    {
+        using var content = new TempContent();
+        content.WriteExam(Exam, ("uno", 1));
+        var future = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(30).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        content.WriteTopic(Exam, "uno", TempContent.QuestionJson("exam-a/uno/0001", sourceVerifiedOn: future));
+
+        var error = ContentReader.Read(content.Root).Errors.ShouldHaveSingleItem();
+
+        error.File.ShouldBe($"exams/{Exam}/topics/uno.json");
+        error.Path.ShouldBe("$.questions[0].sourceVerifiedOn");
+    }
+
+    [Theory]
+    [InlineData("01/12/2026")]
+    [InlineData("2026-13-45")]
+    [InlineData("ayer")]
+    public void Read_QuestionWithMalformedSourceVerifiedOn_ReportsError(string value)
+    {
+        using var content = new TempContent();
+        content.WriteExam(Exam, ("uno", 1));
+        content.WriteTopic(Exam, "uno", TempContent.QuestionJson("exam-a/uno/0001", sourceVerifiedOn: value));
+
+        var result = ContentReader.Read(content.Root);
+
+        result.Errors.ShouldNotBeEmpty();
+        result.Errors[0].File.ShouldBe($"exams/{Exam}/topics/uno.json");
+    }
+
+    [Fact]
     public void Read_MissingDirectory_ReturnsError()
     {
         var result = ContentReader.Read(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N")));

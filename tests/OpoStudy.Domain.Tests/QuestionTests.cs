@@ -90,6 +90,91 @@ public sealed class QuestionTests
         question.Statement.ShouldBe("Statement?");
     }
 
+    private static Question MarkedQuestion(DateOnly changedOn, DateOnly? verifiedOn = null)
+    {
+        var question = NewQuestionWithUrl(BoeUrl);
+        if (verifiedOn is not null)
+        {
+            question.Update(TopicId, "Statement?", "Explanation", "CE art. 1", Options(), BoeUrl, verifiedOn);
+        }
+
+        question.MarkSourceChanged(changedOn);
+        return question;
+    }
+
+    [Fact]
+    public void MarkSourceChanged_WithoutMark_SetsDate()
+    {
+        var question = NewQuestionWithUrl(BoeUrl);
+
+        question.MarkSourceChanged(new DateOnly(2026, 12, 1)).ShouldBeTrue();
+
+        question.SourceChangedOn.ShouldBe(new DateOnly(2026, 12, 1));
+    }
+
+    [Fact]
+    public void MarkSourceChanged_WithOlderDate_KeepsNewest()
+    {
+        var question = MarkedQuestion(new DateOnly(2026, 12, 1));
+
+        question.MarkSourceChanged(new DateOnly(2026, 6, 1)).ShouldBeFalse();
+        question.MarkSourceChanged(new DateOnly(2026, 12, 1)).ShouldBeFalse();
+        question.MarkSourceChanged(new DateOnly(2026, 12, 5)).ShouldBeTrue();
+
+        question.SourceChangedOn.ShouldBe(new DateOnly(2026, 12, 5));
+    }
+
+    [Fact]
+    public void MarkSourceChanged_VerifiedAfterChange_DoesNothing()
+    {
+        var question = NewQuestionWithUrl(BoeUrl);
+        question.Update(TopicId, "Statement?", "Explanation", "CE art. 1", Options(), BoeUrl, new DateOnly(2026, 12, 3));
+
+        question.MarkSourceChanged(new DateOnly(2026, 12, 3)).ShouldBeFalse();
+        question.MarkSourceChanged(new DateOnly(2026, 12, 1)).ShouldBeFalse();
+
+        question.SourceChangedOn.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Update_WithVerifiedOnAfterChange_ClearsMark()
+    {
+        var question = MarkedQuestion(new DateOnly(2026, 12, 1));
+
+        question.Update(TopicId, "Statement?", "Explanation", "CE art. 1", Options(), BoeUrl, new DateOnly(2026, 12, 1));
+
+        question.SourceChangedOn.ShouldBeNull();
+        question.SourceVerifiedOn.ShouldBe(new DateOnly(2026, 12, 1));
+    }
+
+    [Fact]
+    public void Update_WithVerifiedOnBeforeChange_KeepsMark()
+    {
+        var question = MarkedQuestion(new DateOnly(2026, 12, 1));
+
+        question.Update(TopicId, "Statement?", "Explanation", "CE art. 1", Options(), BoeUrl, new DateOnly(2026, 11, 30));
+
+        question.SourceChangedOn.ShouldBe(new DateOnly(2026, 12, 1));
+    }
+
+    [Fact]
+    public void Update_WithoutVerifiedOn_KeepsMark()
+    {
+        var question = MarkedQuestion(new DateOnly(2026, 12, 1));
+
+        question.Update(TopicId, "Statement?", "Explanation", "CE art. 1", Options(), BoeUrl);
+
+        question.SourceChangedOn.ShouldBe(new DateOnly(2026, 12, 1));
+    }
+
+    [Fact]
+    public void Create_WithVerifiedOn_StoresDate()
+    {
+        var question = Question.Create(TopicId, "test/t01/0001", "Statement?", "Explanation", "CE art. 1", Options(), BoeUrl, new DateOnly(2026, 12, 1));
+
+        question.SourceVerifiedOn.ShouldBe(new DateOnly(2026, 12, 1));
+    }
+
     [Fact]
     public void Create_WithOneCorrectOption_CreatesOrderedOptions()
     {

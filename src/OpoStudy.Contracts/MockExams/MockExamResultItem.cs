@@ -13,4 +13,5 @@ public sealed record MockExamResultItem(
     string Outcome,
     string Explanation,
     string LegalReference,
-    string? SourceUrl);
+    string? SourceUrl,
+    DateOnly? SourceChangedOn);

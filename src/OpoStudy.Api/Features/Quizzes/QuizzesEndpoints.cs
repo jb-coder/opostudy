@@ -587,7 +587,8 @@ internal static class QuizzesEndpoints
                     question.Statement,
                     [.. question.Options.Select(o => new QuizOptionResponse(o.Id, o.Order, o.Text))],
                     feedback,
-                    bookmarked.Contains(question.Id));
+                    bookmarked.Contains(question.Id),
+                    question.SourceChangedOn);
             })
             .ToList();
 
