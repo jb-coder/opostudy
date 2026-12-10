@@ -137,6 +137,7 @@ Fuente Material Symbols Rounded (licencia Apache 2.0, alias `Icons`), reducida a
 | `ExpandMore` | `expand_more` | `U+E5CF` | Selector de lista (`Picker`) |
 | `Calendar` | `calendar_today` | `U+E935` | Selector de fecha (`DatePicker`) |
 | `Clock` | `schedule` | `U+EFD6` | Selector de hora (`TimePicker`) |
+| `MoreOptions` | `more_vert` | `U+E5D4` | Más opciones de una fila (siempre con `SemanticProperties.Description`) |
 
 `Wrong` y `Close` comparten glifo (`close`), por eso `icons.txt` tiene una sola línea para ambos.
 

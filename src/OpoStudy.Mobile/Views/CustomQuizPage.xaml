@@ -43,7 +43,7 @@
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding SavedSetups}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:SavedSetupItem">
-                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceS}">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceXs}">
                                     <controls:ListRow
                                         Icon="{x:Static res:Icons.Quiz}"
                                         Title="{Binding Name}"
@@ -52,10 +52,8 @@
                                         CommandParameter="{Binding .}" />
                                     <Button
                                         Grid.Column="1"
-                                        Style="{StaticResource TextButton}"
-                                        Text="{x:Static vm:SavedQuizSetupTexts.MoreOptions}"
-                                        MinimumWidthRequest="{StaticResource MinTouchTarget}"
-                                        MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                                        Style="{StaticResource IconButton}"
+                                        Text="{x:Static res:Icons.MoreOptions}"
                                         VerticalOptions="Center"
                                         Command="{Binding ShowSetupOptionsCommand, Source={RelativeSource AncestorType={x:Type vm:CustomQuizViewModel}}}"
                                         CommandParameter="{Binding .}"
@@ -173,16 +171,21 @@
                     Style="{StaticResource CaptionLabel}"
                     Text="{Binding AvailableQuestionsText}"
                     IsVisible="{Binding ShowAvailableQuestions}" />
-                <Button
-                    Style="{StaticResource PrimaryButton}"
-                    Text="Empezar"
-                    Command="{Binding StartCommand}"
-                    SemanticProperties.Hint="Crea el test con los temas elegidos" />
-                <Button
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{x:Static vm:SavedQuizSetupTexts.SaveButton}"
-                    Command="{Binding SaveSetupCommand}"
-                    SemanticProperties.Hint="Guarda los temas, el tipo y el número de preguntas con un nombre" />
+                <!-- «Guardar» sits beside «Empezar» so the fixed card does not grow and hide the list at 200 % -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceS}">
+                    <Button
+                        Style="{StaticResource PrimaryButton}"
+                        Text="Empezar"
+                        Command="{Binding StartCommand}"
+                        SemanticProperties.Hint="Crea el test con los temas elegidos" />
+                    <Button
+                        Grid.Column="1"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static vm:SavedQuizSetupTexts.Save}"
+                        Command="{Binding SaveSetupCommand}"
+                        SemanticProperties.Description="{x:Static vm:SavedQuizSetupTexts.SaveButton}"
+                        SemanticProperties.Hint="Guarda los temas, el tipo y el número de preguntas con un nombre" />
+                </Grid>
             </VerticalStackLayout>
         </Border>
     </Grid>

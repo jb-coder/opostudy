@@ -21,3 +21,4 @@ U+EB37  # contrast
 U+E5CF  # expand_more
 U+E935  # calendar_today
 U+EFD6  # schedule
+U+E5D4  # more_vert

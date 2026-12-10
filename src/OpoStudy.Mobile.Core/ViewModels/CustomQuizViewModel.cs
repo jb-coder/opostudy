@@ -111,7 +111,7 @@ public sealed partial class CustomFilterOption(CustomQuizFilterChoice choice, st
     public partial bool IsEnabled { get; set; } = true;
 }
 
-/// <summary>A saved configuration as a list row. TalkBack reads <see cref="AccessibleText"/> as one unit.</summary>
+/// <summary>A saved configuration as a list row (<c>ListRow</c> reads "Name. Detail" as one unit).</summary>
 public sealed class SavedSetupItem(SavedQuizSetup setup, string filterLabel)
 {
     public SavedQuizSetup Setup { get; } = setup;
@@ -119,8 +119,6 @@ public sealed class SavedSetupItem(SavedQuizSetup setup, string filterLabel)
     public string Name => Setup.Name;
 
     public string Detail => SavedQuizSetupTexts.Detail(Setup, filterLabel);
-
-    public string AccessibleText => $"{Name}. {Detail}";
 
     public string MoreOptionsDescription => SavedQuizSetupTexts.MoreOptionsOf(Name);
 }
@@ -678,14 +676,14 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         {
             if (choice == SavedQuizSetupTexts.Rename)
             {
-                // The dialog has no initial value, so the current name goes as the placeholder.
                 var name = await _dialogs.PromptAsync(
                     SavedQuizSetupTexts.RenameTitle,
                     SavedQuizSetupTexts.RenameMessage,
                     SavedQuizSetupTexts.Save,
                     SavedQuizSetupTexts.Cancel,
-                    item.Name,
-                    SavedQuizSetupException.MaxNameLength);
+                    SavedQuizSetupTexts.NamePlaceholder,
+                    SavedQuizSetupException.MaxNameLength,
+                    initialValue: item.Name);
                 if (name is null)
                 {
                     return;

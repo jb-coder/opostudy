@@ -660,10 +660,14 @@ public sealed class QuizViewModelTests
 
         await sut.RetakeCommand.ExecuteAsync(null);
 
-        await _navigation.Received(1).GoToAsync(
-            "../" + Routes.Quiz,
-            Arg.Is<IReadOnlyDictionary<string, object>>(p =>
-                (Guid)p[QueryKeys.QuizId] == retake.Id && (string)p[QueryKeys.QuizTitle] == "Test repetido"));
+        Received.InOrder(() =>
+        {
+            _navigation.GoToAsync(Routes.Back);
+            _navigation.GoToAsync(
+                Routes.Quiz,
+                Arg.Is<IReadOnlyDictionary<string, object>>(p =>
+                    (Guid)p[QueryKeys.QuizId] == retake.Id && (string)p[QueryKeys.QuizTitle] == "Test repetido"));
+        });
         await _offline.Quizzes.DidNotReceiveWithAnyArgs().CreateRetakeAsync(default, default, default!, TestContext.Current.CancellationToken);
         sut.IsBusy.ShouldBeFalse();
     }
@@ -684,7 +688,7 @@ public sealed class QuizViewModelTests
 
         await _offline.Quizzes.Received(1).CreateRetakeAsync(
             quiz.ExamId, quiz.TopicId, Arg.Is<IReadOnlyList<Guid>>(ids => ids.SequenceEqual(new[] { question.QuestionId })), Arg.Any<CancellationToken>());
-        await _navigation.Received(1).GoToAsync("../" + Routes.Quiz, Arg.Any<IReadOnlyDictionary<string, object>>());
+        await _navigation.Received(1).GoToAsync(Routes.Quiz, Arg.Any<IReadOnlyDictionary<string, object>>());
         _offline.State.IsOffline.ShouldBeTrue();
     }
 
@@ -702,7 +706,7 @@ public sealed class QuizViewModelTests
         await sut.RetakeCommand.ExecuteAsync(null);
 
         await _api.DidNotReceiveWithAnyArgs().RetakeQuizAsync(default, TestContext.Current.CancellationToken);
-        await _navigation.Received(1).GoToAsync("../" + Routes.Quiz, Arg.Any<IReadOnlyDictionary<string, object>>());
+        await _navigation.Received(1).GoToAsync(Routes.Quiz, Arg.Any<IReadOnlyDictionary<string, object>>());
     }
 
     [Fact]

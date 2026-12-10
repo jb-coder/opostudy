@@ -250,7 +250,6 @@ public sealed class CustomQuizViewModelTests
 
         sut.HasSavedSetups.ShouldBeTrue();
         sut.SavedSetups[0].Detail.ShouldBe("2 temas · Solo no vistas · 20 preguntas");
-        sut.SavedSetups[0].AccessibleText.ShouldBe("Mi test. 2 temas · Solo no vistas · 20 preguntas");
         sut.SavedSetups[0].MoreOptionsDescription.ShouldBe("Más opciones de Mi test");
         sut.SavedSetups[1].Detail.ShouldBe("Toda la oposición · Todas · 10 preguntas");
     }
@@ -311,7 +310,7 @@ public sealed class CustomQuizViewModelTests
     {
         var sut = await LoadedAsync();
         Item(sut, 1).IsSelected = true;
-        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string?>(), Arg.Any<int>()).Returns((string?)null);
+        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string?>(), Arg.Any<int>(), Arg.Any<string?>()).Returns((string?)null);
 
         await sut.SaveSetupCommand.ExecuteAsync(null);
 
@@ -323,7 +322,7 @@ public sealed class CustomQuizViewModelTests
     {
         var sut = await LoadedAsync();
         Item(sut, 1).IsSelected = true;
-        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string?>(), Arg.Any<int>()).Returns("Repetida");
+        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string?>(), Arg.Any<int>(), Arg.Any<string?>()).Returns("Repetida");
         _setups.AddAsync(Arg.Any<SavedQuizSetup>(), Arg.Any<CancellationToken>()).ThrowsAsync(new SavedQuizSetupException(SavedQuizSetupException.DuplicateName));
 
         await sut.SaveSetupCommand.ExecuteAsync(null);
@@ -446,7 +445,7 @@ public sealed class CustomQuizViewModelTests
         var setup = SavedSetup("Antes", null);
         var sut = await LoadedWithSetupsAsync(setup);
         _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("Renombrar");
-        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), "Antes", 40).Returns("Después");
+        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), "Ej.: Bloque II sin ver", 40, "Antes").Returns("Después");
 
         await sut.ShowSetupOptionsCommand.ExecuteAsync(sut.SavedSetups[0]);
 
@@ -459,7 +458,7 @@ public sealed class CustomQuizViewModelTests
     {
         var sut = await LoadedWithSetupsAsync(SavedSetup("Antes", null));
         _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("Renombrar");
-        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string?>(), Arg.Any<int>()).Returns((string?)null);
+        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string?>(), Arg.Any<int>(), Arg.Any<string?>()).Returns((string?)null);
 
         await sut.ShowSetupOptionsCommand.ExecuteAsync(sut.SavedSetups[0]);
 
@@ -471,7 +470,7 @@ public sealed class CustomQuizViewModelTests
     {
         var sut = await LoadedWithSetupsAsync(SavedSetup("Antes", null));
         _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("Renombrar");
-        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string?>(), Arg.Any<int>()).Returns("Repetida");
+        _dialogs.PromptAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string?>(), Arg.Any<int>(), Arg.Any<string?>()).Returns("Repetida");
         _setups.RenameAsync(Arg.Any<Guid>(), Arg.Any<string>(), Arg.Any<CancellationToken>()).ThrowsAsync(new SavedQuizSetupException(SavedQuizSetupException.DuplicateName));
 
         await sut.ShowSetupOptionsCommand.ExecuteAsync(sut.SavedSetups[0]);

@@ -35,8 +35,6 @@ public static class SavedQuizSetupTexts
 
     public const string TopicsGone = "Los temas de esta configuración ya no existen.";
 
-    public const string MoreOptions = "Más";
-
     public const string WholeExam = "Toda la oposición";
 
     public static string DeleteMessage(string name) => $"¿Borrar «{name}»?";

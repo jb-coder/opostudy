@@ -907,9 +907,11 @@ public sealed partial class QuizViewModel(
                 }
             }
 
-            // Replaces this page (pop, then push a fresh one) so going back does not land on the finished quiz.
+            // Replaces this page so going back does not land on the finished quiz. Two steps on purpose: Shell treats
+            // "../quiz" from a quiz page as the same stack and only re-applies the query to this page, which stays finished.
+            await navigation.GoToAsync(Routes.Back);
             await navigation.GoToAsync(
-                Routes.Back + "/" + Routes.Quiz,
+                Routes.Quiz,
                 new Dictionary<string, object> { [QueryKeys.QuizId] = retake.Id, [QueryKeys.QuizTitle] = QuizTitles.Retake });
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
