@@ -229,7 +229,8 @@ internal static class OfficialExamsEndpoints
         var xpGained = 0;
         foreach (var item in submitted)
         {
-            var recorded = await progress.RecordAnswerAsync(user, item.QuestionId, item.IsCorrect, now, cancellationToken, scheduleReview: false);
+            var recorded = await progress.RecordAnswerAsync(
+                user, item.QuestionId, item.IsCorrect, now, confidences.TryGetValue(item.QuestionId, out var confidence) ? confidence : null, cancellationToken, scheduleReview: false);
             xpGained += recorded.Xp.Gained;
         }
 

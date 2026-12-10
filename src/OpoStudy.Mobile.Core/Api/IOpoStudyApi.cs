@@ -125,6 +125,9 @@ public interface IOpoStudyApi
     [Put("/api/v1/me/time-zone")]
     Task UpdateTimeZoneAsync([Body] UpdateTimeZoneRequest request, CancellationToken cancellationToken = default);
 
+    [Put("/api/v1/me/desired-retention")]
+    Task UpdateDesiredRetentionAsync([Body] UpdateDesiredRetentionRequest request, CancellationToken cancellationToken = default);
+
     [Get("/api/v1/exams/{examId}/practical-cases")]
     Task<IReadOnlyList<PracticalCaseSummaryResponse>> GetPracticalCasesAsync(Guid examId, CancellationToken cancellationToken = default);
 

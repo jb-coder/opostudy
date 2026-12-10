@@ -237,7 +237,8 @@ internal static class MockExamsEndpoints
         var xpGained = 0;
         foreach (var item in submitted)
         {
-            var recorded = await progress.RecordAnswerAsync(user, item.QuestionId, item.IsCorrect, now, cancellationToken);
+            var recorded = await progress.RecordAnswerAsync(
+                user, item.QuestionId, item.IsCorrect, now, confidences.TryGetValue(item.QuestionId, out var confidence) ? confidence : null, cancellationToken);
             xpGained += recorded.Xp.Gained;
         }
 

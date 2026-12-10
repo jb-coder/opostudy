@@ -63,7 +63,7 @@ public sealed class SettingsViewModelTests
         _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA, ExamB]);
         _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(StreakWith(10));
         _api.GetMeAsync(Arg.Any<CancellationToken>())
-            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 10, 0, 0, TimeSpan.Zero), null, 10, "Europe/Madrid"));
+            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 10, 0, 0, TimeSpan.Zero), null, 10, "Europe/Madrid", 90));
     }
 
     private static StreakResponse StreakWith(int goal) =>
@@ -569,7 +569,7 @@ public sealed class SettingsViewModelTests
     {
         _time.SetLocalTimeZone(TimeZoneInfo.CreateCustomTimeZone("test", TimeSpan.FromHours(2), "test", "test"));
         _api.GetMeAsync(Arg.Any<CancellationToken>())
-            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 23, 30, 0, TimeSpan.Zero), null, 10, "Europe/Madrid"));
+            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 23, 30, 0, TimeSpan.Zero), null, 10, "Europe/Madrid", 90));
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();

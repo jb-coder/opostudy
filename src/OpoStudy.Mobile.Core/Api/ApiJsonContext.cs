@@ -42,6 +42,7 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(LevelResponse))]
 [JsonSerializable(typeof(UpdateDailyGoalRequest))]
 [JsonSerializable(typeof(UpdateTimeZoneRequest))]
+[JsonSerializable(typeof(UpdateDesiredRetentionRequest))]
 [JsonSerializable(typeof(OfflineContentResponse))]
 [JsonSerializable(typeof(SyncQuizRequest))]
 [JsonSerializable(typeof(SyncQuizResponse))]

@@ -950,9 +950,9 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("question_id");
 
-                    b.Property<int>("Box")
-                        .HasColumnType("integer")
-                        .HasColumnName("box");
+                    b.Property<double>("Difficulty")
+                        .HasColumnType("double precision")
+                        .HasColumnName("difficulty");
 
                     b.Property<DateOnly>("DueOn")
                         .HasColumnType("date")
@@ -961,6 +961,14 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset>("LastAnsweredAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("last_answered_at");
+
+                    b.Property<DateOnly>("LastReviewedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("last_reviewed_on");
+
+                    b.Property<double>("Stability")
+                        .HasColumnType("double precision")
+                        .HasColumnName("stability");
 
                     b.Property<uint>("Version")
                         .IsConcurrencyToken()
@@ -1070,6 +1078,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasDefaultValue(10)
                         .HasColumnName("daily_goal");
+
+                    b.Property<int>("DesiredRetentionPercent")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(90)
+                        .HasColumnName("desired_retention_percent");
 
                     b.Property<string>("FirebaseUid")
                         .IsRequired()

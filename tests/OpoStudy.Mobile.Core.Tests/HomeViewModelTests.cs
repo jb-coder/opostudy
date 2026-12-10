@@ -46,7 +46,7 @@ public sealed class HomeViewModelTests
     public HomeViewModelTests()
     {
         _api.GetMeAsync(Arg.Any<CancellationToken>())
-            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 10, 0, 0, TimeSpan.Zero), null, 10, "Europe/Madrid"));
+            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 10, 0, 0, TimeSpan.Zero), null, 10, "Europe/Madrid", 90));
         _auth.Email.Returns("a@b.com");
         _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(StreakWith());
         _api.GetLevelAsync(Arg.Any<CancellationToken>()).Returns(new LevelResponse(4, 1030, 230, 400, 120, 1030));

@@ -6,4 +6,5 @@ namespace OpoStudy.Contracts.Users;
 /// <param name="ActiveExamId">Exam the user is currently preparing, if any.</param>
 /// <param name="DailyGoal">Questions to answer per day.</param>
 /// <param name="TimeZone">IANA time zone that defines the user's day.</param>
-public sealed record UserProfileResponse(Guid Id, DateTimeOffset CreatedAt, Guid? ActiveExamId, int DailyGoal, string TimeZone);
+/// <param name="DesiredRetentionPercent">Target retention (percent) of the spaced review.</param>
+public sealed record UserProfileResponse(Guid Id, DateTimeOffset CreatedAt, Guid? ActiveExamId, int DailyGoal, string TimeZone, int DesiredRetentionPercent);

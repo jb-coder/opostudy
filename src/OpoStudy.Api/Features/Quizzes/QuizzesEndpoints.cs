@@ -427,7 +427,7 @@ internal static class QuizzesEndpoints
         var now = timeProvider.GetUtcNow();
         var result = attempt.Answer(question, request.OptionId, now, confidence, request.TimeSpentMs);
         var recorded = await progress.RecordAnswerAsync(
-            user, request.QuestionId, result.IsCorrect, now, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
+            user, request.QuestionId, result.IsCorrect, now, confidence, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
         await db.SaveChangesAsync(cancellationToken);
 
         var feedback = new AnswerFeedback(
@@ -539,9 +539,10 @@ internal static class QuizzesEndpoints
             }
             else
             {
-                var result = attempt.Answer(question, answer.OptionId, at, ConfidenceParser.ParseValidated(answer.Confidence), answer.TimeSpentMs);
+                var confidence = ConfidenceParser.ParseValidated(answer.Confidence);
+                var result = attempt.Answer(question, answer.OptionId, at, confidence, answer.TimeSpentMs);
                 var recorded = await progress.RecordAnswerAsync(
-                    user, answer.QuestionId, result.IsCorrect, at, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
+                    user, answer.QuestionId, result.IsCorrect, at, confidence, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
                 xp += recorded.Xp.Gained;
                 answered.Add(answer.QuestionId);
                 accepted++;
