@@ -310,6 +310,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         result.Feedback.CorrectOptionId.ShouldBe(OfflineTestData.CorrectOptionId(topic, number));
         result.Feedback.Explanation.ShouldBe($"Aclaración {topic}.{number}");
         result.Feedback.LegalReference.ShouldBe($"Art. {number} de la ley {topic}");
+        result.Feedback.SourceUrl.ShouldBe(OfflineTestData.SourceUrl(topic, number));
         result.ShouldSatisfyAllConditions(
             r => r.CorrectCount.ShouldBe(1),
             r => r.IncorrectCount.ShouldBe(0),
