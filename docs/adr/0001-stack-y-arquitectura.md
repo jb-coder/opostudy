@@ -27,6 +27,7 @@ OpoStudy es una app móvil para repasar oposiciones. Arranca con una sola: Progr
 - El proveedor se configura detrás de `ILlmCorrector`. Al principio es Gemini (free tier); Claude u otros quedan como alternativa, y cambiar es solo cuestión de configuración.
 - Las API keys viven únicamente en el backend.
 - Las correcciones son asíncronas: una tabla hace de cola y el Worker la procesa con `FOR UPDATE SKIP LOCKED`.
+- El Worker consulta cada día la API de datos abiertos del BOE (única llamada saliente a la legislación) y marca las preguntas cuyo artículo ha cambiado (spec 0062).
 - Cada usuario tiene una cuota mensual.
 
 ### Autenticación
@@ -104,6 +105,10 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Aclaración | `Explanation` |
   | Fuente (referencia legal o técnica) | `LegalReference` |
   | Enlace a la fuente | `SourceUrl` |
+  | Norma vigilada | `LegalNorm` |
+  | Bloque de la norma | `LegalNormBlock` |
+  | Fecha de modificación de la fuente | `SourceChangedOn` |
+  | Fecha de verificación de la fuente | `SourceVerifiedOn` |
   | Usuario | `User` |
   | Test realizado (intento) | `QuizAttempt` (`Quiz`, para no confundirlo con los tests de código) |
   | Respuesta del usuario | `QuizAnswer` |
