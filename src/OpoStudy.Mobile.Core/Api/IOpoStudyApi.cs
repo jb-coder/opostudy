@@ -1,5 +1,6 @@
 using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Exams;
+using OpoStudy.Contracts.Flashcards;
 using OpoStudy.Contracts.Gradings;
 using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.OfficialExams;
@@ -59,6 +60,14 @@ public interface IOpoStudyApi
 
     [Post("/api/v1/questions/{questionId}/reports")]
     Task ReportQuestionAsync(Guid questionId, [Body] CreateQuestionReportRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>Flashcard deck (spec 0068) of the exam, or of <paramref name="topicId"/> if given.</summary>
+    [Get("/api/v1/exams/{examId}/flashcards")]
+    Task<FlashcardDeckResponse> GetFlashcardsAsync(Guid examId, FlashcardSource source, Guid? topicId, int count, CancellationToken cancellationToken = default);
+
+    /// <summary>Rates a flashcard: knew it or not.</summary>
+    [Post("/api/v1/flashcards/reviews")]
+    Task<FlashcardReviewResponse> ReviewFlashcardAsync([Body] FlashcardReviewRequest request, CancellationToken cancellationToken = default);
 
     [Get("/api/v1/reviews/due")]
     Task<DueReviewSummaryResponse> GetDueReviewsAsync(CancellationToken cancellationToken = default);

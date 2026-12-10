@@ -123,6 +123,10 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Objetivo diario | `DailyGoal` |
   | Actividad diaria | `DailyActivity` |
   | Puntos de experiencia (XP) | `Xp` |
+  | Tarjeta (modo tarjeta) | `Flashcard` |
+  | Valoración de una tarjeta | `FlashcardReview` |
+  | Origen del mazo (todas, pendientes, marcadas) | `FlashcardSource` (`All`, `Due`, `Bookmarked`) |
+  | Apta como tarjeta | `FlashcardEligibility` |
   | Nivel | `Level` |
   | XP disponible (para gastar) | `SpendableXp` |
   | Protector de racha | `StreakFreeze` |

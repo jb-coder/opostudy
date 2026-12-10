@@ -23,6 +23,7 @@ internal sealed class ProgressRecorder(OpoStudyDbContext db, ProgressTracker tra
     /// <paramref name="now"/> is the time of the answer, not the server's: an answer synced late passes its own time.
     /// It also updates the spaced review schedule (FSRS) of <paramref name="questionId"/> from the correctness and the <paramref name="confidence"/>, unless <paramref name="scheduleReview"/> is false
     /// (the questions of a practical case are not part of the spaced review).
+    /// If <paramref name="xpOverride"/> is set it replaces the XP of the answer (the goal bonus is still added), e.g. the fixed XP of a flashcard.
     /// </summary>
     public async Task<AnswerProgress> RecordAnswerAsync(
         User user,
@@ -31,7 +32,8 @@ internal sealed class ProgressRecorder(OpoStudyDbContext db, ProgressTracker tra
         DateTimeOffset now,
         AnswerConfidence? confidence,
         CancellationToken cancellationToken,
-        bool scheduleReview = true)
+        bool scheduleReview = true,
+        int? xpOverride = null)
     {
         ArgumentNullException.ThrowIfNull(user);
 
@@ -50,7 +52,7 @@ internal sealed class ProgressRecorder(OpoStudyDbContext db, ProgressTracker tra
         }
 
         // Every XP change also touches today's activity (xmin concurrency token), so concurrent answers cannot lose XP.
-        var gained = XpRules.ForAnswer(isCorrect) + bonus;
+        var gained = (xpOverride ?? XpRules.ForAnswer(isCorrect)) + bonus;
         user.GainXp(gained);
         activity.AddXp(gained);
 

@@ -5,6 +5,7 @@ using OpoStudy.Api.Authentication;
 using OpoStudy.Api.Errors;
 using OpoStudy.Api.Features.DailySessions;
 using OpoStudy.Api.Features.Exams;
+using OpoStudy.Api.Features.Flashcards;
 using OpoStudy.Api.Features.Gradings;
 using OpoStudy.Api.Features.PracticalCases;
 using OpoStudy.Api.Features.Progress;
@@ -85,6 +86,7 @@ api.MapGradingsEndpoints();
 api.MapStatsEndpoints();
 api.MapStudyPlansEndpoints();
 api.MapDailySessionsEndpoints();
+api.MapFlashcardsEndpoints();
 
 app.Run();
 
