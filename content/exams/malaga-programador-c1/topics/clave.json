@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 9.4 dispone que «la aceptación de alguno de estos sistemas por la Administración General del Estado servirá para acreditar frente a todas las Administraciones Públicas, salvo prueba en contrario, la identificación electrónica de los interesados en el procedimiento administrativo». Por tanto, el efecto no se limita a la Administración General del Estado ni es definitivo, porque admite prueba en contrario. Y se refiere a la identificación, no a la firma de documentos, que regula el artículo 10.",
-      "legalReference": "Ley 39/2015, art. 9.4"
+      "legalReference": "Ley 39/2015, art. 9.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9"
     },
     {
       "key": "malaga-programador-c1/clave/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 33.4 dispone que estos registros «deberán ser interoperables y no tienen carácter público, por lo que el interesado sólo podrá acceder a la información de los apoderamientos de los que sea poderdante o apoderado». No son públicos, ni en general ni para un tipo de poder, y tampoco se reservan a la Administración: el interesado accede a los poderes en los que figura como poderdante o apoderado.",
-      "legalReference": "RD 203/2021, art. 33.4"
+      "legalReference": "RD 203/2021, art. 33.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-5"
     },
     {
       "key": "malaga-programador-c1/clave/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 5 bis.3 dispone que el código fuente «tendrá licencia de código abierto» y que los Estados miembros podrán disponer que, «por razones debidamente justificadas, no se divulgue el código fuente de componentes específicos distintos de los instalados en los dispositivos de los usuarios». Por eso no es siempre confidencial. El artículo tampoco atribuye la propiedad del código a la Comisión ni prevé una licencia propietaria.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 5 bis.3"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 5 bis.3",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/clave/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "La disposición adicional tercera crea «el nodo de interoperabilidad de identificación electrónica del Reino de España para el reconocimiento mutuo de identidades electrónicas entre los Estados miembros». Su apartado 4 impone admitir en todo caso esos esquemas si se dan dos condiciones: que «tenga un nivel de seguridad en la identificación electrónica sustancial o alto» y que su nivel «sea igual o superior al nivel de seguridad exigido por el procedimiento o servicio». Fallan, pues, admitir solo el nivel alto, incluir el bajo (en el reglamento eIDAS, art. 6.2, su reconocimiento es solo facultativo: «podrá ser reconocido») o aceptar un nivel inferior al exigido.",
-      "legalReference": "RD 203/2021, disposición adicional tercera, apartado 4"
+      "legalReference": "RD 203/2021, disposición adicional tercera, apartado 4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#da-3"
     },
     {
       "key": "malaga-programador-c1/clave/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El apartado primero aprueba Cl@ve como un sistema «que permitirá al ciudadano relacionarse electrónicamente con los servicios públicos a través de una plataforma común mediante la utilización de claves concertadas previo registro como usuario de la misma». El registro previo es, por tanto, un requisito. El apartado no habla de certificados como único medio, ni de identificadores asignados de oficio, ni de códigos enviados por correo postal.",
-      "legalReference": "Orden PRE/1838/2014, apartado primero"
+      "legalReference": "Orden PRE/1838/2014, apartado primero",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10264#primero"
     },
     {
       "key": "malaga-programador-c1/clave/0006",
@@ -144,7 +149,8 @@
         }
       ],
       "explanation": "El apartado cuarto.2 establece que «podrán adherirse al sistema mediante convenio otras Administraciones Públicas en las condiciones técnicas, económicas y organizativas que se determinen en las prescripciones técnicas de desarrollo». La adhesión exige, pues, convenio y está sujeta a condiciones, también económicas; el apartado no prevé ni la simple comunicación, ni un acuerdo del Consejo de Ministros, ni una norma autonómica o local.",
-      "legalReference": "Orden PRE/1838/2014, apartado cuarto.2"
+      "legalReference": "Orden PRE/1838/2014, apartado cuarto.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10264#cuao"
     },
     {
       "key": "malaga-programador-c1/clave/0007",
@@ -264,7 +270,8 @@
         }
       ],
       "explanation": "El artículo 11.2 dispone que «la parte que expida los medios de identificación electrónica será responsable de los perjuicios causados de forma deliberada o por negligencia a cualquier persona física o jurídica en caso de incumplimiento de sus obligaciones en virtud de la letra e) del artículo 7 en una transacción transfronteriza». El Estado miembro notificante responde por las letras d) y f) (artículo 11.1), la parte que realiza la autenticación por la letra f) (artículo 11.3) y el artículo 11 no atribuye responsabilidad alguna a la Comisión.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 11.2"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 11.2",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/clave/0012",
@@ -288,7 +295,8 @@
         }
       ],
       "explanation": "El artículo 12.4.d) incluye en el marco de interoperabilidad «una referencia a un conjunto mínimo de datos de identificación de la persona necesarios para representar de manera única a una persona física o jurídica o a una persona física que representa a otra persona física o a una persona jurídica». Ni ese artículo ni el resto del marco prevén referencias a un conjunto mínimo de entidades autorizadas, de requisitos de accesibilidad o de plazos de suspensión.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 12.4.d)"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 12.4.d)",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/clave/0013",
@@ -312,7 +320,8 @@
         }
       ],
       "explanation": "El artículo 10.3 dispone que «si la violación o la puesta en peligro a que se refiere el apartado 1 no se corrige en un plazo de tres meses a partir de la suspensión o revocación, el Estado miembro que efectúa la notificación comunicará la retirada del sistema de identificación electrónica a los demás Estados miembros y a la Comisión».",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 10.3"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 10.3",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/clave/0014",
@@ -336,7 +345,8 @@
         }
       ],
       "explanation": "El artículo 5 bis.9 prevé la revocación «a petición expresa del usuario», «cuando la seguridad de la cartera europea de identidad digital se haya visto comprometida» y «en caso de fallecimiento del usuario o cese de actividad de la persona jurídica». El cambio de dispositivo o de proveedor, la falta de uso durante un año y el transcurso de cinco años desde la expedición no figuran entre las circunstancias del apartado.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 5 bis.9"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 5 bis.9",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/clave/0015",
@@ -360,7 +370,8 @@
         }
       ],
       "explanation": "El artículo 5 bis.15 dispone que «la utilización de las carteras europeas de identidad digital será voluntaria» y que «el acceso a los servicios públicos y privados, el acceso al mercado laboral y la libertad de empresa no se restringirán de ninguna manera ni perjudicarán a las personas físicas o jurídicas que no utilicen las carteras europeas de identidad digital». Por tanto, no es obligatoria para ningún tipo de servicio ni de persona, y seguirá siendo posible acceder mediante otros medios de identificación y autenticación.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 5 bis.15"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 5 bis.15",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/clave/0016",
@@ -384,7 +395,8 @@
         }
       ],
       "explanation": "El artículo 27.3 exige que estos certificados contengan, «como mínimo, su denominación y su Número de Identificación Fiscal». El domicilio social, el código del Directorio Común y los datos del representante no son atributos mínimos del sello; la persona que actúa como representante se exige en el certificado de representante de persona jurídica (artículo 27.2), que es otro certificado.",
-      "legalReference": "RD 203/2021, art. 27.3"
+      "legalReference": "RD 203/2021, art. 27.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a2-9"
     },
     {
       "key": "malaga-programador-c1/clave/0017",
@@ -408,7 +420,8 @@
         }
       ],
       "explanation": "El artículo 36.2 establece que «la habilitación requerirá la firma previa de un convenio» entre el ministerio, organismo público o entidad competente y la organización o corporación de que se trate, que debe especificar los procedimientos y trámites objeto de la habilitación y las condiciones y obligaciones aplicables, y que «determinará la presunción de validez de la representación». El precepto no exige la inscripción de las personas habilitadas en el registro de apoderamientos, ni una autorización de cada interesado, ni una orden que las enumere. Es un precepto no básico (disposición final 1.ª.3), aplicable solo en el ámbito estatal.",
-      "legalReference": "RD 203/2021, art. 36.2"
+      "legalReference": "RD 203/2021, art. 36.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-8"
     },
     {
       "key": "malaga-programador-c1/clave/0018",
@@ -432,7 +445,8 @@
         }
       ],
       "explanation": "El artículo 35.1 dispone que el interesado «deberá aportar la certificación registral electrónica correspondiente o al menos expresar el código seguro u otro sistema de acceso y verificación del documento electrónico». Con ese dato, las Administraciones verifican la autenticidad e integridad del documento mediante acceso electrónico y gratuito (artículo 35.2). El precepto no exige copia compulsada, original en papel ni la mera indicación del protocolo o del registro.",
-      "legalReference": "RD 203/2021, art. 35.1"
+      "legalReference": "RD 203/2021, art. 35.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-7"
     },
     {
       "key": "malaga-programador-c1/clave/0019",
@@ -456,7 +470,8 @@
         }
       ],
       "explanation": "La disposición adicional tercera.3 dispone que el nivel de seguridad «se determinará sobre la base del análisis de riesgos, de acuerdo con el Esquema Nacional de Seguridad y normativa correspondiente». No depende del número de personas interesadas, de un nivel fijado por la Comisión Europea para cada categoría de trámites ni de los medios que tengan registrados los usuarios.",
-      "legalReference": "RD 203/2021, disposición adicional tercera, apartado 3"
+      "legalReference": "RD 203/2021, disposición adicional tercera, apartado 3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#da-3"
     },
     {
       "key": "malaga-programador-c1/clave/0020",
@@ -480,7 +495,8 @@
         }
       ],
       "explanation": "El artículo 34.1 exige que el certificado «haya sido expedido a quien tenga un poder general para llevar a cabo cualquier actuación administrativa y ante cualquier Administración». Los certificados de representante de alcance no general quedan sujetos, además, a los requisitos que disponga cada Administración (artículo 34.2). Por eso no basta un poder especial para un trámite, ni el bastanteo de una Administración concreta, ni una inscripción mercantil para actuar solo ante la Administración General del Estado.",
-      "legalReference": "RD 203/2021, art. 34.1"
+      "legalReference": "RD 203/2021, art. 34.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-6"
     },
     {
       "key": "malaga-programador-c1/clave/0021",
@@ -504,7 +520,8 @@
         }
       ],
       "explanation": "El apartado quinto.2 incluye entre las prescripciones técnicas «los procedimientos de registro de nuevos usuarios y los procedimientos para la incorporación de usuarios existentes en otros sistemas de firma ya operativos», previo consentimiento expreso de los mismos. No figuran en el apartado un calendario de sustitución de certificados ni tarifas para los ciudadanos, y la relación de oficinas de registro es objeto del apartado cuarto.3, no de las prescripciones técnicas.",
-      "legalReference": "Orden PRE/1838/2014, apartado quinto.2"
+      "legalReference": "Orden PRE/1838/2014, apartado quinto.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10264#quinto"
     },
     {
       "key": "malaga-programador-c1/clave/0022",
@@ -528,7 +545,8 @@
         }
       ],
       "explanation": "El apartado segundo.4 dispone que el sistema «permitirá varios modos de utilización, con diferentes niveles de garantía de funcionamiento», que podrán aplicarse a los procedimientos administrativos «en función de sus necesidades, en virtud del principio de proporcionalidad». El apartado no los vincula a la categoría de las personas usuarias, al coste de integración de cada organismo ni al dispositivo de acceso.",
-      "legalReference": "Orden PRE/1838/2014, apartado segundo.4"
+      "legalReference": "Orden PRE/1838/2014, apartado segundo.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10264#segundo"
     },
     {
       "key": "malaga-programador-c1/clave/0023",

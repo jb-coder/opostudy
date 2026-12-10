@@ -87,6 +87,7 @@
       ],
       "explanation": "La Constitución exige para aprobar, modificar o derogar leyes orgánicas «mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto». No bastan la mayoría simple ni mayorías reforzadas como los tres quintos o los dos tercios, que la Constitución reserva a otros supuestos.",
       "legalReference": "CE, art. 81.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a81",
       "outdatedNote": null
     },
     {
@@ -115,6 +116,7 @@
       ],
       "explanation": "El artículo 81.1 de la Constitución incluye entre las leyes orgánicas las que aprueban los Estatutos de Autonomía. Por eso tienen rango de ley orgánica (el Estatuto de Andalucía es la Ley Orgánica 2/2007).",
       "legalReference": "CE, art. 81.1; art. 147.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a81",
       "outdatedNote": null
     },
     {
@@ -143,6 +145,7 @@
       ],
       "explanation": "La potestad legislativa autonómica corresponde al Parlamento. En el caso de Andalucía, el Estatuto dice que el Parlamento ejerce «la potestad legislativa propia de la Comunidad Autónoma» mediante la elaboración y aprobación de las leyes. El Consejo de Gobierno ejerce la función ejecutiva y reglamentaria, la Diputación es una entidad local y el Tribunal Superior de Justicia es un órgano judicial.",
       "legalReference": "Estatuto de Autonomía para Andalucía (LO 2/2007), arts. 106.1.º y 108",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-5825",
       "outdatedNote": null
     },
     {
@@ -171,6 +174,7 @@
       ],
       "explanation": "La Ley de Demarcación y de Planta Judicial establece que las Salas de lo Contencioso-Administrativo y de lo Social del TSJ de Andalucía tienen su sede en Sevilla (provincias de Cádiz, Córdoba, Huelva y Sevilla), en Granada (Almería, Granada y Jaén) y en Málaga (solo su provincia).",
       "legalReference": "Ley 38/1988, de Demarcación y de Planta Judicial, art. 2.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1988-29622#a2",
       "outdatedNote": null
     },
     {
@@ -199,6 +203,7 @@
       ],
       "explanation": "El artículo 7.2 enumera como principios «la simplificación y agilización de trámites, libre acceso, accesibilidad universal y confidencialidad en el tratamiento de la información, y de seguridad y autenticidad en orden a la identificación de las partes y el objeto de la comunicación». La opción C reproduce literalmente dos de ellos. La A habla de «limitación» de acceso (la ley dice «libre acceso»), la B añade una «gratuidad» que no figura y la D, aunque se parece a la ley, la altera al decir «una parte» en lugar de «las partes».",
       "legalReference": "Ley 9/2007, de la Administración de la Junta de Andalucía, art. 7.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-19819#a7",
       "outdatedNote": null
     },
     {
@@ -227,6 +232,7 @@
       ],
       "explanation": "El artículo 40.2 dispone que toda notificación «deberá ser cursada dentro del plazo de diez días a partir de la fecha en que el acto haya sido dictado». Las demás son falsas: se practican preferentemente por medios electrónicos (art. 41.1); las que contienen medios de pago a favor de los obligados, como los cheques, son precisamente de las que en ningún caso se efectúan por medios electrónicos (art. 41.2); y deben contener el texto íntegro de la resolución, no un resumen (art. 40.2).",
       "legalReference": "Ley 39/2015, arts. 40.2, 41.1 y 41.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
       "outdatedNote": null
     },
     {
@@ -255,6 +261,7 @@
       ],
       "explanation": "El artículo 16.3.b) considera contratos de suministro los de adquisición de equipos y programas para el tratamiento de la información, «a excepción de los contratos de adquisición de programas de ordenador desarrollados a medida, que se considerarán contratos de servicios». La Ley no prevé una categoría de «contratos tecnológicos».",
       "legalReference": "Ley 9/2017, de Contratos del Sector Público, art. 16.3.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12902#a1-8",
       "outdatedNote": null
     },
     {
@@ -395,6 +402,7 @@
       ],
       "explanation": "El artículo 15 («Igualdad de género») dice: «Se garantiza la igualdad de oportunidades entre hombres y mujeres en todos los ámbitos». El 17 regula la protección de la familia.",
       "legalReference": "Estatuto de Autonomía para Andalucía (LO 2/2007), art. 15",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-5825#a15",
       "outdatedNote": null
     },
     {
@@ -423,6 +431,7 @@
       ],
       "explanation": "El cifrado (encriptación) es una técnica básica para garantizar la confidencialidad de la información; el Esquema Nacional de Seguridad la exige, por ejemplo, para las comunicaciones que salen del dominio de seguridad (redes privadas virtuales cifradas). La latencia y la velocidad de las transacciones son medidas de rendimiento y la interoperabilidad es la capacidad de intercambiar información entre sistemas; no son conceptos propios de la seguridad.",
       "legalReference": "Real Decreto 311/2022 (ENS), anexo II, apdo. 5.4.2 «Protección de la confidencialidad» [mp.com.2]",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2",
       "outdatedNote": null
     },
     {
@@ -2499,6 +2508,7 @@
       ],
       "explanation": "El código seguro de verificación (CSV) es un sistema de firma de la Administración que permite comprobar la integridad del documento accediendo a la sede electrónica correspondiente; para ello el documento debe indicar el código y la dirección donde se verifica. Ni el nombre del firmante ni un correo electrónico bastan para comprobar la autenticidad.",
       "legalReference": "Ley 40/2015, de 1 de octubre, art. 42.b",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566#a42",
       "outdatedNote": null
     },
     {
@@ -2932,6 +2942,7 @@
       ],
       "explanation": "El texto refundido de la Ley de Propiedad Intelectual dedica su Título VII a los programas de ordenador: el art. 95 dispone que el derecho de autor sobre ellos se rige por ese Título y, subsidiariamente, por el resto de la Ley, y el art. 10.1.i) los incluye entre las obras protegidas. Las otras leyes regulan protección de datos, telecomunicaciones y servicios de la sociedad de la información.",
       "legalReference": "RDLeg 1/1996, TR Ley de Propiedad Intelectual, arts. 10.1.i) y 95 a 104 (Título VII)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930",
       "outdatedNote": null
     },
     {

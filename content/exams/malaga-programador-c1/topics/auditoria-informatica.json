@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El anexo IV define la auditoría de la seguridad como un proceso sistemático, independiente y documentado cuyo fin es determinar el cumplimiento de los criterios de auditoría «en relación con la idoneidad de los controles de seguridad adoptados, el cumplimiento de la política de seguridad, las normas y los procedimientos operativos establecidos». Por eso se evalúan los controles y el cumplimiento normativo, no la disponibilidad de los servicios, la satisfacción de los usuarios ni la rentabilidad de las inversiones, que no figuran en la definición.",
-      "legalReference": "RD 311/2022 (ENS), anexo IV"
+      "legalReference": "RD 311/2022 (ENS), anexo IV",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-4"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El anexo III, apartado 1.3, dispone que «Las actividades de auditoría que impliquen comprobaciones en los sistemas operativos deberán ser planificadas y acordadas previamente». No se prevé que se hagan sin aviso, ni que se limiten a un entorno de pre-producción, ni que se deleguen en quien administra el sistema.",
-      "legalReference": "RD 311/2022 (ENS), anexo III, apartado 1.3"
+      "legalReference": "RD 311/2022 (ENS), anexo III, apartado 1.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-3"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 31.1 establece que los sistemas «serán objeto de una auditoría regular ordinaria, al menos cada dos años, que verifique el cumplimiento de los requerimientos del ENS». Los demás intervalos (uno, tres o cuatro años) no figuran en el precepto.",
-      "legalReference": "RD 311/2022 (ENS), art. 31.1"
+      "legalReference": "RD 311/2022 (ENS), art. 31.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-3"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 31.5 dispone que «Estos informes serán analizados por este último que presentará sus conclusiones al responsable del sistema para que adopte las medidas correctoras adecuadas», y «este último» es el responsable de la seguridad. Ni el responsable de la información ni el del servicio ni el delegado de protección de datos tienen esa función en el precepto.",
-      "legalReference": "RD 311/2022 (ENS), art. 31.5"
+      "legalReference": "RD 311/2022 (ENS), art. 31.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-3"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0005",
@@ -168,7 +172,8 @@
         }
       ],
       "explanation": "El artículo 28.3.h) obliga al encargado a permitir y contribuir a la realización de auditorías, incluidas inspecciones, «por parte del responsable o de otro auditor autorizado por dicho responsable». La autorización corresponde al responsable, no al encargado, a los interesados ni al delegado de protección de datos del encargado.",
-      "legalReference": "RGPD, art. 28.3.h)"
+      "legalReference": "RGPD, art. 28.3.h)",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0008",
@@ -192,7 +197,8 @@
         }
       ],
       "explanation": "El artículo 340.1 dispone que «Los peritos deberán poseer el título oficial que corresponda a la materia objeto del dictamen y a la naturaleza de este y ser acreditados expertos en la materia». Solo si se trata de materias no comprendidas en títulos profesionales oficiales «habrán de ser nombrados entre personas entendidas en aquellas materias», de modo que esa vía no es la regla general. La colegiación provincial y los cinco años de ejercicio no figuran en el precepto.",
-      "legalReference": "Ley 1/2000 (LEC), art. 340.1"
+      "legalReference": "Ley 1/2000 (LEC), art. 340.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a340"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0009",
@@ -216,7 +222,8 @@
         }
       ],
       "explanation": "El artículo 348 es breve: «El tribunal valorará los dictámenes periciales según las reglas de la sana crítica». Por tanto, la valoración no es tasada, el dictamen del perito designado por el tribunal no vincula y no hay preferencia por la parte que lo aporta.",
-      "legalReference": "Ley 1/2000 (LEC), art. 348"
+      "legalReference": "Ley 1/2000 (LEC), art. 348",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a348"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0010",
@@ -240,7 +247,8 @@
         }
       ],
       "explanation": "El requisito [op.exp.8.1] dispone que «Se generará un registro de auditoría, que incluirá, al menos, el identificador del usuario o entidad asociado al evento, fecha y hora, sobre qué información se realiza el evento, tipo de evento y el resultado del evento (fallo o éxito)». La ubicación física, la contraseña y la duración de la sesión no figuran en ese contenido mínimo.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, op.exp.8.1"
+      "legalReference": "RD 311/2022 (ENS), anexo II, op.exp.8.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0011",
@@ -264,7 +272,8 @@
         }
       ],
       "explanation": "El apartado 1.2.d) del anexo III incluye entre las evidencias los «Productos certificados» y añade: «Se considerará evidencia suficiente el empleo de productos que satisfagan lo establecido en artículo 19». Los demás supuestos (informe de un tercero, contrato de mantenimiento, declaración del proveedor) no figuran en el anexo como evidencia suficiente.",
-      "legalReference": "RD 311/2022 (ENS), anexo III, apartado 1.2.d)"
+      "legalReference": "RD 311/2022 (ENS), anexo III, apartado 1.2.d)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-3"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0012",
@@ -288,7 +297,8 @@
         }
       ],
       "explanation": "El apartado 2.1.a) del anexo III dispone: «El resultado de la autoevaluación debe estar documentado, indicando si cada medida de seguridad está implantada y sujeta a revisión regular, así como las evidencias que sustentan la valoración anterior». Los responsables, los costes y las acciones correctivas no se exigen en ese apartado.",
-      "legalReference": "RD 311/2022 (ENS), anexo III, apartado 2.1.a)"
+      "legalReference": "RD 311/2022 (ENS), anexo III, apartado 2.1.a)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-3"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0013",
@@ -312,7 +322,8 @@
         }
       ],
       "explanation": "El artículo 31.1, en su párrafo tercero, establece que el plazo «podrá extenderse durante tres meses cuando concurran impedimentos de fuerza mayor no imputables a la entidad titular del sistema o sistemas de información concernidos».",
-      "legalReference": "RD 311/2022 (ENS), art. 31.1 (párrafo tercero)"
+      "legalReference": "RD 311/2022 (ENS), art. 31.1 (párrafo tercero)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-3"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0014",
@@ -336,7 +347,8 @@
         }
       ],
       "explanation": "El artículo 31.6 dispone que, en los sistemas de categoría ALTA, «el responsable del sistema podrá suspender temporalmente el tratamiento de informaciones, la prestación de servicios o la total operación del sistema, hasta su adecuada subsanación o mitigación». El real decreto no prevé reclasificar el sistema, sustituir al equipo auditor ni darlo de baja como consecuencia del dictamen.",
-      "legalReference": "RD 311/2022 (ENS), art. 31.6"
+      "legalReference": "RD 311/2022 (ENS), art. 31.6",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-3"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0015",
@@ -360,7 +372,8 @@
         }
       ],
       "explanation": "El artículo 31.7 establece: «Los informes de auditoría podrán ser requeridos por los responsables de cada organización, con competencias sobre seguridad de las tecnologías de la información, y por el CCN.» Los demás organismos no figuran en ese apartado.",
-      "legalReference": "RD 311/2022 (ENS), art. 31.7"
+      "legalReference": "RD 311/2022 (ENS), art. 31.7",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-3"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0016",
@@ -480,7 +493,8 @@
         }
       ],
       "explanation": "El artículo 32.1.d) del RGPD incluye entre las medidas de seguridad «un proceso de verificación, evaluación y valoración regulares de la eficacia de las medidas técnicas y organizativas para garantizar la seguridad del tratamiento». Los plazos de conservación, la licitud y los códigos de conducta no son el objeto de ese proceso (el artículo 32.3 solo prevé que la adhesión a un código de conducta pueda servir para demostrar el cumplimiento). El texto no está afectado por las correcciones de errores del RGPD.",
-      "legalReference": "RGPD, art. 32.1.d)"
+      "legalReference": "RGPD, art. 32.1.d)",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0021",
@@ -504,7 +518,8 @@
         }
       ],
       "explanation": "El artículo 343.1 dispone: «Sólo podrán ser objeto de recusación los peritos designados judicialmente». Y añade que «los peritos no recusables podrán ser objeto de tacha» cuando concurra alguna de las circunstancias que enumera. Que el perito tenga o no título oficial no determina si es recusable.",
-      "legalReference": "Ley 1/2000 (LEC), art. 343.1"
+      "legalReference": "Ley 1/2000 (LEC), art. 343.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a343"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0022",
@@ -528,7 +543,8 @@
         }
       ],
       "explanation": "El artículo 335.3 establece: «Salvo acuerdo en contrario de las partes, no se podrá solicitar dictamen a un perito que hubiera intervenido en una mediación o arbitraje relacionados con el mismo asunto». El precepto no extiende la prohibición a los procedimientos administrativos, a los procesos judiciales anteriores ni a las negociaciones entre las partes.",
-      "legalReference": "Ley 1/2000 (LEC), art. 335.3"
+      "legalReference": "Ley 1/2000 (LEC), art. 335.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a335"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0023",
@@ -552,7 +568,8 @@
         }
       ],
       "explanation": "El artículo 382.1 dispone que, al proponer esta prueba, «la parte deberá acompañar, en su caso, transcripción escrita de las palabras contenidas en el soporte de que se trate y que resulten relevantes para el caso». El apartado 2 solo permite aportar dictámenes y medios de prueba instrumentales, y la ley no exige copias para las demás partes, autorizaciones ni certificados del fabricante.",
-      "legalReference": "Ley 1/2000 (LEC), art. 382.1"
+      "legalReference": "Ley 1/2000 (LEC), art. 382.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a382"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0024",
@@ -576,7 +593,8 @@
         }
       ],
       "explanation": "El artículo 588 sexies c.1 dispone que la resolución judicial «fijará también las condiciones necesarias para asegurar la integridad de los datos y las garantías de su preservación para hacer posible, en su caso, la práctica de un dictamen pericial». El registro remoto, la entrada y registro y la intervención telefónica son otras diligencias, reguladas en otros preceptos.",
-      "legalReference": "LECrim, art. 588 sexies c.1"
+      "legalReference": "LECrim, art. 588 sexies c.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#a588sexiesc"
     },
     {
       "key": "malaga-programador-c1/auditoria-informatica/0025",
@@ -600,7 +618,8 @@
         }
       ],
       "explanation": "El refuerzo R6 de op.mon.3 («Inspecciones de seguridad») establece: «Periódicamente, o tras incidentes que hayan desvelado vulnerabilidades del sistema nuevas o subestimadas, se realizarán las siguientes inspecciones» y entre ellas figura «[op.mon.3.r6.3] Pruebas de penetración». Las pruebas de carga, de redundancia y de recuperación de copias no figuran en ese refuerzo.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, op.mon.3.r6.3"
+      "legalReference": "RD 311/2022 (ENS), anexo II, op.mon.3.r6.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     }
   ]
 }

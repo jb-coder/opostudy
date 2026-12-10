@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 9.2 dispone que cada Administración Pública regulará la creación y mantenimiento de estos dos inventarios «en las condiciones que se determinen, con carácter general, por las normas técnicas de interoperabilidad correspondientes». La Comisión Sectorial de Administración Electrónica propone las normas técnicas para su aprobación (disposición adicional primera, apartado 2), y el Centro Criptológico Nacional es el órgano competente para garantizar la interoperabilidad en materia de ciberseguridad y criptografía (apartado 3). El artículo 9.2 no remite al Esquema Nacional de Seguridad para fijar esas condiciones.",
-      "legalReference": "RD 4/2010 (ENI), art. 9.2"
+      "legalReference": "RD 4/2010 (ENI), art. 9.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a9"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "La letra a) del apartado 4 define el Sistema de Información Administrativa como «Inventario de procedimientos administrativos, servicios prestados y otras actuaciones administrativas que generen documentación pública», con información «clasificada por funciones y con indicación de su nivel de informatización». Las otras tres opciones son los instrumentos de las letras b), c) y d) del mismo apartado, que tienen un objeto distinto.",
-      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 4.a)"
+      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 4.a)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#daprimera"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "La letra d) del apartado 4 lo define como un instrumento que permitirá la sincronización de los sistemas que traten esa información «en diferentes modalidades de integración para garantizar la flexibilidad tanto en el consumo como en la provisión de información relacionada». La «descripción y modelización de los procedimientos administrativos» se menciona en el artículo 9.2, sobre los estándares aplicables, y «favorecer la interacción o en su caso la integración de los procesos» es el objeto de la información sobre interfaces de la letra a). La creación y supresión de unidades orgánicas no figura en la definición.",
-      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 4.d)"
+      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 4.d)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#daprimera"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0004",
@@ -264,7 +267,8 @@
         }
       ],
       "explanation": "El artículo 8.1 enumera lo que deben especificar esas condiciones: «las finalidades, las modalidades de consumo, consulta o interacción, los requisitos que deben satisfacer los posibles usuarios de los mismos, los perfiles de los participantes implicados en la utilización de los servicios, los protocolos y criterios funcionales o técnicos necesarios para acceder a dichos servicios, los necesarios mecanismos de gobierno de los sistemas interoperables, así como las condiciones de seguridad aplicables». Ni los costes de repercusión, ni los plazos de conservación, ni las garantías económicas figuran en esa enumeración.",
-      "legalReference": "RD 4/2010 (ENI), art. 8.1"
+      "legalReference": "RD 4/2010 (ENI), art. 8.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a8"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0012",
@@ -288,7 +292,8 @@
         }
       ],
       "explanation": "El segundo párrafo del artículo 8.1 dispone que se potenciará el establecimiento de convenios entre las Administraciones emisoras y receptoras y, en particular, con los nodos de interoperabilidad, «con el objetivo de simplificar la complejidad organizativa sin menoscabo de las garantías jurídicas». Las otras opciones combinan objetivos que el precepto no menciona con salvaguardas que tampoco recoge.",
-      "legalReference": "RD 4/2010 (ENI), art. 8.1"
+      "legalReference": "RD 4/2010 (ENI), art. 8.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a8"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0013",
@@ -312,7 +317,8 @@
         }
       ],
       "explanation": "El artículo 9.2 prevé que, «en su caso», las Administraciones puedan hacer uso de esos instrumentos centralizados «para la creación y mantenimiento de sus propios inventarios». Integrar en ellos la tramitación de los procedimientos, publicar la información en sedes electrónicas o codificar documentos y expedientes no son usos que prevea el artículo 9.2.",
-      "legalReference": "RD 4/2010 (ENI), art. 9.2"
+      "legalReference": "RD 4/2010 (ENI), art. 9.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a9"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0014",
@@ -336,7 +342,8 @@
         }
       ],
       "explanation": "La letra m) del apartado 1 prevé una norma técnica que «tratará las reglas relativas a la codificación de objetos administrativos, así como la conexión entre los inventarios correspondientes», tanto de unidades orgánicas y oficinas como de procedimientos y servicios. El acceso de los ciudadanos, los requisitos de seguridad y la publicación y reutilización de los inventarios no son su contenido.",
-      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 1.m)"
+      "legalReference": "RD 4/2010 (ENI), disposición adicional primera, apartado 1.m)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#daprimera"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0015",
@@ -360,7 +367,8 @@
         }
       ],
       "explanation": "El último inciso del artículo 9.2 dispone: «Para la descripción y modelización de los procedimientos administrativos y de los procesos que los soportan será de aplicación lo previsto sobre estándares en el artículo 11». Ese artículo obliga a usar «estándares abiertos, así como, en su caso y de forma complementaria, estándares que sean de uso generalizado por los ciudadanos». El licenciamiento de las aplicaciones (artículo 16), el plan de direccionamiento (artículo 14) y la conservación (artículo 21) son otras materias del ENI a las que el artículo 9.2 no remite.",
-      "legalReference": "RD 4/2010 (ENI), arts. 9.2 y 11.1"
+      "legalReference": "RD 4/2010 (ENI), arts. 9.2 y 11.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0016",
@@ -384,7 +392,8 @@
         }
       ],
       "explanation": "El apartado 1.d) de la disposición adicional primera dispone que las unidades tramitadoras y los órganos de control establecerán en sus respectivos sistemas de gestión, si fuera necesario, «la correspondencia entre las codificaciones establecidas para los órganos gestores y unidades tramitadoras en el registro contable de facturas, basada en el directorio DIR3 de unidades administrativas», y las utilizadas en sus respectivos sistemas. No sustituyen las codificaciones del registro contable ni las comunican a los proveedores, y los cambios de codificación por reorganizaciones administrativas se rigen por el apartado 1.g), no por estas unidades.",
-      "legalReference": "Orden HAP/492/2014, disposición adicional primera, apartado 1.d)"
+      "legalReference": "Orden HAP/492/2014, disposición adicional primera, apartado 1.d)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-3373#daprimera"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0017",
@@ -408,7 +417,8 @@
         }
       ],
       "explanation": "La disposición adicional cuarta obliga a ajustar las reglas de validación del registro contable de facturas a las del anexo II. Su apartado 8.a) exige validar que los códigos DIR3 de los órganos administrativos «tengan valor y existan en las tablas de órganos administrativos del registro contable de facturas». El anexo no prevé validar la coincidencia con el contrato o el pedido, una comunicación previa del proveedor ni la vigencia en la fecha de emisión.",
-      "legalReference": "Orden HAP/492/2014, anexo II, apartado 8.a)"
+      "legalReference": "Orden HAP/492/2014, anexo II, apartado 8.a)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-3373#anii"
     },
     {
       "key": "malaga-programador-c1/sia-dir3/0018",
