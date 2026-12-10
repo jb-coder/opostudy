@@ -1,0 +1,3081 @@
+{
+  "$schema": "../../../schema/official-exam.schema.json",
+  "slug": "junta-andalucia-c12003-libre-2025",
+  "title": "Ayudantes Técnicos, opción Informática (C1.2003) · Junta de Andalucía",
+  "organization": "Junta de Andalucía · Instituto Andaluz de Administración Pública",
+  "callReference": "Acceso libre, OEP 2022 y 2023. Resolución de 25 de septiembre de 2024 (BOJA n.º 191, de 1 de octubre de 2024)",
+  "heldOn": "2025-02-22",
+  "durationMinutes": 180,
+  "passScore": 48,
+  "sources": [
+    {
+      "label": "Cuestionario",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/2025-03/L2C12003_CaratulaYCuestionario.pdf"
+    },
+    {
+      "label": "Plantilla provisional",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/2025-02/Plantilla%20C12003_F_%28F%29.pdf"
+    },
+    {
+      "label": "Plantilla definitiva (acuerdo de 18-03-2025)",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/2025-04/L2C12003%20Ac%20Comision%20Modif%20Plantilla%20Prov_%20_003__F_%20_1_%28F%29.pdf"
+    },
+    {
+      "label": "Bases de la convocatoria (BOJA)",
+      "url": "https://www.juntadeandalucia.es/eboja/2024/191/BOJA24-191-00031-51272-01_00308221.pdf"
+    }
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "title": "Primera parte (teórica)",
+      "ordinaryCount": 75,
+      "maxScore": 90,
+      "passScore": 36,
+      "penaltyDivisor": 3
+    },
+    {
+      "number": 2,
+      "title": "Segunda parte (práctica)",
+      "ordinaryCount": 25,
+      "maxScore": 30,
+      "passScore": 12,
+      "penaltyDivisor": 3
+    }
+  ],
+  "cases": [
+    {
+      "code": "A",
+      "title": "Supuesto A",
+      "statement": "Un funcionario tiene que presentar una solicitud de permiso a su departamento de personal, previo visto bueno de su coordinador y firma de su superior jerárquico que será el que lo autorice. La solicitud deberá realizarla vía telemática. La Junta de Andalucía dispone de herramientas para todo el trámite telemático indicado."
+    },
+    {
+      "code": "B",
+      "title": "Supuesto B",
+      "statement": "En el sistema de incidencias de la Consejería, se recibe una petición donde se indica la incorporación de un nuevo funcionario en una sede administrativa remota, dependiente de esta Consejería, con la que tiene visibilidad de red. En dicha oficina no hay personal TIC, pero hay personal de mantenimiento que se ofrece a colaborar con usted para realizar cuantas verificaciones necesite y no puedan ser realizadas de forma remota.\n\nEl técnico pide a su colaborador que encienda el portátil que hay disponible en el puesto de trabajo que va a ocupar dicho funcionario y le indique el código de inventario (pegatina identificativa) existente en la base del mismo para identificar el dispositivo.\n\nSu colaborador le indica que aparece la pantalla de inicio de Windows pero usted no tiene conectividad con el equipo en cuestión."
+    },
+    {
+      "code": "C",
+      "title": "Supuesto C",
+      "statement": "Trabajas en el departamento de informática de una conserjería de la Junta de Andalucía, se le asigna la función de configurar/gestionar los puestos de usuario y gestionar varios servicios del servidor, así como implementar la solución más favorable en el ámbito de red de la delegación de una de las provincias.\n\nLos equipos de los usuarios tienen Windows 11 y en el departamento de informática la distribución de Linux Ubuntu en su última versión.\n\nEl servidor de la delegación actualmente tiene instalado Windows Server 2019.\n\nLa delegación cuenta con seis departamentos; Nominas, administración, personal, informática, registro y secretariado.\n\nEl direccionamiento de red actual de dicha delegación es 10.165.0.0 /24\n\nLa delegación dispone de wifi, emitiendo dos SSID claramente diferenciadas, su nombre son Andalucia_wifi y RCJA, siendo la primera de uso público y la segunda para uso corporativo.\n\nLos usuarios de la sede tienen la posibilidad de teletrabajar conectándose por VPN coporporativa y securizada con CheckPoint RCJA v5 como cliente.\n\nLos puntos de acceso WIFI usan tecnología Power Over Ethernet + (PoE+)."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué mayoría es necesaria para aprobar una ley orgánica?",
+      "options": [
+        {
+          "text": "Mayoría cualificada de tres quintos",
+          "isCorrect": false
+        },
+        {
+          "text": "Mayoría simple",
+          "isCorrect": false
+        },
+        {
+          "text": "Mayoría absoluta",
+          "isCorrect": true
+        },
+        {
+          "text": "Mayoría cualificada de dos tercios",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La Constitución exige para aprobar, modificar o derogar leyes orgánicas «mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto». No bastan la mayoría simple ni mayorías reforzadas como los tres quintos o los dos tercios, que la Constitución reserva a otros supuestos.",
+      "legalReference": "CE, art. 81.2",
+      "outdatedNote": null
+    },
+    {
+      "number": 2,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué rango normativo tienen los Estatutos de Autonomía?",
+      "options": [
+        {
+          "text": "Ley Ordinaria",
+          "isCorrect": false
+        },
+        {
+          "text": "Ley Orgánica",
+          "isCorrect": true
+        },
+        {
+          "text": "Real Decreto",
+          "isCorrect": false
+        },
+        {
+          "text": "Real Decreto-Ley",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 81.1 de la Constitución incluye entre las leyes orgánicas las que aprueban los Estatutos de Autonomía. Por eso tienen rango de ley orgánica (el Estatuto de Andalucía es la Ley Orgánica 2/2007).",
+      "legalReference": "CE, art. 81.1; art. 147.1",
+      "outdatedNote": null
+    },
+    {
+      "number": 3,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué órgano tiene la potestad legislativa en las Comunidades Autónomas?",
+      "options": [
+        {
+          "text": "Diputación Provincial",
+          "isCorrect": false
+        },
+        {
+          "text": "Consejo de Gobierno",
+          "isCorrect": false
+        },
+        {
+          "text": "Parlamento autonómico",
+          "isCorrect": true
+        },
+        {
+          "text": "Tribunal Superior de Justicia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La potestad legislativa autonómica corresponde al Parlamento. En el caso de Andalucía, el Estatuto dice que el Parlamento ejerce «la potestad legislativa propia de la Comunidad Autónoma» mediante la elaboración y aprobación de las leyes. El Consejo de Gobierno ejerce la función ejecutiva y reglamentaria, la Diputación es una entidad local y el Tribunal Superior de Justicia es un órgano judicial.",
+      "legalReference": "Estatuto de Autonomía para Andalucía (LO 2/2007), arts. 106.1.º y 108",
+      "outdatedNote": null
+    },
+    {
+      "number": 4,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Dónde tienen su sede las tres salas de lo Contencioso-Administrativo del Tribunal Superior de Justicia de Andalucía?",
+      "options": [
+        {
+          "text": "Las tres en Sevilla",
+          "isCorrect": false
+        },
+        {
+          "text": "En Sevilla, Córdoba y Granada",
+          "isCorrect": false
+        },
+        {
+          "text": "En Sevilla, Málaga y Granada",
+          "isCorrect": true
+        },
+        {
+          "text": "Las tres en Granada",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La Ley de Demarcación y de Planta Judicial establece que las Salas de lo Contencioso-Administrativo y de lo Social del TSJ de Andalucía tienen su sede en Sevilla (provincias de Cádiz, Córdoba, Huelva y Sevilla), en Granada (Almería, Granada y Jaén) y en Málaga (solo su provincia).",
+      "legalReference": "Ley 38/1988, de Demarcación y de Planta Judicial, art. 2.2",
+      "outdatedNote": null
+    },
+    {
+      "number": 5,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Segun la Ley 9/2007, de 22 de octubre, de la Administración de la Junta de Andalucia, entre los principios que rigen las relaciones de la Administración de la Junta de Andalucia con la ciudadanía a través de redes abiertas de telecomunicación se encuentran:",
+      "options": [
+        {
+          "text": "Limitación de acceso y simplificación administrativa",
+          "isCorrect": false
+        },
+        {
+          "text": "Agilización y gratuidad en los trámites administrativos",
+          "isCorrect": false
+        },
+        {
+          "text": "Accesibilidad universal y confidencialidad en el tratamiento de la información",
+          "isCorrect": true
+        },
+        {
+          "text": "Seguridad y autenticidad en orden a la identificación de una parte y el objeto de la comunicación",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 7.2 enumera como principios «la simplificación y agilización de trámites, libre acceso, accesibilidad universal y confidencialidad en el tratamiento de la información, y de seguridad y autenticidad en orden a la identificación de las partes y el objeto de la comunicación». La opción C reproduce literalmente dos de ellos. La A habla de «limitación» de acceso (la ley dice «libre acceso»), la B añade una «gratuidad» que no figura y la D, aunque se parece a la ley, la altera al decir «una parte» en lugar de «las partes».",
+      "legalReference": "Ley 9/2007, de la Administración de la Junta de Andalucía, art. 7.2",
+      "outdatedNote": null
+    },
+    {
+      "number": 6,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Según la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, las notificaciones",
+      "options": [
+        {
+          "text": "Se practicaran por medios electrónicos, especialmente las que contengan medios de pago a favor de los obligados, tales como cheques",
+          "isCorrect": false
+        },
+        {
+          "text": "Se practicarán preferentemente por medios no electronicos",
+          "isCorrect": false
+        },
+        {
+          "text": "Deberán ser cursadas dentro del plazo de diez días a partir de la fecha en que el acto haya sido dictado",
+          "isCorrect": true
+        },
+        {
+          "text": "Deberán contener un resumen de la resolución",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 40.2 dispone que toda notificación «deberá ser cursada dentro del plazo de diez días a partir de la fecha en que el acto haya sido dictado». Las demás son falsas: se practican preferentemente por medios electrónicos (art. 41.1); las que contienen medios de pago a favor de los obligados, como los cheques, son precisamente de las que en ningún caso se efectúan por medios electrónicos (art. 41.2); y deben contener el texto íntegro de la resolución, no un resumen (art. 40.2).",
+      "legalReference": "Ley 39/2015, arts. 40.2, 41.1 y 41.2",
+      "outdatedNote": null
+    },
+    {
+      "number": 7,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Según la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público , los contratos de adquisición de programas de ordenador desarrollados a medida, se considerarán:",
+      "options": [
+        {
+          "text": "Contratos mixtos",
+          "isCorrect": false
+        },
+        {
+          "text": "Contratos de suministro",
+          "isCorrect": false
+        },
+        {
+          "text": "Contratos tecnológicos",
+          "isCorrect": false
+        },
+        {
+          "text": "Contratos de servicios",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 16.3.b) considera contratos de suministro los de adquisición de equipos y programas para el tratamiento de la información, «a excepción de los contratos de adquisición de programas de ordenador desarrollados a medida, que se considerarán contratos de servicios». La Ley no prevé una categoría de «contratos tecnológicos».",
+      "legalReference": "Ley 9/2017, de Contratos del Sector Público, art. 16.3.b)",
+      "outdatedNote": null
+    },
+    {
+      "number": 8,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Los Estatutos de la Agencia Digital de Andalucia se aprueban por:",
+      "options": [
+        {
+          "text": "Resoluión 127/2020 de 15 de Enero",
+          "isCorrect": false
+        },
+        {
+          "text": "Decreto 128/2021 de 30 de Marzo",
+          "isCorrect": true
+        },
+        {
+          "text": "Ley Orgánica 1/2022",
+          "isCorrect": false
+        },
+        {
+          "text": "RD 128/2019 de 30 de Marzo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Los Estatutos de la Agencia Digital de Andalucía se aprobaron por el Decreto 128/2021, de 30 de marzo, publicado en el BOJA n.º 65, de 8 de abril de 2021. Las demás normas citadas no existen con ese objeto.",
+      "legalReference": "Decreto 128/2021, de 30 de marzo (BOJA n.º 65, de 8-4-2021)",
+      "outdatedNote": null
+    },
+    {
+      "number": 9,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "El centro de Ciberseguridad de Andalucía se encuentra físicamente ubicado en:",
+      "options": [
+        {
+          "text": "No tiene ubicación física, está en la nube",
+          "isCorrect": false
+        },
+        {
+          "text": "Sevilla capital",
+          "isCorrect": false
+        },
+        {
+          "text": "Granada",
+          "isCorrect": false
+        },
+        {
+          "text": "Málaga",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Según la página oficial de la Agencia Digital de Andalucía, el Centro de Ciberseguridad de Andalucía está «ubicado en el Palmeral de las Sorpresas, en el Muelle 2 del Puerto de Málaga».",
+      "legalReference": "Junta de Andalucía, Agencia Digital de Andalucía: «Conoce el Centro de Ciberseguridad de Andalucía» (juntadeandalucia.es/organismos/ada)",
+      "outdatedNote": null
+    },
+    {
+      "number": 10,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál es un objetivo de la Estrategia Andaluza de Inteligencia Artificial 2030?",
+      "options": [
+        {
+          "text": "Impedir la apertura y compartición de datos",
+          "isCorrect": false
+        },
+        {
+          "text": "Convertir a Andalucía en un hub de referencia en materia de IA en Europa",
+          "isCorrect": true
+        },
+        {
+          "text": "Dar a conocer a la ciudadanía andaluza y su tejido empresarial los errores y problemas del uso de la IA, impidiendo que la utilicen",
+          "isCorrect": false
+        },
+        {
+          "text": "Adoptar medidas para impedir el uso de la IA en los procesos internos de la Administración Andaluza la mejora de la calidad de los servicios públicos a la ciudadanía",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La Estrategia, aprobada por Acuerdo del Consejo de Gobierno de 20 de junio de 2023, recoge entre sus objetivos «convertir a Andalucía en un hub de referencia en materia de IA en Europa». Las demás opciones contradicen su espíritu: la Estrategia busca fomentar y adoptar el uso de la IA, también en los procesos internos de la Administración, no impedirlo.",
+      "legalReference": "Acuerdo de 20-6-2023 del Consejo de Gobierno, por el que se aprueba la Estrategia Andaluza de Inteligencia Artificial 2030 (BOJA n.º 119, 2023)",
+      "outdatedNote": null
+    },
+    {
+      "number": 11,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cual de los siguientes es un órgano de la Agencia Digital de Andalucia?",
+      "options": [
+        {
+          "text": "Consejo rector",
+          "isCorrect": false
+        },
+        {
+          "text": "Dirección General de Estrategia Digital",
+          "isCorrect": false
+        },
+        {
+          "text": "Consejo Asesor",
+          "isCorrect": false
+        },
+        {
+          "text": "Todos son órganos de la Agencia Digital",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El artículo 11 de los Estatutos estructura la Agencia en órganos de gobierno (la Presidencia y el Consejo Rector), órganos de dirección y administración (la Dirección Gerencia, la Dirección General de Estrategia Digital y la Secretaría General) y un órgano consultivo y de asesoramiento (el Consejo Asesor). Por tanto, las tres opciones citadas son órganos de la Agencia.",
+      "legalReference": "Decreto 128/2021, Estatutos de la Agencia Digital de Andalucía, art. 11 (redacción original; art. 11.2 modificado por el Decreto 203/2026)",
+      "outdatedNote": "El Decreto 203/2026, de 30 de julio (BOJA extraordinario n.º 15, de 31-07-2026), da nueva redacción al art. 11.2 de los Estatutos: la Dirección General de Estrategia Digital pasa a ser la Dirección General de Desarrollo y Estrategia Digital, y se añaden la de Inteligencia Artificial y la de Economía y Emprendimiento Digital. Hoy la opción B ya no existe con esa denominación, por lo que «Todos son órganos de la Agencia Digital» dejaría de ser exacta; el Consejo Rector y el Consejo Asesor siguen siendo órganos."
+    },
+    {
+      "number": 12,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿En qué artículo del Estatuto de Andalucía se garantiza la igualdad de oportunidades entre hombres y mujeres en todos los ámbitos?",
+      "options": [
+        {
+          "text": "8",
+          "isCorrect": false
+        },
+        {
+          "text": "12",
+          "isCorrect": false
+        },
+        {
+          "text": "15",
+          "isCorrect": true
+        },
+        {
+          "text": "17",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El artículo 15 («Igualdad de género») dice: «Se garantiza la igualdad de oportunidades entre hombres y mujeres en todos los ámbitos». El 17 regula la protección de la familia.",
+      "legalReference": "Estatuto de Autonomía para Andalucía (LO 2/2007), art. 15",
+      "outdatedNote": null
+    },
+    {
+      "number": 13,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de los siguientes conceptos es fundamental en la ciberseguridad?",
+      "options": [
+        {
+          "text": "Latencia",
+          "isCorrect": false
+        },
+        {
+          "text": "Encriptación",
+          "isCorrect": true
+        },
+        {
+          "text": "Interoperabilidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Velocidad de las transacciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El cifrado (encriptación) es una técnica básica para garantizar la confidencialidad de la información; el Esquema Nacional de Seguridad la exige, por ejemplo, para las comunicaciones que salen del dominio de seguridad (redes privadas virtuales cifradas). La latencia y la velocidad de las transacciones son medidas de rendimiento y la interoperabilidad es la capacidad de intercambiar información entre sistemas; no son conceptos propios de la seguridad.",
+      "legalReference": "Real Decreto 311/2022 (ENS), anexo II, apdo. 5.4.2 «Protección de la confidencialidad» [mp.com.2]",
+      "outdatedNote": null
+    },
+    {
+      "number": 14,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál es la característica principal de la tecnología 5G?",
+      "options": [
+        {
+          "text": "Menor latencia y mayor velocidad de transmisión de datos",
+          "isCorrect": true
+        },
+        {
+          "text": "Mayor duración de la batería",
+          "isCorrect": false
+        },
+        {
+          "text": "Menor coste",
+          "isCorrect": false
+        },
+        {
+          "text": "Mayor seguridad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La UIT describe las capacidades de las redes 5G (IMT-2020) con una velocidad máxima de pico esperada de 10 Gbit/s (hasta 20 Gbit/s en ciertos escenarios) y una latencia radio de 1 ms, es decir, mayor velocidad y menor latencia que las generaciones anteriores. La duración de la batería, el coste o la seguridad no son su rasgo definitorio.",
+      "legalReference": "UIT-R, Recomendación M.2083-0 (Visión IMT-2020), apdo. 5 «Capabilities of IMT-2020» (pico de 10-20 Gbit/s, latencia radio de 1 ms)",
+      "outdatedNote": null
+    },
+    {
+      "number": 15,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué es la codificación de fuente de Huffman?",
+      "options": [
+        {
+          "text": "Un método para representar datos de manera eficiente",
+          "isCorrect": true
+        },
+        {
+          "text": "Un método para aumentar la velocidad de transmisión",
+          "isCorrect": false
+        },
+        {
+          "text": "Un método para reducir la interferencia",
+          "isCorrect": false
+        },
+        {
+          "text": "Un método para detectar y corregir errores",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La codificación de Huffman es una codificación de fuente (compresión de datos): asigna códigos de longitud variable, más cortos a los símbolos más frecuentes, para representar los datos con menos bits. No actúa sobre la velocidad del canal, la interferencia ni la corrección de errores, que son tareas de la codificación de canal. Se usa, por ejemplo, en el formato DEFLATE.",
+      "legalReference": "RFC 1951 (DEFLATE), apdo. 3.2.1 (código prefijo de Huffman según las frecuencias de los símbolos)",
+      "outdatedNote": null
+    },
+    {
+      "number": 16,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué técnica de compresión utiliza el algoritmo LZW?",
+      "options": [
+        {
+          "text": "diferencial",
+          "isCorrect": false
+        },
+        {
+          "text": "con pérdida",
+          "isCorrect": false
+        },
+        {
+          "text": "sin pérdida",
+          "isCorrect": true
+        },
+        {
+          "text": "predictiva",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "LZW (Lempel-Ziv-Welch) es un algoritmo de compresión basado en diccionario que permite recuperar exactamente los datos originales, es decir, sin pérdida. Se usa, por ejemplo, en el formato de imagen GIF.",
+      "legalReference": "Library of Congress, «LZW (Lempel-Ziv-Welch) Image Compression Encoding» (fdd000135: compresión sin pérdida); W3C, GIF89a, Apéndice F (compresión LZW)",
+      "outdatedNote": null
+    },
+    {
+      "number": 17,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué tipo de algoritmo se llama a sí mismo durante su ejecución?",
+      "options": [
+        {
+          "text": "Algoritmo iterativo",
+          "isCorrect": false
+        },
+        {
+          "text": "Algoritmo secuencial",
+          "isCorrect": false
+        },
+        {
+          "text": "Algoritmo recursivo",
+          "isCorrect": true
+        },
+        {
+          "text": "Algoritmo paralelo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La recursión es la técnica en la que una función, para realizar su tarea, se llama a sí misma con una parte de la tarea. Los algoritmos iterativos repiten mediante bucles y los paralelos ejecutan tareas simultáneamente.",
+      "legalReference": "NIST, Dictionary of Algorithms and Data Structures: «recursion»",
+      "outdatedNote": null
+    },
+    {
+      "number": 18,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué resultado da esta operación en álgebra de Boole: (1101011 XOR 0110001) AND 0111011?",
+      "options": [
+        {
+          "text": "0111010",
+          "isCorrect": false
+        },
+        {
+          "text": "1011010",
+          "isCorrect": false
+        },
+        {
+          "text": "0011011",
+          "isCorrect": false
+        },
+        {
+          "text": "0011010",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Primero, 1101011 XOR 0110001 = 1011010 (XOR da 1 cuando los bits difieren). Después, 1011010 AND 0111011 = 0011010 (AND da 1 solo si ambos bits son 1).",
+      "legalReference": "Operaciones XOR y AND bit a bit (álgebra de Boole); resultado comprobado por cálculo",
+      "outdatedNote": null
+    },
+    {
+      "number": 19,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué mide la entropía en Teoría de la Información?",
+      "options": [
+        {
+          "text": "La velocidad a la que se transmite información por un canal",
+          "isCorrect": false
+        },
+        {
+          "text": "La cantidad de energía necesaria para procesar un conjunto predefinido de datos",
+          "isCorrect": false
+        },
+        {
+          "text": "La calidad del mensaje transmitido en un sistema de información",
+          "isCorrect": false
+        },
+        {
+          "text": "La incertidumbre de una fuente de información",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "En la Teoría de la Información de Shannon, la entropía mide la incertidumbre (la información media por símbolo) de una fuente. La velocidad de transmisión se mide con la capacidad del canal, y no tiene relación con la energía ni con la calidad del mensaje.",
+      "legalReference": "C. E. Shannon, «A Mathematical Theory of Communication», Bell System Technical Journal, 1948, apdo. 6 «Choice, uncertainty and entropy»",
+      "outdatedNote": null
+    },
+    {
+      "number": 20,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué resultado da esta operación en álgebra de Boole: NOT (1001001101 XOR 0010111011)?",
+      "options": [
+        {
+          "text": "0100001001",
+          "isCorrect": true
+        },
+        {
+          "text": "1001001101",
+          "isCorrect": false
+        },
+        {
+          "text": "0110110010",
+          "isCorrect": false
+        },
+        {
+          "text": "1011110110",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Primero, 1001001101 XOR 0010111011 = 1011110110 (XOR da 1 cuando los bits difieren). Después, NOT invierte cada bit: 0100001001.",
+      "legalReference": "Operaciones XOR y NOT bit a bit (álgebra de Boole); resultado comprobado por cálculo",
+      "outdatedNote": null
+    },
+    {
+      "number": 21,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de las siguientes interfaces ofrece el mayor ancho de banda para la transferencia de datos entre componentes internos de un ordenador?",
+      "options": [
+        {
+          "text": "SATA III",
+          "isCorrect": false
+        },
+        {
+          "text": "USB 3.2 Gen 2x2",
+          "isCorrect": false
+        },
+        {
+          "text": "PCI",
+          "isCorrect": false
+        },
+        {
+          "text": "PCIe Gen5",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "PCIe Gen5 funciona a 32 GT/s por línea (unos 63 GB/s teóricos en un enlace x16, según Intel), muy por encima de SATA III (6 Gbit/s), USB 3.2 Gen 2x2 (20 Gbit/s, y además es una interfaz externa) o el bus PCI clásico, muy inferior.",
+      "legalReference": "Intel, Datasheet 12th Gen Core vol. 1, «PCI Express Support» (Gen 5: 32 GT/s); USB-IF, USB 3.2 (20 Gbps); SATA-IO, SATA Revision 3.0 (6 Gb/s)",
+      "outdatedNote": null
+    },
+    {
+      "number": 22,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de las siguientes tecnologías permite a una unidad de almacenamiento SSD alcanzar velocidades de lectura y escritura extremadamente altas?",
+      "options": [
+        {
+          "text": "PLP",
+          "isCorrect": false
+        },
+        {
+          "text": "SLC NAND",
+          "isCorrect": true
+        },
+        {
+          "text": "TLC NAND",
+          "isCorrect": false
+        },
+        {
+          "text": "QLC NAND",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "SLC almacena un solo bit por celda, lo que le da las latencias más bajas y las mayores velocidades y resistencia de entre las memorias NAND citadas. TLC (3 bits) y QLC (4 bits) priorizan la capacidad y el coste. PLP (Power Loss Protection) no es un tipo de memoria, sino una protección frente a cortes de corriente.",
+      "legalReference": "Micron, «Choosing the right NAND» (sg.micron.com/products/storage/nand-flash/choosing-the-right-nand): SLC, un bit por celda, alto rendimiento y resistencia de escritura",
+      "outdatedNote": null
+    },
+    {
+      "number": 23,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué es la memoria caché L1?",
+      "options": [
+        {
+          "text": "Una memoria temporal de alto rendimiento situada en el procesador",
+          "isCorrect": true
+        },
+        {
+          "text": "La unidad de almacenamiento donde reside el sistema operativo",
+          "isCorrect": false
+        },
+        {
+          "text": "La memoria ROM que contiene la BIOS del equipo",
+          "isCorrect": false
+        },
+        {
+          "text": "El módulo de memoria RAM ubicado en la ranura número 1 de la placa base",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La caché L1 es la memoria más pequeña y rápida de la jerarquía de caché y la más cercana al núcleo, dentro del propio procesador (cada núcleo tiene la suya). Las demás opciones describen el disco, la ROM de la BIOS y un módulo de RAM.",
+      "legalReference": "Intel, «Improving Real-Time Performance by Utilizing Cache Allocation Technology» (2015), apdo. 3.3 «Cache Hierarchy»; Intel, Datasheet 12th Gen Core, «IA Cores Level 1 and Level 2 Caches»",
+      "outdatedNote": null
+    },
+    {
+      "number": 24,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué significa DDR en el contexto de la memoria RAM?",
+      "options": [
+        {
+          "text": "Dynamic Digital Register (Registro Dinámico Digital)",
+          "isCorrect": false
+        },
+        {
+          "text": "Double Data Rate (Tasa de Doble Transferencia de Datos)",
+          "isCorrect": true
+        },
+        {
+          "text": "Data Delivery Rate (Tasa de Entrega de Datos)",
+          "isCorrect": false
+        },
+        {
+          "text": "Data-Driven Reliability (Fiabilidad Impulsada por Datos)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "DDR son las siglas de Double Data Rate: la memoria SDRAM transfiere datos en los dos flancos de la señal de reloj (subida y bajada), duplicando la tasa de transferencia respecto al reloj. Las demás siglas no corresponden a ninguna tecnología de memoria.",
+      "legalReference": "Micron, «DDR5 DRAM» (sección de preguntas frecuentes: toda la memoria DDR transfiere en los flancos de subida y bajada del reloj); JEDEC, JESD79",
+      "outdatedNote": null
+    },
+    {
+      "number": 25,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál seria una característica de una estructura de datos basada en una Pila?",
+      "options": [
+        {
+          "text": "Organización en base a primero en entrar, primero en salir (FIFO)",
+          "isCorrect": false
+        },
+        {
+          "text": "Organización en base a ultimo en entrar, primero en salir (LIFO)",
+          "isCorrect": true
+        },
+        {
+          "text": "Organización en base a filas y columnas",
+          "isCorrect": false
+        },
+        {
+          "text": "Organización en base a pares claves-valor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Una pila es una colección en la que solo puede retirarse el elemento añadido más recientemente (el que está en la cima), con las operaciones básicas push y pop: «last-in, first-out» (LIFO). FIFO describe una cola, las filas y columnas una tabla o matriz y los pares clave-valor un diccionario.",
+      "legalReference": "NIST, Dictionary of Algorithms and Data Structures: «stack»",
+      "outdatedNote": null
+    },
+    {
+      "number": 26,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de los siguientes NO corresponde a un formato de archivo comprimido?",
+      "options": [
+        {
+          "text": "RAR",
+          "isCorrect": false
+        },
+        {
+          "text": "TAR",
+          "isCorrect": true
+        },
+        {
+          "text": "ZAR",
+          "isCorrect": false
+        },
+        {
+          "text": "ZIP",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Respuesta definitiva fijada por la comisión de selección (acuerdo de 18-03-2025, que corrige la provisional). RAR y ZIP son formatos de archivo comprimido. TAR, por sí mismo, solo agrupa ficheros en un único archivo sin comprimirlos (la compresión se añade con otra herramienta, como gzip). Ten en cuenta que ZAR tampoco es un formato de compresión de uso habitual.",
+      "legalReference": "GNU tar manual, cap. 1 «Introduction» y apdo. 8.1.1 «Creating and Reading Compressed Archives»; PKWARE, ZIP APPNOTE, apdo. 4.4.5 (métodos de compresión)",
+      "outdatedNote": null
+    },
+    {
+      "number": 27,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de los siguientes algoritmos es un algoritmo de búsqueda en grafos?",
+      "options": [
+        {
+          "text": "Quicksort",
+          "isCorrect": false
+        },
+        {
+          "text": "DFS",
+          "isCorrect": true
+        },
+        {
+          "text": "Mergesort",
+          "isCorrect": false
+        },
+        {
+          "text": "Burbuja",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "DFS (Depth-First Search, búsqueda en profundidad) recorre un grafo explorando primero los descendientes de un vértice antes que sus hermanos. Quicksort, Mergesort y Burbuja son algoritmos de ordenación.",
+      "legalReference": "NIST, Dictionary of Algorithms and Data Structures: «depth-first search»",
+      "outdatedNote": null
+    },
+    {
+      "number": 28,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Como se denomina en una red de ordenadores el elemento que permite conectar varios dispositivos dentro de la misma red permitiendo la comunicación entre ellos?",
+      "options": [
+        {
+          "text": "Switch",
+          "isCorrect": true
+        },
+        {
+          "text": "Puente (Bridge)",
+          "isCorrect": false
+        },
+        {
+          "text": "Modem",
+          "isCorrect": false
+        },
+        {
+          "text": "Firewall",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El conmutador (switch) es el dispositivo de red que conecta equipos y servidores entre sí, permite que varios dispositivos compartan la red y evita que el tráfico de unos interfiera con el de otros. El módem adapta la señal a la línea del proveedor y el cortafuegos filtra el tráfico.",
+      "legalReference": "Cisco, «What Is Network Switching?» (cisco.com/site/us/en/learn/topics/networking/what-is-network-switching.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 29,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿En que nivel del modelo OSI (Open Systems Interconnection) trabaja el protocolo SMTP (Simple Mail Transfer Protocol)?",
+      "options": [
+        {
+          "text": "Nivel 2, capa de enlace de datos",
+          "isCorrect": false
+        },
+        {
+          "text": "Nivel 3, capa de red",
+          "isCorrect": false
+        },
+        {
+          "text": "Nivel 5, capa de sesion",
+          "isCorrect": false
+        },
+        {
+          "text": "Nivel 7, capa de aplicacion",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "SMTP es un protocolo de aplicación para transferir correo: se apoya en un canal de datos fiable, normalmente TCP (RFC 5321, apdo. 1.1). La RFC 1122 lo cita como protocolo de usuario de la capa de aplicación de Internet, que reúne las dos capas superiores del modelo OSI (presentación y aplicación); por tanto, en OSI se sitúa en el nivel 7 (aplicación).",
+      "legalReference": "RFC 1122, apdo. 1.1.3 (capa de aplicación de Internet = presentación + aplicación de OSI; SMTP, protocolo de usuario); RFC 5321, apdo. 1.1",
+      "outdatedNote": null
+    },
+    {
+      "number": 30,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de los siguientes servicios es proporcionado por la capa de aplicación?",
+      "options": [
+        {
+          "text": "ARP",
+          "isCorrect": false
+        },
+        {
+          "text": "FTP",
+          "isCorrect": true
+        },
+        {
+          "text": "ICMP",
+          "isCorrect": false
+        },
+        {
+          "text": "IPv4",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "FTP (File Transfer Protocol) es un protocolo de la capa de aplicación para la transferencia de ficheros. ARP, ICMP e IPv4 no son protocolos de la capa de aplicación: pertenecen a las capas inferiores (enlace e Internet).",
+      "legalReference": "RFC 1122, apdo. 1.1.3 (capas de aplicación e Internet); RFC 959 (FTP); RFC 826 (ARP); RFC 792 (ICMP); RFC 791 (IPv4)",
+      "outdatedNote": null
+    },
+    {
+      "number": 31,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Indique que función realiza el kernel de un sistema operativo:",
+      "options": [
+        {
+          "text": "Gestion de procesos",
+          "isCorrect": true
+        },
+        {
+          "text": "Control del ancho de banda",
+          "isCorrect": false
+        },
+        {
+          "text": "Gestion de la interfaz grafica",
+          "isCorrect": false
+        },
+        {
+          "text": "Gestion de actualizaciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El kernel (núcleo) es la parte central del sistema operativo y se ocupa de funciones básicas como la gestión de procesos, de memoria y de dispositivos (en Linux, las llamadas al sistema son la interfaz entre las aplicaciones y el kernel, y el kernel reparte la CPU entre los procesos con su planificador). El control del ancho de banda, la interfaz gráfica y las actualizaciones corresponden a servicios o aplicaciones que se ejecutan sobre él.",
+      "legalReference": "man7.org, syscalls(2) y sched(7); Microsoft Learn, «User mode and kernel mode»",
+      "outdatedNote": null
+    },
+    {
+      "number": 32,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué función principal tienen los semáforos en los sistemas operativos?",
+      "options": [
+        {
+          "text": "Garantizar la integridad de los datos antes de que se escriban en almacenamiento no volátil",
+          "isCorrect": false
+        },
+        {
+          "text": "Gestionar el enrutamiento de los datos hacia su destino, ya sea almacenamiento local en el dispositivo, red local o Internet",
+          "isCorrect": false
+        },
+        {
+          "text": "Definir la prioridad de los procesos que están en espera de ejecución",
+          "isCorrect": false
+        },
+        {
+          "text": "Gestionar el acceso a los recursos compartidos de manera sincronizada",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Los semáforos son primitivas de sincronización: los semáforos POSIX «permiten a procesos e hilos sincronizar sus acciones», de modo que el acceso a un recurso compartido se haga de forma ordenada. No definen prioridades de planificación, ni enrutan datos, ni garantizan la persistencia de lo escrito.",
+      "legalReference": "man7.org, sem_overview(7) (Linux man-pages)",
+      "outdatedNote": null
+    },
+    {
+      "number": 33,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de los siguientes términos no corresponde a una distribución de Linux?",
+      "options": [
+        {
+          "text": "Mojave",
+          "isCorrect": true
+        },
+        {
+          "text": "Fedora",
+          "isCorrect": false
+        },
+        {
+          "text": "Ubuntu",
+          "isCorrect": false
+        },
+        {
+          "text": "Debian",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Fedora, Ubuntu y Debian son distribuciones de Linux. Mojave es el nombre de macOS 10.14, el sistema operativo de Apple, no una distribución de Linux.",
+      "legalReference": "Apple Support, «Find out which macOS your Mac is using» (macOS Mojave 10.14); Debian, «About Debian»; Ubuntu, «About the Ubuntu project»; Fedora Docs",
+      "outdatedNote": null
+    },
+    {
+      "number": 34,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Que herramienta se puede usar en sistemas Windows para comprobar y corregir errores en el sistema de ficheros?",
+      "options": [
+        {
+          "text": "chkdsk",
+          "isCorrect": true
+        },
+        {
+          "text": "defrag",
+          "isCorrect": false
+        },
+        {
+          "text": "ren",
+          "isCorrect": false
+        },
+        {
+          "text": "rmdir",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "chkdsk «comprueba el sistema de archivos y sus metadatos de un volumen en busca de errores lógicos y físicos» y, con parámetros como /f, los corrige. defrag desfragmenta, ren cambia el nombre de ficheros y rmdir elimina directorios.",
+      "legalReference": "Microsoft Learn, comando chkdsk (learn.microsoft.com/windows-server/administration/windows-commands/chkdsk)",
+      "outdatedNote": null
+    },
+    {
+      "number": 35,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué herramienta de cifrado de discos ofrece Windows de manera nativa?",
+      "options": [
+        {
+          "text": "BitLocker",
+          "isCorrect": true
+        },
+        {
+          "text": "FileVault",
+          "isCorrect": false
+        },
+        {
+          "text": "DiskSecure",
+          "isCorrect": false
+        },
+        {
+          "text": "TrueCrypt",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "BitLocker es la función de Windows que cifra volúmenes completos del sistema operativo, de datos fijos y extraíbles (BitLocker To Go). FileVault es la herramienta equivalente de macOS y TrueCrypt es un programa de terceros; DiskSecure no es una herramienta de Windows.",
+      "legalReference": "Microsoft Learn, «BitLocker device encryption» (learn.microsoft.com/windows/security/operating-system-security/data-protection/bitlocker)",
+      "outdatedNote": null
+    },
+    {
+      "number": 36,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de los siguientes elementos NO se almacena en el directorio SYSVOL de un controlador de dominio Windows?",
+      "options": [
+        {
+          "text": "Las plantillas administrativas (ADM)",
+          "isCorrect": false
+        },
+        {
+          "text": "Las bases de datos de usuarios y contraseñas",
+          "isCorrect": true
+        },
+        {
+          "text": "Las políticas de grupo (GPO)",
+          "isCorrect": false
+        },
+        {
+          "text": "Los scripts de inicio de sesión",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "SYSVOL es una carpeta compartida, replicada entre los controladores de dominio, donde se guardan los archivos de las directivas de grupo (plantillas de GPO, incluidas las plantillas administrativas) y los scripts de inicio y cierre de sesión. Las cuentas de usuario y sus credenciales no están en SYSVOL, sino en la base de datos de Active Directory (NTDS.DIT), que Microsoft describe como el almacén autoritativo de credenciales del dominio.",
+      "legalReference": "Microsoft Learn, «Site functions» (apdo. SYSVOL replication); «Cached and Stored Credentials Technical Overview» (AD DS database, NTDS.DIT)",
+      "outdatedNote": null
+    },
+    {
+      "number": 37,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué servicio en un servidor Linux permite compartir archivos con equipos Windows para que estos puedan acceder a ellos de manera nativa?",
+      "options": [
+        {
+          "text": "NFS (Network File System)",
+          "isCorrect": false
+        },
+        {
+          "text": "FTP (File Transfer Protocol)",
+          "isCorrect": false
+        },
+        {
+          "text": "SMB (Server Message Block)",
+          "isCorrect": true
+        },
+        {
+          "text": "SSH (Secure SHell)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "SMB es el protocolo nativo de Windows para compartir archivos e impresoras en red, y en Linux lo implementa Samba. NFS es el protocolo habitual en entornos Unix/Linux, FTP requiere un cliente específico y SSH es un protocolo de acceso remoto seguro.",
+      "legalReference": "Proyecto Samba (samba.org); Microsoft Learn, «Server Message Block (SMB) overview»",
+      "outdatedNote": null
+    },
+    {
+      "number": 38,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Indique que característica presentan los lenguajes orientados a objetos:",
+      "options": [
+        {
+          "text": "Herencia",
+          "isCorrect": true
+        },
+        {
+          "text": "Agregación",
+          "isCorrect": false
+        },
+        {
+          "text": "Visualizacion",
+          "isCorrect": false
+        },
+        {
+          "text": "Persistencia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La herencia es uno de los conceptos básicos de la programación orientada a objetos, junto con objetos, clases, encapsulación e interfaces: permite que una clase herede estado y comportamiento de su superclase. La visualización y la persistencia no son características propias del paradigma. La agregación es una relación entre objetos, pero no se cita como característica básica del paradigma.",
+      "legalReference": "Oracle, The Java Tutorials: «What Is Inheritance?» (docs.oracle.com/javase/tutorial/java/concepts/inheritance.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 39,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál es la principal función de un bloque try-catch en programación?",
+      "options": [
+        {
+          "text": "Optimizar el rendimiento del código",
+          "isCorrect": false
+        },
+        {
+          "text": "Permitir la ejecución del código sin errores",
+          "isCorrect": false
+        },
+        {
+          "text": "Capturar y manejar errores o excepciones durante la ejecución del programa",
+          "isCorrect": true
+        },
+        {
+          "text": "Ejecutar código asíncrono",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según la documentación de C#, la instrucción try-catch sirve «para manejar las excepciones que puedan producirse durante la ejecución de un bloque de código»: el código susceptible de fallar va en el bloque try y la cláusula catch captura y trata la excepción. No optimiza el rendimiento, no impide que se produzcan errores ni tiene que ver con la ejecución asíncrona.",
+      "legalReference": "Microsoft Learn, C#: instrucciones de control de excepciones, apartado «The try-catch statement» (learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements)",
+      "outdatedNote": null
+    },
+    {
+      "number": 40,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "En el contexto de la programación orientada a aspectos, ¿qué es un punto de corte (join point)?",
+      "options": [
+        {
+          "text": "Un error que detiene la ejecución del programa",
+          "isCorrect": false
+        },
+        {
+          "text": "Una herramienta utilizada en la depuración del código, que permite detener la ejecución en un punto determinado y continuarla paso a paso para inspeccionar el estado del programa",
+          "isCorrect": false
+        },
+        {
+          "text": "Una función que permite el paso de parámetros de manera flexible",
+          "isCorrect": false
+        },
+        {
+          "text": "Una ubicación específica en el código donde se puede insertar un aspecto",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La documentación de Spring AOP define join point como «un punto durante la ejecución de un programa, como la ejecución de un método o el tratamiento de una excepción», es decir, un lugar concreto donde puede aplicarse un aspecto. Conviene no confundirlo con el pointcut, que es el predicado que selecciona join points; el enunciado traduce join point como «punto de corte».",
+      "legalReference": "Spring Framework Reference, AOP Concepts (docs.spring.io/spring-framework/reference/core/aop/introduction-defn.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 41,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "En la programación orientada a objetos, el polimorfismo permite:",
+      "options": [
+        {
+          "text": "Ocultar información",
+          "isCorrect": false
+        },
+        {
+          "text": "Utilizar métodos con el mismo nombre pero comportamientos diferentes",
+          "isCorrect": true
+        },
+        {
+          "text": "Heredar propiedades de una clase a otra",
+          "isCorrect": false
+        },
+        {
+          "text": "Acceder desde una clase a los métodos privados de otra clase",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El polimorfismo permite que las subclases definan su propio comportamiento compartiendo parte de la funcionalidad de la clase padre: en la práctica, un mismo nombre de método puede comportarse de forma distinta según el tipo real del objeto, porque las clases derivadas redefinen (override) los métodos de la base. Ocultar información es encapsulación y heredar propiedades es herencia.",
+      "legalReference": "Oracle, The Java Tutorials, «Polymorphism»; Microsoft Learn, C#: «Polymorphism»",
+      "outdatedNote": null
+    },
+    {
+      "number": 42,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Como se denomina el proceso de traducción de un programa en código fuente a un programa que puede ser ejecutado en una computadora?",
+      "options": [
+        {
+          "text": "Compilacion",
+          "isCorrect": true
+        },
+        {
+          "text": "Depuracion",
+          "isCorrect": false
+        },
+        {
+          "text": "Ejecución",
+          "isCorrect": false
+        },
+        {
+          "text": "Optimizacion",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En Java, el código fuente se escribe en ficheros .java y «luego se compila en ficheros .class mediante el compilador javac»; ese proceso de traducir el código fuente a un programa ejecutable es la compilación. La depuración busca errores, la ejecución es correr el programa ya traducido y la optimización mejora su rendimiento.",
+      "legalReference": "Oracle, The Java Tutorials, «About the Java Technology» (docs.oracle.com/javase/tutorial/getStarted/intro/definition.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 43,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál es la salida del siguiente código en Java?\npublic class Main {\n    public static void main(String[] args) {\n        int[] array = {1, 2, 3, 4, 5};\n        int suma = 0;\n        for (int i = 0; i < array.length; i += 2) {\n            suma += array[i];\n        }\n        System.out.println(suma);\n    }\n}",
+      "options": [
+        {
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "text": "9",
+          "isCorrect": true
+        },
+        {
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "text": "12",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El bucle for avanza con i += 2, así que solo visita los índices 0, 2 y 4 del array, cuyos valores son 1, 3 y 5. La suma resultante es 1 + 3 + 5 = 9, que es lo que imprime el programa. El resultado se ha comprobado ejecutando el código con OpenJDK.",
+      "legalReference": "Oracle, The Java Tutorials, «The for Statement» (docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 44,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál es la duración típica de un Sprint en Scrum?",
+      "options": [
+        {
+          "text": "2 meses",
+          "isCorrect": false
+        },
+        {
+          "text": "2-4 semanas",
+          "isCorrect": true
+        },
+        {
+          "text": "1 semana",
+          "isCorrect": false
+        },
+        {
+          "text": "1 día",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La Guía Scrum indica que los Sprints son «eventos de duración fija de un mes o menos». La opción oficial es 2-4 semanas, que cae dentro de ese límite; 2 meses lo supera. La Guía no fija una duración «típica» exacta, solo el máximo de un mes.",
+      "legalReference": "The Scrum Guide (2020), apartado «The Sprint» (scrumguides.org/scrum-guide.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 45,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué es un pipeline en DevOps?",
+      "options": [
+        {
+          "text": "Un flujo automatizado de tareas de desarrollo y despliegue",
+          "isCorrect": true
+        },
+        {
+          "text": "Un flujo de integración continua de cambios de código",
+          "isCorrect": false
+        },
+        {
+          "text": "Un flujo de entrega continua de cambios de código en producción",
+          "isCorrect": false
+        },
+        {
+          "text": "Un flujo de trabajo de pruebas automatizadas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación de GitHub describe el pipeline como el proceso de «construcción, prueba y despliegue» que se automatiza, y la de Azure Pipelines como la combinación de integración continua, pruebas continuas y entrega continua para construir, probar y desplegar código de forma automática. Las demás opciones son partes concretas de ese flujo (integración, entrega, pruebas), mientras que la A es la definición general.",
+      "legalReference": "GitHub Docs, «Understanding GitHub Actions», Overview; Microsoft Learn, «What is Azure Pipelines?»",
+      "outdatedNote": null
+    },
+    {
+      "number": 46,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cual de las siguientes opciones se corresponde con un modelo de ciclo de vida software?",
+      "options": [
+        {
+          "text": "Modelo NIS2",
+          "isCorrect": false
+        },
+        {
+          "text": "Modelo en cascada",
+          "isCorrect": true
+        },
+        {
+          "text": "Modelo Java",
+          "isCorrect": false
+        },
+        {
+          "text": "Modelo ATT&CK",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El modelo en cascada (waterfall) es un modelo de ciclo de vida del software lineal y secuencial; el NIST lo cita como metodología de SDLC. NIS2 es una directiva de la UE sobre ciberseguridad, ATT&CK es una base de conocimiento de técnicas de adversarios y Java es un lenguaje de programación.",
+      "legalReference": "NIST SP 800-64 Rev. 2, Executive Summary y apdo. 1.1; Directiva (UE) 2022/2555, art. 1.1; MITRE ATT&CK, «What is ATT&CK?» (attack.mitre.org/resources/)",
+      "outdatedNote": null
+    },
+    {
+      "number": 47,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Indique que se entiende por DevSecOps:",
+      "options": [
+        {
+          "text": "Es una filosofía que integra practicas de seguridad en el proceso de desarrollo de software y operaciones",
+          "isCorrect": true
+        },
+        {
+          "text": "Es una filosofía para el desarrollo rápido de aplicaciones (RAD)",
+          "isCorrect": false
+        },
+        {
+          "text": "Hace referencia al director de seguridad de la información responsable de implementar medidas de seguridad de la información",
+          "isCorrect": false
+        },
+        {
+          "text": "Hace referencia a los equipos encargados de las pruebas software",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "DevSecOps es la práctica de integrar la seguridad en todas las fases del desarrollo de software, con colaboración entre desarrolladores, especialistas en seguridad y operaciones, de modo que la seguridad sea responsabilidad compartida. No es una metodología de desarrollo rápido (RAD), ni un cargo de director de seguridad, ni un equipo de pruebas.",
+      "legalReference": "AWS, «What is DevSecOps?» (aws.amazon.com/what-is/devsecops/); Microsoft Learn, «Security in DevOps (DevSecOps)»",
+      "outdatedNote": null
+    },
+    {
+      "number": 48,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué herramienta es ampliamente utilizada para la integración y despliegue continuo (CI/CD)?",
+      "options": [
+        {
+          "text": "Oracle Forms",
+          "isCorrect": false
+        },
+        {
+          "text": "Microsoft Word",
+          "isCorrect": false
+        },
+        {
+          "text": "Github Actions",
+          "isCorrect": true
+        },
+        {
+          "text": "Adobe Acrobat",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "GitHub Actions es, según su documentación, «una plataforma de integración continua y entrega continua (CI/CD) que permite automatizar el pipeline de compilación, pruebas y despliegue». Oracle Forms, Word y Acrobat no son herramientas de CI/CD.",
+      "legalReference": "GitHub Docs, «Understanding GitHub Actions», Overview (docs.github.com/actions/get-started/understanding-github-actions)",
+      "outdatedNote": null
+    },
+    {
+      "number": 49,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué herramienta es esencial para la visualización y análisis de datos provenientes de diversas fuentes y permite crear dashboards personalizados y alertas?",
+      "options": [
+        {
+          "text": "Prometheus",
+          "isCorrect": false
+        },
+        {
+          "text": "Kibana",
+          "isCorrect": false
+        },
+        {
+          "text": "Grafana",
+          "isCorrect": true
+        },
+        {
+          "text": "ELK Stack",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La documentación de Grafana la describe como software que permite «consultar, visualizar, alertar y explorar» métricas, logs y trazas procedentes de distintas fuentes de datos, y sus dashboards se construyen con paneles configurables. Esa descripción coincide con la de la opción oficial.",
+      "legalReference": "Grafana Labs, documentación: «Introduction» y «Dashboards» (grafana.com/docs/grafana/latest/)",
+      "outdatedNote": null
+    },
+    {
+      "number": 50,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de las siguientes afirmaciones sobre la seguridad de las bases de datos en la nube es correcta?",
+      "options": [
+        {
+          "text": "Las bases de datos en la nube son inmunes a los ataques",
+          "isCorrect": false
+        },
+        {
+          "text": "La seguridad de las bases de datos en la nube es responsabilidad exclusiva del proveedor de servicios en la nube",
+          "isCorrect": false
+        },
+        {
+          "text": "Las bases de datos en la nube son inherentemente más seguras que las bases de datos locales",
+          "isCorrect": false
+        },
+        {
+          "text": "Los usuarios deben implementar medidas de seguridad adicionales para proteger sus datos en la nube",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "En el modelo de responsabilidad compartida, aunque el proveedor proteja la infraestructura, el cliente conserva siempre la responsabilidad sobre sus datos, cuentas y accesos, por lo que debe aplicar medidas de seguridad propias. Por eso no son correctas ni la «inmunidad» a los ataques ni que la seguridad sea responsabilidad exclusiva del proveedor.",
+      "legalReference": "Microsoft Learn, «Shared responsibility in the cloud», apartado «Responsibilities you always retain» (learn.microsoft.com/azure/security/fundamentals/shared-responsibility)",
+      "outdatedNote": null
+    },
+    {
+      "number": 51,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Un sistema de gestión de bases de datos que organiza los datos en tablas que permiten establecer relaciones entre ellas, se denomina:",
+      "options": [
+        {
+          "text": "Sistema de Gestion de Bases de Datos NoSQL",
+          "isCorrect": false
+        },
+        {
+          "text": "Sistema de Gestion de Bases de Datos Orientado a Objetos",
+          "isCorrect": false
+        },
+        {
+          "text": "Sistema de Gestion de Bases de Datos Relacionales",
+          "isCorrect": true
+        },
+        {
+          "text": "Sistema de Gestion de Bases de Datos Lineales",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "PostgreSQL define un SGBD relacional como «un sistema para gestionar datos almacenados en relaciones», donde relación es, esencialmente, un término matemático para tabla. Los sistemas NoSQL y los orientados a objetos organizan los datos de otro modo, y «lineal» no es un tipo de SGBD.",
+      "legalReference": "PostgreSQL, documentación, «2.2. Concepts» (postgresql.org/docs/current/tutorial-concepts.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 52,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué componente de un sistema de gestión de bases de datos se encarga de interactuar con el hardware y gestionar el almacenamiento físico de los datos?",
+      "options": [
+        {
+          "text": "Motor de base de datos",
+          "isCorrect": true
+        },
+        {
+          "text": "Interfaz de Usuario",
+          "isCorrect": false
+        },
+        {
+          "text": "Lenguaje de consulta",
+          "isCorrect": false
+        },
+        {
+          "text": "Sistema de gestión de transacciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En la arquitectura de SQL Server, el Database Engine es quien realiza las operaciones de entrada/salida contra los ficheros de datos: «lee o escribe páginas de datos completas» en disco. Por eso es el componente que se encarga del almacenamiento físico de los datos.",
+      "legalReference": "Microsoft Learn, SQL Server, «Pages and extents architecture guide» (learn.microsoft.com/sql/relational-databases/pages-and-extents-architecture-guide)",
+      "outdatedNote": null
+    },
+    {
+      "number": 53,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál es la principal característica de un sistema de gestión de bases de datos orientado a objetos?",
+      "options": [
+        {
+          "text": "Almacena datos en tablas",
+          "isCorrect": false
+        },
+        {
+          "text": "Permite la herencia y el encapsulamiento",
+          "isCorrect": true
+        },
+        {
+          "text": "Usa un modelo de red para gestionar datos",
+          "isCorrect": false
+        },
+        {
+          "text": "Relaciona datos a través de punteros",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Un SGBD orientado a objetos modela y almacena los datos como objetos, con clases, herencia y encapsulamiento (el Manifiesto de los sistemas de bases de datos orientados a objetos incluye ambas entre sus características obligatorias). Almacenar datos en tablas es la característica del modelo relacional.",
+      "legalReference": "Atkinson et al., «The Object-Oriented Database System Manifesto» (1989), según ODBMS.org, «Definition» (objetos complejos, encapsulación, herencia…)",
+      "outdatedNote": null
+    },
+    {
+      "number": 54,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál es el propósito de utilizar un driver JDBC de tipo 4?",
+      "options": [
+        {
+          "text": "Proporcionar una capa adicional de seguridad",
+          "isCorrect": false
+        },
+        {
+          "text": "Proporcionar una conexión directa a la base de datos sin utilizar un servidor intermedio",
+          "isCorrect": true
+        },
+        {
+          "text": "Traducir las llamadas JDBC a llamadas ODBC",
+          "isCorrect": false
+        },
+        {
+          "text": "Emular el comportamiento de una base de datos",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Oracle describe su driver Thin como «un driver Java puro de tipo IV», independiente de la plataforma, que no requiere software adicional en el cliente y que «permite una conexión directa a la base de datos» mediante sockets Java. Esa conexión directa es lo que ofrece el tipo 4.",
+      "legalReference": "Oracle, JDBC Developer's Guide, «Overview of Oracle JDBC Drivers» (docs.oracle.com/en/database/oracle/oracle-database/23/jjdbc/introducing-JDBC.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 55,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "El proceso mediante al cual se organiza y almacena la información para facilitar su acceso y recuperación se conoce como:",
+      "options": [
+        {
+          "text": "Escalabilidad",
+          "isCorrect": false
+        },
+        {
+          "text": "Mapeo de datos",
+          "isCorrect": false
+        },
+        {
+          "text": "Consistencia",
+          "isCorrect": false
+        },
+        {
+          "text": "Indexacion",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Un índice permite al servidor de bases de datos «encontrar y recuperar filas concretas mucho más rápido» que sin él: es la estructura que organiza la información para facilitar su acceso. La escalabilidad, el mapeo de datos y la consistencia son conceptos distintos.",
+      "legalReference": "PostgreSQL, documentación, «11.1. Introduction» (Indexes) (postgresql.org/docs/current/indexes-intro.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 56,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué es un algoritmo de un motor de búsqueda?",
+      "options": [
+        {
+          "text": "Un hardware acelerador que mejora la velocidad de las búsquedas",
+          "isCorrect": false
+        },
+        {
+          "text": "Un conjunto de reglas, acciones y cálculos que determinan el orden en que se presentan los resultados",
+          "isCorrect": true
+        },
+        {
+          "text": "Un tipo de programa que solo realiza búsquedas en las redes sociales y presenta sus resultados",
+          "isCorrect": false
+        },
+        {
+          "text": "Un formato de almacenamiento de datos para Internet",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Google explica que sus sistemas de clasificación (ranking) combinan «muchos factores y señales», como las palabras de la consulta, la relevancia y usabilidad de las páginas, para ordenar los resultados y mostrar primero los más útiles. Es decir, el algoritmo es el conjunto de reglas y cálculos que determina el orden de presentación, no hardware ni un formato de almacenamiento.",
+      "legalReference": "Google, «How Search works: ranking results» (google.com/search/howsearchworks/how-search-works/ranking-results/)",
+      "outdatedNote": null
+    },
+    {
+      "number": 57,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de las siguientes situaciones indica una violación de la Segunda Forma Normal (2FN)?",
+      "options": [
+        {
+          "text": "Una tabla tiene una clave primaria compuesta",
+          "isCorrect": false
+        },
+        {
+          "text": "Una tabla tiene atributos multivaluados",
+          "isCorrect": false
+        },
+        {
+          "text": "Una tabla tiene atributos que no dependen de la clave primaria completa",
+          "isCorrect": true
+        },
+        {
+          "text": "Una tabla tiene una clave externa que hace referencia a otra tabla",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La segunda forma normal exige que los atributos dependan de toda la clave primaria (compuesta, si es necesario); si un atributo depende solo de una parte de la clave, la tabla incumple la 2FN. Tener clave compuesta o clave externa no es una violación, y los atributos multivaluados se relacionan con la primera forma normal.",
+      "legalReference": "Microsoft Learn, «Description of the database normalization basics» (learn.microsoft.com/office/troubleshoot/access/database-normalization-description)",
+      "outdatedNote": null
+    },
+    {
+      "number": 58,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Cuál de las siguientes instrucciones SQL se utiliza para seleccionar datos de una base de datos?",
+      "options": [
+        {
+          "text": "INSERT",
+          "isCorrect": false
+        },
+        {
+          "text": "SELECT",
+          "isCorrect": true
+        },
+        {
+          "text": "UPDATE",
+          "isCorrect": false
+        },
+        {
+          "text": "DELETE",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En SQL, SELECT es la instrucción de consulta: «SELECT recupera filas de cero o más tablas». INSERT inserta filas, UPDATE las modifica y DELETE las elimina.",
+      "legalReference": "PostgreSQL, documentación, comando SELECT, apartado «Description» (postgresql.org/docs/current/sql-select.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 59,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "En el contexto del Open Document Format (ODF) indique la respuesta correcta:",
+      "options": [
+        {
+          "text": "Es un estandar en el ambito de la ciberseguridad",
+          "isCorrect": false
+        },
+        {
+          "text": "Es un estandar para documentos de oficina que facilita la interoperabilidad",
+          "isCorrect": true
+        },
+        {
+          "text": "Es un formato de archivos propietario diseñado por Microsoft",
+          "isCorrect": false
+        },
+        {
+          "text": "Es el único formato por defecto para archivos utilizado por Windows 11",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "OpenDocument (ODF) es un estándar OASIS cuyo esquema XML es adecuado para documentos de oficina: textos, hojas de cálculo, gráficos, dibujos y presentaciones. Es un formato abierto, no propietario de Microsoft, y no es un estándar de ciberseguridad.",
+      "legalReference": "OASIS, Open Document Format for Office Applications (OpenDocument) v1.2, Abstract (docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 60,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Entre las funciones que debe tener una herramienta ITSM se encuentran:",
+      "options": [
+        {
+          "text": "Informes y analiticas, Gestion de despliegue software, Gestion de antivirus",
+          "isCorrect": false
+        },
+        {
+          "text": "Automatizacion de procesos, Informes y analiticas, Gestion y control de accesos",
+          "isCorrect": false
+        },
+        {
+          "text": "Gestion de solicitudes, Gestion de incidencias, Base de conocimiento",
+          "isCorrect": true
+        },
+        {
+          "text": "Gestion de incidencias, Repositorio software, Entorno de programacion",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Una herramienta de gestión de servicios TI (ITSM) cubre funciones como la gestión de solicitudes, la gestión de incidencias y la base de conocimiento (así lo describe, por ejemplo, la documentación de Jira Service Management). Las otras opciones incluyen elementos como la gestión de antivirus, el repositorio de software o el entorno de programación, que no son propios de este tipo de herramienta.",
+      "legalReference": "Atlassian, Jira Service Management, «ITSM features» (gestión de solicitudes, incidencias, problemas, cambios, activos, configuración y conocimiento)",
+      "outdatedNote": null
+    },
+    {
+      "number": 61,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Entre las funciones que debe tener una herramienta de gestion de activos se encuentran:",
+      "options": [
+        {
+          "text": "Seguimiento del ciclo de vida y Gestion de licencias",
+          "isCorrect": true
+        },
+        {
+          "text": "Inventario de activos y Editor de textos",
+          "isCorrect": false
+        },
+        {
+          "text": "Gestion de licencias y Entorno de codificacion",
+          "isCorrect": false
+        },
+        {
+          "text": "Inventario de activos y Gestion de incidentes de ciberseguridad",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según la respuesta oficial, el seguimiento del ciclo de vida y la gestión de licencias son funciones de una herramienta de gestión de activos; la documentación de productos del sector describe estas herramientas como inventario y seguimiento de la propiedad y del ciclo de vida de los activos. Las otras opciones combinan una función de inventario con elementos ajenos a ella, como un editor de textos, un entorno de codificación o la gestión de incidentes de ciberseguridad.",
+      "legalReference": "Atlassian, Jira Service Management, «ITSM features», Asset Management (inventario y ciclo de vida de los activos); Plantilla definitiva del IAAP (acuerdo de 18-03-2025)",
+      "outdatedNote": null
+    },
+    {
+      "number": 62,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué puerto TCP/IP utiliza por defecto VNC para establecer una conexión?",
+      "options": [
+        {
+          "text": "23",
+          "isCorrect": false
+        },
+        {
+          "text": "8080",
+          "isCorrect": false
+        },
+        {
+          "text": "5900",
+          "isCorrect": true
+        },
+        {
+          "text": "443",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "VNC usa el protocolo RFB, que establece que «un cliente RFB contacta con el servidor en el puerto TCP 5900», y que ese es el único puerto asignado por la IANA a RFB. Los servidores adicionales usan 5900+N.",
+      "legalReference": "RFC 6143 (The Remote Framebuffer Protocol), sec. 2 «Initial Connection»",
+      "outdatedNote": null
+    },
+    {
+      "number": 63,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué norma internacional guía las buenas prácticas de ITSM?",
+      "options": [
+        {
+          "text": "ISO 9001",
+          "isCorrect": false
+        },
+        {
+          "text": "ISO 14001",
+          "isCorrect": false
+        },
+        {
+          "text": "ISO 20000",
+          "isCorrect": true
+        },
+        {
+          "text": "ISO 27001",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "ISO/IEC 20000-1 especifica los requisitos para establecer, implantar, mantener y mejorar un sistema de gestión de servicios (SMS), que abarca la planificación, diseño, transición, prestación y mejora de los servicios. Es la norma internacional de gestión de servicios de TI (ITSM) de las opciones; las otras tres son normas de otros sistemas de gestión.",
+      "legalReference": "ISO, ISO/IEC 20000-1:2018, página del estándar (iso.org/standard/70636.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 64,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Que es un hipervisor?",
+      "options": [
+        {
+          "text": "Un dispositivo de almacenamiento avanzado",
+          "isCorrect": false
+        },
+        {
+          "text": "Un sistema de gestion de bases de datos relacionales",
+          "isCorrect": false
+        },
+        {
+          "text": "Un software que crea y gestiona maquinas virtuales",
+          "isCorrect": true
+        },
+        {
+          "text": "Un bus de intercomunicaciones de redes",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según el NIST, los sistemas operativos invitados de un equipo son gestionados por el hipervisor (también llamado monitor de máquinas virtuales, VMM), que controla el flujo de instrucciones entre ellos y el hardware físico y reparte y aísla los recursos. Es decir, es el software que crea y gestiona las máquinas virtuales.",
+      "legalReference": "NIST SP 800-125, Guide to Security for Full Virtualization Technologies, sec. 2",
+      "outdatedNote": null
+    },
+    {
+      "number": 65,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Indique la opcion correcta sobre el concepto de cloud computing:",
+      "options": [
+        {
+          "text": "Hace referencia a la compra de equipos informáticos de forma centralizada",
+          "isCorrect": false
+        },
+        {
+          "text": "Hace referencia a la entrega de servicios informáticos a través de Internet",
+          "isCorrect": true
+        },
+        {
+          "text": "Hace referencia al almacenamiento de datos en discos duros físicos o virtuales",
+          "isCorrect": false
+        },
+        {
+          "text": "Hace referencia al cifrado extremo a extremo en las comunicaciones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El NIST define cloud computing como un modelo que permite el acceso por red, ubicuo y bajo demanda, a un conjunto compartido de recursos informáticos configurables (redes, servidores, almacenamiento, aplicaciones y servicios). Microsoft lo resume como la entrega de servicios informáticos (servidores, almacenamiento, bases de datos, redes, software...) a través de Internet.",
+      "legalReference": "NIST SP 800-145, The NIST Definition of Cloud Computing, sec. 2; Microsoft Azure, «What is cloud computing?»",
+      "outdatedNote": null
+    },
+    {
+      "number": 66,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué es \"Platform as a Service\" (PaaS)?",
+      "options": [
+        {
+          "text": "Un modelo en la nube donde se entrega software como servicio",
+          "isCorrect": false
+        },
+        {
+          "text": "Un modelo en la nube que ofrece hardware dedicado con grandes capacidades de computo empresarial",
+          "isCorrect": false
+        },
+        {
+          "text": "Un modelo en la nube que proporciona un entorno donde desarrollar, gestionar y ejecutar aplicaciones",
+          "isCorrect": true
+        },
+        {
+          "text": "Un modelo en la nube que solo ofrece almacenamiento de datos bajo demanda",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El NIST define PaaS como la capacidad de desplegar en la infraestructura cloud aplicaciones creadas por el consumidor usando lenguajes, bibliotecas, servicios y herramientas que soporta el proveedor; el consumidor no gestiona la infraestructura subyacente. Entregar software como servicio es SaaS.",
+      "legalReference": "NIST SP 800-145, The NIST Definition of Cloud Computing, sec. 2 (Service Models)",
+      "outdatedNote": null
+    },
+    {
+      "number": 67,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué tipo de copia de seguridad incluye todos los datos seleccionados, independientemente de si han cambiado desde la última copia de seguridad?",
+      "options": [
+        {
+          "text": "Copia de seguridad incremental",
+          "isCorrect": false
+        },
+        {
+          "text": "Copia de seguridad diferencial",
+          "isCorrect": false
+        },
+        {
+          "text": "Copia de seguridad completa",
+          "isCorrect": true
+        },
+        {
+          "text": "Copia de seguridad parcial",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Una copia completa guarda toda la base de datos o todos los datos seleccionados, tengan o no cambios. Una copia diferencial, en cambio, «captura solo los datos que han cambiado» desde la última copia completa.",
+      "legalReference": "Microsoft Learn, SQL Server, «Full database backups» y «Differential backups» (learn.microsoft.com/sql/relational-databases/backup-restore/)",
+      "outdatedNote": null
+    },
+    {
+      "number": 68,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué es una estrategia de copia de seguridad en espejo?",
+      "options": [
+        {
+          "text": "Una copia de todos los datos creados una vez",
+          "isCorrect": false
+        },
+        {
+          "text": "Una copia exacta de todos los datos en tiempo real",
+          "isCorrect": true
+        },
+        {
+          "text": "Una copia que se realiza mensualmente",
+          "isCorrect": false
+        },
+        {
+          "text": "Una copia de seguridad que se realiza en un disco externo, normalmente en una memoria USB",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según la respuesta oficial, una copia de seguridad en espejo es una copia exacta de los datos de origen que se mantiene en tiempo real. La documentación de fabricantes de almacenamiento describe el espejo como la replicación de volúmenes en tiempo real (síncrona o asíncrona) para mantener copias actualizadas. Se distingue así de una copia puntual, de una con periodicidad fija o de una en un soporte concreto.",
+      "legalReference": "Oracle, Sun StorageTek Availability Suite 4.0 Remote Mirror Software Administration Guide, cap. 1 (replicación de volúmenes en tiempo real); Plantilla definitiva del IAAP (acuerdo de 18-03-2025)",
+      "outdatedNote": null
+    },
+    {
+      "number": 69,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "El algoritmo conocido como Spanning Tree Algorithm se usa para:",
+      "options": [
+        {
+          "text": "Evitar bucles en redes con puentes transparentes que tienen varios path entre ellos",
+          "isCorrect": true
+        },
+        {
+          "text": "Optimizar los caminos usados en redes complejas con routers",
+          "isCorrect": false
+        },
+        {
+          "text": "Calcular los cambios a hacer en las configuraciones de los routers cuando alguno de ellos falla",
+          "isCorrect": false
+        },
+        {
+          "text": "Se usa en redes de Token Bus para calcular a quien pasar el testigo (token) en caso de que la siguiente estación no conteste (puede estar apagada o estropeada)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El algoritmo del árbol de expansión (Spanning Tree, STP) se usa en redes con puentes (bridges) transparentes y varios caminos posibles entre ellos para evitar bucles: su función principal es cortar los bucles que crean los enlaces redundantes, dejando en bloqueo los caminos redundantes (Cisco). La RFC 4188 recoge que el modo de puenteo transparente se define en IEEE 802.1D.",
+      "legalReference": "Cisco, «Troubleshoot STP Problems and Related Design Considerations» (doc. 10556), apdo. «Spanning Tree Protocol Failure»; RFC 4188, apdo. 3 (puentes transparentes)",
+      "outdatedNote": null
+    },
+    {
+      "number": 70,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué es una VPN?",
+      "options": [
+        {
+          "text": "Una red pública virtual, de acceso gratuito, que se encuentra habitualmente en hoteles y establecimientos públicos",
+          "isCorrect": false
+        },
+        {
+          "text": "Una red de procesamiento de video que permite hacer cluster de dispositivos",
+          "isCorrect": false
+        },
+        {
+          "text": "Una tarjeta de red externa que se conecta al PC por USB",
+          "isCorrect": false
+        },
+        {
+          "text": "Un método para establecer una conexión segura y cifrada a través de Internet",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El NIST define una VPN como una red virtual construida sobre redes físicas existentes que ofrece un mecanismo de comunicación seguro para los datos transmitidos entre dos extremos, de modo que permite transferir información sensible de forma segura por redes públicas como Internet.",
+      "legalReference": "NIST SP 800-113, Guide to SSL VPNs, Executive Summary y apdo. 2.2",
+      "outdatedNote": null
+    },
+    {
+      "number": 71,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué institución emite certificados digitales en España?",
+      "options": [
+        {
+          "text": "Agencia Tributaria",
+          "isCorrect": false
+        },
+        {
+          "text": "Fábrica Nacional de Moneda y Timbre (FNMT)",
+          "isCorrect": true
+        },
+        {
+          "text": "Ministerio de Educación",
+          "isCorrect": false
+        },
+        {
+          "text": "Los ayuntamientos de las capitales de provincia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La Fábrica Nacional de Moneda y Timbre (FNMT) emite certificados electrónicos: su sede electrónica ofrece solicitar, acreditar la identidad y descargar el certificado electrónico de ciudadano.",
+      "legalReference": "FNMT-RCM, Sede electrónica, «Certificados» (sede.fnmt.gob.es/certificados)",
+      "outdatedNote": null
+    },
+    {
+      "number": 72,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "De los estándares del IEEE siguientes, ¿Cuál se corresponde con la tecnología WLAN?",
+      "options": [
+        {
+          "text": "802.11",
+          "isCorrect": true
+        },
+        {
+          "text": "802.5",
+          "isCorrect": false
+        },
+        {
+          "text": "802.8",
+          "isCorrect": false
+        },
+        {
+          "text": "802.3",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El grupo de trabajo IEEE 802.11 es el que establece los estándares de las redes de área local inalámbricas (WLAN). Por su parte, el grupo 802.3 desarrolla los estándares de Ethernet.",
+      "legalReference": "IEEE 802.11 Working Group, «The Working Group for WLAN Standards» (ieee802.org/11/)",
+      "outdatedNote": null
+    },
+    {
+      "number": 73,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué protocolo se utiliza para resolver direcciones IP a direcciones MAC?",
+      "options": [
+        {
+          "text": "ARP",
+          "isCorrect": true
+        },
+        {
+          "text": "DNS",
+          "isCorrect": false
+        },
+        {
+          "text": "DHCP",
+          "isCorrect": false
+        },
+        {
+          "text": "ICMP",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "ARP (Address Resolution Protocol) convierte direcciones de protocolo de red (IP) en direcciones físicas de 48 bits de Ethernet (MAC): el módulo de resolución de direcciones consulta una tabla y devuelve la dirección Ethernet correspondiente.",
+      "legalReference": "RFC 826, An Ethernet Address Resolution Protocol",
+      "outdatedNote": null
+    },
+    {
+      "number": 74,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué significa XML?",
+      "options": [
+        {
+          "text": "External Markup Language",
+          "isCorrect": false
+        },
+        {
+          "text": "Extensible Markup Language",
+          "isCorrect": true
+        },
+        {
+          "text": "Extra Markup Language",
+          "isCorrect": false
+        },
+        {
+          "text": "Extended Markup Language",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "XML son las siglas de Extensible Markup Language, que es el título de la recomendación del W3C: «Extensible Markup Language (XML) 1.0».",
+      "legalReference": "W3C, Extensible Markup Language (XML) 1.0 (Fifth Edition), título y Abstract (w3.org/TR/xml/)",
+      "outdatedNote": null
+    },
+    {
+      "number": 75,
+      "part": 1,
+      "reserve": false,
+      "annulled": false,
+      "statement": "¿Qué protocolo se utiliza para la gestión de dispositivos de red?",
+      "options": [
+        {
+          "text": "HTTP",
+          "isCorrect": false
+        },
+        {
+          "text": "SNMP",
+          "isCorrect": true
+        },
+        {
+          "text": "SMTP",
+          "isCorrect": false
+        },
+        {
+          "text": "FTP",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "SNMP (Simple Network Management Protocol) es el protocolo con el que la información de gestión de un elemento de red puede ser inspeccionada o modificada por usuarios remotos.",
+      "legalReference": "RFC 1157, A Simple Network Management Protocol (SNMP), sec. 1; RFC 3411",
+      "outdatedNote": null
+    },
+    {
+      "number": 76,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Le piden a un técnico que instale un hub USB en el PC de un usuario ¿Cuál es la función de este dispositivo?",
+      "options": [
+        {
+          "text": "Permitir la conexión de dispositivos inalámbricos",
+          "isCorrect": false
+        },
+        {
+          "text": "Aumentar la velocidad de transferencia de datos",
+          "isCorrect": false
+        },
+        {
+          "text": "Ampliar el número de dispositivos USB que se pueden conectar al PC",
+          "isCorrect": true
+        },
+        {
+          "text": "Proteger a los dispositivos conectados frente a sobretensiones",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Un hub USB es un dispositivo de expansión con varios puertos que permite compartir un único puerto del equipo entre varios dispositivos; la documentación de Microsoft describe los hubs como la forma de aumentar el número de puertos disponibles. No añade conexión inalámbrica, no incrementa la velocidad del puerto del que cuelga ni es un protector de sobretensiones.",
+      "legalReference": "Microsoft Learn, glosario de MultiPoint Services (downstream hub e intermediate hub)",
+      "outdatedNote": null
+    },
+    {
+      "number": 77,
+      "part": 2,
+      "reserve": false,
+      "annulled": true,
+      "statement": "Este usuario le comenta que necesita mayor potencia gráfica y varios Proteger a los dispositivos conectados frente a sobretensiones monitores. Su PC cuenta con tarjeta gráfica integrada y la opción \"iGPU Multi-Monitor\" habilitada en la BIOS. ¿Qué ocurre si se conecta una segunda tarjeta gráfica dedicada en la placa base?:",
+      "options": [
+        {
+          "text": "El PC no arranca porque se produce un conflicto entre las dos tarjetas gráficas",
+          "isCorrect": false
+        },
+        {
+          "text": "El PC funciona con la tarjeta gráfica dedicada, ya que al conectarla se inhabilita automáticamente la tarjeta gráfica integrada",
+          "isCorrect": false
+        },
+        {
+          "text": "Ambas tarjetas gráficas funcionan de forma independiente, pudiendo conectar monitores a ambas",
+          "isCorrect": true
+        },
+        {
+          "text": "Ambas tarjetas gráficas funcionan de forma conjunta. Solo se pueden conectar monitores a la tarjeta dedicada, pero se obtiene el rendimiento gráfico conjunto de las dos tarjetas",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Pregunta anulada por la comisión de selección (acuerdo de 18-03-2025). El acuerdo la anula por formulación errónea en su planteamiento. El enunciado incluye además un fragmento ajeno a la frase («Proteger a los dispositivos conectados frente a sobretensiones»), copiado tal cual del original. La respuesta de la plantilla provisional era la C. El comportamiento de las gráficas integrada y dedicada con esta opción de la BIOS depende del fabricante de la placa y no hay una norma pública que lo fije.",
+      "legalReference": "Plantilla definitiva del IAAP (acuerdo de 18-03-2025)",
+      "outdatedNote": null
+    },
+    {
+      "number": 78,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Al abrir la caja del PC se da cuenta de que su fuente de alimentación es modular. ¿Cuál es la característica principal de una fuente de alimentación modular?:",
+      "options": [
+        {
+          "text": "Permite desconectar los cables que no se necesiten, lo que facilita la organización y mejora la circulación dentro del PC",
+          "isCorrect": true
+        },
+        {
+          "text": "Si se requiere mayor potencia, es posible aumentar su capacidad añadiendo módulos adicionales",
+          "isCorrect": false
+        },
+        {
+          "text": "Permiten intercambiar los conectores de los cables para cambiar su función según el componente al que se conecten",
+          "isCorrect": false
+        },
+        {
+          "text": "Permiten controlar de forma independiente la energía de cada componente del PC",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "En una fuente modular los cables de alimentación son desmontables, de modo que solo se conectan los necesarios (así lo describe, por ejemplo, Corsair); así hay menos cables dentro de la caja y mejora el orden y la ventilación. No se amplía su potencia con módulos ni se reasigna la función de los conectores.",
+      "legalReference": "Corsair, «Fully Modular PSU vs Regular PSU» (corsair.com/us/en/explorer/diy-builder/power-supply-units/fully-modular-psu-vs-regular-psu/)",
+      "outdatedNote": null
+    },
+    {
+      "number": 79,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "statement": "En su sede se están migrando los PCs a Windows 11. Le piden que instale y configure una tanda de PCs utilizando la herramienta de preparación de imágenes Sysprep. ¿Cuál de las siguientes afirmaciones sobre esta herramienta es falsa?:",
+      "options": [
+        {
+          "text": "Permite eliminar configuraciones específicas del equipo, como el SID (Security Identifier), para evitar problemas de identidad al clonar equipos",
+          "isCorrect": false
+        },
+        {
+          "text": "Es una herramienta exclusiva de los sistemas Windows",
+          "isCorrect": false
+        },
+        {
+          "text": "Puede configurarse para que, en el primer inicio del sistema, muestre la experiencia de configuración inicial de Windows (configuración de idioma, red, cuentas, etc)",
+          "isCorrect": false
+        },
+        {
+          "text": "Permite crear el archivo de imagen directamente con Sysprep, sin necesidad de utilizar ninguna herramienta adicional",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Sysprep generaliza la instalación (elimina la información única del equipo para poder reutilizar la imagen) y puede dejar el sistema para que arranque en OOBE, pero no crea el archivo de imagen: tras apagar el equipo, la imagen se captura con otra herramienta, como DISM. Por eso la afirmación D es la falsa.",
+      "legalReference": "Microsoft Learn, «Sysprep (Generalize) a Windows installation» y «Sysprep Process Overview»",
+      "outdatedNote": null
+    },
+    {
+      "number": 80,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "statement": "Durante la instalación de uno de los nuevos PCs, el usuario le comenta que ha descubierto un atajo de teclado de gran utilidad en Windows. ¿Qué función realiza el atajo de teclado Windows + L?:",
+      "options": [
+        {
+          "text": "Abre la lista de aplicaciones disponibles, ordenadas por frecuencia de uso",
+          "isCorrect": false
+        },
+        {
+          "text": "Bloquea el equipo",
+          "isCorrect": true
+        },
+        {
+          "text": "Activa el plan de energía de bajo consumo",
+          "isCorrect": false
+        },
+        {
+          "text": "Activa la lupa (función de aumento de pantalla)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Según la lista oficial de atajos de teclado de Windows, la tecla Windows + L bloquea el equipo (o permite cambiar de cuenta). Ninguna de las otras funciones se asigna a esa combinación.",
+      "legalReference": "Microsoft Support, «Keyboard shortcuts in Windows» (Windows logo key + L)",
+      "outdatedNote": null
+    },
+    {
+      "number": 81,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "statement": "En este PC, debe instalar una memoria RAM del tipo DDR. ¿Qué significa DDR en el contexto de la memoria RAM?:",
+      "options": [
+        {
+          "text": "Dynamic Digital Register (Registro Dinámico Digital)",
+          "isCorrect": false
+        },
+        {
+          "text": "Double Data Rate (Tasa de Doble Transferencia de Datos)",
+          "isCorrect": true
+        },
+        {
+          "text": "Data Delivery Rate (Tasa de Entrega de Datos)",
+          "isCorrect": false
+        },
+        {
+          "text": "Data-Driven Reliability (Fiabilidad Impulsada por Datos)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "DDR son las siglas de Double Data Rate: la memoria SDRAM transfiere datos en los dos flancos de la señal de reloj, es decir, dos palabras de datos por ciclo, lo que duplica la tasa de transferencia respecto a la SDRAM de tasa simple. Las demás expansiones no corresponden a ninguna tecnología de memoria.",
+      "legalReference": "Micron, «DDR5 DRAM» (sección de preguntas frecuentes: toda la memoria DDR transfiere en los flancos de subida y bajada del reloj); JEDEC, JESD79",
+      "outdatedNote": null
+    },
+    {
+      "number": 82,
+      "part": 2,
+      "reserve": false,
+      "annulled": true,
+      "statement": "El servicio de acceso VPN de la Junta de Andalucia permite a un usuario individual conectarse a la Red Corporativa de la Junta de Andalucia, desde cualquier sitio con acceso a Internet, de una manera segura, que necesita:",
+      "options": [
+        {
+          "text": "Que los datos se transmiten cifrados a través de un túnel TSL",
+          "isCorrect": false
+        },
+        {
+          "text": "Sólo podrán conectarse los usuarios autorizados",
+          "isCorrect": false
+        },
+        {
+          "text": "Habrá una trazabilidad que permitirá seguir la actividad de los usuarios",
+          "isCorrect": false
+        },
+        {
+          "text": "Todas son correctas",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Pregunta anulada por la comisión de selección (acuerdo de 18-03-2025). El acuerdo solo indica que la formulación del planteamiento es errónea. Se aprecia que el enunciado no queda bien construido y que la opción A habla de un «túnel TSL» (sic). La respuesta de la plantilla provisional era la D, «Todas son correctas». No se ha localizado una descripción pública del servicio que permita comprobar esas tres características.",
+      "legalReference": "Plantilla definitiva del IAAP (acuerdo de 18-03-2025)",
+      "outdatedNote": null
+    },
+    {
+      "number": 83,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "statement": "La Junta de Andalucía ha apostado por la automatización inteligente, que combina diferentes tecnologías. ¿Podrías indicar cuales de ellas son utilizadas?:",
+      "options": [
+        {
+          "text": "RPA (Robotic Process Automation), que es un software que permite emular cualquier actividad que desarrolle un humano de carácter mecánico",
+          "isCorrect": false
+        },
+        {
+          "text": "IDP (Inteligent Document Process), que es un software de reconocimiento de texto que permite convertir diferentes documentos en datos editables a partir de una imagen de texto",
+          "isCorrect": false
+        },
+        {
+          "text": "Ni A ni B son correctas",
+          "isCorrect": false
+        },
+        {
+          "text": "A y B son correctas",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El informe de la Agencia Digital de Andalucía sobre automatización de procesos indica que su Unidad de Automatización Inteligente es el centro de excelencia en las tecnologías RPA (robots software que ejecutan tareas de forma autónoma) e IDP (tratamiento inteligente de documentos para extraer o cotejar su información). Ambas se usan, por lo que A y B son correctas.",
+      "legalReference": "Agencia Digital de Andalucía, «Informe ejecutivo automatización de procesos» (juntadeandalucia.es, marzo de 2024)",
+      "outdatedNote": null
+    },
+    {
+      "number": 84,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "A",
+      "statement": "Para presentar la documentación, la herramienta es:",
+      "options": [
+        {
+          "text": "GIRO",
+          "isCorrect": false
+        },
+        {
+          "text": "SUR",
+          "isCorrect": false
+        },
+        {
+          "text": "PORTAFIRMAS",
+          "isCorrect": false
+        },
+        {
+          "text": "BANDEJA",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La plantilla oficial da BandeJA. El catálogo oficial de sistemas de información de la Junta la define como sistema de gestión de comunicaciones interiores y la formación de ayudaDIGITAL del SAS describe su interoperabilidad con Port@firmas. GIRO es el sistema de gestión integrada de recursos organizativos (gasto, contratación…) y SUR, una plataforma de medios de pago. No se ha encontrado documentación pública del circuito concreto de solicitud de permisos.",
+      "legalReference": "Agencia Digital de Andalucía, «Relación de sistemas de información» (desarrollo.juntadeandalucia.es); ayudaDIGITAL (SAS), «BandeJA. Uso e interoperabilidad con Port@firmas»",
+      "outdatedNote": null
+    },
+    {
+      "number": 85,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "A",
+      "statement": "El documento deberá contener el visto bueno de su coordinador, que deberá darlo de forma telemática en el proceso. Para ello utilizará la herramienta:",
+      "options": [
+        {
+          "text": "Ireunion",
+          "isCorrect": false
+        },
+        {
+          "text": "ARIES",
+          "isCorrect": false
+        },
+        {
+          "text": "PORTAFIRMAS",
+          "isCorrect": true
+        },
+        {
+          "text": "GIRO",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Port@firmas es la herramienta corporativa de firma electrónica de la Junta y, además de la firma, permite marcar una petición con «visto bueno» desde su bandeja de pendientes: una petición puede contener líneas de visto bueno aparte de las de firma. ARIES es el registro telemático unificado y GIRO, el sistema de gasto y contratación.",
+      "legalReference": "Port@firmas v3.7, Manual de usuario (apartados 5, 10.1 y 13), Agencia Digital de Andalucía; catálogo de sistemas de información (SI-Aries, SI-GIRO)",
+      "outdatedNote": null
+    },
+    {
+      "number": 86,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "A",
+      "statement": "El documento debe ser firmado por su superior jerárquico. ¿Qué herramienta podrá utilizar, interconectada con la herramienta de tramitación de la solicitud?",
+      "options": [
+        {
+          "text": "PORTAFIRMAS",
+          "isCorrect": true
+        },
+        {
+          "text": "BANDEJA",
+          "isCorrect": false
+        },
+        {
+          "text": "ARIES",
+          "isCorrect": false
+        },
+        {
+          "text": "SUR",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Port@firmas es la aplicación de la Junta para que órganos y unidades usen la firma electrónica; se integra con otros sistemas (@firma y otros sistemas corporativos) y su bandeja de pendientes permite firmar o rechazar las peticiones recibidas. ARIES es un registro y SUR, una plataforma de medios de pago.",
+      "legalReference": "Port@firmas v3.7, Manual de usuario (apartados 5 y 11), Agencia Digital de Andalucía; notas de la versión 3.4.7",
+      "outdatedNote": null
+    },
+    {
+      "number": 87,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "A",
+      "statement": "Paralelamente y una vez que ha finalizado el proceso, el funcionario descarga el documento firmado digitalmente por su superior para enviarlo a su coordinador, el cual desea verificar la autenticidad del documento. Para que se pueda verificar la autenticidad de éste, en el documento debe aparecer:",
+      "options": [
+        {
+          "text": "El nombre, apellidos y dni de la persona firmante",
+          "isCorrect": false
+        },
+        {
+          "text": "La dirección de email donde solicitar el documento firmado",
+          "isCorrect": false
+        },
+        {
+          "text": "No es posible realizar la verificación",
+          "isCorrect": false
+        },
+        {
+          "text": "La dirección web donde poder realizar la verificación, junto al código de verificación de dicho documento",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "El código seguro de verificación (CSV) es un sistema de firma de la Administración que permite comprobar la integridad del documento accediendo a la sede electrónica correspondiente; para ello el documento debe indicar el código y la dirección donde se verifica. Ni el nombre del firmante ni un correo electrónico bastan para comprobar la autenticidad.",
+      "legalReference": "Ley 40/2015, de 1 de octubre, art. 42.b",
+      "outdatedNote": null
+    },
+    {
+      "number": 88,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "A",
+      "statement": "Una vez que dicho proceso ha finalizado, el departamento de personal, deberá grabar dicho permiso en al aplicativo que gestiona los recursos humanos de la Junta de Andalucía. ¿A que sistema de información nos estamos refiriendo?",
+      "options": [
+        {
+          "text": "SIRhUS",
+          "isCorrect": true
+        },
+        {
+          "text": "SUR",
+          "isCorrect": false
+        },
+        {
+          "text": "SIRHJA",
+          "isCorrect": false
+        },
+        {
+          "text": "Ninguna es correcta",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El catálogo oficial de sistemas de información de la Junta incluye el Sistema de Información de Recursos Humanos (SI-SIRhUS). SUR es la plataforma de medios de pago y «SIRHJA» no figura en el catálogo.",
+      "legalReference": "Agencia Digital de Andalucía, «Relación de sistemas de información» (desarrollo.juntadeandalucia.es) (SI-SIRhUS, SI-SUR)",
+      "outdatedNote": null
+    },
+    {
+      "number": 89,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "B",
+      "statement": "¿Que comprobación puede indicar a su colaborador?:",
+      "options": [
+        {
+          "text": "Le pide que compruebe si el portátil tiene disponible un Docking Station",
+          "isCorrect": false
+        },
+        {
+          "text": "Le pide que ajuste la conexión del cable de red entre el portátil y el punto de red",
+          "isCorrect": true
+        },
+        {
+          "text": "Le pide que inicie sesión con unas claves administrativas que le facilitara",
+          "isCorrect": false
+        },
+        {
+          "text": "Concluye que el portátil esta defectuoso y procede abrir incidencia al servicio técnico",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El portátil está encendido y muestra la pantalla de inicio de Windows, de modo que lo primero que cabe descartar es un fallo de la conexión física: pedir a quien está presente que revise el cable entre el equipo y el punto de red es la comprobación más sencilla que se puede delegar. No se ha encontrado una fuente pública que respalde ninguna de las respuestas, por lo que esta explicación se limita al razonamiento del escenario.",
+      "legalReference": "Plantilla definitiva del IAAP (acuerdo de 18-03-2025)",
+      "outdatedNote": null
+    },
+    {
+      "number": 90,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "B",
+      "statement": "3.- Decide volver a comprobar conectividad con el portátil. Indique que opción puede utilizar para dicha comprobacion sabiendo que no existe un firewall configurado:",
+      "options": [
+        {
+          "text": "utilizar el comando perfmon junto con la dirección IP del portátil",
+          "isCorrect": false
+        },
+        {
+          "text": "Indica a su colaborador que acceda como Administrador al equipo e intente acceder a www.google.es con un navegador",
+          "isCorrect": false
+        },
+        {
+          "text": "utilizar el comando tracert junto con la dirección IP del portátil pues tiene posibilidad de conocerla en sus sistemas de inventario",
+          "isCorrect": true
+        },
+        {
+          "text": "ejecuta ipconfig junto con la dirección IP del portátil",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "tracert es una herramienta de diagnóstico que envía mensajes ICMP echo request al destino indicado (por nombre o IP) y muestra la ruta hasta él; sin firewall que bloquee ICMP, la respuesta del portátil comprueba la conectividad desde el puesto remoto. perfmon abre el monitor de rendimiento local e ipconfig muestra la configuración IP del equipo donde se ejecuta, sin sondear otro equipo.",
+      "legalReference": "Microsoft Learn, comando tracert (Windows Commands)",
+      "outdatedNote": null
+    },
+    {
+      "number": 91,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "B",
+      "statement": "Comprueba que el equipo responde y por tanto se dispone a configurarlo. ¿Que herramienta podria utilizar para conectarse al equipo remoto y abrir una sesión?:",
+      "options": [
+        {
+          "text": "Un cliente VNC",
+          "isCorrect": true
+        },
+        {
+          "text": "Un cliente LDAP",
+          "isCorrect": false
+        },
+        {
+          "text": "Un cliente SMTP",
+          "isCorrect": false
+        },
+        {
+          "text": "Un cliente VLAN",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "VNC usa el protocolo RFB (remote framebuffer), un protocolo sencillo de acceso remoto a interfaces gráficas de usuario; un cliente VNC permite abrir sesión en el equipo remoto. LDAP es un protocolo de directorio y SMTP, de correo; una VLAN es una red virtual, no un cliente.",
+      "legalReference": "RFC 6143, The Remote Framebuffer Protocol (resumen e introducción)",
+      "outdatedNote": null
+    },
+    {
+      "number": 92,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "B",
+      "statement": "Al conectarse al equipo comprueba que el sistema operativo se encuentra desactualizado. ¿Que tecnología de gestión centralizada de parches para sistemas operativos de Microsoft podría utilizar su organización?:",
+      "options": [
+        {
+          "text": "Servicios de Enrutamiento y Acceso Remoto (RRAS)",
+          "isCorrect": false
+        },
+        {
+          "text": "Windows Server Update Services (WSUS)",
+          "isCorrect": true
+        },
+        {
+          "text": "Active Directory Domain Services (AD DS)",
+          "isCorrect": false
+        },
+        {
+          "text": "Active Directory Administrative Center (ADAC)",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "WSUS permite a los administradores gestionar la distribución en su red de las actualizaciones publicadas por Microsoft Update. RRAS ofrece enrutamiento y acceso remoto, AD DS es el servicio de directorio y ADAC, una consola de administración de Active Directory. Microsoft indica que WSUS está obsoleto (sin nuevas funciones), pero sigue soportado en producción y recibe actualizaciones de seguridad y calidad según su ciclo de vida.",
+      "legalReference": "Microsoft Learn, «Windows Server Update Services (WSUS) overview» (nota de obsolescencia: sigue soportado)",
+      "outdatedNote": null
+    },
+    {
+      "number": 93,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "B",
+      "statement": "La política de asignación de direcciones IP de su Organización establece que los dispositivos siempre deben tener la misma IP de su rango de red. Indique la respuesta correcta:",
+      "options": [
+        {
+          "text": "No seria posible asignar la misma dirección IP al dispositivo",
+          "isCorrect": false
+        },
+        {
+          "text": "Se debería hacer una reserva en su servidor correspondiente",
+          "isCorrect": true
+        },
+        {
+          "text": "Se deberia añadir una segunda tarjeta de red con dicha dirección IP",
+          "isCorrect": false
+        },
+        {
+          "text": "Se deberia añadir una línea adicional con dicha dirección en el archivo host",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Un servidor DHCP puede mantener reservas de direcciones asociadas a clientes concretos, lo que asegura que un mismo dispositivo reciba siempre la misma dirección IP. Añadir otra tarjeta de red o editar el archivo hosts no fija la dirección de asignación del dispositivo.",
+      "legalReference": "Microsoft Learn, «What is DHCP Server in Windows Server?»",
+      "outdatedNote": null
+    },
+    {
+      "number": 94,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "B",
+      "statement": "El equipo portátil forma parte de un dominio Active Directory. ¿Con que comando podría comprobar que resuelve correctamente el nombre de su Controlador de Dominio?:",
+      "options": [
+        {
+          "text": "ipconfig",
+          "isCorrect": false
+        },
+        {
+          "text": "net use",
+          "isCorrect": false
+        },
+        {
+          "text": "pathping",
+          "isCorrect": false
+        },
+        {
+          "text": "nslookup",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "nslookup es la herramienta de línea de comandos para diagnosticar la infraestructura DNS, así que permite consultar si el equipo resuelve el nombre del controlador de dominio. ipconfig muestra la configuración IP, net use gestiona recursos de red compartidos y pathping analiza la ruta y la pérdida de paquetes.",
+      "legalReference": "Microsoft Learn, comando nslookup (Windows Commands)",
+      "outdatedNote": null
+    },
+    {
+      "number": 95,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "B",
+      "statement": "Para asegurarse que el equipo queda adecuadamente configurado, decide comprobar las políticas de configuración (GPO) que han sido aplicadas al equipo/usuario. Indique que comando podría utilizar para obtener esta informacion:",
+      "options": [
+        {
+          "text": "gpresult /R",
+          "isCorrect": true
+        },
+        {
+          "text": "gpupdate /R",
+          "isCorrect": false
+        },
+        {
+          "text": "ipconfig /R",
+          "isCorrect": false
+        },
+        {
+          "text": "tracert /R",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "gpresult muestra el conjunto resultante de directivas (RSoP); su opción /r presenta el resumen de las directivas aplicadas al equipo y al usuario. gpupdate sirve para reaplicar directivas y no tiene opción /R, y ipconfig y tracert no informan de las GPO.",
+      "legalReference": "Microsoft Learn, comando gpresult (Windows Commands)",
+      "outdatedNote": null
+    },
+    {
+      "number": 96,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "C",
+      "statement": "De los siguientes IEEE, indique cuál de ellos hace referencia a dicha tecnología:",
+      "options": [
+        {
+          "text": "802.3af",
+          "isCorrect": false
+        },
+        {
+          "text": "802.1ac",
+          "isCorrect": false
+        },
+        {
+          "text": "802.11g",
+          "isCorrect": false
+        },
+        {
+          "text": "802.3at",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "PoE+ (Power over Ethernet Plus) es la mejora de la alimentación por Ethernet que desarrolló el grupo IEEE P802.3at, con el nombre «PoEPlus», sobre el marco de la norma original 802.3af. Por eso la enmienda 802.3at identifica a PoE+, mientras que 802.3af es el PoE original que PoE+ amplía.",
+      "legalReference": "IEEE 802.3at-2009 «DTE Power via the MDI Enhancements» (enmienda 3 de IEEE 802.3-2008); IEEE P802.3at Task Force, objetivos (ieee802.org/3/at/objectives.html)",
+      "outdatedNote": null
+    },
+    {
+      "number": 97,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "C",
+      "statement": "¿Qué solución del CCN-CERT hay que implementar para proporcionar protección contra código dañino de tipo ransomware a los equipos del organismo?:",
+      "options": [
+        {
+          "text": "LUCÍA",
+          "isCorrect": false
+        },
+        {
+          "text": "MICROCLAUDIA",
+          "isCorrect": true
+        },
+        {
+          "text": "ELENA",
+          "isCorrect": false
+        },
+        {
+          "text": "MARTA",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "microCLAUDIA es la capacidad del CCN-CERT, basada en el motor de su solución CLAUDIA, que protege a los organismos frente a código dañino de tipo ransomware mediante el despliegue de «vacunas». Las demás opciones no son la solución anti-ransomware de esta pregunta.",
+      "legalReference": "CCN-CERT, noticia «El CCN-CERT desarrolla microCLAUDIA» (27-04-2020), en administracionelectronica.gob.es",
+      "outdatedNote": null
+    },
+    {
+      "number": 98,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "C",
+      "statement": "Hemos detectado un problema en el funcionamiento de varios equipos. ¿Qué tipo de mantenimiento se le realizada a los equipos cuando se detecta un problema de funcionamiento del sistema informático?:",
+      "options": [
+        {
+          "text": "Perfectivo",
+          "isCorrect": false
+        },
+        {
+          "text": "Adaptativo",
+          "isCorrect": false
+        },
+        {
+          "text": "Correctivo",
+          "isCorrect": true
+        },
+        {
+          "text": "Preventivo",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El mantenimiento correctivo agrupa los cambios precisos para corregir errores o fallos ya detectados. El perfectivo mejora la calidad interna, el adaptativo acomoda el sistema a cambios de entorno y el preventivo actúa antes de que aparezca el fallo.",
+      "legalReference": "MÉTRICA v3, «Mantenimiento de Sistemas de Información» (administracionelectronica.gob.es), tipos de mantenimiento",
+      "outdatedNote": null
+    },
+    {
+      "number": 99,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "C",
+      "statement": "Te piden asesoramiento sobre un método útil para realizar backups de forma eficiente y garantizar que siempre esté disponible una copia de seguridad cuando se necesite. Se recomienda la estrategia del método 3-2-1, ¿Qué significa la regla del 3-2-1?:",
+      "options": [
+        {
+          "text": "3 copias de datos, 2 sitios diferentes y 1 backup completo",
+          "isCorrect": false
+        },
+        {
+          "text": "3 copias de datos, 2 soportes distintos y 1 copia fuera de la sede",
+          "isCorrect": true
+        },
+        {
+          "text": "3 copias completas, 2 dias a la semana y 1 copia incremental",
+          "isCorrect": false
+        },
+        {
+          "text": "3 copias completas, 2 incrementales y 1 diferencial",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "La regla 3-2-1 recomienda tener 3 copias de cada archivo importante (el original y 2 copias de seguridad), guardadas en 2 tipos de soporte distintos, y con 1 copia fuera de la sede (offsite). No se refiere a tipos de copia (completa, incremental o diferencial) ni a días de la semana.",
+      "legalReference": "CISA (US-CERT), «Data Backup Options», regla 3-2-1",
+      "outdatedNote": null
+    },
+    {
+      "number": 100,
+      "part": 2,
+      "reserve": false,
+      "annulled": false,
+      "case": "C",
+      "statement": "Se necesita comprobar los certificados instalados en el equipo local de un usuario. ¿Cuál de los siguientes comandos, desde en la ventana “Ejecutar”, le ofrecerá esta información?:",
+      "options": [
+        {
+          "text": "certmgrs.msc",
+          "isCorrect": false
+        },
+        {
+          "text": "certmac.msc",
+          "isCorrect": false
+        },
+        {
+          "text": "certlocal.msc",
+          "isCorrect": false
+        },
+        {
+          "text": "certlm.msc",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "certlm.msc abre el almacén de certificados del equipo local (Certificates - Local Computer); certmgr.msc abre, en cambio, el del usuario actual. Las otras tres consolas no existen en Windows.",
+      "legalReference": "Microsoft Learn, «Manage certificate stores in Windows Server» (certlm.msc / certmgr.msc)",
+      "outdatedNote": null
+    },
+    {
+      "number": 151,
+      "part": 1,
+      "reserve": true,
+      "annulled": false,
+      "statement": "¿Qué tipo de ciberamenaza aprovecha el uso de contraseñas cortas y sencillas?",
+      "options": [
+        {
+          "text": "Denegación de Servicio (DoS)",
+          "isCorrect": false
+        },
+        {
+          "text": "Phishing",
+          "isCorrect": false
+        },
+        {
+          "text": "Man-in-the-Middle (MitM)",
+          "isCorrect": false
+        },
+        {
+          "text": "Ataque de fuerza bruta",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Un ataque de fuerza bruta consiste en probar sistemáticamente valores predeterminados (de un diccionario o de un conjunto de caracteres) hasta dar con el correcto; cuanto más cortas y simples son las contraseñas, menos intentos hacen falta.",
+      "legalReference": "OWASP, «Brute Force Attack» (owasp.org/www-community/attacks/Brute_force_attack)",
+      "outdatedNote": null
+    },
+    {
+      "number": 152,
+      "part": 1,
+      "reserve": true,
+      "annulled": false,
+      "statement": "¿Cuál es la principal legislación española que protege los programas de ordenador?",
+      "options": [
+        {
+          "text": "Ley Orgánica de Protección de Datos",
+          "isCorrect": false
+        },
+        {
+          "text": "Ley de Propiedad Intelectual",
+          "isCorrect": true
+        },
+        {
+          "text": "Ley General de Telecomunicaciones",
+          "isCorrect": false
+        },
+        {
+          "text": "Ley de Servicios de la Sociedad de la Información",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El texto refundido de la Ley de Propiedad Intelectual dedica su Título VII a los programas de ordenador: el art. 95 dispone que el derecho de autor sobre ellos se rige por ese Título y, subsidiariamente, por el resto de la Ley, y el art. 10.1.i) los incluye entre las obras protegidas. Las otras leyes regulan protección de datos, telecomunicaciones y servicios de la sociedad de la información.",
+      "legalReference": "RDLeg 1/1996, TR Ley de Propiedad Intelectual, arts. 10.1.i) y 95 a 104 (Título VII)",
+      "outdatedNote": null
+    },
+    {
+      "number": 153,
+      "part": 1,
+      "reserve": true,
+      "annulled": false,
+      "statement": "¿Cuál es el propósito del protocolo DHCP en una red?",
+      "options": [
+        {
+          "text": "Traducir nombres de dominio a direcciones IP",
+          "isCorrect": false
+        },
+        {
+          "text": "Asignar dinámicamente direcciones IP a los dispositivos",
+          "isCorrect": true
+        },
+        {
+          "text": "Transferir archivos entre servidores y clientes",
+          "isCorrect": false
+        },
+        {
+          "text": "Monitorear el estado de la red",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "El RFC 2131 define DHCP como un protocolo que proporciona parámetros de configuración a los hosts de Internet y un mecanismo de asignación de direcciones de red a los equipos; su segundo servicio es la asignación dinámica de direcciones IP.",
+      "legalReference": "RFC 2131, Dynamic Host Configuration Protocol, secs. 1 y 2.2",
+      "outdatedNote": null
+    },
+    {
+      "number": 154,
+      "part": 1,
+      "reserve": true,
+      "annulled": false,
+      "statement": "¿Cuál de los siguientes es un ejemplo de un motor de persistencia en Java?",
+      "options": [
+        {
+          "text": "Hibernate",
+          "isCorrect": true
+        },
+        {
+          "text": "Spring Framework",
+          "isCorrect": false
+        },
+        {
+          "text": "Apache Tomcat",
+          "isCorrect": false
+        },
+        {
+          "text": "XQuery",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Hibernate ORM se presenta como «persistencia idiomática para Java y bases de datos relacionales», y ofrece una implementación de la especificación Jakarta Persistence (JPA).",
+      "legalReference": "Hibernate, «Hibernate ORM» (hibernate.org/orm/)",
+      "outdatedNote": null
+    },
+    {
+      "number": 155,
+      "part": 2,
+      "reserve": true,
+      "annulled": true,
+      "case": "C",
+      "statement": "Los ordenadores portátiles de los usuarios están encriptados sus discos duros con Bitlocker para una mayor seguridad en caso de perdida o robo, ¿Qué chip es necesario que tengan integrado los ordenadores para activar BitLocker?:",
+      "options": [
+        {
+          "text": "TPM",
+          "isCorrect": true
+        },
+        {
+          "text": "NFC",
+          "isCorrect": false
+        },
+        {
+          "text": "HSM",
+          "isCorrect": false
+        },
+        {
+          "text": "EEPROM",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Pregunta anulada por la comisión de selección (acuerdo de 18-03-2025). El acuerdo solo indica que la formulación del planteamiento es errónea. Conviene saber que el TPM (Trusted Platform Module) no es imprescindible: Microsoft indica que en equipos sin TPM también puede cifrarse la unidad del sistema operativo si el usuario usa una clave de inicio guardada en una unidad extraíble o una contraseña, aunque sin la comprobación de integridad previa al arranque que aporta el TPM. La respuesta de la plantilla provisional era la A.",
+      "legalReference": "Microsoft Learn, «BitLocker overview» (BitLocker and TPM)",
+      "outdatedNote": null
+    },
+    {
+      "number": 156,
+      "part": 2,
+      "reserve": true,
+      "annulled": false,
+      "case": "C",
+      "statement": "Los equipos portátiles tienen USB PD 3.1 y se quiere alimentar varios dispositivos mediante USB tipo C ¿Hasta qué potencia se puede conseguir con este estándar?:",
+      "options": [
+        {
+          "text": "60w",
+          "isCorrect": false
+        },
+        {
+          "text": "80w",
+          "isCorrect": false
+        },
+        {
+          "text": "120w",
+          "isCorrect": false
+        },
+        {
+          "text": "240w",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "La revisión 3.1 de USB Power Delivery, anunciada en 2021, permite entregar hasta 240 W por un cable y conector USB Type-C con todas sus funciones; antes de esa actualización el límite era de 100 W (20 V y 5 A). Los 240 W se logran con las nuevas tensiones fijas de 28, 36 y 48 V, que dan 140, 180 y 240 W.",
+      "legalReference": "USB-IF, «USB Charger (USB Power Delivery)» (usb.org/usb-charger-pd)",
+      "outdatedNote": null
+    },
+    {
+      "number": 157,
+      "part": 2,
+      "reserve": true,
+      "annulled": false,
+      "case": "C",
+      "statement": "Para mantener los datos seguros en la conexión por VPN el cliente usa IPsec, ¿qué protocolos admite Ipsec?:",
+      "options": [
+        {
+          "text": "AH y ESP",
+          "isCorrect": true
+        },
+        {
+          "text": "L2TP y PPTP",
+          "isCorrect": false
+        },
+        {
+          "text": "TLS y DTLS",
+          "isCorrect": false
+        },
+        {
+          "text": "SSTP y OpenVPN",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "IPsec ofrece sus servicios de seguridad mediante dos protocolos de seguridad del tráfico: Authentication Header (AH) y Encapsulating Security Payload (ESP), junto con los procedimientos de gestión de claves. L2TP, PPTP, SSTP, OpenVPN y TLS/DTLS son otros protocolos de túnel o seguridad, no los protocolos de seguridad de IPsec.",
+      "legalReference": "RFC 4301, Security Architecture for the Internet Protocol, sección 1.1",
+      "outdatedNote": null
+    }
+  ]
+}

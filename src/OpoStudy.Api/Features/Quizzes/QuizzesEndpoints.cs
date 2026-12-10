@@ -230,8 +230,8 @@ internal static class QuizzesEndpoints
         var query = db.QuizAttempts
             .AsNoTracking()
             .Where(a => a.UserId == userId)
-            // Mock exams have their own routes and cannot be resumed as a quiz (spec 0033).
-            .Where(a => a.Mode != QuizMode.MockExam);
+            // Mock exams and official exams have their own routes and cannot be resumed as a quiz (specs 0033 and 0060).
+            .Where(a => a.Mode != QuizMode.MockExam && a.Mode != QuizMode.OfficialExam);
 
         if (startedOnly)
         {

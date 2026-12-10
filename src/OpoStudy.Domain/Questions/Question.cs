@@ -22,6 +22,9 @@ public sealed class Question
     /// <summary>Practical case the question belongs to; <c>null</c> for the questions of a topic.</summary>
     public Guid? PracticalCaseId { get; private set; }
 
+    /// <summary>Official exam the question belongs to; <c>null</c> for the questions of a topic or a practical case.</summary>
+    public Guid? OfficialExamId { get; private set; }
+
     /// <summary>Stable identifier coming from the versioned content (e.g. <c>malaga-c1/t01/0001</c>).</summary>
     public string Key { get; private set; }
 
@@ -35,6 +38,8 @@ public sealed class Question
 
     public bool IsPracticalCaseQuestion => PracticalCaseId is not null;
 
+    public bool IsOfficialExamQuestion => OfficialExamId is not null;
+
     public AnswerOption CorrectOption => _options.Single(o => o.IsCorrect);
 
     public static Question Create(
@@ -45,7 +50,7 @@ public sealed class Question
         string legalReference,
         IReadOnlyList<AnswerOptionData> options)
     {
-        return Build(topicId, null, key, statement, explanation, legalReference, options);
+        return Build(topicId, null, null, key, statement, explanation, legalReference, options);
     }
 
     /// <summary>Creates a question of a test practical case (no topic).</summary>
@@ -56,11 +61,22 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options) =>
-        Build(null, practicalCaseId, key, statement, explanation, legalReference, options);
+        Build(null, practicalCaseId, null, key, statement, explanation, legalReference, options);
+
+    /// <summary>Creates a question of an official exam (no topic, no practical case).</summary>
+    public static Question CreateForOfficialExam(
+        Guid officialExamId,
+        string key,
+        string statement,
+        string explanation,
+        string legalReference,
+        IReadOnlyList<AnswerOptionData> options) =>
+        Build(null, null, officialExamId, key, statement, explanation, legalReference, options);
 
     private static Question Build(
         Guid? topicId,
         Guid? practicalCaseId,
+        Guid? officialExamId,
         string key,
         string statement,
         string explanation,
@@ -75,6 +91,7 @@ public sealed class Question
             Id = Guid.CreateVersion7(),
             TopicId = topicId,
             PracticalCaseId = practicalCaseId,
+            OfficialExamId = officialExamId,
             Key = Guard.RequiredText(key, Limits.Key, "question.invalid_key"),
             IsActive = true,
         };
@@ -99,7 +116,7 @@ public sealed class Question
         string legalReference,
         IReadOnlyList<AnswerOptionData> options)
     {
-        if (IsPracticalCaseQuestion)
+        if (IsPracticalCaseQuestion || IsOfficialExamQuestion)
         {
             throw OwnerKindChanged();
         }
@@ -125,9 +142,26 @@ public sealed class Question
         PracticalCaseId = practicalCaseId;
     }
 
+    /// <summary>Updates a question of an official exam; same rules as <see cref="Update"/>.</summary>
+    public void UpdateForOfficialExam(
+        Guid officialExamId,
+        string statement,
+        string explanation,
+        string legalReference,
+        IReadOnlyList<AnswerOptionData> options)
+    {
+        if (!IsOfficialExamQuestion)
+        {
+            throw OwnerKindChanged();
+        }
+
+        Apply(statement, explanation, legalReference, options);
+        OfficialExamId = officialExamId;
+    }
+
     private static DomainRuleException OwnerKindChanged() => new(
         "question.owner_kind_changed",
-        "No se puede mover una pregunta entre un tema y un supuesto; crea otra con una key nueva y desactiva esta.");
+        "No se puede mover una pregunta entre un tema, un supuesto y un examen oficial; crea otra con una key nueva y desactiva esta.");
 
     private void Apply(
         string statement,

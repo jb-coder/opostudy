@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Añadido
+
+- Exámenes oficiales de convocatorias anteriores en Simulacros, con las preguntas, el orden, el tiempo y la penalización del examen real, la plantilla definitiva (anuladas y reservas incluidas) y una nota por partes. Cada pregunta trae su aclaración y su fuente, y un aviso si la norma ha cambiado desde el examen. Primer examen: Ayudantes Técnicos, opción Informática (C1.2003) de la Junta de Andalucía, 22-02-2025 (#189).
+
 ## [0.10.0] - 2026-12-09
 
 Repaso y pulido de la app: historial de tests con el detalle de cada respuesta y selectores con el aspecto del sistema de diseño.

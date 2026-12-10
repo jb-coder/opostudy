@@ -53,17 +53,39 @@ public sealed class RepositoryContentTests
     }
 
     [Fact]
+    public void Read_JuntaAndaluciaC12003Exam_MatchesFinalAnswerKey()
+    {
+        var officialExam = ContentReader.Read(ContentRoot).Exams
+            .SelectMany(e => e.OfficialExamItems)
+            .Single(o => o.Slug == "junta-andalucia-c12003-libre-2025");
+
+        officialExam.Questions.Select(q => q.Number)
+            .ShouldBe(Enumerable.Range(1, 100).Concat(Enumerable.Range(151, 7)));
+        officialExam.Questions.Where(q => q.IsReserve).Select(q => q.Number)
+            .ShouldBe(Enumerable.Range(151, 7));
+        officialExam.Questions.Where(q => q.IsAnnulled).Select(q => q.Number).ShouldBe([77, 82, 155]);
+        officialExam.Cases.Select(c => c.Code).ShouldBe(["A", "B", "C"]);
+        officialExam.Sources.Count.ShouldBe(4);
+
+        // The final answer key (agreement of 18-03-2025) changed question 26 to B.
+        var question26 = officialExam.Questions.Single(q => q.Number == 26).Question;
+        question26.Options.Select(o => o.IsCorrect).ShouldBe([false, true, false, false]);
+    }
+
+    [Fact]
     public void JsonSchema_RepositoryFiles_AreValid()
     {
         var examSchema = LoadSchema("exam.schema.json");
         var topicSchema = LoadSchema("topic.schema.json");
         var caseSchema = LoadSchema("practical-case.schema.json");
+        var officialExamSchema = LoadSchema("official-exam.schema.json");
         var problems = new List<string>();
 
         foreach (var file in Directory.EnumerateFiles(Path.Combine(ContentRoot, "exams"), "*.json", SearchOption.AllDirectories))
         {
             var schema = Path.GetFileName(file) == "exam.json" ? examSchema
-                : Path.GetFileName(Path.GetDirectoryName(file)) == "practical-cases" ? caseSchema : topicSchema;
+                : Path.GetFileName(Path.GetDirectoryName(file)) == "practical-cases" ? caseSchema
+                : Path.GetFileName(Path.GetDirectoryName(file)) == "official-exams" ? officialExamSchema : topicSchema;
             using var document = JsonDocument.Parse(File.ReadAllText(file));
             var result = schema.Evaluate(document.RootElement, new EvaluationOptions { OutputFormat = OutputFormat.List });
             if (!result.IsValid)
@@ -175,6 +197,78 @@ public sealed class RepositoryContentTests
         using var document = JsonDocument.Parse(json.ToJsonString());
 
         schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_ValidOfficialExam_IsAccepted()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        using var document = JsonDocument.Parse(TempContent.OfficialExamNode("junta-test-2025").ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void JsonSchema_OfficialExamWithNonHttpsSource_IsRejected()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var json = TempContent.OfficialExamNode("junta-test-2025");
+        json["sources"]![0]!["url"] = "http://example.org/a.pdf";
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Theory]
+    [InlineData("durationMinutes", 241)]
+    [InlineData("durationMinutes", 0)]
+    [InlineData("passScore", 0)]
+    [InlineData("passScore", 48.005)]
+    public void JsonSchema_OfficialExamWithInvalidNumber_IsRejected(string property, double value)
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var json = TempContent.OfficialExamNode("junta-test-2025");
+        json[property] = value;
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_OfficialExamQuestionWithTwoCorrectOptions_IsRejected()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var json = TempContent.OfficialExamNode("junta-test-2025");
+        json["questions"]![0]!["options"]![1]!["isCorrect"] = true;
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_OfficialExamQuestionWithoutReserveFlag_IsRejected()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var json = TempContent.OfficialExamNode("junta-test-2025");
+        json["questions"]![0]!.AsObject().Remove("reserve");
+        using var document = JsonDocument.Parse(json.ToJsonString());
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_OfficialExamWithBadCaseCodeOrExtraProperty_IsRejected()
+    {
+        var schema = LoadSchema("official-exam.schema.json");
+        var badCode = TempContent.OfficialExamNode("junta-test-2025");
+        badCode["cases"]![0]!["code"] = "a";
+        var extra = TempContent.OfficialExamNode("junta-test-2025");
+        extra["questions"]![0]!["key"] = "x";
+        using var first = JsonDocument.Parse(badCode.ToJsonString());
+        using var second = JsonDocument.Parse(extra.ToJsonString());
+
+        schema.Evaluate(first.RootElement).IsValid.ShouldBeFalse();
+        schema.Evaluate(second.RootElement).IsValid.ShouldBeFalse();
     }
 
     private static JsonSchema LoadSchema(string name) =>

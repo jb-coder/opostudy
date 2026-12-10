@@ -22,4 +22,7 @@ public enum QuizMode
 
     /// <summary>Test of several topics or with only the questions the user has not answered yet; the topic is optional.</summary>
     Custom,
+
+    /// <summary>Exam of a past call, as it was set; answers are submitted all at once like in a <see cref="MockExam"/>.</summary>
+    OfficialExam,
 }

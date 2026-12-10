@@ -31,6 +31,8 @@ public sealed class MockExamViewModelTests
 
     private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
 
+    private readonly IExternalLinkOpener _linkOpener = Substitute.For<IExternalLinkOpener>();
+
     private readonly FakeTimeProvider _time = new(Start);
 
     private readonly Guid _examId = Guid.NewGuid();
@@ -46,7 +48,7 @@ public sealed class MockExamViewModelTests
         _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
         _api.SubmitMockExamAsync(_mockExamId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>())
             .Returns(call => new SubmitMockExamResponse(BuildResult(_exam, call.Arg<SubmitMockExamRequest>()), 12));
-        var sut = new MockExamViewModel(_api, _navigation, _dialogs, _announcer, _time, NullLogger<MockExamViewModel>.Instance);
+        var sut = new MockExamViewModel(_api, _navigation, _dialogs, _announcer, _linkOpener, _time, NullLogger<MockExamViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object>
         {
             [QueryKeys.ExamId] = _examId,

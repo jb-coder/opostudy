@@ -19,6 +19,10 @@ internal static class DomainErrors
     public const string QuizNotFound = "quiz.not_found";
     public const string MockExamNotFound = "mock_exam.not_found";
     public const string ExerciseNotFound = "exercise.not_found";
+    public const string OfficialExamNotFound = "official_exam.not_found";
+    public const string OfficialExamUnavailable = "official_exam.unavailable";
+    public const string OfficialExamAttemptNotFound = "official_exam_attempt.not_found";
+    public const string OfficialExamAttemptNotSubmitted = "official_exam_attempt.not_submitted";
     public const string MockExamNotEnoughQuestions = "mock_exam.not_enough_questions";
     public const string MockExamNotSubmitted = "mock_exam.not_submitted";
     public const string QuizForeignQuestion = "quiz.foreign_question";
@@ -52,6 +56,9 @@ internal static class DomainErrors
             ["mock_exam.answer_requires_submission"] = (StatusCodes.Status422UnprocessableEntity, "En un simulacro las respuestas se envían todas juntas al entregarlo."),
             ["mock_exam.invalid_question_count"] = (StatusCodes.Status422UnprocessableEntity, "El simulacro no tiene el número de preguntas esperado."),
             ["quiz.not_mock_exam"] = (StatusCodes.Status422UnprocessableEntity, "Este test no es un simulacro."),
+            ["quiz.not_official_exam"] = (StatusCodes.Status422UnprocessableEntity, "Este test no es un examen oficial."),
+            [OfficialExamUnavailable] = (StatusCodes.Status422UnprocessableEntity, "Este examen no está disponible ahora mismo."),
+            [OfficialExamAttemptNotSubmitted] = (StatusCodes.Status409Conflict, "El examen oficial todavía no se ha entregado."),
             [QuizConcurrentUpdate] = (StatusCodes.Status409Conflict, "El test se ha modificado desde otra petición. Vuelve a cargarlo."),
             [QuizSyncConflict] = (StatusCodes.Status409Conflict, "El test no coincide con el guardado en el servidor."),
             [ConcurrencyConflict] = (StatusCodes.Status409Conflict, "Los datos se han modificado desde otra petición. Vuelve a intentarlo."),
@@ -79,6 +86,8 @@ internal static class DomainErrors
             [QuizNotFound] = (StatusCodes.Status404NotFound, "El test no existe."),
             [MockExamNotFound] = (StatusCodes.Status404NotFound, "El simulacro no existe."),
             [ExerciseNotFound] = (StatusCodes.Status404NotFound, "El ejercicio no existe."),
+            [OfficialExamNotFound] = (StatusCodes.Status404NotFound, "El examen oficial no existe."),
+            [OfficialExamAttemptNotFound] = (StatusCodes.Status404NotFound, "El intento no existe."),
             [GradingNotFound] = (StatusCodes.Status404NotFound, "La corrección no existe."),
             [PracticalCaseNotTest] = (StatusCodes.Status422UnprocessableEntity, "Este supuesto no es tipo test."),
             [PracticalCaseNoQuestions] = (StatusCodes.Status422UnprocessableEntity, "Este supuesto no tiene preguntas."),

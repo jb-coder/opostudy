@@ -77,6 +77,59 @@ internal sealed class TempContent : IDisposable
         return json.ToJsonString();
     }
 
+    public void WriteOfficialExam(string exam, string slug, string json) =>
+        Write($"exams/{exam}/official-exams/{slug}.json", json);
+
+    /// <summary>
+    /// A valid official exam: part 1 with 3 ordinary questions (1-3) and a reserve (101), part 2 with 2 ordinary (4-5) and a reserve (102),
+    /// 6 as total pass score and the case "A" on question 4. Mutate the node to build invalid ones.
+    /// </summary>
+    public static JsonObject OfficialExamNode(string slug)
+    {
+        (int Number, int Part, bool Reserve)[] layout = [(1, 1, false), (2, 1, false), (3, 1, false), (101, 1, true), (4, 2, false), (5, 2, false), (102, 2, true)];
+        var questions = layout.Select(q =>
+        {
+            var node = JsonNode.Parse(QuestionJson("ignored", statement: $"¿Pregunta {q.Number}?"))!.AsObject();
+            node.Remove("key");
+            var result = new JsonObject
+            {
+                ["number"] = q.Number,
+                ["part"] = q.Part,
+                ["reserve"] = q.Reserve,
+                ["annulled"] = false,
+            };
+            if (q.Number == 4)
+            {
+                result["case"] = "A";
+            }
+
+            foreach (var (name, value) in node.ToArray())
+            {
+                node.Remove(name);
+                result[name] = value;
+            }
+
+            result["outdatedNote"] = null;
+            return (JsonNode)result;
+        });
+        return new JsonObject
+        {
+            ["slug"] = slug,
+            ["title"] = "Examen oficial de prueba",
+            ["organization"] = "Junta de Andalucía",
+            ["callReference"] = "Acceso libre, OEP 2023",
+            ["heldOn"] = "2025-02-22",
+            ["durationMinutes"] = 60,
+            ["passScore"] = 6,
+            ["sources"] = new JsonArray(new JsonObject { ["label"] = "Cuestionario", ["url"] = "https://example.org/cuestionario.pdf" }),
+            ["parts"] = new JsonArray(
+                new JsonObject { ["number"] = 1, ["title"] = "Primera parte", ["ordinaryCount"] = 3, ["maxScore"] = 6, ["passScore"] = 2, ["penaltyDivisor"] = 3 },
+                new JsonObject { ["number"] = 2, ["title"] = "Segunda parte", ["ordinaryCount"] = 2, ["maxScore"] = 4, ["penaltyDivisor"] = 3 }),
+            ["cases"] = new JsonArray(new JsonObject { ["code"] = "A", ["title"] = "Supuesto A", ["statement"] = "Texto común del supuesto A" }),
+            ["questions"] = new JsonArray([.. questions]),
+        };
+    }
+
     public void Dispose() => Directory.Delete(Root, recursive: true);
 
     public static string ExamJson(string slug, params (string Slug, int Number)[] topics) =>

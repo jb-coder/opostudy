@@ -1,3 +1,4 @@
+using OpoStudy.Domain.Exams;
 using OpoStudy.Domain.PracticalCases;
 using OpoStudy.Domain.Questions;
 
@@ -11,7 +12,36 @@ public sealed record ExamContent(
     string Group,
     IReadOnlyList<TopicContent> Topics,
     IReadOnlyList<PracticalCaseContent> PracticalCases,
-    IReadOnlyList<ExerciseContent>? Exercises = null);
+    IReadOnlyList<ExerciseContent>? Exercises = null,
+    IReadOnlyList<OfficialExamContent>? OfficialExams = null)
+{
+    /// <summary>The official exams of the exam; empty when the content has none.</summary>
+    public IReadOnlyList<OfficialExamContent> OfficialExamItems => OfficialExams ?? [];
+}
+
+/// <summary>An official exam (exam of a past call) with its questions, as read from <c>official-exams/&lt;slug&gt;.json</c>.</summary>
+public sealed record OfficialExamContent(
+    string Slug,
+    string Title,
+    string Organization,
+    string CallReference,
+    DateOnly HeldOn,
+    int DurationMinutes,
+    decimal PassScore,
+    IReadOnlyList<OfficialExamSource> Sources,
+    IReadOnlyList<OfficialExamPart> Parts,
+    IReadOnlyList<OfficialExamCase> Cases,
+    IReadOnlyList<OfficialExamQuestionContent> Questions);
+
+/// <summary>A question of an official exam: its place in the questionnaire and its texts (the key is <c>official/{slug}/{number:D3}</c>).</summary>
+public sealed record OfficialExamQuestionContent(
+    int Number,
+    int PartNumber,
+    bool IsReserve,
+    bool IsAnnulled,
+    string? CaseCode,
+    string? OutdatedNote,
+    QuestionContent Question);
 
 /// <summary>An exercise (ejercicio) of the exam: format of a mock exam.</summary>
 public sealed record ExerciseContent(

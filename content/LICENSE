@@ -23,3 +23,9 @@ Full legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 Legal texts quoted in the content (e.g. the BOE consolidated legislation) are
 not covered by this license: they are in the public domain or subject to their
 own terms.
+
+Official exams (official-exams/ folders): the statements and answer options
+reproduce public documents of the body that held the exam, cited in the
+"sources" field of each file, and are not covered by this license. The
+explanations, the references and the notes on regulatory changes are covered
+by it.

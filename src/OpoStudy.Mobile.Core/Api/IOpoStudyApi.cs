@@ -1,6 +1,7 @@
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Gradings;
 using OpoStudy.Contracts.MockExams;
+using OpoStudy.Contracts.OfficialExams;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.PracticalCases;
 using OpoStudy.Contracts.Progress;
@@ -91,6 +92,18 @@ public interface IOpoStudyApi
 
     [Get("/api/v1/mock-exams/{id}/result")]
     Task<MockExamResultResponse> GetMockExamResultAsync(Guid id, CancellationToken cancellationToken = default);
+
+    [Get("/api/v1/exams/{examId}/official-exams")]
+    Task<IReadOnlyList<OfficialExamSummaryResponse>> GetOfficialExamsAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    [Post("/api/v1/official-exams/{officialExamId}/attempts")]
+    Task<OfficialExamAttemptResponse> StartOfficialExamAsync(Guid officialExamId, CancellationToken cancellationToken = default);
+
+    [Post("/api/v1/official-exam-attempts/{attemptId}/submission")]
+    Task<SubmitOfficialExamResponse> SubmitOfficialExamAsync(Guid attemptId, [Body] SubmitMockExamRequest request, CancellationToken cancellationToken = default);
+
+    [Get("/api/v1/official-exam-attempts/{attemptId}/result")]
+    Task<OfficialExamResultResponse> GetOfficialExamResultAsync(Guid attemptId, CancellationToken cancellationToken = default);
 
     [Get("/api/v1/me/streak")]
     Task<StreakResponse> GetStreakAsync(CancellationToken cancellationToken = default);
