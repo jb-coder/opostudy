@@ -42,19 +42,21 @@
                 <!-- Card. The flip is cosmetic (code-behind): the state is IsAnswerShown. -->
                 <VerticalStackLayout Spacing="{StaticResource SpaceL}" IsVisible="{Binding ShowCard}">
                     <Border x:Name="Card" Style="{StaticResource CardBorder}">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding ShowAnswerCommand}" />
-                        </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="{StaticResource SpaceM}">
                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding ProgressText}" />
                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding TopicName}" />
 
-                            <!-- Front: the statement, large -->
+                            <!-- Front: the statement, large. Only the front is tappable: a tappable card would make TalkBack read
+                                 the whole back as one node and the focus could not move to the "Respuesta" heading. -->
                             <Label
                                 Style="{StaticResource SubtitleLabel}"
                                 LineHeight="{StaticResource StatementLineHeight}"
                                 Text="{Binding Statement}"
-                                IsVisible="{Binding IsAnswerHidden}" />
+                                IsVisible="{Binding IsAnswerHidden}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowAnswerCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
 
                             <!-- Back: the statement stays above, in secondary text -->
                             <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsAnswerShown}">
