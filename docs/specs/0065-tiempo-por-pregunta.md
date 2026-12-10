@@ -130,12 +130,12 @@ Registra en `IOpoStudyApi`/`ApiJsonContext` lo que cambie (los DTOs anidados ent
 - No hacen falta secretos.
 
 ## Criterios de aceptación
-- [ ] El tiempo de cada respuesta se guarda en test (en línea y sin conexión, sincronizado con la respuesta), simulacro y examen oficial. El tiempo en segundo plano no cuenta.
-- [ ] Un tiempo mayor de 5 minutos se guarda como `null`; uno negativo → 400. Clientes que no envían el tiempo siguen funcionando.
-- [ ] Estadísticas muestra el ritmo medio frente al del examen, el ritmo por tema y la evolución de las últimas 8 semanas.
-- [ ] El resultado del simulacro compara tu ritmo con el del examen, proyecta el tiempo total y muestra las 3 preguntas en las que más tardaste y el tiempo de cada una en la corrección.
+- [x] El tiempo de cada respuesta se guarda en test (en línea y sin conexión, sincronizado con la respuesta), simulacro y examen oficial. El tiempo en segundo plano no cuenta.
+- [x] Un tiempo mayor de 5 minutos se guarda como `null`; uno negativo → 400. Clientes que no envían el tiempo siguen funcionando.
+- [x] Estadísticas muestra el ritmo medio frente al del examen, el ritmo por tema y la evolución de las últimas 8 semanas.
+- [x] El resultado del simulacro compara tu ritmo con el del examen, proyecta el tiempo total y muestra las 3 preguntas en las que más tardaste y el tiempo de cada una en la corrección.
 - [ ] TalkBack, tema claro y oscuro y fuente al 200 % verificados.
-- [ ] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
+- [x] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
 
 ## Plan de tests
 - **Unitarios Domain**:
@@ -157,3 +157,16 @@ Registra en `IOpoStudyApi`/`ApiJsonContext` lo que cambie (los DTOs anidados ent
   - Test en línea y en modo avión: el tiempo llega a la BD; mandar la app a segundo plano unos segundos no suma.
   - Simulacro con varias visitas a una pregunta y su resultado.
   - Tarjeta «Ritmo» en claro, oscuro y 200 %, auditoría y TalkBack.
+
+## Decisiones de implementación
+- `AnswerTiming.Normalize` se aplica en un solo sitio, `QuizAnswer.Record` (el dominio). La API solo valida que no sea negativo (`Features/Quizzes/TimeSpentValidator.cs`, compartido por test, sincronización, simulacro y examen oficial), así que el dominio nunca recibe un negativo desde un endpoint.
+- Los parámetros nuevos de `QuizAttempt.Answer`, `Submit` y `SubmitOfficialExam` son opcionales (`= null`), como en la 0064. `StatsResponse.Pace` sí es obligatorio en el contrato; la app tolera una API antigua que no lo envíe (`Pace` nulo → tarjeta vacía).
+- Estadísticas (`StatsQueries.GetPaceStatsAsync`): el total y las semanas son dos consultas agrupadas en la BD. Las semanas se agrupan en SQL con un `CASE` sobre los 8 instantes de inicio de semana (lunes 00:00 en la zona del usuario, pasados a UTC), sin pasar por el agrupado por día. Si el lunes 00:00 no existe por un cambio de hora, la semana empieza en el primer instante válido.
+- Para la media se acumulan `Sum` (long, en ms) y `Count` en la BD y se divide en memoria, redondeando a 1 decimal; evita el desbordamiento de `int` con muchas respuestas.
+- `AverageSeconds` por tema se calcula sobre el mismo filtro del tema (respuestas con corrección y tema). El total del ritmo usa ese mismo filtro, así que coincide con la suma por temas.
+- La app no referencia el dominio: `PaceFormat` (Mobile.Core/Stats) repite `MinTimedAnswers = 20` y el redondeo de `ProjectedMinutes` (1 decimal y luego entero). El veredicto «vas bien» incluye el caso en que coincide al minuto con la duración.
+- `TopicStatItem` no tiene `DetailText`: el ritmo se añade a `SummaryText` y a `AccessibilityText`.
+- `QuestionStopwatch.ToMilliseconds` redondea con `AwayFromZero`. `IAppLifecycle` vive en `Mobile.Core/Services`; `MauiAppLifecycle` lo implementa con `Window.Stopped`/`Resumed` y `App.CreateWindow` lo engancha a la ventana.
+- Los VM asumen la página visible al crearse (`_pageVisible = true`) y la marcan oculta en `OnDisappearing`; en `QuizViewModel` el cronómetro de una pregunta fallida (error al enviar) se reanuda y sigue contando.
+- La evolución semanal de Estadísticas usa la `ProgressBar` del sistema de diseño, una por semana y escalada a la semana más lenta, en lugar de un componente de barras nuevo. Cada semana es un elemento de TalkBack con su frase.
+- Roadmap: el README y el ADR ya listan «tiempo por pregunta» en la v0.12.0 (el roadmap va por versiones, no por feature), así que no cambian. El criterio de TalkBack, claro/oscuro y 200 % queda sin marcar hasta la revisión en el emulador.
