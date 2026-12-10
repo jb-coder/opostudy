@@ -27,6 +27,7 @@ OpoStudy es una app móvil para repasar oposiciones. Arranca con una sola: Progr
 - El proveedor se configura detrás de `ILlmCorrector`. Al principio es Gemini (free tier); Claude u otros quedan como alternativa, y cambiar es solo cuestión de configuración.
 - Las API keys viven únicamente en el backend.
 - Las correcciones son asíncronas: una tabla hace de cola y el Worker la procesa con `FOR UPDATE SKIP LOCKED`.
+- El Worker consulta cada día la API de datos abiertos del BOE (única llamada saliente a la legislación) y marca las preguntas cuyo artículo ha cambiado (spec 0062).
 - Cada usuario tiene una cuota mensual.
 
 ### Autenticación
@@ -103,6 +104,11 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Opción | `AnswerOption` |
   | Aclaración | `Explanation` |
   | Fuente (referencia legal o técnica) | `LegalReference` |
+  | Enlace a la fuente | `SourceUrl` |
+  | Norma vigilada | `LegalNorm` |
+  | Bloque de la norma | `LegalNormBlock` |
+  | Fecha de modificación de la fuente | `SourceChangedOn` |
+  | Fecha de verificación de la fuente | `SourceVerifiedOn` |
   | Usuario | `User` |
   | Test realizado (intento) | `QuizAttempt` (`Quiz`, para no confundirlo con los tests de código) |
   | Respuesta del usuario | `QuizAnswer` |
@@ -162,6 +168,17 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Test personalizado (varios temas o solo no vistas) | `QuizAttempt` con `Mode = Custom` |
   | Pregunta vista (ya respondida alguna vez por el usuario) | `AnsweredQuestion` |
   | Pregunta no vista | `UnseenQuestion` (filtro `UnseenOnly`) |
+  | Examen oficial (de una convocatoria anterior) | `OfficialExam` |
+  | Parte (de un examen oficial) | `OfficialExamPart` |
+  | Supuesto (de un examen oficial) | `OfficialExamCase` |
+  | Fuente (del examen oficial) | `OfficialExamSource` |
+  | Pregunta de reserva | `IsReserve` |
+  | Pregunta anulada | `IsAnnulled` |
+  | Pregunta evaluable | `Evaluable` |
+  | Reserva no usada | `UnusedReserve` |
+  | Aviso de cambio normativo | `OutdatedNote` |
+  | Intento de examen oficial | `QuizAttempt` con `Mode = OfficialExam` |
+  | Mejor intento | `BestAttempt` |
 
 ### Calidad
 - **Tests**:

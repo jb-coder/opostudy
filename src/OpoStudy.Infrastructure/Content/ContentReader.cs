@@ -38,6 +38,7 @@ public static partial class ContentReader
         ["question.invalid_statement"] = "statement",
         ["question.invalid_explanation"] = "explanation",
         ["question.invalid_legal_reference"] = "legalReference",
+        ["question.invalid_source_url"] = "sourceUrl",
         ["question.invalid_option_count"] = "options",
         ["question.no_correct_option"] = "options",
         ["question.multiple_correct_options"] = "options",
@@ -49,6 +50,16 @@ public static partial class ContentReader
         ["exercise.invalid_max_score"] = "maxScore",
         ["exercise.invalid_penalty_ratio"] = "penaltyRatio",
         ["exercise.invalid_sections"] = "sections",
+        ["official_exam.invalid_slug"] = "slug",
+        ["official_exam.invalid_title"] = "title",
+        ["official_exam.invalid_organization"] = "organization",
+        ["official_exam.invalid_call_reference"] = "callReference",
+        ["official_exam.invalid_duration"] = "durationMinutes",
+        ["official_exam.invalid_pass_score"] = "passScore",
+        ["official_exam.invalid_sources"] = "sources",
+        ["official_exam.invalid_parts"] = "parts",
+        ["official_exam.invalid_cases"] = "cases",
+        ["official_exam.invalid_questions"] = "questions",
         ["practical_case.invalid_key"] = "key",
         ["practical_case.invalid_title"] = "title",
         ["practical_case.invalid_section"] = "section",
@@ -130,7 +141,7 @@ public static partial class ContentReader
                 || parts[0] == "schema"
                 || (parts[0] == "exams"
                     && ((parts.Length == 3 && parts[2] == "exam.json")
-                        || (parts.Length == 4 && parts[2] is "topics" or "practical-cases" && parts[3].EndsWith(".json", StringComparison.Ordinal))));
+                        || (parts.Length == 4 && parts[2] is "topics" or "practical-cases" or "official-exams" && parts[3].EndsWith(".json", StringComparison.Ordinal))));
             if (!valid)
             {
                 errors.Add(new ContentError(Relative(root, file), "$", "El fichero está fuera de la estructura de contenido esperada."));
@@ -154,6 +165,7 @@ public static partial class ContentReader
         var folderName = Path.GetFileName(examDir);
         var topicsDir = Path.Combine(examDir, "topics");
         var casesDir = Path.Combine(examDir, "practical-cases");
+        var officialExamsDir = Path.Combine(examDir, "official-exams");
 
         ExamFile? examFile = null;
         if (File.Exists(examFilePath) && IsLink(examFilePath))
@@ -193,6 +205,16 @@ public static partial class ContentReader
             }
         }
 
+        // Official exam files are read too when exam.json is broken, for the same reason.
+        var officialExams = new List<OfficialExamContent>();
+        if (Directory.Exists(officialExamsDir) && !IsLink(officialExamsDir))
+        {
+            foreach (var officialPath in Directory.GetFiles(officialExamsDir, "*.json").Where(f => !IsLink(f)).Order(StringComparer.Ordinal))
+            {
+                ReadOfficialExamFile(root, officialPath, keys, officialExams, errors);
+            }
+        }
+
         if (!examValid)
         {
             return null;
@@ -205,7 +227,8 @@ public static partial class ContentReader
             examFile.Group,
             [.. topics.Select(t => t with { Questions = questionsByTopic.GetValueOrDefault(t.Slug) ?? [] })],
             cases,
-            exercises);
+            exercises,
+            officialExams);
     }
 
     private static bool ValidateExam(ExamFile exam, string folderName, string file, List<ContentError> errors)
@@ -376,7 +399,14 @@ public static partial class ContentReader
             var q = source[i];
             var path = $"$.questions[{i}]";
             var options = q.Options.Select(o => new AnswerOptionData(o.Text, o.IsCorrect)).ToList();
-            var ok = Guarded(() => Question.Create(Guid.Empty, q.Key, q.Statement, q.Explanation, q.LegalReference, options), file, path, errors);
+            var ok = Guarded(() => Question.Create(Guid.Empty, q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl, q.SourceVerifiedOn), file, path, errors);
+
+            // One day of margin so that a date that is already "today" in Spain (UTC+1/+2) is not rejected after UTC midnight.
+            if (q.SourceVerifiedOn > DateOnly.FromDateTime(DateTime.UtcNow).AddDays(1))
+            {
+                errors.Add(new ContentError(file, $"{path}.sourceVerifiedOn", $"La fecha de verificación '{q.SourceVerifiedOn:yyyy-MM-dd}' es futura."));
+                ok = false;
+            }
 
             if (q.Key.Trim() != q.Key)
             {
@@ -414,11 +444,106 @@ public static partial class ContentReader
 
             if (ok)
             {
-                questions.Add(new QuestionContent(q.Key, q.Statement, q.Explanation, q.LegalReference, options));
+                questions.Add(new QuestionContent(q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl, q.SourceVerifiedOn));
             }
         }
 
         return questions;
+    }
+
+    private static void ReadOfficialExamFile(
+        string root,
+        string officialPath,
+        Dictionary<string, string> keys,
+        List<OfficialExamContent> officialExams,
+        List<ContentError> errors)
+    {
+        var file = Relative(root, officialPath);
+        var source = ReadJson<OfficialExamFile>(root, officialPath, errors);
+        if (source is null)
+        {
+            return;
+        }
+
+        var before = errors.Count;
+        var sources = source.Sources.Select(s => new OfficialExamSource(s.Label, s.Url)).ToList();
+        var parts = source.Parts.Select(p => new OfficialExamPart(p.Number, p.Title, p.OrdinaryCount, p.MaxScore, p.PassScore, p.PenaltyDivisor)).ToList();
+        var cases = (source.Cases ?? []).Select(c => new OfficialExamCase(c.Code, c.Title, c.Statement)).ToList();
+
+        var expected = Path.GetFileNameWithoutExtension(officialPath);
+        if (source.Slug.Trim() != source.Slug)
+        {
+            errors.Add(new ContentError(file, "$.slug", $"El slug '{source.Slug}' tiene espacios al principio o al final."));
+        }
+        else if (source.Slug != expected)
+        {
+            errors.Add(new ContentError(file, "$.slug", $"El slug '{source.Slug}' no coincide con el nombre del fichero '{expected}'."));
+        }
+
+        var exam = default(OfficialExam);
+        Guarded(
+            () => exam = OfficialExam.Create(
+                Guid.Empty,
+                source.Slug,
+                source.Title,
+                source.Organization,
+                source.CallReference,
+                source.HeldOn,
+                source.DurationMinutes,
+                source.PassScore,
+                sources,
+                parts,
+                cases),
+            file,
+            "$",
+            errors);
+
+        // The keys come from the exam slug and the question number, so the files do not repeat them.
+        var fileQuestions = source.Questions
+            .Select(q => new TopicFileQuestion
+            {
+                Key = $"official/{source.Slug}/{q.Number:D3}",
+                Statement = q.Statement,
+                Options = q.Options,
+                Explanation = q.Explanation,
+                LegalReference = q.LegalReference,
+                SourceUrl = q.SourceUrl,
+                SourceVerifiedOn = q.SourceVerifiedOn,
+            })
+            .ToList();
+        var questions = ReadQuestions(file, fileQuestions, keys, null, errors);
+
+        // Placement rules (parts, cases, counts, evaluable questions) are checked on a throwaway copy with filler ids.
+        if (exam is not null && questions.Count == source.Questions.Count)
+        {
+            var data = source.Questions
+                .Select(q => new OfficialExamQuestionData(Guid.CreateVersion7(), q.Number, q.Part, q.Reserve, q.Annulled, q.Case, q.OutdatedNote))
+                .ToList();
+            Guarded(() => exam.SetQuestions(data), file, "$", errors);
+        }
+
+        if (errors.Count == before)
+        {
+            officialExams.Add(new OfficialExamContent(
+                source.Slug,
+                source.Title,
+                source.Organization,
+                source.CallReference,
+                source.HeldOn,
+                source.DurationMinutes,
+                source.PassScore,
+                sources,
+                parts,
+                cases,
+                [.. source.Questions.Select((q, i) => new OfficialExamQuestionContent(
+                    q.Number,
+                    q.Part,
+                    q.Reserve,
+                    q.Annulled,
+                    q.Case,
+                    q.OutdatedNote,
+                    questions[i]))]));
+        }
     }
 
     private static void ReadPracticalCaseFile(

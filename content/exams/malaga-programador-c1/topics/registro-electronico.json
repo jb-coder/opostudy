@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 16.3 establece que «se emitirá automáticamente un recibo consistente en una copia autenticada del documento de que se trate, incluyendo la fecha y hora de presentación y el número de entrada de registro». El extracto, el justificante firmado por el titular de la oficina y la copia simple no son el recibo que prevé el precepto. El número, el epígrafe expresivo de la naturaleza y el órgano al que se envía son datos que debe recoger cada asiento, no el contenido del recibo.",
-      "legalReference": "Ley 39/2015, art. 16.3"
+      "legalReference": "Ley 39/2015, art. 16.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a16"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 31.2.b) dispone que «la presentación en un día inhábil se entenderá realizada en la primera hora del primer día hábil siguiente salvo que una norma permita expresamente la recepción en día inhábil». La hora efectiva solo sirve para ordenar los documentos presentados en el día inhábil, que se reputan anteriores a los presentados el primer día hábil posterior. Ni el último día hábil anterior ni la última hora del día hábil siguiente son el momento al que la ley refiere la presentación.",
-      "legalReference": "Ley 39/2015, art. 31.2.b)"
+      "legalReference": "Ley 39/2015, art. 31.2.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a31"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 39.4 prevé que, en ese caso, la remisión «podrá sustituirse por la puesta a disposición de los documentos, previamente depositados en un repositorio de intercambio de ficheros». Las otras opciones no figuran como alternativa en ese apartado: la devolución al interesado del artículo 39.5 se produce tras la digitalización de los documentos presentados en las oficinas, y la subsanación del artículo 39.2 se refiere a documentos con código malicioso ya registrados.",
-      "legalReference": "RD 203/2021, art. 39.4"
+      "legalReference": "RD 203/2021, art. 39.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-11"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 40.1 dispone que «Las Oficinas de asistencia en materia de registros tienen naturaleza de órgano administrativo de acuerdo con lo dispuesto en el artículo 5 de la Ley 40/2015, de 1 de octubre». El artículo no les atribuye naturaleza de organismo público, de entidad de derecho público ni de órgano consultivo.",
-      "legalReference": "RD 203/2021, art. 40.1"
+      "legalReference": "RD 203/2021, art. 40.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a4-2"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El artículo 1.3 establece que «El ámbito del REG-AGE es la Administración General del Estado y sus Organismos públicos y Entidades de derecho público vinculados o dependientes que no dispongan de su propio registro». Por eso el REG-AGE no alcanza a las demás Administraciones Públicas, ni deja fuera a los organismos públicos y entidades vinculados o dependientes de la Administración General del Estado que carecen de registro propio.",
-      "legalReference": "Orden PCM/1382/2021, art. 1.3"
+      "legalReference": "Orden PCM/1382/2021, art. 1.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-20477#a1"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0006",
@@ -264,7 +269,8 @@
         }
       ],
       "explanation": "El artículo 16.1 dispone que «El Registro Electrónico General de cada Administración funcionará como un portal que facilitará el acceso a los registros electrónicos de cada Organismo». No es un repositorio, un directorio ni una plataforma sustitutiva: los organismos públicos vinculados o dependientes «podrán disponer de su propio registro electrónico plenamente interoperable e interconectado con el Registro Electrónico General de la Administración de la que depende».",
-      "legalReference": "Ley 39/2015, art. 16.1"
+      "legalReference": "Ley 39/2015, art. 16.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a16"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0012",
@@ -288,7 +294,8 @@
         }
       ],
       "explanation": "El artículo 37.1 exige registros «plenamente interoperables de manera que se garantice su compatibilidad informática e interconexión». La interoperabilidad no implica un registro central único, ni la unificación de formatos, ni un archivo común: el artículo 37.2 mantiene que los organismos públicos «podrán disponer de su propio registro electrónico», interconectado con el Registro Electrónico General.",
-      "legalReference": "RD 203/2021, art. 37.1"
+      "legalReference": "RD 203/2021, art. 37.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-9"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0013",
@@ -312,7 +319,8 @@
         }
       ],
       "explanation": "El artículo 16.1 dispone, tras regular el asiento de todo documento presentado o recibido: «También se podrán anotar en el mismo, la salida de los documentos oficiales dirigidos a otros órganos o particulares.» No se refiere a la remisión de expedientes, a su consulta ni a la firma de documentos.",
-      "legalReference": "Ley 39/2015, art. 16.1"
+      "legalReference": "Ley 39/2015, art. 16.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a16"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0014",
@@ -336,7 +344,8 @@
         }
       ],
       "explanation": "El artículo 16.2 establece que «Concluido el trámite de registro, los documentos serán cursados sin dilación a sus destinatarios y a las unidades administrativas correspondientes desde el registro en que hubieran sido recibidas». El precepto no condiciona el envío a una confirmación de la unidad destinataria, a una comprobación previa del contenido ni a un orden de prioridad fijado por el titular de la oficina; los asientos solo siguen el orden temporal de recepción o salida.",
-      "legalReference": "Ley 39/2015, art. 16.2"
+      "legalReference": "Ley 39/2015, art. 16.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a16"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0015",
@@ -360,7 +369,8 @@
         }
       ],
       "explanation": "El artículo 31.1 establece: «Cada Administración Pública publicará los días y el horario en el que deban permanecer abiertas las oficinas que prestarán asistencia para la presentación electrónica de documentos, garantizando el derecho de los interesados a ser asistidos en el uso de medios electrónicos.» No exige publicar el número de asientos, los tiempos de espera ni la identidad de los empleados.",
-      "legalReference": "Ley 39/2015, art. 31.1"
+      "legalReference": "Ley 39/2015, art. 31.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a31"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0016",
@@ -384,7 +394,8 @@
         }
       ],
       "explanation": "El artículo 16.8 de la Ley 39/2015 dispone que «No se tendrán por presentados en el registro aquellos documentos e información cuyo régimen especial establezca otra forma de presentación», y el artículo 37.4 del RD 203/2021 añade que el órgano que tramita el procedimiento «comunicará esta circunstancia al interesado e informará de los requisitos exigidos por la legislación específica aplicable». No prevé ni la remisión de oficio con conservación de la fecha, ni la admisión provisional, ni el archivo de la solicitud.",
-      "legalReference": "RD 203/2021, art. 37.4; Ley 39/2015, art. 16.8"
+      "legalReference": "RD 203/2021, art. 37.4; Ley 39/2015, art. 16.8",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-9"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0017",
@@ -408,7 +419,8 @@
         }
       ],
       "explanation": "El artículo 31.3 dispone: «Este será el único calendario de días inhábiles que se aplicará a efectos del cómputo de plazos en los registros electrónicos, sin que resulte de aplicación a los mismos lo dispuesto en el artículo 30.6.» No es complementario del de la Administración destinataria, no se limita a los residentes en el ámbito territorial y no es supletorio de otro.",
-      "legalReference": "Ley 39/2015, art. 31.3"
+      "legalReference": "Ley 39/2015, art. 31.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a31"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0018",
@@ -432,7 +444,8 @@
         }
       ],
       "explanation": "El artículo 31.2.c) dispone que «El inicio del cómputo de los plazos que hayan de cumplir las Administraciones Públicas vendrá determinado por la fecha y hora de presentación en el registro electrónico de cada Administración u Organismo» y que «la fecha y hora efectiva de inicio del cómputo de plazos deberá ser comunicada a quien presentó el documento». Ni la llegada a la unidad de tramitación, ni la recepción del recibo, ni la fecha de la firma marcan el inicio.",
-      "legalReference": "Ley 39/2015, art. 31.2.c)"
+      "legalReference": "Ley 39/2015, art. 31.2.c)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a31"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0019",
@@ -456,7 +469,8 @@
         }
       ],
       "explanation": "El artículo 38.2 establece que «Las anotaciones en el Registro General de la Administración General del Estado tendrán plena eficacia y validez para todas las Administraciones Públicas». No quedan limitadas al ámbito de la oficina que las practica, no son un mero recibo ni requieren ratificación del registro de destino.",
-      "legalReference": "RD 203/2021, art. 38.2"
+      "legalReference": "RD 203/2021, art. 38.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-10"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0020",
@@ -480,7 +494,8 @@
         }
       ],
       "explanation": "El artículo 39.3 dispone que, desde su digitalización conforme a las normas técnicas de interoperabilidad, tendrán «la consideración de copia electrónica auténtica de documento en soporte papel con la misma validez para su tramitación que los documentos aportados en soporte papel». No son una copia simple sujeta a cotejo, ni un documento original, ni exigen visado alguno.",
-      "legalReference": "RD 203/2021, art. 39.3"
+      "legalReference": "RD 203/2021, art. 39.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-11"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0021",
@@ -504,7 +519,8 @@
         }
       ],
       "explanation": "El artículo 39.6 establece que «El archivo de los documentos intercambiados por registro corresponderá al órgano competente para la tramitación del procedimiento, de acuerdo al plazo que determine su normativa». No corresponde al órgano titular del registro, a la oficina que digitalizó los documentos ni a un archivo central en un momento fijado por el precepto.",
-      "legalReference": "RD 203/2021, art. 39.6"
+      "legalReference": "RD 203/2021, art. 39.6",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a3-11"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0022",
@@ -528,7 +544,8 @@
         }
       ],
       "explanation": "El artículo 40.3.g) atribuye a las Oficinas «La práctica de notificaciones, en el ámbito de actuación de esa Oficina, cuando el interesado o su representante comparezcan de forma espontánea en la Oficina y solicite la comunicación o notificación personal en ese momento». Su función es registral y de asistencia: no tramitan los procedimientos, no custodian los originales digitalizados (se devuelven, artículo 39.5) ni expiden certificados electrónicos.",
-      "legalReference": "RD 203/2021, art. 40.3.g)"
+      "legalReference": "RD 203/2021, art. 40.3.g)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a4-2"
     },
     {
       "key": "malaga-programador-c1/registro-electronico/0023",

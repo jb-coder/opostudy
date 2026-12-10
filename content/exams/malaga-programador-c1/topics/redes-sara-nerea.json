@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 13.1 dispone que las Administraciones públicas «utilizarán preferentemente la Red de comunicaciones de las Administraciones públicas españolas para comunicarse entre sí, para lo cual conectarán a la misma, bien sus respectivas redes, bien sus nodos de interoperabilidad». Por tanto, el uso no es exclusivo ni obligatorio en todo caso, y tampoco es subsidiario de otras redes ni transitorio.",
-      "legalReference": "RD 4/2010 (ENI), art. 13.1"
+      "legalReference": "RD 4/2010 (ENI), art. 13.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a13"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 8.3 establece que las Administraciones públicas «podrán utilizar nodos de interoperabilidad, entendidos como entidades a las cuales se les encomienda la gestión de apartados globales o parciales de la interoperabilidad organizativa, semántica o técnica». Ni la emisión de certificados, ni la conservación de expedientes ni la sincronización horaria son la función que define el precepto.",
-      "legalReference": "RD 4/2010 (ENI), art. 8.3"
+      "legalReference": "RD 4/2010 (ENI), art. 8.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a8"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 15.1 exige sincronizarse con la hora oficial «con una precisión y desfase que garanticen la certidumbre de los plazos establecidos en el trámite administrativo que satisfacen». La finalidad es la seguridad de los plazos, no la validez de la firma, la conservación de documentos ni la trazabilidad de los accesos, que el precepto no menciona.",
-      "legalReference": "RD 4/2010 (ENI), art. 15.1"
+      "legalReference": "RD 4/2010 (ENI), art. 15.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a15"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0004",
@@ -168,7 +171,8 @@
         }
       ],
       "explanation": "La medida mp.com.1 establece que «todos los flujos de información a través del perímetro deben estar autorizados previamente», además de disponer un sistema de protección perimetral que separe la red interna del exterior. No exige revisión anual por auditores externos, comunicación previa al CCN-CERT ni registro individual por el responsable de la seguridad.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, mp.com.1"
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.com.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0008",
@@ -264,7 +268,8 @@
         }
       ],
       "explanation": "El artículo 8.2 establece que las Administraciones públicas publicarán los servicios que pongan a disposición de las demás «a través de la Red de comunicaciones de las Administraciones públicas españolas, o de cualquier otra red equivalente o conectada a la misma que garantice el acceso seguro al resto de administraciones». El precepto no exige que la otra red sea privada de la Administración, que la autorice la Administración receptora ni que esté cifrada.",
-      "legalReference": "RD 4/2010 (ENI), art. 8.2"
+      "legalReference": "RD 4/2010 (ENI), art. 8.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a8"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0012",
@@ -288,7 +293,8 @@
         }
       ],
       "explanation": "El artículo 12 dispone que el enlace con las infraestructuras y servicios comunes de la Administración General del Estado se hace «para facilitar la interoperabilidad y la relación multilateral en el intercambio de información y de servicios entre todas las Administraciones públicas». La finalidad no es la reutilización de aplicaciones, la gestión centralizada ni la continuidad de los servicios, que el artículo no menciona.",
-      "legalReference": "RD 4/2010 (ENI), art. 12"
+      "legalReference": "RD 4/2010 (ENI), art. 12",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a12"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0013",
@@ -312,7 +318,8 @@
         }
       ],
       "explanation": "El artículo 15.2 establece que «la sincronización de la fecha y la hora se realizará con el Real Instituto y Observatorio de la Armada, de conformidad con lo previsto sobre la hora legal en el Real Decreto 1308/1992, de 23 de octubre». Ninguno de los otros organismos propuestos es el que designa el precepto.",
-      "legalReference": "RD 4/2010 (ENI), art. 15.2"
+      "legalReference": "RD 4/2010 (ENI), art. 15.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a15"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0014",
@@ -432,7 +439,8 @@
         }
       ],
       "explanation": "La medida mp.com.2 (protección de la confidencialidad) establece, en su requisito mp.com.2.1: «Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad». Las pasarelas con inspección, las líneas dedicadas y los servidores proxy autenticados no son lo que exige la medida.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, mp.com.2"
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.com.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0019",
@@ -456,7 +464,8 @@
         }
       ],
       "explanation": "El requisito mp.com.3.2 dispone: «Se prevendrán ataques activos garantizando que al ser detectados se activarán los procedimientos previstos de tratamiento del incidente». Considera ataques activos «La alteración de la información en tránsito», «La inyección de información espuria» y «El secuestro de la sesión por una tercera parte». Las otras opciones describen accesos o análisis que no modifican ni suplantan la comunicación y no figuran en esa relación.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, mp.com.3"
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.com.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0020",
@@ -480,7 +489,8 @@
         }
       ],
       "explanation": "El artículo 6.7 obliga a las Administraciones públicas a comunicar «toda instalación o explotación de redes de comunicaciones electrónicas en régimen de autoprestación que haga uso del dominio público», tanto si la realizan de manera directa como a través de entidades o sociedades dependientes o habilitadas. El precepto no vincula la comunicación a que la red una sedes de distintos municipios, se conecte a la Red SARA o preste servicio a varias Administraciones.",
-      "legalReference": "Ley 11/2022, art. 6.7"
+      "legalReference": "Ley 11/2022, art. 6.7",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-10757#a6"
     },
     {
       "key": "malaga-programador-c1/redes-sara-nerea/0021",

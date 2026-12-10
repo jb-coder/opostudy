@@ -8,7 +8,10 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 
 using OpoStudy.Contracts.MockExams;
+using OpoStudy.Contracts.OfficialExams;
+using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.MockExams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Services;
@@ -46,14 +49,57 @@ public sealed partial class MockExamOptionItem(Guid id, string letter, string te
 public sealed partial class MockExamQuestionItem : ObservableObject
 {
     public MockExamQuestionItem(MockExamQuestionResponse question, int number)
+        : this(NotNull(question).QuestionId, number, question.Statement, question.Options)
     {
-        ArgumentNullException.ThrowIfNull(question);
-
-        Id = question.QuestionId;
-        Number = number;
-        Statement = question.Statement;
-        Options = [.. question.Options.OrderBy(o => o.Order).Select((o, i) => new MockExamOptionItem(o.Id, ((char)('A' + i)).ToString(), o.Text))];
     }
+
+    /// <summary>A question of an official exam: it keeps the original number, may be a reserve and may belong to a case.</summary>
+    /// <param name="question">The question as the API sent it.</param>
+    /// <param name="partTitle">The title of its part when it is the first question of that part, so the screen shows it when the part changes.</param>
+    /// <param name="caseBlock">The shared text of its case, if it has one.</param>
+    public MockExamQuestionItem(OfficialExamQuestionResponse question, string? partTitle, ExamCaseBlock? caseBlock)
+        : this(NotNull(question).QuestionId, question.Number, question.Statement, question.Options)
+    {
+        IsOfficial = true;
+        IsReserve = question.IsReserve;
+        PartNumber = question.Part;
+        PartTitle = partTitle;
+        Case = caseBlock;
+    }
+
+    private static T NotNull<T>(T? value)
+        where T : class => value ?? throw new ArgumentNullException(nameof(value));
+
+    private MockExamQuestionItem(Guid id, int number, string statement, IReadOnlyList<QuizOptionResponse> options)
+    {
+        Id = id;
+        Number = number;
+        Statement = statement;
+        Options = [.. options.OrderBy(o => o.Order).Select((o, i) => new MockExamOptionItem(o.Id, ((char)('A' + i)).ToString(), o.Text))];
+    }
+
+    public bool IsOfficial { get; }
+
+    public bool IsReserve { get; }
+
+    public int PartNumber { get; }
+
+    /// <summary>Set only on the first question of each part: the title of the part that begins.</summary>
+    public string? PartTitle { get; }
+
+    public bool HasPartTitle => !string.IsNullOrEmpty(PartTitle);
+
+    public ExamCaseBlock? Case { get; }
+
+    public bool HasCase => Case is not null;
+
+    /// <summary>"Pregunta 84 · Reserva": the number of the original exam. Empty in a mock exam.</summary>
+    public string Header => IsOfficial ? OfficialExamTexts.QuestionHeader(Number, IsReserve) : string.Empty;
+
+    public bool HasHeader => IsOfficial;
+
+    /// <summary>What the screen reader says for the header: the reserve is a word, not a dot.</summary>
+    public string HeaderDescription => IsOfficial ? OfficialExamTexts.QuestionAccessibility(Number, IsReserve) : string.Empty;
 
     public Guid Id { get; }
 
@@ -80,7 +126,9 @@ public sealed partial class MockExamQuestionItem : ObservableObject
     public string NumberText => Number.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>What the screen reader says for the index button: the state is text, not only a color.</summary>
-    public string IndexDescription => IsCurrent ? $"Pregunta {Number}, {StatusText}, actual" : $"Pregunta {Number}, {StatusText}";
+    public string IndexDescription => IsOfficial
+        ? OfficialExamTexts.IndexQuestionDescription(Number, IsReserve, StatusText, IsCurrent)
+        : IsCurrent ? $"Pregunta {Number}, {StatusText}, actual" : $"Pregunta {Number}, {StatusText}";
 
     public void Select(Guid optionId)
     {
@@ -111,15 +159,37 @@ public sealed record MockExamResultLine(
     string CorrectAnswerText,
     bool ShowDetails,
     string Explanation,
-    string ReferenceText)
+    string ReferenceText,
+    bool IsReserve = false,
+    string? CaseTitle = null,
+    string? OutdatedText = null,
+    string? SourceUrl = null,
+    string? SourceChangeNotice = null)
 {
+    public bool HasSourceChangeNotice => !string.IsNullOrEmpty(SourceChangeNotice);
+
+    /// <summary>The source link is offered with the details of a failed question, when it has a valid one.</summary>
+    public bool HasSourceUrl => ShowDetails && SourceLinkTexts.TryGetUri(SourceUrl, out _);
+
+    public string SourceLinkText => SourceLinkTexts.Label(SourceUrl);
+
+    public string SourceLinkDescription => SourceLinkTexts.Description(SourceUrl);
+
     public bool IsCorrect => Outcome == "Correct";
 
     public bool IsIncorrect => Outcome == "Incorrect";
 
     public string NumberedStatement => $"{Number}. {Statement}";
 
-    public string AccessibilityText => $"Pregunta {Number}: {OutcomeText}. {Statement}";
+    public bool HasOutdatedText => !string.IsNullOrEmpty(OutdatedText);
+
+    /// <summary>"Reserva · Supuesto A": extra context of an official exam question. Empty otherwise.</summary>
+    public string MetaText => string.Join(" · ", new[] { IsReserve ? "Reserva" : null, CaseTitle }.Where(t => !string.IsNullOrEmpty(t)));
+
+    public bool HasMetaText => MetaText.Length > 0;
+
+    public string AccessibilityText =>
+        $"{(IsReserve ? $"Pregunta {Number}, de reserva" : $"Pregunta {Number}")}: {OutcomeText}. {Statement}{(HasOutdatedText ? $". Aviso: {OutdatedText}" : string.Empty)}{(HasSourceChangeNotice ? $". Aviso: {SourceChangeNotice}" : string.Empty)}";
 }
 
 /// <summary>A timed mock exam: answer, change or leave questions blank, and submit once (or when the time is up).</summary>
@@ -128,6 +198,7 @@ public sealed partial class MockExamViewModel(
     INavigationService navigation,
     IDialogService dialogs,
     IScreenReaderAnnouncer announcer,
+    IExternalLinkOpener linkOpener,
     TimeProvider timeProvider,
     ILogger<MockExamViewModel> logger) : ViewModelBase(announcer), IQueryReceiver, IDisposable
 {
@@ -145,11 +216,11 @@ public sealed partial class MockExamViewModel(
 
     private decimal? _passScore;
 
-    private Guid _mockExamId;
+    private Guid _attemptId;
+
+    private Guid _officialExamId;
 
     private int _durationMinutes;
-
-    private decimal _penaltyRatio;
 
     private DateTimeOffset _deadline;
 
@@ -162,6 +233,22 @@ public sealed partial class MockExamViewModel(
     private int _expired;
 
     public ObservableCollection<MockExamQuestionItem> Questions { get; } = [];
+
+    /// <summary>The question index: one group in a mock exam, one per part (with its title) in an official exam.</summary>
+    public ObservableCollection<MockExamIndexGroup> IndexGroups { get; } = [];
+
+    /// <summary>The screen shows an official exam (original numbers, parts and cases) instead of a mock exam.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowMockBreakdown))]
+    [NotifyPropertyChangedFor(nameof(ShowOfficialResult))]
+    [NotifyPropertyChangedFor(nameof(AnotherText))]
+    public partial bool IsOfficial { get; set; }
+
+    public bool ShowMockBreakdown => !IsOfficial;
+
+    public bool ShowOfficialResult => IsOfficial;
+
+    public string AnotherText => IsOfficial ? "Volver a los simulacros" : "Hacer otro simulacro";
 
     [ObservableProperty]
     public partial string Title { get; set; } = MockExamTexts.ScreenTitle;
@@ -250,6 +337,19 @@ public sealed partial class MockExamViewModel(
     [ObservableProperty]
     public partial string PassScoreText { get; set; } = string.Empty;
 
+    /// <summary>Why the exam is not passed (a part under its minimum, or the total). Empty when passed.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNotPassedReason))]
+    public partial string NotPassedReason { get; set; } = string.Empty;
+
+    public bool HasNotPassedReason => NotPassedReason.Length > 0;
+
+    public IReadOnlyList<OfficialPartResultLine> PartLines { get; private set; } = [];
+
+    public IReadOnlyList<ExamSourceLink> Sources { get; private set; } = [];
+
+    public bool HasSources => Sources.Count > 0;
+
     [ObservableProperty]
     public partial string BreakdownText { get; set; } = string.Empty;
 
@@ -277,6 +377,12 @@ public sealed partial class MockExamViewModel(
         if (QueryValues.ReadGuid(query, QueryKeys.ExamId) is { } examId)
         {
             _examId = examId;
+        }
+
+        if (QueryValues.ReadGuid(query, QueryKeys.OfficialExamId) is { } officialExamId)
+        {
+            _officialExamId = officialExamId;
+            IsOfficial = true;
         }
 
         if (query.TryGetValue(QueryKeys.ExerciseNumber, out var number))
@@ -367,7 +473,7 @@ public sealed partial class MockExamViewModel(
     {
         ErrorMessage = null;
         LoadFailed = false;
-        if (_examId == Guid.Empty || _exerciseNumber < 1)
+        if (IsOfficial ? _officialExamId == Guid.Empty : _examId == Guid.Empty || _exerciseNumber < 1)
         {
             ErrorMessage = MissingExerciseMessage;
             LoadFailed = true;
@@ -377,8 +483,10 @@ public sealed partial class MockExamViewModel(
         IsLoading = true;
         try
         {
-            var exam = await api.CreateMockExamAsync(new CreateMockExamRequest(_examId, _exerciseNumber, _passScore), PageToken);
-            Apply(exam);
+            var session = IsOfficial
+                ? ToSession(await api.StartOfficialExamAsync(_officialExamId, PageToken))
+                : ToSession(await api.CreateMockExamAsync(new CreateMockExamRequest(_examId, _exerciseNumber, _passScore), PageToken));
+            Apply(session);
             IsRunning = true;
             StartTimer();
         }
@@ -398,11 +506,55 @@ public sealed partial class MockExamViewModel(
         }
     }
 
-    private void Apply(MockExamResponse exam)
+    /// <summary>What both kinds of exam have in common once created: the screen only knows this.</summary>
+    private sealed record ExamSession(
+        Guid Id,
+        string Title,
+        int DurationMinutes,
+        IReadOnlyList<MockExamQuestionItem> Questions,
+        IReadOnlyList<MockExamIndexGroup> IndexGroups);
+
+    private static ExamSession ToSession(MockExamResponse exam)
     {
-        _mockExamId = exam.Id;
+        var number = 1;
+        var questions = exam.Questions.OrderBy(q => q.Order).Select(q => new MockExamQuestionItem(q, number++)).ToList();
+        return new ExamSession(exam.Id, exam.Title, exam.DurationMinutes, questions, [new MockExamIndexGroup(null, questions)]);
+    }
+
+    private static ExamSession ToSession(OfficialExamAttemptResponse exam)
+    {
+        var cases = exam.Cases.ToDictionary(c => c.Code, c => new ExamCaseBlock(c.Title, c.Statement));
+        var partTitles = exam.Parts.ToDictionary(p => p.Number, p => p.Title);
+        var questions = new List<MockExamQuestionItem>();
+        var groups = new List<MockExamIndexGroup>();
+        var previousPart = (int?)null;
+        foreach (var question in exam.Questions.OrderBy(q => q.Order))
+        {
+            var partTitle = partTitles.GetValueOrDefault(question.Part) ?? OfficialExamTexts.PartName(question.Part);
+            var startsPart = previousPart != question.Part;
+            previousPart = question.Part;
+            var block = question.CaseCode is { } code ? cases.GetValueOrDefault(code) : null;
+            var item = new MockExamQuestionItem(question, startsPart ? partTitle : null, block);
+            questions.Add(item);
+            if (startsPart)
+            {
+                groups.Add(new MockExamIndexGroup(partTitle, [item]));
+            }
+            else
+            {
+                // Groups are immutable records: replace the last one with the question added.
+                var last = groups[^1];
+                groups[^1] = last with { Questions = [.. last.Questions, item] };
+            }
+        }
+
+        return new ExamSession(exam.Id, exam.Title, exam.DurationMinutes, questions, groups);
+    }
+
+    private void Apply(ExamSession exam)
+    {
+        _attemptId = exam.Id;
         _durationMinutes = exam.DurationMinutes;
-        _penaltyRatio = exam.PenaltyRatio;
         Title = exam.Title;
 
         // The deadline is local: it does not depend on the server clock and keeps running in the background.
@@ -411,10 +563,15 @@ public sealed partial class MockExamViewModel(
         RemainingDescription = MockExamTexts.RemainingDescription(TimeSpan.FromMinutes(exam.DurationMinutes));
 
         Questions.Clear();
-        var number = 1;
-        foreach (var question in exam.Questions.OrderBy(q => q.Order))
+        foreach (var question in exam.Questions)
         {
-            Questions.Add(new MockExamQuestionItem(question, number++));
+            Questions.Add(question);
+        }
+
+        IndexGroups.Clear();
+        foreach (var group in exam.IndexGroups)
+        {
+            IndexGroups.Add(group);
         }
 
         GoTo(0);
@@ -504,7 +661,7 @@ public sealed partial class MockExamViewModel(
         RemainingDescription = MockExamTexts.RemainingDescription(TimeSpan.Zero);
         IsTimeLow = true;
         IsLocked = true;
-        Announce(MockExamTexts.TimeUp);
+        Announce(IsOfficial ? "Tiempo agotado. Entregando el examen." : MockExamTexts.TimeUp);
         _ = SubmitCoreAsync();
     }
 
@@ -533,7 +690,9 @@ public sealed partial class MockExamViewModel(
     private void UpdateProgress()
     {
         var answered = Questions.Count(q => q.IsAnswered);
-        PositionText = MockExamTexts.Position(CurrentIndex + 1, Questions.Count);
+        PositionText = IsOfficial
+            ? OfficialExamTexts.Position(CurrentIndex + 1, Questions.Count)
+            : MockExamTexts.Position(CurrentIndex + 1, Questions.Count);
         AnsweredText = MockExamTexts.Answered(answered, Questions.Count);
         AnsweredProgress = Questions.Count == 0 ? 0 : (double)answered / Questions.Count;
         ClearAnswerCommand.NotifyCanExecuteChanged();
@@ -553,6 +712,7 @@ public sealed partial class MockExamViewModel(
 
         CurrentQuestion = Questions[index];
         CurrentQuestion.IsCurrent = true;
+        CurrentQuestion.Case?.MarkShown();
         CurrentIndex = index;
         UpdateProgress();
     }
@@ -615,17 +775,8 @@ public sealed partial class MockExamViewModel(
                 .Where(q => q.SelectedOptionId is not null)
                 .Select(q => new MockExamAnswer(q.Id, q.SelectedOptionId!.Value))
                 .ToList();
-            try
-            {
-                var response = await api.SubmitMockExamAsync(_mockExamId, new SubmitMockExamRequest(answers), CancellationToken.None);
-                ShowResult(response.Result, response.XpGained);
-            }
-            catch (ApiException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
-            {
-                // Already submitted: the previous response was lost. Read the result instead.
-                var result = await api.GetMockExamResultAsync(_mockExamId, CancellationToken.None);
-                ShowResult(result, null);
-            }
+            var (result, xpGained) = await SendAsync(new SubmitMockExamRequest(answers));
+            ShowResult(result, xpGained);
         }
         catch (Exception ex)
         {
@@ -639,16 +790,99 @@ public sealed partial class MockExamViewModel(
         }
     }
 
-    private void ShowResult(MockExamResultResponse result, int? xpGained)
+    /// <summary>Sends the answers of the running exam, whichever kind it is, and returns the result in the common shape.</summary>
+    private async Task<(ExamResult Result, int? XpGained)> SendAsync(SubmitMockExamRequest request)
+    {
+        try
+        {
+            if (IsOfficial)
+            {
+                var official = await api.SubmitOfficialExamAsync(_attemptId, request, CancellationToken.None);
+                return (ToResult(official.Result), official.XpGained);
+            }
+
+            var mock = await api.SubmitMockExamAsync(_attemptId, request, CancellationToken.None);
+            return (ToResult(mock.Result), mock.XpGained);
+        }
+        catch (ApiException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
+        {
+            // Already submitted: the previous response was lost. Read the result instead.
+            return IsOfficial
+                ? (ToResult(await api.GetOfficialExamResultAsync(_attemptId, CancellationToken.None)), null)
+                : (ToResult(await api.GetMockExamResultAsync(_attemptId, CancellationToken.None)), null);
+        }
+    }
+
+    /// <summary>What both kinds of result have in common, with the texts ready to show. Parts and sources are empty in a mock exam.</summary>
+    private sealed record ExamResult(
+        string Title,
+        DateTimeOffset StartedAt,
+        DateTimeOffset FinishedAt,
+        bool SubmittedLate,
+        bool Passed,
+        string ScoreText,
+        string PassScoreText,
+        string NotPassedReason,
+        string BreakdownText,
+        string NetText,
+        IReadOnlyList<OfficialPartResultLine> Parts,
+        IReadOnlyList<ExamSourceLink> Sources,
+        IReadOnlyList<MockExamResultLine> Lines);
+
+    private static ExamResult ToResult(MockExamResultResponse result) => new(
+        result.Title,
+        result.StartedAt,
+        result.FinishedAt,
+        result.SubmittedLate,
+        result.Passed,
+        MockExamTexts.ScoreLine(result.Score, result.MaxScore),
+        $"Nota para aprobar: {MockExamTexts.Number(result.PassScore)}",
+        string.Empty,
+        MockExamTexts.Breakdown(result.CorrectCount, result.IncorrectCount, result.BlankCount),
+        MockExamTexts.NetCalculation(result.CorrectCount, result.IncorrectCount, result.PenaltyRatio),
+        [],
+        [],
+        [.. result.Items.OrderBy(i => i.Order).Select(ToLine)]);
+
+    private static ExamResult ToResult(OfficialExamResultResponse result)
+    {
+        var cases = result.Cases.ToDictionary(c => c.Code, c => c.Title);
+        return new ExamResult(
+            result.Title,
+            result.StartedAt,
+            result.FinishedAt,
+            result.SubmittedLate,
+            result.Passed,
+            OfficialExamTexts.ScoreLine(result.Score, result.MaxScore),
+            OfficialExamTexts.PassRequirement(result.PassScore, result.Parts.Any(p => p.PassScore is not null)),
+            OfficialExamTexts.NotPassedReason(result),
+            string.Empty,
+            string.Empty,
+            [.. result.Parts.OrderBy(p => p.Number).Select(p => new OfficialPartResultLine(
+                OfficialExamTexts.PartSummary(p),
+                OfficialExamTexts.PartCalculation(p),
+                OfficialExamTexts.PartMinimumState(p)))],
+            [.. result.Sources.Select(s => new ExamSourceLink(s.Label, s.Url))],
+            [.. result.Items.OrderBy(i => i.Order).Select(i => ToLine(i, cases))]);
+    }
+
+    private void ShowResult(ExamResult result, int? xpGained)
     {
         StopTimer();
         IsTimeLow = false;
-        ScoreText = MockExamTexts.ScoreLine(result.Score, result.MaxScore);
+        ScoreText = result.ScoreText;
         IsPassed = result.Passed;
-        PassedText = result.Passed ? "Apto" : "No apto";
-        PassScoreText = $"Nota para aprobar: {MockExamTexts.Number(result.PassScore)}";
-        BreakdownText = MockExamTexts.Breakdown(result.CorrectCount, result.IncorrectCount, result.BlankCount);
-        NetText = MockExamTexts.NetCalculation(result.CorrectCount, result.IncorrectCount, result.PenaltyRatio);
+        PassedText = result.Passed ? OfficialExamTexts.Passed : OfficialExamTexts.NotPassed;
+        PassScoreText = result.PassScoreText;
+        NotPassedReason = result.NotPassedReason;
+        BreakdownText = result.BreakdownText;
+        NetText = result.NetText;
+        PartLines = result.Parts;
+        Sources = result.Sources;
+        OnPropertyChanged(nameof(PartLines));
+        OnPropertyChanged(nameof(Sources));
+        OnPropertyChanged(nameof(HasSources));
+
         // Network latency can put FinishedAt a few seconds past the limit; only a late submission shows more than the limit.
         var duration = TimeSpan.FromMinutes(_durationMinutes);
         var used = TimeSpan.FromTicks(Math.Max(0, (result.FinishedAt - result.StartedAt).Ticks));
@@ -660,36 +894,101 @@ public sealed partial class MockExamViewModel(
         TimeText = MockExamTexts.TimeUsed(used, _durationMinutes);
         IsLate = result.SubmittedLate;
         XpText = xpGained is > 0 ? $"+{xpGained} XP" : string.Empty;
-        ResultLines = [.. result.Items.OrderBy(i => i.Order).Select(ToLine)];
+        ResultLines = result.Lines;
         Title = result.Title;
 
         IsRunning = false;
         IsFinished = true;
-        Announce($"Simulacro entregado. Nota {ScoreText}. {PassedText}.");
+        Announce($"{(IsOfficial ? "Examen" : "Simulacro")} entregado. Nota {ScoreText}. {PassedText}.");
+    }
+
+    private static string DescribeOption(IReadOnlyList<QuizOptionResponse> allOptions, Guid id)
+    {
+        var options = allOptions.OrderBy(o => o.Order).Select((o, i) => (o.Id, Letter: ((char)('A' + i)).ToString(), o.Text));
+        var option = options.FirstOrDefault(o => o.Id == id);
+        return option.Letter is null ? string.Empty : $"{option.Letter}. {option.Text}";
     }
 
     private static MockExamResultLine ToLine(MockExamResultItem item)
     {
-        var options = item.Options.OrderBy(o => o.Order).Select((o, i) => (o.Id, Letter: ((char)('A' + i)).ToString(), o.Text)).ToList();
-        string Describe(Guid id)
-        {
-            var option = options.FirstOrDefault(o => o.Id == id);
-            return option.Letter is null ? string.Empty : $"{option.Letter}. {option.Text}";
-        }
-
-        var yours = item.SelectedOptionId is { } selected ? $"Tu respuesta: {Describe(selected)}" : "Sin respuesta";
+        var yours = item.SelectedOptionId is { } selected ? $"Tu respuesta: {DescribeOption(item.Options, selected)}" : "Sin respuesta";
         return new MockExamResultLine(
             item.Order + 1,
             item.Statement,
             item.Outcome,
             MockExamTexts.Outcome(item.Outcome),
             yours,
-            $"Respuesta correcta: {Describe(item.CorrectOptionId)}",
+            $"Respuesta correcta: {DescribeOption(item.Options, item.CorrectOptionId)}",
             item.Outcome != "Correct",
             item.Explanation,
-            $"Fuente: {item.LegalReference}");
+            $"Fuente: {item.LegalReference}",
+            SourceUrl: item.SourceUrl,
+            SourceChangeNotice: SourceChangeTexts.NoticeOrNull(item.SourceChangedOn));
     }
 
+    private static MockExamResultLine ToLine(OfficialExamResultItem item, IReadOnlyDictionary<string, string> caseTitles)
+    {
+        var yours = item.SelectedOptionId is { } selected ? $"Tu respuesta: {DescribeOption(item.Options, selected)}" : "Sin respuesta";
+        return new MockExamResultLine(
+            item.Number,
+            item.Statement,
+            item.Outcome,
+            OfficialExamTexts.Outcome(item.Outcome),
+            yours,
+            $"Respuesta correcta: {DescribeOption(item.Options, item.CorrectOptionId)}",
+            item.Outcome != "Correct",
+            item.Explanation,
+            $"Fuente: {item.LegalReference}",
+            item.IsReserve,
+            item.CaseCode is { } code ? caseTitles.GetValueOrDefault(code) : null,
+            string.IsNullOrWhiteSpace(item.OutdatedNote) ? null : OfficialExamTexts.Outdated(item.OutdatedNote),
+            item.SourceUrl,
+            SourceChangeTexts.NoticeOrNull(item.SourceChangedOn));
+    }
+
+    /// <summary>Opens a source of the official exam in the system browser. Only https links are opened.</summary>
+    [RelayCommand]
+    private async Task OpenSourceAsync(ExamSourceLink source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+
+        if (!Uri.TryCreate(source.Url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
+        {
+            ErrorMessage = OfficialExamTexts.SourceOpenFailed;
+            return;
+        }
+
+        try
+        {
+            await linkOpener.OpenAsync(uri);
+        }
+        catch (Exception ex)
+        {
+            LogOpenSourceFailed(ex, ex.GetType().FullName);
+            ErrorMessage = OfficialExamTexts.SourceOpenFailed;
+        }
+    }
+
+    /// <summary>Opens the link to the legal source of a question in the system browser. Only allowed https links are opened.</summary>
+    [RelayCommand]
+    private async Task OpenSourceUrlAsync(string? url)
+    {
+        if (!SourceLinkTexts.TryGetUri(url, out var uri))
+        {
+            await dialogs.AlertAsync(SourceLinkTexts.OpenFailedTitle, SourceLinkTexts.OpenFailed);
+            return;
+        }
+
+        try
+        {
+            await linkOpener.OpenAsync(uri);
+        }
+        catch (Exception ex)
+        {
+            LogOpenSourceFailed(ex, ex.GetType().FullName);
+            await dialogs.AlertAsync(SourceLinkTexts.OpenFailedTitle, SourceLinkTexts.OpenFailed);
+        }
+    }
     // ---- Leaving ----
 
     /// <summary>Back button (toolbar and Android): asks first while the mock exam is in progress.</summary>
@@ -708,7 +1007,7 @@ public sealed partial class MockExamViewModel(
             if (IsRunning)
             {
                 var leave = await dialogs.ConfirmAsync(
-                    "¿Salir del simulacro?",
+                    IsOfficial ? "¿Salir del examen?" : "¿Salir del simulacro?",
                     "No se guardará y no contará.",
                     "Salir",
                     "Seguir");
@@ -736,6 +1035,9 @@ public sealed partial class MockExamViewModel(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not create the mock exam ({ExceptionType})")]
     private partial void LogCreateFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not open an official exam source ({ExceptionType})")]
+    private partial void LogOpenSourceFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not submit the mock exam ({ExceptionType})")]
     private partial void LogSubmitFailed(Exception exception, string? exceptionType);

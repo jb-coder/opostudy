@@ -143,8 +143,9 @@ internal static class MockExamsEndpoints
         var questionIds = await db.Questions
             .Where(q => q.IsActive
                 && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId && t.Section != null && sections.Contains(t.Section)))
+            .OrderBy(q => q.SourceChangedOn != null)
+            .ThenBy(_ => EF.Functions.Random())
             .Select(q => q.Id)
-            .OrderBy(_ => EF.Functions.Random())
             .Take(rules.QuestionCount)
             .ToListAsync(cancellationToken);
         if (questionIds.Count < rules.QuestionCount)
@@ -291,7 +292,9 @@ internal static class MockExamsEndpoints
                     question.CorrectOption.Id,
                     outcome,
                     question.Explanation,
-                    question.LegalReference);
+                    question.LegalReference,
+                    question.SourceUrl,
+                    question.SourceChangedOn);
             })
             .ToList();
 

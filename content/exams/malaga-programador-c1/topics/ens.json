@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 12.6 dispone que la política de seguridad «se establecerá de acuerdo con los principios básicos señalados en el capítulo II y se desarrollará aplicando los siguientes requisitos mínimos», y la letra d) es «Profesionalidad». Las otras tres opciones son principios básicos del artículo 5, que inspiran la política pero no son requisitos mínimos.",
-      "legalReference": "RD 311/2022 (ENS), art. 12.6"
+      "legalReference": "RD 311/2022 (ENS), art. 12.6",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a1-4"
     },
     {
       "key": "malaga-programador-c1/ens/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 9.2 dispone que «Las líneas de defensa han de estar constituidas por medidas de naturaleza organizativa, física y lógica». Las demás clasificaciones no figuran en el precepto.",
-      "legalReference": "RD 311/2022 (ENS), art. 9.2"
+      "legalReference": "RD 311/2022 (ENS), art. 9.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a9"
     },
     {
       "key": "malaga-programador-c1/ens/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 13.3 establece que «El responsable de la seguridad será distinto del responsable del sistema, no debiendo existir dependencia jerárquica entre ambos». Solo cuando la ausencia justificada de recursos lo haga necesario caben situaciones excepcionales, y entonces deben aplicarse medidas compensatorias. Por eso no basta con que la política lo prevea ni cabe ninguna dependencia jerárquica, en un sentido o en otro.",
-      "legalReference": "RD 311/2022 (ENS), art. 13.3"
+      "legalReference": "RD 311/2022 (ENS), art. 13.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a1-5"
     },
     {
       "key": "malaga-programador-c1/ens/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 12.5 prevé que los municipios podrán disponer de una política de seguridad común «elaborada por la entidad local comarcal o provincial que asuma la responsabilidad de la seguridad de la información de los sistemas municipales». La norma no atribuye esa elaboración a la comunidad autónoma, a un órgano estatal ni a un convenio entre municipios.",
-      "legalReference": "RD 311/2022 (ENS), art. 12.5"
+      "legalReference": "RD 311/2022 (ENS), art. 12.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a1-4"
     },
     {
       "key": "malaga-programador-c1/ens/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El anexo I (apartado 4) dispone que «Un sistema de información será de categoría MEDIA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad MEDIO, y ninguna alcanza un nivel de seguridad superior». La categoría la marca la dimensión de mayor nivel; no depende de cuántas dimensiones haya en cada nivel ni de sumarlas.",
-      "legalReference": "RD 311/2022 (ENS), anexo I, apartado 4.1.b)"
+      "legalReference": "RD 311/2022 (ENS), anexo I, apartado 4.1.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai"
     },
     {
       "key": "malaga-programador-c1/ens/0006",
@@ -144,7 +149,8 @@
         }
       ],
       "explanation": "El artículo 41.1 atribuye la facultad de efectuar las valoraciones del artículo 40, y su posterior modificación, «al responsable o responsables de la información o servicios afectados». Con base en ellas, el artículo 41.2 deja la determinación de la categoría del sistema al responsable de la seguridad. Ni el responsable del sistema, ni el CCN, ni el órgano que aprueba la política tienen esa facultad.",
-      "legalReference": "RD 311/2022 (ENS), art. 41.1"
+      "legalReference": "RD 311/2022 (ENS), art. 41.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a4-3"
     },
     {
       "key": "malaga-programador-c1/ens/0007",
@@ -168,7 +174,8 @@
         }
       ],
       "explanation": "El artículo 28.2 dispone que «La relación de medidas de seguridad seleccionadas se formalizará en un documento denominado Declaración de Aplicabilidad, firmado por el responsable de la seguridad». La declaración de conformidad manifiesta el cumplimiento del ENS (artículo 38), la política de seguridad recoge las directrices con las que la organización gestiona y protege la información (artículo 12.1) y los perfiles de cumplimiento específicos comprenden el conjunto de medidas que, a partir del análisis de riesgos, «resulten idóneas para una concreta categoría de seguridad» (artículo 30.1).",
-      "legalReference": "RD 311/2022 (ENS), art. 28.2"
+      "legalReference": "RD 311/2022 (ENS), art. 28.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a2-10"
     },
     {
       "key": "malaga-programador-c1/ens/0008",
@@ -192,7 +199,8 @@
         }
       ],
       "explanation": "La medida mp.s.4.1 dispone que «Se planificará y dotará al sistema de capacidad suficiente para atender con holgura a la carga prevista». Es una medida preventiva basada en el dimensionamiento del sistema. Las demás opciones no figuran en esa medida: ni la redundancia, ni el bloqueo general de usuarios no autenticados, ni el registro de la actividad durante un año.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, mp.s.4.1"
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.s.4.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     },
     {
       "key": "malaga-programador-c1/ens/0009",
@@ -216,7 +224,8 @@
         }
       ],
       "explanation": "El artículo 38.1 señala que «los sistemas de categoría MEDIA o ALTA precisarán de una auditoría para la certificación de su conformidad», mientras que los de categoría BÁSICA «solo requerirán de una autoevaluación para su declaración de la conformidad». La validación de perfiles corresponde al CCN en otro contexto, y la evaluación de impacto pertenece a la normativa de protección de datos.",
-      "legalReference": "RD 311/2022 (ENS), art. 38.1"
+      "legalReference": "RD 311/2022 (ENS), art. 38.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-10"
     },
     {
       "key": "malaga-programador-c1/ens/0010",
@@ -240,7 +249,8 @@
         }
       ],
       "explanation": "El artículo 33.2 dispone que las entidades del sector público notificarán al CCN «aquellos incidentes que tengan un impacto significativo en la seguridad de los sistemas de información concernidos», de acuerdo con la correspondiente Instrucción Técnica de Seguridad. El criterio es el impacto, no la categoría del sistema, quién detecte el incidente ni la afectación a datos personales.",
-      "legalReference": "RD 311/2022 (ENS), art. 33.2"
+      "legalReference": "RD 311/2022 (ENS), art. 33.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-5"
     },
     {
       "key": "malaga-programador-c1/ens/0011",
@@ -264,7 +274,8 @@
         }
       ],
       "explanation": "El artículo 1.3 dispone que lo regulado en el real decreto, «por cuanto afecta a los sistemas de información utilizados para la prestación de los servicios públicos, deberá considerarse comprendido en los recursos y procedimientos integrantes del Sistema de Seguridad Nacional recogidos en la Ley 36/2015, de 28 de septiembre, de Seguridad Nacional». Las demás denominaciones no figuran en el precepto.",
-      "legalReference": "RD 311/2022 (ENS), art. 1.3"
+      "legalReference": "RD 311/2022 (ENS), art. 1.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a1"
     },
     {
       "key": "malaga-programador-c1/ens/0012",
@@ -288,7 +299,8 @@
         }
       ],
       "explanation": "El artículo 11.3 establece que «La política de seguridad de la organización detallará las atribuciones de cada responsable y los mecanismos de coordinación y resolución de conflictos». El precepto no menciona criterios de sustitución, regímenes disciplinarios ni medios presupuestarios.",
-      "legalReference": "RD 311/2022 (ENS), art. 11.3"
+      "legalReference": "RD 311/2022 (ENS), art. 11.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a1-3"
     },
     {
       "key": "malaga-programador-c1/ens/0013",
@@ -312,7 +324,8 @@
         }
       ],
       "explanation": "El artículo 4 remite al glosario del anexo IV para las definiciones, y este define el área controlada como la «zona o área en la que una organización considera cumplidas las medidas de seguridad físicas y procedimentales requeridas para la protección de la información y los sistemas de información ubicados en ella». Las demás parejas de adjetivos no figuran en la definición.",
-      "legalReference": "RD 311/2022 (ENS), art. 4 y anexo IV (glosario), «Área controlada»"
+      "legalReference": "RD 311/2022 (ENS), art. 4 y anexo IV (glosario), «Área controlada»",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a4"
     },
     {
       "key": "malaga-programador-c1/ens/0014",
@@ -336,7 +349,8 @@
         }
       ],
       "explanation": "El artículo 12.7 dispone que los requisitos mínimos «se exigirán en proporción a los riesgos identificados en cada sistema, de conformidad con lo dispuesto en el artículo 28, alguno de los cuales podrá obviarse en sistemas sin riesgos significativos». El precepto no vincula esa excepción al tratamiento de datos personales, a la conexión con redes públicas ni al tamaño de la entidad.",
-      "legalReference": "RD 311/2022 (ENS), art. 12.7"
+      "legalReference": "RD 311/2022 (ENS), art. 12.7",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a1-4"
     },
     {
       "key": "malaga-programador-c1/ens/0015",
@@ -360,7 +374,8 @@
         }
       ],
       "explanation": "El artículo 21.1 establece que la inclusión de cualquier elemento físico o lógico en el catálogo actualizado de activos del sistema, o su modificación, «requerirá autorización formal previa». No bastan un informe previo del comité, una notificación posterior ni una evaluación posterior.",
-      "legalReference": "RD 311/2022 (ENS), art. 21.1"
+      "legalReference": "RD 311/2022 (ENS), art. 21.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a2-3"
     },
     {
       "key": "malaga-programador-c1/ens/0016",
@@ -384,7 +399,8 @@
         }
       ],
       "explanation": "El artículo 13.5 dispone que, en el caso de servicios externalizados, «salvo por causa justificada y documentada, la organización prestataria de dichos servicios deberá designar un POC (Punto o Persona de Contacto) para la seguridad de la información tratada y el servicio prestado». El auditor externo, el delegado de protección de datos y el comité conjunto no figuran en ese apartado.",
-      "legalReference": "RD 311/2022 (ENS), art. 13.5"
+      "legalReference": "RD 311/2022 (ENS), art. 13.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a1-5"
     },
     {
       "key": "malaga-programador-c1/ens/0017",
@@ -408,7 +424,8 @@
         }
       ],
       "explanation": "El artículo 28.3 admite medidas compensatorias «siempre y cuando se justifique documentalmente que protegen, igual o mejor, del riesgo sobre los activos (anexo I) y se satisfacen los principios básicos y los requisitos mínimos previstos en los capítulos II y III». No exige la validación previa del CCN ni un ahorro de costes, y el conjunto lo aprueba formalmente el responsable de la seguridad, no el del sistema.",
-      "legalReference": "RD 311/2022 (ENS), art. 28.3"
+      "legalReference": "RD 311/2022 (ENS), art. 28.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a2-10"
     },
     {
       "key": "malaga-programador-c1/ens/0018",
@@ -432,7 +449,8 @@
         }
       ],
       "explanation": "La medida mp.if.7.1 dispone que «Se llevará un registro pormenorizado de cualquier entrada y salida de equipamiento esencial, incluyendo la identificación de la persona que autoriza el movimiento». No exige identificar a quien lo traslada, a quien lo recibe ni a quien gestiona el inventario.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, mp.if.7.1"
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.if.7.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     },
     {
       "key": "malaga-programador-c1/ens/0019",
@@ -456,7 +474,8 @@
         }
       ],
       "explanation": "La medida mp.info.5.1 dispone que «se retirará de estos toda la información adicional contenida en campos ocultos, metadatos, comentarios o revisiones anteriores, salvo cuando dicha información sea pertinente para el receptor del documento». Los encabezados, los estilos, las imágenes y las tablas no figuran en la medida.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, mp.info.5.1"
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.info.5.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     },
     {
       "key": "malaga-programador-c1/ens/0020",
@@ -480,7 +499,8 @@
         }
       ],
       "explanation": "La medida mp.eq.2.1 dispone que «El puesto de trabajo se bloqueará al cabo de un tiempo prudencial de inactividad, requiriendo una nueva autenticación del usuario para reanudar la actividad en curso». El refuerzo R1 añade la cancelación de las sesiones abiertas pasado un tiempo superior, pero ninguna medida exige permiso ni confirmación de terceros.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, mp.eq.2.1"
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.eq.2.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     },
     {
       "key": "malaga-programador-c1/ens/0021",
@@ -504,7 +524,8 @@
         }
       ],
       "explanation": "El artículo 33.6 dispone que «Tras un incidente de seguridad, el CCN-CERT determinará técnicamente el riesgo de reconexión del sistema o sistemas afectados, indicando los procedimientos a seguir y las salvaguardas a implementar». La categoría del sistema, la responsabilidad de la entidad y el plazo de conservación de los registros no figuran entre esas determinaciones.",
-      "legalReference": "RD 311/2022 (ENS), art. 33.6"
+      "legalReference": "RD 311/2022 (ENS), art. 33.6",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-5"
     },
     {
       "key": "malaga-programador-c1/ens/0022",
@@ -576,7 +597,8 @@
         }
       ],
       "explanation": "El artículo 38.2 dispone que los sujetos responsables de los sistemas «darán publicidad, en los correspondientes portales de internet o sedes electrónicas a las declaraciones y certificaciones de conformidad con el ENS». El precepto no prevé su publicación en diarios o boletines oficiales ni en los registros electrónicos de la entidad.",
-      "legalReference": "RD 311/2022 (ENS), art. 38.2"
+      "legalReference": "RD 311/2022 (ENS), art. 38.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#a3-10"
     },
     {
       "key": "malaga-programador-c1/ens/0025",

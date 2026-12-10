@@ -531,3 +531,6 @@ GoogleService-Info.plist
 *.db-shm
 *.db-wal
 backups/
+
+# Source-link script cache (BOE API responses)
+tools/source-links/.cache/

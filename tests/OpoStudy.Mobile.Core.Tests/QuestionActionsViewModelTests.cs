@@ -47,6 +47,7 @@ public sealed class QuizQuestionActionsViewModelTests
             _offline.Quizzes,
             _offline.Synchronizer,
             _offline.State,
+            Substitute.For<IExternalLinkOpener>(),
             NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test" });
         return sut;
@@ -59,7 +60,8 @@ public sealed class QuizQuestionActionsViewModelTests
             $"Statement {order}",
             [.. Enumerable.Range(1, 3).Select(i => new QuizOptionResponse(Guid.NewGuid(), i, $"Option {i}"))],
             null,
-            bookmarked);
+            bookmarked,
+            null);
 
     private QuizResponse Quiz(params QuizQuestionResponse[] questions) =>
         new(_quizId, Guid.NewGuid(), null, "Random", DateTimeOffset.UtcNow, null, 0, 0, questions);
@@ -149,7 +151,7 @@ public sealed class QuizQuestionActionsViewModelTests
         _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
             .Returns(new AnswerFeedbackResponse(
                 first.QuestionId,
-                new AnswerFeedback(optionId, true, optionId, "E", "R"),
+                new AnswerFeedback(optionId, true, optionId, "E", "R", null),
                 false,
                 1,
                 0,

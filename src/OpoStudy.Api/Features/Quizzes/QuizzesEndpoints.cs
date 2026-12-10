@@ -230,8 +230,8 @@ internal static class QuizzesEndpoints
         var query = db.QuizAttempts
             .AsNoTracking()
             .Where(a => a.UserId == userId)
-            // Mock exams have their own routes and cannot be resumed as a quiz (spec 0033).
-            .Where(a => a.Mode != QuizMode.MockExam);
+            // Mock exams and official exams have their own routes and cannot be resumed as a quiz (specs 0033 and 0060).
+            .Where(a => a.Mode != QuizMode.MockExam && a.Mode != QuizMode.OfficialExam);
 
         if (startedOnly)
         {
@@ -362,7 +362,8 @@ internal static class QuizzesEndpoints
             result.IsCorrect,
             result.CorrectOptionId,
             question.Explanation,
-            question.LegalReference);
+            question.LegalReference,
+            question.SourceUrl);
         return TypedResults.Ok(new AnswerFeedbackResponse(
             question.Id,
             feedback,
@@ -577,7 +578,8 @@ internal static class QuizzesEndpoints
                         answer.IsCorrect == true,
                         question.CorrectOption.Id,
                         question.Explanation,
-                        question.LegalReference)
+                        question.LegalReference,
+                        question.SourceUrl)
                     : null;
                 return new QuizQuestionResponse(
                     question.Id,
@@ -585,7 +587,8 @@ internal static class QuizzesEndpoints
                     question.Statement,
                     [.. question.Options.Select(o => new QuizOptionResponse(o.Id, o.Order, o.Text))],
                     feedback,
-                    bookmarked.Contains(question.Id));
+                    bookmarked.Contains(question.Id),
+                    question.SourceChangedOn);
             })
             .ToList();
 

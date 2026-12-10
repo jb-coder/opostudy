@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 
 using OpoStudy.Contracts.MockExams;
+using OpoStudy.Contracts.OfficialExams;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.MockExams;
 using OpoStudy.Mobile.Core.Navigation;
@@ -74,6 +75,29 @@ public sealed partial class ExerciseItem(ExamExerciseResponse exercise, string p
     }
 }
 
+/// <summary>An official exam as shown in the list: texts ready to bind, nothing to edit (the pass score is the one of the call).</summary>
+public sealed class OfficialExamItem(OfficialExamSummaryResponse exam)
+{
+    public OfficialExamSummaryResponse Exam { get; } = exam;
+
+    public Guid Id => Exam.Id;
+
+    public string Title => Exam.Title;
+
+    public string Subtitle => OfficialExamTexts.Subtitle(Exam.Organization, Exam.HeldOn);
+
+    public string Details => OfficialExamTexts.Details(Exam.QuestionCount, Exam.ReserveCount, Exam.DurationMinutes, Exam.MaxScore);
+
+    /// <summary>One line, or one per part when the parts penalize differently.</summary>
+    public string PenaltyText => string.Join('\n', OfficialExamTexts.PenaltyLines(Exam.Parts));
+
+    public string PassText => OfficialExamTexts.PassRequirement(Exam.PassScore, Exam.Parts.Any(p => p.PassScore is not null));
+
+    public string BestAttemptText => OfficialExamTexts.BestAttempt(Exam.BestAttempt, Exam.MaxScore);
+
+    public string StartDescription => $"Empezar {Exam.Title}";
+}
+
 /// <summary>Exercises of an exam: choose one and its pass score to start a mock exam.</summary>
 public sealed partial class MockExamsViewModel(
     IOpoStudyApi api,
@@ -89,6 +113,19 @@ public sealed partial class MockExamsViewModel(
     private Guid _examId;
 
     public ObservableCollection<ExerciseItem> Exercises { get; } = [];
+
+    public ObservableCollection<OfficialExamItem> OfficialExams { get; } = [];
+
+    /// <summary>The official exams failed to load: the error and its retry show only in their section.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasOfficialError))]
+    [NotifyPropertyChangedFor(nameof(ShowOfficialSection))]
+    public partial string? OfficialErrorMessage { get; set; }
+
+    public bool HasOfficialError => !string.IsNullOrEmpty(OfficialErrorMessage);
+
+    /// <summary>The section is hidden when there is no official exam (and no error to report).</summary>
+    public bool ShowOfficialSection => OfficialExams.Count > 0 || HasOfficialError;
 
     [ObservableProperty]
     public partial string ExamName { get; set; } = string.Empty;
@@ -135,6 +172,7 @@ public sealed partial class MockExamsViewModel(
     {
         RefreshCommand.NotifyCanExecuteChanged();
         StartCommand.NotifyCanExecuteChanged();
+        StartOfficialCommand.NotifyCanExecuteChanged();
     }
 
     private void ShowNeedsConnection()
@@ -143,6 +181,7 @@ public sealed partial class MockExamsViewModel(
         IsEmpty = false;
         ErrorMessage = null;
         Exercises.Clear();
+        ClearOfficialExams();
         Announce(MockExamTexts.NeedsConnection);
     }
 
@@ -157,6 +196,9 @@ public sealed partial class MockExamsViewModel(
         }
 
         IsBusy = true;
+
+        // Both lists load at the same time; the official one never throws, its failure is reported in its own section.
+        var officialTask = LoadOfficialExamsAsync(cancellationToken);
         try
         {
             var exercises = await api.GetExercisesAsync(_examId, cancellationToken);
@@ -173,6 +215,8 @@ public sealed partial class MockExamsViewModel(
             {
                 Announce(MockExamTexts.Empty);
             }
+
+            ApplyOfficialExams(await officialTask);
         }
         catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
         {
@@ -185,11 +229,57 @@ public sealed partial class MockExamsViewModel(
             LogLoadFailed(ex, ex.GetType().FullName);
             IsEmpty = false;
             ErrorMessage = ApiErrorMessages.From(ex);
+            ApplyOfficialExams(await officialTask);
         }
         finally
         {
             IsBusy = false;
         }
+    }
+
+    private async Task<(IReadOnlyList<OfficialExamSummaryResponse>? Exams, Exception? Error)> LoadOfficialExamsAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            return (await api.GetOfficialExamsAsync(_examId, cancellationToken), null);
+        }
+        catch (Exception ex)
+        {
+            return (null, ex);
+        }
+    }
+
+    private void ApplyOfficialExams((IReadOnlyList<OfficialExamSummaryResponse>? Exams, Exception? Error) loaded)
+    {
+        if (loaded.Error is { } error)
+        {
+            if (error is OperationCanceledException)
+            {
+                return;
+            }
+
+            LogOfficialLoadFailed(error, error.GetType().FullName);
+            OfficialExams.Clear();
+            OfficialErrorMessage = ApiErrorMessages.From(error);
+            OnPropertyChanged(nameof(ShowOfficialSection));
+            return;
+        }
+
+        OfficialErrorMessage = null;
+        OfficialExams.Clear();
+        foreach (var exam in loaded.Exams ?? [])
+        {
+            OfficialExams.Add(new OfficialExamItem(exam));
+        }
+
+        OnPropertyChanged(nameof(ShowOfficialSection));
+    }
+
+    private void ClearOfficialExams()
+    {
+        OfficialExams.Clear();
+        OfficialErrorMessage = null;
+        OnPropertyChanged(nameof(ShowOfficialSection));
     }
 
     /// <summary>The last pass score used in the exercise, or the default one.</summary>
@@ -247,7 +337,46 @@ public sealed partial class MockExamsViewModel(
         }
     }
 
+    [RelayCommand(CanExecute = nameof(CanStartOfficial))]
+    private async Task StartOfficialAsync(OfficialExamItem item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+
+        if (OfflineState.IsOffline)
+        {
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            var exam = item.Exam;
+            var confirmed = await dialogs.ConfirmAsync(
+                exam.Title,
+                OfficialExamTexts.StartConfirmation(exam.DurationMinutes, exam.QuestionCount, exam.ReserveCount),
+                "Empezar",
+                "Cancelar");
+            if (!confirmed)
+            {
+                return;
+            }
+
+            await navigation.GoToAsync(
+                Routes.MockExam,
+                new Dictionary<string, object> { [QueryKeys.OfficialExamId] = exam.Id });
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private bool CanStartOfficial(OfficialExamItem? item) => IsNotBusy && item is not null;
+
     private bool CanStart(ExerciseItem? item) => IsNotBusy && item is { IsAvailable: true };
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the official exams ({ExceptionType})")]
+    private partial void LogOfficialLoadFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the exercises ({ExceptionType})")]
     private partial void LogLoadFailed(Exception exception, string? exceptionType);

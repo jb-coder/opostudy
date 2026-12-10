@@ -9,6 +9,7 @@ using NSubstitute.ExceptionExtensions;
 using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
@@ -31,6 +32,8 @@ public sealed class MockExamViewModelTests
 
     private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
 
+    private readonly IExternalLinkOpener _linkOpener = Substitute.For<IExternalLinkOpener>();
+
     private readonly FakeTimeProvider _time = new(Start);
 
     private readonly Guid _examId = Guid.NewGuid();
@@ -46,7 +49,7 @@ public sealed class MockExamViewModelTests
         _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
         _api.SubmitMockExamAsync(_mockExamId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>())
             .Returns(call => new SubmitMockExamResponse(BuildResult(_exam, call.Arg<SubmitMockExamRequest>()), 12));
-        var sut = new MockExamViewModel(_api, _navigation, _dialogs, _announcer, _time, NullLogger<MockExamViewModel>.Instance);
+        var sut = new MockExamViewModel(_api, _navigation, _dialogs, _announcer, _linkOpener, _time, NullLogger<MockExamViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object>
         {
             [QueryKeys.ExamId] = _examId,
@@ -69,6 +72,8 @@ public sealed class MockExamViewModelTests
     }
 
     /// <summary>The first option is the correct one of every question.</summary>
+    private const string SourceUrl = "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9";
+
     private static MockExamResultResponse BuildResult(MockExamResponse exam, SubmitMockExamRequest request, decimal score = 12.73m, bool late = false, double usedMinutes = 38)
     {
         var selected = request.Answers.ToDictionary(a => a.QuestionId, a => a.OptionId);
@@ -76,7 +81,7 @@ public sealed class MockExamViewModelTests
         {
             var chosen = selected.TryGetValue(q.QuestionId, out var id) ? id : (Guid?)null;
             var outcome = chosen is null ? "Blank" : chosen == q.Options[0].Id ? "Correct" : "Incorrect";
-            return new MockExamResultItem(q.QuestionId, q.Order, q.Statement, q.Options, chosen, q.Options[0].Id, outcome, "Porque sí.", "CE art. 1");
+            return new MockExamResultItem(q.QuestionId, q.Order, q.Statement, q.Options, chosen, q.Options[0].Id, outcome, "Porque sí.", "CE art. 1", q.Order == 1 ? SourceUrl : null, q.Order == 1 ? new DateOnly(2026, 12, 1) : null);
         }).ToList();
         return new MockExamResultResponse(
             exam.Id,
@@ -237,6 +242,62 @@ public sealed class MockExamViewModelTests
         sut.ResultLines[0].ShowDetails.ShouldBeFalse();
         sut.ResultLines[1].ShowDetails.ShouldBeTrue();
         sut.ResultLines[1].ReferenceText.ShouldBe("Fuente: CE art. 1");
+        sut.ResultLines[1].SourceUrl.ShouldBe(SourceUrl);
+        sut.ResultLines[1].HasSourceUrl.ShouldBeTrue();
+        sut.ResultLines[1].SourceLinkText.ShouldBe("Ver en el BOE");
+        sut.ResultLines[2].HasSourceUrl.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Submit_FlaggedQuestion_ResultLineCarriesTheNotice()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        var line = sut.ResultLines[1];
+        line.HasSourceChangeNotice.ShouldBeTrue();
+        line.SourceChangeNotice.ShouldBe("Esta norma se modificó el 01/12/2026 y la pregunta está en revisión.");
+        line.AccessibilityText.ShouldContain("Aviso: Esta norma se modificó el 01/12/2026");
+        sut.ResultLines[0].HasSourceChangeNotice.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OpenSourceUrlCommand_AllowedUrl_OpensItInTheBrowser()
+    {
+        var sut = CreateSut();
+
+        await sut.OpenSourceUrlCommand.ExecuteAsync(SourceUrl);
+
+        await _linkOpener.Received(1).OpenAsync(new Uri(SourceUrl));
+    }
+
+    [Theory]
+    [InlineData("http://www.boe.es/buscar/act.php?id=BOE-A-2015-10565")]
+    [InlineData("https://example.org/x")]
+    [InlineData("javascript:alert(1)")]
+    [InlineData("not a url")]
+    [InlineData(null)]
+    public async Task OpenSourceUrlCommand_InvalidUrl_DoesNotOpenAndShowsError(string? url)
+    {
+        var sut = CreateSut();
+
+        await sut.OpenSourceUrlCommand.ExecuteAsync(url);
+
+        await _linkOpener.DidNotReceiveWithAnyArgs().OpenAsync(default!);
+        await _dialogs.Received(1).AlertAsync(Arg.Any<string>(), SourceLinkTexts.OpenFailed);
+    }
+
+    [Fact]
+    public async Task OpenSourceUrlCommand_BrowserFails_ShowsError()
+    {
+        var sut = CreateSut();
+        _linkOpener.OpenAsync(Arg.Any<Uri>()).ThrowsAsync(new InvalidOperationException("no browser"));
+
+        await sut.OpenSourceUrlCommand.ExecuteAsync(SourceUrl);
+
+        await _dialogs.Received(1).AlertAsync(Arg.Any<string>(), SourceLinkTexts.OpenFailed);
     }
 
     [Fact]

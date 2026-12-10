@@ -111,6 +111,18 @@ public sealed class OfflineQuizServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task CreateReviewAsync_WithFlaggedQuestion_CarriesSourceChangedOnFromTheCachedContent()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1), (1, 2)), Ct);
+
+        var quiz = await sut.CreateReviewAsync(ExamId, OfflineTestData.TopicId(1), 10, Ct);
+
+        quiz.Questions.Single(q => q.QuestionId == OfflineTestData.QuestionId(1, 1)).SourceChangedOn.ShouldBe(OfflineTestData.FlaggedOn);
+        quiz.Questions.Single(q => q.QuestionId == OfflineTestData.QuestionId(1, 2)).SourceChangedOn.ShouldBeNull();
+    }
+
+    [Fact]
     public async Task CreateReviewAsync_WithoutTopic_UsesEveryMistakeCappedAtTheCount()
     {
         var sut = CreateSut();
@@ -310,6 +322,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         result.Feedback.CorrectOptionId.ShouldBe(OfflineTestData.CorrectOptionId(topic, number));
         result.Feedback.Explanation.ShouldBe($"Aclaración {topic}.{number}");
         result.Feedback.LegalReference.ShouldBe($"Art. {number} de la ley {topic}");
+        result.Feedback.SourceUrl.ShouldBe(OfflineTestData.SourceUrl(topic, number));
         result.ShouldSatisfyAllConditions(
             r => r.CorrectCount.ShouldBe(1),
             r => r.IncorrectCount.ShouldBe(0),
@@ -571,7 +584,8 @@ public sealed class OfflineQuizServiceTests : IDisposable
                     true,
                     OfflineTestData.CorrectOptionId(1, n),
                     $"Aclaración 1.{n}",
-                    $"Art. {n} de la ley 1")
+                    $"Art. {n} de la ley 1", null)
                 : null,
-            false))]);
+            false,
+            null))]);
 }

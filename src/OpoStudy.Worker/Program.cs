@@ -1,4 +1,5 @@
 using OpoStudy.Infrastructure.Gradings;
+using OpoStudy.Infrastructure.LegalChanges;
 using OpoStudy.Infrastructure.MockExams;
 using OpoStudy.Infrastructure.Persistence;
 using OpoStudy.Worker;
@@ -12,6 +13,8 @@ builder.Services.AddGrading(builder.Configuration);
 builder.Services.AddHostedService<GradingWorker>();
 builder.Services.AddMockExamCleanup(builder.Configuration);
 builder.Services.AddHostedService<MockExamCleanupWorker>();
+builder.Services.AddLegalChanges(builder.Configuration);
+builder.Services.AddHostedService<LegalChangesWorker>();
 
 var host = builder.Build();
 host.Run();

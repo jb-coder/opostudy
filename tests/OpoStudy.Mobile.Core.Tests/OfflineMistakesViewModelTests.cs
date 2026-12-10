@@ -33,7 +33,7 @@ public sealed class TopicsOfflineMistakesViewModelTests
     private readonly OfflineTopicResponse _topic2 = new(Guid.NewGuid(), 2, "Tema 2. B", null, [Question()]);
 
     private static OfflineQuestionResponse Question() =>
-        new(Guid.NewGuid(), "Statement", "Explanation", "Art. 1", [new OfflineOptionResponse(Guid.NewGuid(), 1, "A", true)]);
+        new(Guid.NewGuid(), "Statement", "Explanation", "Art. 1", [new OfflineOptionResponse(Guid.NewGuid(), 1, "A", true)], null, null);
 
     private TopicsViewModel CreateSut()
     {
@@ -236,6 +236,7 @@ public sealed class QuizOfflineMistakesViewModelTests
             _offline.Quizzes,
             _offline.Synchronizer,
             _offline.State,
+            Substitute.For<IExternalLinkOpener>(),
             NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Repaso de falladas" });
         return sut;
@@ -244,8 +245,8 @@ public sealed class QuizOfflineMistakesViewModelTests
     private static QuizQuestionResponse Question(int order, bool answered = false)
     {
         var options = Enumerable.Range(1, 3).Select(i => new QuizOptionResponse(Guid.NewGuid(), i, $"Option {i}")).ToList();
-        AnswerFeedback? feedback = answered ? new AnswerFeedback(options[0].Id, true, options[0].Id, "Explanation", "Art. 1 CE") : null;
-        return new QuizQuestionResponse(Guid.NewGuid(), order, $"Statement {order}", options, feedback, false);
+        AnswerFeedback? feedback = answered ? new AnswerFeedback(options[0].Id, true, options[0].Id, "Explanation", "Art. 1 CE", null) : null;
+        return new QuizQuestionResponse(Guid.NewGuid(), order, $"Statement {order}", options, feedback, false, null);
     }
 
     private void GivenQuiz(string mode, Guid? topicId, params QuizQuestionResponse[] questions) =>
@@ -256,7 +257,7 @@ public sealed class QuizOfflineMistakesViewModelTests
         _api.SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.QuestionId == question.QuestionId), Arg.Any<CancellationToken>())
             .Returns(new AnswerFeedbackResponse(
                 question.QuestionId,
-                new AnswerFeedback(question.Options[correct ? 0 : 1].Id, correct, question.Options[0].Id, "Explanation", "Art. 1 CE"),
+                new AnswerFeedback(question.Options[correct ? 0 : 1].Id, correct, question.Options[0].Id, "Explanation", "Art. 1 CE", null),
                 false,
                 correct ? 1 : 0,
                 correct ? 0 : 1,

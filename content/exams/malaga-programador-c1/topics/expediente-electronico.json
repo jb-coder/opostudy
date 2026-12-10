@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 55.2 dispone que serán accesibles «en los plazos determinados por la Comisión Superior Calificadora de Documentos Administrativos de acuerdo con lo que se desarrolle reglamentariamente». Ni la Agencia Española de Protección de Datos ni el Consejo de Transparencia y Buen Gobierno aparecen en ese precepto, y el Comité Sectorial de Administración Electrónica es el órgano que menciona el artículo 8.1 del RD 4/2010 al tratar de los servicios de interoperabilidad, no para fijar plazos de acceso al archivo.",
-      "legalReference": "RD 203/2021, art. 55.2"
+      "legalReference": "RD 203/2021, art. 55.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a5-7"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 26.1 establece que «Las Administraciones Públicas emitirán los documentos administrativos por escrito, a través de medios electrónicos, a menos que su naturaleza exija otra forma más adecuada de expresión y constancia». La regla general es la emisión electrónica y la única excepción que recoge es la naturaleza del documento, no la elección del interesado ni el criterio de cada Administración.",
-      "legalReference": "Ley 39/2015, art. 26.1"
+      "legalReference": "Ley 39/2015, art. 26.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a26"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 70.4 excluye del expediente la información auxiliar o de apoyo, «como la contenida en aplicaciones, ficheros y bases de datos informáticas, notas, borradores, opiniones, resúmenes, comunicaciones e informes internos o entre órganos o entidades administrativas», salvo «informes, preceptivos y facultativos, solicitados antes de la resolución administrativa que ponga fin al procedimiento». Las pruebas y las notificaciones se integran en el expediente según el artículo 70.2, y los informes solicitados antes de la resolución también forman parte de él.",
-      "legalReference": "Ley 39/2015, art. 70.4"
+      "legalReference": "Ley 39/2015, art. 70.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a70"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 10.3 dispone que los modelos de datos «se publicarán, junto con las definiciones y codificaciones asociadas, a través del Centro de Interoperabilidad Semántica de la Administración». El Directorio general de aplicaciones para su libre reutilización se mantiene a través del Centro de Transferencia de Tecnología (art. 17.1) y el catálogo de estándares contiene «una relación de estándares abiertos y en su caso complementarios aplicables» (art. 11.5): ninguno de ellos es el medio de publicación de los modelos de datos.",
-      "legalReference": "RD 4/2010 (ENI), art. 10.3"
+      "legalReference": "RD 4/2010 (ENI), art. 10.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a10"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El artículo 21.2 establece que las Administraciones públicas «crearán repositorios electrónicos, complementarios y equivalentes en cuanto a su función a los archivos convencionales, destinados a cubrir el conjunto del ciclo de vida de los documentos electrónicos». Los repositorios cubren todo el ciclo de vida y no solo la gestión viva, ni sustituyen ni son independientes de los archivos convencionales.",
-      "legalReference": "RD 4/2010 (ENI), art. 21.2"
+      "legalReference": "RD 4/2010 (ENI), art. 21.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a21"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0006",
@@ -264,7 +269,8 @@
         }
       ],
       "explanation": "El artículo 26.3 establece que «No requerirán de firma electrónica, los documentos electrónicos emitidos por las Administraciones Públicas que se publiquen con carácter meramente informativo» y añade que «En todo caso, será necesario identificar el origen de estos documentos». El precepto no exige sellarlos, incorporarlos a un expediente ni custodiarlos en el archivo electrónico único.",
-      "legalReference": "Ley 39/2015, art. 26.3"
+      "legalReference": "Ley 39/2015, art. 26.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a26"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0012",
@@ -288,7 +294,8 @@
         }
       ],
       "explanation": "El artículo 46.2 dispone que, en esos casos, «dicho documento se podrá sustituir por la entrega de los datos necesarios para su acceso por medios electrónicos adecuados». El precepto no prevé sustituir el ejemplar electrónico por una copia impresa, un envío postal ni una copia puesta a disposición en una oficina de asistencia.",
-      "legalReference": "RD 203/2021, art. 46.2"
+      "legalReference": "RD 203/2021, art. 46.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a4-8"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0013",
@@ -336,7 +343,8 @@
         }
       ],
       "explanation": "El artículo 47.1 considera copia auténtica la realizada por los órganos competentes «en las que quede garantizada la identidad del órgano que ha realizado la copia y su contenido». Lo que se garantiza es la identidad de quien copia y el contenido de la copia, no la del solicitante, la del órgano que custodia o emitió el original, ni el soporte o el formato.",
-      "legalReference": "RD 203/2021, art. 47.1"
+      "legalReference": "RD 203/2021, art. 47.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a4-9"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0015",
@@ -360,7 +368,8 @@
         }
       ],
       "explanation": "El artículo 50.1.b) define el sello electrónico cualificado de tiempo como «la asignación por medios electrónicos de una fecha y hora a un documento electrónico con la intervención de un prestador cualificado de servicios de confianza que asegure la exactitud e integridad de la marca de tiempo del documento». Ni una autoridad certificadora del sector público, ni el órgano que custodia el documento, ni un fedatario intervienen en esa definición.",
-      "legalReference": "RD 203/2021, art. 50.1.b)"
+      "legalReference": "RD 203/2021, art. 50.1.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a5-2"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0016",
@@ -384,7 +393,8 @@
         }
       ],
       "explanation": "El artículo 52 establece que el derecho de acceso «se entenderá satisfecho mediante la puesta a disposición de dicho expediente en el Punto de Acceso General electrónico de la Administración competente o en la sede electrónica o sede electrónica asociada que corresponda». El registro, la Dirección Electrónica Habilitada única y el archivo electrónico único no figuran en ese precepto como lugar de puesta a disposición del expediente.",
-      "legalReference": "RD 203/2021, art. 52"
+      "legalReference": "RD 203/2021, art. 52",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a5-4"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0017",
@@ -408,7 +418,8 @@
         }
       ],
       "explanation": "El apartado 1 del artículo 63 prevé ese procedimiento cuando una Administración solicite un expediente a otra, y el apartado 2 añade: «El mismo procedimiento previsto en el apartado anterior se podrá utilizar cuando la solicitud se produzca dentro del ámbito de una misma Administración Pública». El precepto no lo vincula a la protección especial de los datos, a un fallo del nodo de interoperabilidad ni a la forma de relación de quien solicita.",
-      "legalReference": "RD 203/2021, art. 63.2"
+      "legalReference": "RD 203/2021, art. 63.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a6-5"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0018",
@@ -456,7 +467,8 @@
         }
       ],
       "explanation": "El artículo 46.2 exige conservarlos «ya sea en el mismo formato a partir del que se originó el documento o en otro cualquiera que asegure la identidad e integridad de la información necesaria para reproducirlo». La norma no condiciona el cambio de formato a la compatibilidad con la aplicación de origen, a la legibilidad con programas comunes ni a la conservación de la firma original.",
-      "legalReference": "Ley 40/2015, art. 46.2"
+      "legalReference": "Ley 40/2015, art. 46.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566#a46"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0020",
@@ -480,7 +492,8 @@
         }
       ],
       "explanation": "El artículo 53.1 dispone que, una vez digitalizados, «serán conservados a su disposición durante seis meses para que pueda recogerlos», «salvo que reglamentariamente la Administración correspondiente establezca un plazo mayor». Dos, tres y nueve meses no son el plazo general que fija el precepto.",
-      "legalReference": "RD 203/2021, art. 53.1"
+      "legalReference": "RD 203/2021, art. 53.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a5-5"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0021",
@@ -504,7 +517,8 @@
         }
       ],
       "explanation": "El artículo 54.2 establece que deberán conservarse «hasta tanto exista constancia de la terminación del procedimiento judicial correspondiente en las sucesivas instancias, por haber recaído resolución no susceptible de recurso o procedimiento alguno ante órganos jurisdiccionales nacionales o internacionales». No basta una sentencia de primera instancia, ni el transcurso del período mínimo de conservación, ni la transferencia al archivo histórico.",
-      "legalReference": "RD 203/2021, art. 54.2"
+      "legalReference": "RD 203/2021, art. 54.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a5-6"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0022",
@@ -528,7 +542,8 @@
         }
       ],
       "explanation": "El artículo 157.2 permite declararlas como de fuentes abiertas «cuando de ello se derive una mayor transparencia en el funcionamiento de la Administración Pública o se fomente con ello la incorporación de los ciudadanos a la Sociedad de la información». La eficacia, el menor coste y la seguridad no son los criterios que recoge el precepto.",
-      "legalReference": "Ley 40/2015, art. 157.2"
+      "legalReference": "Ley 40/2015, art. 157.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566#a157"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0023",
@@ -552,7 +567,8 @@
         }
       ],
       "explanation": "El artículo 5 dispone que «La interoperabilidad se tendrá presente de forma integral desde la concepción de los servicios y sistemas y a lo largo de su ciclo de vida: planificación, diseño, adquisición, construcción, despliegue, explotación, publicación, conservación y acceso o interconexión con los mismos». No se limita al diseño, a la adquisición ni a la publicación como punto de partida.",
-      "legalReference": "RD 4/2010 (ENI), art. 5"
+      "legalReference": "RD 4/2010 (ENI), art. 5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a5"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0024",
@@ -576,7 +592,8 @@
         }
       ],
       "explanation": "El artículo 22.4 señala que esos aspectos se establecerán en la Política de firma electrónica y de certificados, «y a través del uso de formatos de firma longeva que preserven la conservación de las firmas a lo largo del tiempo». El precepto no menciona formatos de firma básica, certificados de vigencia ilimitada ni la sustitución de las firmas por sellos de órgano.",
-      "legalReference": "RD 4/2010 (ENI), art. 22.4"
+      "legalReference": "RD 4/2010 (ENI), art. 22.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a22"
     },
     {
       "key": "malaga-programador-c1/expediente-electronico/0025",
@@ -600,7 +617,8 @@
         }
       ],
       "explanation": "El artículo 23.3 dispone que, en ese caso, «se aplicarán procedimientos normalizados de copiado auténtico de los documentos con cambio de formato, de etiquetado con información del formato utilizado y, en su caso, de las migraciones o conversiones de formatos». El resellado de tiempo, la compresión con pérdida y el cifrado no figuran entre ellos.",
-      "legalReference": "RD 4/2010 (ENI), art. 23.3"
+      "legalReference": "RD 4/2010 (ENI), art. 23.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a23"
     }
   ]
 }

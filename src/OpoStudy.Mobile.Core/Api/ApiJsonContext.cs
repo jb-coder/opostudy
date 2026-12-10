@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Gradings;
 using OpoStudy.Contracts.MockExams;
+using OpoStudy.Contracts.OfficialExams;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.PracticalCases;
 using OpoStudy.Contracts.Progress;
@@ -60,4 +61,8 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(SubmitMockExamRequest))]
 [JsonSerializable(typeof(SubmitMockExamResponse))]
 [JsonSerializable(typeof(MockExamResultResponse))]
+[JsonSerializable(typeof(IReadOnlyList<OfficialExamSummaryResponse>))]
+[JsonSerializable(typeof(OfficialExamAttemptResponse))]
+[JsonSerializable(typeof(SubmitOfficialExamResponse))]
+[JsonSerializable(typeof(OfficialExamResultResponse))]
 public sealed partial class ApiJsonContext : JsonSerializerContext;

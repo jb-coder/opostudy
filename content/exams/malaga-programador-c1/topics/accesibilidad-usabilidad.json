@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 3.4.e) excluye los «contenidos de terceros que no estén financiados ni desarrollados por el sujeto obligado ni estén bajo su control». Las demás opciones son contenido accesible incluido en el ámbito: el artículo 3.2 abarca «la información tanto textual como no textual», «las formas de interacción bidireccional» y «el tratamiento de formularios digitales y la cumplimentación de los procesos de identificación, autenticación, firma y pago».",
-      "legalReference": "RD 1112/2018, art. 3.4.e)"
+      "legalReference": "RD 1112/2018, art. 3.4.e)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-3"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 15.1 dispone que la declaración «será actualizada periódicamente, como mínimo una vez al año, o cada vez que se realice una revisión de accesibilidad conforme a lo especificado en el artículo 17». Los demás intervalos no figuran en el precepto.",
-      "legalReference": "RD 1112/2018, art. 15.1"
+      "legalReference": "RD 1112/2018, art. 15.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-15"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 17.3 exige que las revisiones «tendrán en consideración tanto aspectos de revisión automática como aspectos de revisión manual experta» y que el resultado «deberá quedar recogido en un informe de revisión de la accesibilidad». Por eso no basta con una sola modalidad, ni la revisión manual es solo reactiva, ni se puede omitir el informe.",
-      "legalReference": "RD 1112/2018, art. 17.3"
+      "legalReference": "RD 1112/2018, art. 17.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-17"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 2.c) establece que el principio de facilidad de uso «determina que el diseño de los servicios electrónicos esté centrado en las personas usuarias, de forma que se minimice el grado de conocimiento necesario para el uso del servicio». El resto de opciones invierten esa idea: priorizan la gestión interna o exigen conocimientos o formación a quien usa el servicio.",
-      "legalReference": "RD 203/2021, art. 2.c)"
+      "legalReference": "RD 203/2021, art. 2.c)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a2"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El artículo 2.l) define el diseño universal como la actividad que concibe los entornos, productos y servicios desde el origen para que todas las personas puedan utilizarlos «en la mayor extensión posible, sin necesidad de adaptación ni diseño especializado». La segunda opción describe más bien los ajustes razonables del artículo 2.m), que se aplican a una persona concreta; las otras dos suponen adaptar o especializar el diseño después.",
-      "legalReference": "RDLeg 1/2013, art. 2.l)"
+      "legalReference": "RDLeg 1/2013, art. 2.l)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632#a2"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0006",
@@ -192,7 +197,8 @@
         }
       ],
       "explanation": "El artículo 4.ñ) define la robustez como el principio «que exige que los contenidos sean suficientemente sólidos para poder ser interpretados de forma fiable por una gran variedad de agentes de usuario, incluidas las tecnologías de asistencia». La perceptibilidad se refiere a que la información y los componentes se puedan percibir (letra l), la operabilidad a que los componentes y la navegación se puedan utilizar (letra m) y la comprensibilidad a que la información y el funcionamiento de la interfaz se puedan comprender (letra n).",
-      "legalReference": "RD 1112/2018, art. 4.ñ)"
+      "legalReference": "RD 1112/2018, art. 4.ñ)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-4"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0009",
@@ -264,7 +270,8 @@
         }
       ],
       "explanation": "El artículo 7.3 dispone que «No se consideran motivos que permitan apreciar la excepción de la carga desproporcionada la falta de prioridad, de tiempo o de conocimientos». Las demás opciones sí se tienen en cuenta: el artículo 7.2 define la carga desproporcionada como la que impone «una carga financiera y organizativa excesiva» o la que «compromete su capacidad para cumplir su cometido», y el artículo 7.4.a) obliga a valorar «El tamaño, los recursos y la naturaleza del sujeto concreto obligado».",
-      "legalReference": "RD 1112/2018, art. 7.3"
+      "legalReference": "RD 1112/2018, art. 7.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-7"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0012",
@@ -288,7 +295,8 @@
         }
       ],
       "explanation": "El artículo 12.2 establece que, en las solicitudes de información accesible, «la persona interesada deberá concretar, con toda claridad, los hechos, razones y petición que permitan constatar que se trata de una solicitud razonable y legítima». El precepto no exige indicar el criterio técnico vulnerado, los datos de la discapacidad ni el navegador utilizado.",
-      "legalReference": "RD 1112/2018, art. 12.2"
+      "legalReference": "RD 1112/2018, art. 12.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-12"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0013",
@@ -312,7 +320,8 @@
         }
       ],
       "explanation": "El artículo 16.3.g) atribuye a la Unidad responsable la función de «Actuar como punto de contacto con el organismo encargado de realizar el seguimiento y presentación de informes y colaborar con las tareas que tiene asignadas». La presentación del informe ante la Comisión Europea corresponde a ese órgano de seguimiento (artículo 18), la certificación se hace por una entidad de certificación (artículo 17.5) y los recursos se interponen conforme al artículo 112 de la Ley 39/2015 (artículo 14).",
-      "legalReference": "RD 1112/2018, art. 16.3.g)"
+      "legalReference": "RD 1112/2018, art. 16.3.g)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-16"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0014",
@@ -336,7 +345,8 @@
         }
       ],
       "explanation": "El artículo 17.5 permite certificar el cumplimiento «por una entidad de certificación cuya competencia técnica haya sido reconocida formalmente por la Entidad Nacional de Acreditación (ENAC) o por otro organismo nacional de acuerdo al Reglamento (CE) n.º 765/2008». El informe de revisión (artículo 17.3) recoge el resultado de las revisiones, pero no es una certificación, y las verificaciones por muestreo del órgano de seguimiento (artículo 18.2) tampoco lo son. Una declaración del propio proveedor no figura en el precepto.",
-      "legalReference": "RD 1112/2018, art. 17.5"
+      "legalReference": "RD 1112/2018, art. 17.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-17"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0015",
@@ -360,7 +370,8 @@
         }
       ],
       "explanation": "El artículo 20.2.c) incluye en la Red «Al menos un punto de contacto provincial que agrupará a las entidades locales de esa provincia», que podrá estar provisto por la correspondiente Diputación Provincial, Comunidad Autónoma, Consorcio o Federación de municipios. Las universidades y las entidades del ámbito judicial se agrupan por otras vías (letras d y e), y los demás entes obligados participan con sus propias Unidades responsables (letra f).",
-      "legalReference": "RD 1112/2018, art. 20.2.c)"
+      "legalReference": "RD 1112/2018, art. 20.2.c)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#ar-20"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0016",
@@ -384,7 +395,8 @@
         }
       ],
       "explanation": "La disposición adicional primera obliga a las Administraciones Públicas a exigir esos criterios, entre otros, a «Los sitios web y aplicaciones para dispositivos móviles que reciban financiación pública para su diseño o mantenimiento». También alcanza a los vinculados a servicios públicos gestionados por vía concesional o contractual y a los de centros privados educativos sostenidos con fondos públicos. El volumen de visitas, el tratamiento de datos o la fecha de publicación no son criterios de la disposición.",
-      "legalReference": "RD 1112/2018, disposición adicional primera"
+      "legalReference": "RD 1112/2018, disposición adicional primera",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699#da"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0017",
@@ -408,7 +420,8 @@
         }
       ],
       "explanation": "El artículo 2.m) afirma que «La no realización de un ajuste razonable supone una discriminación por razón de discapacidad y la violación del derecho a la no discriminación». El acoso (letra f) es una conducta no deseada, la discriminación por asociación (letra e) se produce por la relación con otra persona y la normalización (letra i) es el principio de acceso en igualdad a los mismos bienes y servicios; ninguna es la consecuencia que fija el precepto.",
-      "legalReference": "RDLeg 1/2013, art. 2.m)"
+      "legalReference": "RDLeg 1/2013, art. 2.m)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632#a2"
     },
     {
       "key": "malaga-programador-c1/accesibilidad-usabilidad/0018",

@@ -16,7 +16,8 @@ internal static class OfflineQuizBuilder
         question.Options.Any(o => o.Id == selectedOptionId && o.IsCorrect),
         question.Options.First(o => o.IsCorrect).Id,
         question.Explanation,
-        question.LegalReference);
+        question.LegalReference,
+        question.SourceUrl);
 
     /// <summary>The quiz response, or <c>null</c> when a question of the quiz is not in the cache anymore.</summary>
     public static QuizResponse? Build(LocalQuiz quiz, IReadOnlyList<LocalAnswer> answers, OfflineContentResponse content)
@@ -52,7 +53,8 @@ internal static class OfflineQuizBuilder
                 question.Statement,
                 [.. question.Options.OrderBy(o => o.Order).Select(o => new QuizOptionResponse(o.Id, o.Order, o.Text))],
                 feedback,
-                false));
+                false,
+                question.SourceChangedOn));
         }
 
         DateTimeOffset? finishedAt = quiz.Finished && answers.Count > 0 ? answers.Max(a => a.AnsweredAt) : null;

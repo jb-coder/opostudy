@@ -56,6 +56,7 @@ flowchart LR
     Api --> Db[("PostgreSQL 17")]
     Worker --> Db
     Worker --> Llm["LLM (Gemini / Claude)"]
+    Worker --> Boe["API del BOE (cambios normativos)"]
     App --> Auth["Firebase Auth"]
     Api -. valida tokens .-> Auth
     Content["content/*.json"] --> Importer["ContentImporter"]
