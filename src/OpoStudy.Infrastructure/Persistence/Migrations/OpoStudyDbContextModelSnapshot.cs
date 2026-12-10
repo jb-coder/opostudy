@@ -713,6 +713,35 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("question_bookmarks", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionNote", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("text");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("UserId", "QuestionId")
+                        .HasName("pk_question_notes");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_question_notes_question_id");
+
+                    b.ToTable("question_notes", (string)null);
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionReport", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1466,6 +1495,23 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_question_bookmarks_users_user_id");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionNote", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Questions.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_notes_questions_question_id");
+
+                    b.HasOne("OpoStudy.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_notes_users_user_id");
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionReport", b =>

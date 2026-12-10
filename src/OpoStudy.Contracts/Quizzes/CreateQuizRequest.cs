@@ -8,8 +8,9 @@ namespace OpoStudy.Contracts.Quizzes;
 /// With <paramref name="DueOnly"/> only the questions due for spaced review today are used, the most overdue first.
 /// With <paramref name="BookmarkedOnly"/> only the questions the user bookmarked are used.
 /// With <paramref name="UnseenOnly"/> only the questions the user has never answered are used (a custom quiz).
-/// At most one of <paramref name="MistakesOnly"/>, <paramref name="DueOnly"/>, <paramref name="BookmarkedOnly"/> and
-/// <paramref name="UnseenOnly"/> can be set.
+/// With <paramref name="NotedOnly"/> only the questions the user has a note on are used.
+/// At most one of <paramref name="MistakesOnly"/>, <paramref name="DueOnly"/>, <paramref name="BookmarkedOnly"/>,
+/// <paramref name="UnseenOnly"/> and <paramref name="NotedOnly"/> can be set.
 /// </summary>
 public sealed record CreateQuizRequest(
     Guid ExamId,
@@ -19,4 +20,5 @@ public sealed record CreateQuizRequest(
     bool DueOnly = false,
     bool BookmarkedOnly = false,
     IReadOnlyList<Guid>? TopicIds = null,
-    bool UnseenOnly = false);
+    bool UnseenOnly = false,
+    bool NotedOnly = false);

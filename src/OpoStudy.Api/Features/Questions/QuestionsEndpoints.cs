@@ -6,6 +6,7 @@ using Npgsql;
 using OpoStudy.Api.Errors;
 using OpoStudy.Api.Features.Users;
 using OpoStudy.Contracts.Questions;
+using OpoStudy.Domain.Common;
 using OpoStudy.Domain.Questions;
 using OpoStudy.Infrastructure.Persistence;
 
@@ -26,6 +27,21 @@ internal static class QuestionsEndpoints
             .WithName("UnbookmarkQuestion")
             .WithTags("Questions")
             .WithSummary("Quita la marca de una pregunta (idempotente)")
+            .RequireAuthorization();
+
+        api.MapGet("/question-notes", GetQuestionNotes)
+            .WithName("GetQuestionNotes")
+            .WithTags("Questions")
+            .WithSummary("Lista las notas del usuario, las más recientes primero")
+            .RequireAuthorization();
+
+        api.MapPut("/questions/{questionId:guid}/note", SaveQuestionNote)
+            .WithName("SaveQuestionNote")
+            .WithTags("Questions")
+            .WithSummary("Crea, edita o borra (texto vacío) la nota del usuario en una pregunta; gana la última edición")
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity)
             .RequireAuthorization();
 
         api.MapPost("/questions/{questionId:guid}/reports", ReportQuestion)
@@ -93,6 +109,145 @@ internal static class QuestionsEndpoints
         return TypedResults.NoContent();
     }
 
+    private static async Task<Ok<IReadOnlyList<QuestionNoteResponse>>> GetQuestionNotes(
+        CurrentUserService currentUser,
+        OpoStudyDbContext db,
+        CancellationToken cancellationToken)
+    {
+        var user = await currentUser.GetOrCreateAsync(cancellationToken);
+
+        // Bounded by Limits.MaxQuestionNotesPerUser, so no paging.
+        return TypedResults.Ok<IReadOnlyList<QuestionNoteResponse>>(
+            await NoteResponses(db, user.Id, questionId: null).ToListAsync(cancellationToken));
+    }
+
+    private static async Task<Results<Ok<QuestionNoteResponse>, NoContent, ValidationProblem, ProblemHttpResult>> SaveQuestionNote(
+        Guid questionId,
+        SaveQuestionNoteRequest request,
+        CurrentUserService currentUser,
+        OpoStudyDbContext db,
+        TimeProvider timeProvider,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        var errors = new Dictionary<string, string[]>();
+        if (request.UpdatedAt == default)
+        {
+            errors["updatedAt"] = ["Falta la fecha de la nota."];
+        }
+
+        var text = request.Text?.Trim() ?? string.Empty;
+        if (text.Length > QuestionNote.MaxTextLength)
+        {
+            errors["text"] = [$"La nota no puede superar los {QuestionNote.MaxTextLength} caracteres."];
+        }
+
+        if (errors.Count > 0)
+        {
+            return TypedResults.ValidationProblem(errors);
+        }
+
+        var user = await currentUser.GetOrCreateAsync(cancellationToken);
+        var userId = user.Id;
+
+        if (!await IsAvailableAsync(db, questionId, includePracticalCases: true, cancellationToken, includeOfficialExams: true))
+        {
+            return DomainErrors.Problem(DomainErrors.QuestionNotFound);
+        }
+
+        // The client time cannot be later than the server's, so a note cannot be shielded with a future date.
+        var now = timeProvider.GetUtcNow();
+        var at = request.UpdatedAt < now ? request.UpdatedAt : now;
+
+        var note = await db.QuestionNotes.FirstOrDefaultAsync(n => n.UserId == userId && n.QuestionId == questionId, cancellationToken);
+        if (text.Length == 0)
+        {
+            if (note is not null && note.UpdatedAt > at)
+            {
+                return TypedResults.Ok(await LoadNoteResponseAsync(db, userId, questionId, cancellationToken));
+            }
+
+            if (note is not null)
+            {
+                await db.QuestionNotes
+                    .Where(n => n.UserId == userId && n.QuestionId == questionId)
+                    .ExecuteDeleteAsync(cancellationToken);
+            }
+
+            return TypedResults.NoContent();
+        }
+
+        if (note is null)
+        {
+            if (await db.QuestionNotes.CountAsync(n => n.UserId == userId, cancellationToken) >= Limits.MaxQuestionNotesPerUser)
+            {
+                return DomainErrors.Problem(DomainErrors.QuestionNoteLimitReached);
+            }
+
+            db.QuestionNotes.Add(QuestionNote.Create(userId, questionId, text, at));
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException
+            {
+                SqlState: PostgresErrorCodes.UniqueViolation,
+                ConstraintName: DbConstraintNames.QuestionNotesPrimaryKey,
+            })
+            {
+                // A concurrent request created the note first: continue as if it already existed.
+                db.ChangeTracker.Clear();
+                note = await db.QuestionNotes.FirstAsync(n => n.UserId == userId && n.QuestionId == questionId, cancellationToken);
+                if (note.UpdatedAt <= at)
+                {
+                    note.Update(text, at);
+                    await db.SaveChangesAsync(cancellationToken);
+                }
+            }
+        }
+        else if (note.UpdatedAt <= at)
+        {
+            note.Update(text, at);
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        return TypedResults.Ok(await LoadNoteResponseAsync(db, userId, questionId, cancellationToken));
+    }
+
+    private static Task<QuestionNoteResponse> LoadNoteResponseAsync(OpoStudyDbContext db, Guid userId, Guid questionId, CancellationToken cancellationToken) =>
+        NoteResponses(db, userId, questionId).FirstAsync(cancellationToken);
+
+    /// <summary>
+    /// Notes of the user, most recently edited first, with the question and its context (topic, practical case or official exam).
+    /// Only notes of active questions that belong to an active exam; optionally just the one of <paramref name="questionId"/>.
+    /// </summary>
+    private static IQueryable<QuestionNoteResponse> NoteResponses(OpoStudyDbContext db, Guid userId, Guid? questionId) =>
+        from n in db.QuestionNotes.AsNoTracking()
+        where n.UserId == userId && (questionId == null || n.QuestionId == questionId)
+        join q in db.Questions on n.QuestionId equals q.Id
+        where q.IsActive
+        let topic = db.Topics.FirstOrDefault(t => t.Id == q.TopicId)
+        let practicalCase = db.PracticalCases.FirstOrDefault(c => c.Id == q.PracticalCaseId && c.IsActive)
+        let officialExam = db.OfficialExams.FirstOrDefault(o => o.Id == q.OfficialExamId && o.IsActive)
+        let examId = topic != null ? topic.ExamId
+            : practicalCase != null ? practicalCase.ExamId
+            : officialExam != null ? officialExam.ExamId
+            : (Guid?)null
+        where examId != null && db.Exams.Any(e => e.Id == examId && e.IsActive)
+        orderby n.UpdatedAt descending
+        select new QuestionNoteResponse(
+            q.Id,
+            examId!.Value,
+            topic != null ? topic.Id : null,
+            topic != null ? topic.Title
+                : practicalCase != null ? practicalCase.Title
+                : officialExam != null ? officialExam.Title
+                : null,
+            q.Statement,
+            n.Text,
+            n.UpdatedAt);
+
     private static async Task<Results<NoContent, ValidationProblem, ProblemHttpResult>> ReportQuestion(
         Guid questionId,
         CreateQuestionReportRequest request,
@@ -150,15 +305,23 @@ internal static class QuestionsEndpoints
     }
 
     /// <summary>
-    /// Active question of an active exam (of a topic or, if <paramref name="includePracticalCases"/>, of an active practical case); anything else is reported as not found.
+    /// Active question of an active exam (of a topic or, if requested, of an active practical case or official exam); anything else is reported as not found.
     /// </summary>
-    private static Task<bool> IsAvailableAsync(OpoStudyDbContext db, Guid questionId, bool includePracticalCases, CancellationToken cancellationToken) =>
+    private static Task<bool> IsAvailableAsync(
+        OpoStudyDbContext db,
+        Guid questionId,
+        bool includePracticalCases,
+        CancellationToken cancellationToken,
+        bool includeOfficialExams = false) =>
         db.Questions.AnyAsync(
             q => q.Id == questionId
                 && q.IsActive
                 && (db.Topics.Any(t => t.Id == q.TopicId && db.Exams.Any(e => e.Id == t.ExamId && e.IsActive))
                     || (includePracticalCases
                         && db.PracticalCases.Any(c => c.Id == q.PracticalCaseId && c.IsActive
-                            && db.Exams.Any(e => e.Id == c.ExamId && e.IsActive)))),
+                            && db.Exams.Any(e => e.Id == c.ExamId && e.IsActive)))
+                    || (includeOfficialExams
+                        && db.OfficialExams.Any(o => o.Id == q.OfficialExamId && o.IsActive
+                            && db.Exams.Any(e => e.Id == o.ExamId && e.IsActive)))),
             cancellationToken);
 }

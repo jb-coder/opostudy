@@ -167,6 +167,7 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Entrega (de un simulacro) | `Submission` |
   | Repaso espaciado | `SpacedReview` |
   | Pregunta marcada (para repasar después) | `QuestionBookmark` (modo de test `Bookmarks`) |
+  | Nota personal (del usuario en una pregunta) | `QuestionNote` (modo de test `Notes`) |
   | Reporte (de una pregunta que el usuario cree errónea) | `QuestionReport` |
   | Motivo del reporte | `QuestionReportReason` |
   | Estado del reporte | `QuestionReportStatus` |

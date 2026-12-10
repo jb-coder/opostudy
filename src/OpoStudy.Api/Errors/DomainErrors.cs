@@ -31,6 +31,8 @@ internal static class DomainErrors
     public const string QuizNoMistakes = "quiz.no_mistakes";
     public const string QuizNoDueReviews = "quiz.no_due_reviews";
     public const string QuizNoBookmarks = "quiz.no_bookmarks";
+    public const string QuizNoNotes = "quiz.no_notes";
+    public const string QuestionNoteLimitReached = "question_note.limit_reached";
     public const string QuizNoUnseenQuestions = "quiz.no_unseen_questions";
     public const string DailySessionNoQuestions = "daily_session.no_questions";
     public const string QuestionNotFound = "question.not_found";
@@ -83,6 +85,8 @@ internal static class DomainErrors
             [QuizNoUnseenQuestions] = (StatusCodes.Status422UnprocessableEntity, "Ya has respondido todas las preguntas de los temas elegidos."),
             [DailySessionNoQuestions] = (StatusCodes.Status422UnprocessableEntity, "No hay preguntas disponibles para estudiar hoy."),
             [QuizNoBookmarks] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas marcadas aquí."),
+            [QuizNoNotes] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas con nota aquí."),
+            [QuestionNoteLimitReached] = (StatusCodes.Status422UnprocessableEntity, $"Has llegado al máximo de {Limits.MaxQuestionNotesPerUser} notas."),
             [QuestionAlreadyReported] = (StatusCodes.Status409Conflict, "Ya reportaste esta pregunta. La revisaremos pronto."),
             [FlashcardNotEligible] = (StatusCodes.Status400BadRequest, "Esta pregunta no se puede repasar como tarjeta."),
             [QuestionNotFound] = (StatusCodes.Status404NotFound, "La pregunta no existe."),
