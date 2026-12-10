@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -47,6 +49,13 @@ internal static class QuizzesEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
+
+        api.MapPost("/quizzes/{quizId:guid}/retake", RetakeQuiz)
+            .WithName("RetakeQuiz")
+            .WithTags("Quizzes")
+            .WithSummary("Crea un test nuevo con las preguntas activas de un test propio, en orden aleatorio")
+            .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         api.MapPost("/quizzes/sync", SyncQuiz)
@@ -191,6 +200,46 @@ internal static class QuizzesEndpoints
         }
 
         return await PersistNewQuizAsync(db, user.Id, examId, attemptTopicId, mode, questionIds, timeProvider.GetUtcNow(), cancellationToken);
+    }
+
+    private static async Task<Results<Created<QuizResponse>, ProblemHttpResult>> RetakeQuiz(
+        Guid quizId,
+        CurrentUserService currentUser,
+        OpoStudyDbContext db,
+        TimeProvider timeProvider,
+        CancellationToken cancellationToken)
+    {
+        var user = await currentUser.GetOrCreateAsync(cancellationToken);
+
+        var original = await db.QuizAttempts
+            .AsNoTracking()
+            .FirstOrDefaultAsync(q => q.Id == quizId && q.UserId == user.Id, cancellationToken);
+        if (original is null)
+        {
+            return DomainErrors.Problem(DomainErrors.QuizNotFound);
+        }
+
+        if (original.Mode is QuizMode.MockExam or QuizMode.OfficialExam or QuizMode.PracticalCase)
+        {
+            return DomainErrors.Problem(DomainErrors.QuizRetakeNotAllowed);
+        }
+
+        var originalQuestionIds = original.Answers.Select(a => a.QuestionId).ToList();
+        var examId = original.ExamId;
+        var questionIds = await db.Questions
+            .Where(q => originalQuestionIds.Contains(q.Id)
+                && q.IsActive
+                && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId))
+            .Select(q => q.Id)
+            .ToListAsync(cancellationToken);
+        if (questionIds.Count == 0)
+        {
+            return DomainErrors.Problem(DomainErrors.QuizNoQuestionsAvailable);
+        }
+
+        Random.Shared.Shuffle(CollectionsMarshal.AsSpan(questionIds));
+        return await PersistNewQuizAsync(
+            db, user.Id, examId, original.TopicId, QuizMode.Retake, questionIds, timeProvider.GetUtcNow(), cancellationToken);
     }
 
     /// <summary>Creates and saves a quiz with the questions in the given order and builds its <c>201</c> response.</summary>
@@ -431,7 +480,7 @@ internal static class QuizzesEndpoints
         else
         {
             if (!Enum.TryParse<QuizMode>(request.Mode, ignoreCase: true, out var mode)
-                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom or QuizMode.DailySession)
+                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom or QuizMode.DailySession or QuizMode.Retake)
                 || (mode == QuizMode.ByTopic && request.TopicId is null)
                 || (mode == QuizMode.Random && request.TopicId is not null)
                 || (mode == QuizMode.DailySession && request.TopicId is not null))

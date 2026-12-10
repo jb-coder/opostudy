@@ -288,6 +288,11 @@
                     </VerticalStackLayout>
 
                     <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Repetir test"
+                        Command="{Binding RetakeCommand}"
+                        IsVisible="{Binding CanRetake}" />
+                    <Button
                         Style="{StaticResource PrimaryButton}"
                         Text="{Binding AnotherQuizText}"
                         Command="{Binding AnotherQuizCommand}" />

@@ -409,6 +409,32 @@ public sealed class QuizSyncEndpointsTests(ApiFactory factory)
         quiz.TopicId.ShouldBe(withTopic ? content.Topic1.Id : null);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SyncQuiz_RetakeMode_IsAccepted(bool withTopic)
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var questions = content.ActiveQuestionsOf(content.Topic1).ToList();
+        var request = NewRequest(
+            Guid.CreateVersion7(),
+            content.Exam.Id,
+            withTopic ? content.Topic1.Id : null,
+            "Retake",
+            [.. questions.Select(q => q.Id)],
+            [Wrong(questions[0], DateTimeOffset.UtcNow.AddSeconds(-5))]);
+
+        var response = await client.PostAsJsonAsync(SyncUri, request, Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var quiz = await client.GetFromJsonAsync<QuizResponse>(QuizUri(request.Id), Ct);
+        quiz.ShouldNotBeNull();
+        quiz.Mode.ShouldBe("Retake");
+        quiz.TopicId.ShouldBe(withTopic ? content.Topic1.Id : null);
+        quiz.IncorrectCount.ShouldBe(1);
+    }
+
     [Fact]
     public async Task SyncQuiz_NewDailySessionQuiz_IsCreatedWithoutTopic()
     {

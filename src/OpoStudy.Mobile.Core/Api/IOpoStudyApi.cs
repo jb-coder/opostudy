@@ -76,6 +76,10 @@ public interface IOpoStudyApi
     [Get("/api/v1/quizzes/{quizId}")]
     Task<QuizResponse> GetQuizAsync(Guid quizId, CancellationToken cancellationToken = default);
 
+    /// <summary>Creates a <c>Retake</c> quiz with the active questions of one of the user's quizzes, shuffled.</summary>
+    [Post("/api/v1/quizzes/{quizId}/retake")]
+    Task<QuizResponse> RetakeQuizAsync(Guid quizId, CancellationToken cancellationToken = default);
+
     [Post("/api/v1/quizzes/{quizId}/answers")]
     Task<AnswerFeedbackResponse> SubmitAnswerAsync(Guid quizId, [Body] SubmitAnswerRequest request, CancellationToken cancellationToken = default);
 

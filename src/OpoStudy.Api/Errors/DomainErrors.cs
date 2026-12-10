@@ -27,6 +27,7 @@ internal static class DomainErrors
     public const string MockExamNotSubmitted = "mock_exam.not_submitted";
     public const string QuizForeignQuestion = "quiz.foreign_question";
     public const string QuizNoQuestionsAvailable = "quiz.no_questions_available";
+    public const string QuizRetakeNotAllowed = "quiz.retake_not_allowed";
     public const string QuizNoMistakes = "quiz.no_mistakes";
     public const string QuizNoDueReviews = "quiz.no_due_reviews";
     public const string QuizNoBookmarks = "quiz.no_bookmarks";
@@ -75,6 +76,7 @@ internal static class DomainErrors
             ["quiz.foreign_option"] = (StatusCodes.Status422UnprocessableEntity, "La opción elegida no corresponde a la pregunta."),
             [QuizInvalidQuestions] = (StatusCodes.Status422UnprocessableEntity, "Las preguntas del test no son válidas."),
             [QuizNoQuestionsAvailable] = (StatusCodes.Status422UnprocessableEntity, "No hay preguntas disponibles para este test."),
+            [QuizRetakeNotAllowed] = (StatusCodes.Status422UnprocessableEntity, "Este test no se puede repetir."),
             [QuizNoDueReviews] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas para repasar hoy."),
             [QuizNoMistakes] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas falladas pendientes de repasar aquí."),
             [QuizNoUnseenQuestions] = (StatusCodes.Status422UnprocessableEntity, "Ya has respondido todas las preguntas de los temas elegidos."),

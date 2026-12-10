@@ -465,6 +465,7 @@ public sealed partial class QuizViewModel(
         AnswerCommand.NotifyCanExecuteChanged();
         AnotherQuizCommand.NotifyCanExecuteChanged();
         GoHomeCommand.NotifyCanExecuteChanged();
+        RetakeCommand.NotifyCanExecuteChanged();
     }
 
     [RelayCommand(CanExecute = nameof(IsNotBusy))]
@@ -865,6 +866,66 @@ public sealed partial class QuizViewModel(
         AnotherQuizText = left > 0 ? "Seguir repasando" : AnotherQuizTitle;
     }
 
+    /// <summary>
+    /// Whether the summary offers "Repetir test": any quiz with questions except mock exams, official exams and practical cases.
+    /// </summary>
+    public bool CanRetake => _quiz is { Questions.Count: > 0 } quiz
+        && quiz.Mode is not (QuizTitles.MockExamMode or QuizTitles.OfficialExamMode or QuizTitles.PracticalCaseMode);
+
+    /// <summary>
+    /// Creates a new quiz with the questions of this one in another order and opens it in place of this page.
+    /// A quiz opened locally is retaken offline; otherwise the server does it, with the local copy as a fallback without connection.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task RetakeAsync(CancellationToken cancellationToken)
+    {
+        if (!CanRetake || _quiz is not { } quiz)
+        {
+            return;
+        }
+
+        ErrorMessage = null;
+        IsBusy = true;
+        try
+        {
+            QuizResponse retake;
+            if (IsOffline)
+            {
+                retake = await RetakeOfflineAsync(quiz, cancellationToken);
+            }
+            else
+            {
+                try
+                {
+                    retake = await api.RetakeQuizAsync(_quizId, cancellationToken);
+                }
+                catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
+                {
+                    LogRetakeFailed(ex, ex.GetType().FullName);
+                    OfflineState.ReportConnectivityFailure();
+                    retake = await RetakeOfflineAsync(quiz, cancellationToken);
+                }
+            }
+
+            // Replaces this page (pop, then push a fresh one) so going back does not land on the finished quiz.
+            await navigation.GoToAsync(
+                Routes.Back + "/" + Routes.Quiz,
+                new Dictionary<string, object> { [QueryKeys.QuizId] = retake.Id, [QueryKeys.QuizTitle] = QuizTitles.Retake });
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogRetakeFailed(ex, ex.GetType().FullName);
+            ErrorMessage = ex is OfflineQuizException ? ex.Message : ApiErrorMessages.From(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private Task<QuizResponse> RetakeOfflineAsync(QuizResponse quiz, CancellationToken cancellationToken) =>
+        offlineQuizzes.CreateRetakeAsync(_examId, _topicId, [.. quiz.Questions.Select(q => q.QuestionId)], cancellationToken);
+
     [RelayCommand(CanExecute = nameof(IsNotBusy))]
     private Task AnotherQuizAsync() => NavigateAsync(Routes.Back);
 
@@ -942,6 +1003,7 @@ public sealed partial class QuizViewModel(
         _examId = quiz.ExamId;
         _topicId = quiz.TopicId;
         _isReview = quiz.Mode == QuizTitles.ReviewMode;
+        OnPropertyChanged(nameof(CanRetake));
     }
 
     /// <summary>The statement of a practical case folds away when the first answer is given, to leave room for the questions.</summary>
@@ -1138,6 +1200,9 @@ public sealed partial class QuizViewModel(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not open a source link ({ExceptionType})")]
     private partial void LogOpenSourceUrlFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not retake the quiz ({ExceptionType})")]
+    private partial void LogRetakeFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the quiz ({ExceptionType})")]
     private partial void LogLoadFailed(Exception exception, string? exceptionType);
