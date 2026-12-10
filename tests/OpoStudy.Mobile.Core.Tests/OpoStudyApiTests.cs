@@ -12,6 +12,17 @@ namespace OpoStudy.Mobile.Core.Tests;
 public sealed class OpoStudyApiTests
 {
     [Fact]
+    public void Deserialize_UserProfileWithoutDesiredRetention_UsesDefault90()
+    {
+        const string json = """{"id":"3f2b1c0e-8a4d-4b6e-9c1a-2d5e7f8a9b0c","createdAt":"2026-01-15T10:00:00+00:00","activeExamId":null,"dailyGoal":20,"timeZone":"Europe/Madrid"}""";
+
+        var profile = System.Text.Json.JsonSerializer.Deserialize(json, ApiJsonContext.Default.UserProfileResponse);
+
+        profile.ShouldNotBeNull().DesiredRetentionPercent.ShouldBe(90);
+        profile.DailyGoal.ShouldBe(20);
+    }
+
+    [Fact]
     public async Task GetVersionAsync_ValidResponse_CallsVersionRouteAndDeserializes()
     {
         using var handler = new StubHandler("""{"version":"0.1.0"}""");

@@ -141,14 +141,67 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
     {
         var (app, _, content, client, userId) = await StartAsync();
         await using var host = app;
-        var question = content.ActiveQuestionsOf(content.Topic2).First();
+        var questions = content.ActiveQuestionsOf(content.Topic2).ToList();
+        var quiz = await CreateTopicQuizAsync(client, content);
 
-        await AnswerAsync(client, await CreateTopicQuizAsync(client, content), content, question.Id, correct: true, confidence: "Unsure");
+        await AnswerAsync(client, quiz, content, questions[0].Id, correct: true, confidence: "Unsure");
+        await AnswerAsync(client, quiz, content, questions[1].Id, correct: true);
+        await AnswerAsync(client, quiz, content, questions[2].Id, correct: true, confidence: "Sure");
 
-        var schedule = await FindAsync(app, userId, question.Id);
-        schedule.ShouldNotBeNull();
-        schedule.Stability.ShouldBe(1.2931, 1e-4);
-        schedule.DueOn.ShouldBe(Day.AddDays(1));
+        var unsure = (await FindAsync(app, userId, questions[0].Id))!;
+        var without = (await FindAsync(app, userId, questions[1].Id))!;
+        var sure = (await FindAsync(app, userId, questions[2].Id))!;
+        unsure.DueOn.ShouldBeLessThan(without.DueOn);
+        unsure.DueOn.ShouldBeLessThan(sure.DueOn);
+        unsure.Stability.ShouldBe(1.2931, 1e-4);
+        unsure.DueOn.ShouldBe(Day.AddDays(1));
+    }
+
+    [Fact]
+    public async Task SyncQuiz_CorrectWithUnsureConfidence_SchedulesSoonerThanWithout()
+    {
+        var (app, time, content, client, userId) = await StartAsync();
+        await using var host = app;
+        var questions = content.ActiveQuestionsOf(content.Topic2).ToList();
+        var at = time.GetUtcNow().AddMinutes(-5);
+        var request = NewSync(
+            content,
+            content.Topic2.Id,
+            questions,
+            [new SyncAnswerRequest(questions[0].Id, questions[0].CorrectOption.Id, at, "Unsure"), Correct(questions[1], at)]);
+
+        (await client.PostAsJsonAsync(SyncUri, request, Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        var unsure = (await FindAsync(app, userId, questions[0].Id))!;
+        var without = (await FindAsync(app, userId, questions[1].Id))!;
+        unsure.DueOn.ShouldBeLessThan(without.DueOn);
+        unsure.DueOn.ShouldBe(Day.AddDays(1));
+        without.DueOn.ShouldBe(Day.AddDays(2));
+    }
+
+    [Fact]
+    public async Task SubmitMockExam_CorrectWithUnsureConfidence_SchedulesSoonerThanWithout()
+    {
+        var (app, _, content, client, userId) = await StartAsync();
+        await using var host = app;
+        var created = await client.PostAsJsonAsync(MockExamsUri, new CreateMockExamRequest(content.Exam.Id, 1, null), Ct);
+        created.StatusCode.ShouldBe(HttpStatusCode.Created);
+        var mockExam = (await created.Content.ReadFromJsonAsync<MockExamResponse>(Ct))!;
+        var q = mockExam.Questions;
+        var request = new SubmitMockExamRequest(
+        [
+            new MockExamAnswer(q[0].QuestionId, content.Questions[q[0].QuestionId].CorrectOption.Id, "Unsure"),
+            new MockExamAnswer(q[1].QuestionId, content.Questions[q[1].QuestionId].CorrectOption.Id),
+        ]);
+
+        var response = await client.PostAsJsonAsync(new Uri($"/api/v1/mock-exams/{mockExam.Id}/submission", UriKind.Relative), request, Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var unsure = (await FindAsync(app, userId, q[0].QuestionId))!;
+        var without = (await FindAsync(app, userId, q[1].QuestionId))!;
+        unsure.DueOn.ShouldBeLessThan(without.DueOn);
+        unsure.DueOn.ShouldBe(Day.AddDays(1));
+        without.DueOn.ShouldBe(Day.AddDays(2));
     }
 
     // ---- PUT /me/desired-retention ----
