@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-10
+
+Escaparate y entrenador diario: README renovado, exámenes oficiales, sesión «Estudiar hoy», enlaces al BOE, avisos de cambios normativos y estrategia con penalización.
+
 ### Añadido
 
 - Exámenes oficiales de convocatorias anteriores en Simulacros, con las preguntas, el orden, el tiempo y la penalización del examen real, la plantilla definitiva (anuladas y reservas incluidas) y una nota por partes. Cada pregunta trae su aclaración y su fuente, y un aviso si la norma ha cambiado desde el examen. Primer examen: Ayudantes Técnicos, opción Informática (C1.2003) de la Junta de Andalucía, 22-02-2025 (#189).
@@ -17,6 +21,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Cambiado
 
 - La tarjeta «Repaso de hoy» de Inicio deja paso a «Estudiar hoy», que empieza por esos repasos. El repaso espaciado suelto sigue en Test personalizado → «Pendientes de repaso» (#190).
+- README renovado con capturas y GIF de la app; licencia MIT para el código y CC BY-NC 4.0 para el contenido (#188).
+
+### Mantenimiento
+
+- Microsoft.Bcl.Cryptography fijado en 10.0.16 por la CVE-2026-128145, que arrastraba Microsoft.IdentityModel.Tokens (#214).
+- Dependencias actualizadas: paquetes de Microsoft 10.0.16, Aspire 17.0.1, Scalar.AspNetCore 3.4.4 y xunit.v3.mtp-v2 4.0.4 (#206, #207, #209, #210).
 
 ## [0.10.0] - 2026-12-09
 
@@ -242,7 +252,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/jb-coder/opostudy/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/jb-coder/opostudy/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/jb-coder/opostudy/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/jb-coder/opostudy/compare/v0.7.0...v0.8.0
