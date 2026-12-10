@@ -82,7 +82,8 @@ public sealed record SummaryItem(
     string? SelectedAnswer = null,
     string? CorrectAnswer = null,
     bool IsAnswered = true,
-    string? SourceUrl = null)
+    string? SourceUrl = null,
+    string? SourceChangeNotice = null)
 {
     public const string UnansweredText = "Sin responder";
 
@@ -113,6 +114,9 @@ public sealed record SummaryItem(
     public string SourceLinkText => SourceLinkTexts.Label(SourceUrl);
 
     public string SourceLinkDescription => SourceLinkTexts.Description(SourceUrl);
+
+    /// <summary>The question is under review because its norm changed; shown whether it was answered or not.</summary>
+    public bool HasSourceChangeNotice => !string.IsNullOrEmpty(SourceChangeNotice);
 
     /// <summary>Failed questions show their explanation and legal reference.</summary>
     public bool ShowDetails => !IsCorrect && !IsUnanswered;
@@ -298,6 +302,12 @@ public sealed partial class QuizViewModel(
 
     public string SourceLinkDescription => SourceLinkTexts.Description(SourceUrl);
 
+    /// <summary>Notice of the current question when its norm changed and it is under review; <c>null</c> otherwise.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSourceChangeNotice))]
+    public partial string? SourceChangeNotice { get; set; }
+
+    public bool HasSourceChangeNotice => !string.IsNullOrEmpty(SourceChangeNotice);
 
     /// <summary>Goal-met line of the notice (shown with the <c>Correct</c> icon); empty when the answer did not meet the daily goal.</summary>
     [ObservableProperty]
@@ -970,6 +980,7 @@ public sealed partial class QuizViewModel(
         Explanation = string.Empty;
         LegalReferenceText = string.Empty;
         SourceUrl = null;
+        SourceChangeNotice = question.SourceChangeNotice;
         XpText = question.XpText;
         NextButtonText = FindNextPending(index) < 0 ? "Ver resultado" : "Siguiente pregunta";
 
@@ -1050,7 +1061,8 @@ public sealed partial class QuizViewModel(
                 OptionText(q, q.Feedback?.SelectedOptionId),
                 OptionText(q, q.Feedback?.CorrectOptionId),
                 IsAnswered: q.Feedback is not null,
-                SourceUrl: q.Feedback?.SourceUrl)),
+                SourceUrl: q.Feedback?.SourceUrl,
+                SourceChangeNotice: q.SourceChangeNotice)),
         ];
         QuizXpText = IsOffline ? PendingSyncText : _quizXp > 0 ? LevelCard.QuizTotalText(_quizXp) : string.Empty;
         Progress = 1;
@@ -1090,6 +1102,8 @@ public sealed partial class QuizViewModel(
         public AnswerFeedback? Feedback { get; set; } = source.Feedback;
 
         public bool IsBookmarked { get; set; } = source.IsBookmarked;
+
+        public string? SourceChangeNotice { get; } = SourceChangeTexts.NoticeOrNull(source.SourceChangedOn);
 
         public string XpText { get; set; } = string.Empty;
 

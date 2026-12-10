@@ -163,8 +163,11 @@ public sealed record MockExamResultLine(
     bool IsReserve = false,
     string? CaseTitle = null,
     string? OutdatedText = null,
-    string? SourceUrl = null)
+    string? SourceUrl = null,
+    string? SourceChangeNotice = null)
 {
+    public bool HasSourceChangeNotice => !string.IsNullOrEmpty(SourceChangeNotice);
+
     /// <summary>The source link is offered with the details of a failed question, when it has a valid one.</summary>
     public bool HasSourceUrl => ShowDetails && SourceLinkTexts.TryGetUri(SourceUrl, out _);
 
@@ -186,7 +189,7 @@ public sealed record MockExamResultLine(
     public bool HasMetaText => MetaText.Length > 0;
 
     public string AccessibilityText =>
-        $"{(IsReserve ? $"Pregunta {Number}, de reserva" : $"Pregunta {Number}")}: {OutcomeText}. {Statement}{(HasOutdatedText ? $". Aviso: {OutdatedText}" : string.Empty)}";
+        $"{(IsReserve ? $"Pregunta {Number}, de reserva" : $"Pregunta {Number}")}: {OutcomeText}. {Statement}{(HasOutdatedText ? $". Aviso: {OutdatedText}" : string.Empty)}{(HasSourceChangeNotice ? $". Aviso: {SourceChangeNotice}" : string.Empty)}";
 }
 
 /// <summary>A timed mock exam: answer, change or leave questions blank, and submit once (or when the time is up).</summary>
@@ -919,7 +922,8 @@ public sealed partial class MockExamViewModel(
             item.Outcome != "Correct",
             item.Explanation,
             $"Fuente: {item.LegalReference}",
-            SourceUrl: item.SourceUrl);
+            SourceUrl: item.SourceUrl,
+            SourceChangeNotice: SourceChangeTexts.NoticeOrNull(item.SourceChangedOn));
     }
 
     private static MockExamResultLine ToLine(OfficialExamResultItem item, IReadOnlyDictionary<string, string> caseTitles)
@@ -938,7 +942,8 @@ public sealed partial class MockExamViewModel(
             item.IsReserve,
             item.CaseCode is { } code ? caseTitles.GetValueOrDefault(code) : null,
             string.IsNullOrWhiteSpace(item.OutdatedNote) ? null : OfficialExamTexts.Outdated(item.OutdatedNote),
-            item.SourceUrl);
+            item.SourceUrl,
+            SourceChangeTexts.NoticeOrNull(item.SourceChangedOn));
     }
 
     /// <summary>Opens a source of the official exam in the system browser. Only https links are opened.</summary>

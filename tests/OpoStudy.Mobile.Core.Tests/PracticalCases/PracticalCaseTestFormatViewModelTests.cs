@@ -64,7 +64,8 @@ public sealed class PracticalCaseTestFormatViewModelTests
             $"Statement {order}",
             [.. ids.Select((id, i) => new QuizOptionResponse(id, i + 1, $"Option {i + 1}"))],
             feedback,
-            false);
+            false,
+            null);
     }
 
     private QuizResponse CaseQuiz(params QuizQuestionResponse[] questions) =>

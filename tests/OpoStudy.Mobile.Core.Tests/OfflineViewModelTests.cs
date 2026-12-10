@@ -107,7 +107,7 @@ public sealed class TopicsOfflineViewModelTests
     private readonly OfflineTopicResponse _topic = new(Guid.NewGuid(), 1, "Tema 1. Constitución", null, [Question(), Question()]);
 
     private static OfflineQuestionResponse Question() =>
-        new(Guid.NewGuid(), "Statement", "Explanation", "Art. 1", [new OfflineOptionResponse(Guid.NewGuid(), 1, "A", true)], null);
+        new(Guid.NewGuid(), "Statement", "Explanation", "Art. 1", [new OfflineOptionResponse(Guid.NewGuid(), 1, "A", true)], null, null);
 
     private TopicsViewModel CreateSut()
     {
@@ -260,7 +260,8 @@ public sealed class QuizOfflineViewModelTests
             $"Statement {order}",
             [.. Enumerable.Range(1, 3).Select(i => new QuizOptionResponse(Guid.NewGuid(), i, $"Option {i}"))],
             feedback,
-            false);
+            false,
+            null);
 
     private QuizResponse Quiz(params QuizQuestionResponse[] questions) =>
         new(_quizId, _examId, null, "Random", DateTimeOffset.UtcNow, null, 0, 0, questions);
@@ -438,6 +439,21 @@ public sealed class QuizOfflineViewModelTests
         sut.IsOffline.ShouldBeTrue();
         sut.ShowOfflineBanner.ShouldBeTrue();
         await _api.DidNotReceiveWithAnyArgs().GetQuizAsync(default, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_LocalQuizWithFlaggedQuestion_ShowsTheNotice()
+    {
+        var q1 = Question(1) with { SourceChangedOn = new DateOnly(2026, 12, 1) };
+        var q2 = Question(2);
+        _offline.Quizzes.GetAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1, q2));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.IsOffline.ShouldBeTrue();
+        sut.HasSourceChangeNotice.ShouldBeTrue();
+        sut.SourceChangeNotice.ShouldBe("Esta norma se modificó el 01/12/2026 y la pregunta está en revisión.");
     }
 
     [Fact]

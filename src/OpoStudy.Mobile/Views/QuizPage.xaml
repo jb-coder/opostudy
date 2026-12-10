@@ -114,6 +114,16 @@
                         LineHeight="{StaticResource StatementLineHeight}"
                         Text="{Binding CurrentStatement}" />
 
+                    <!-- Norm changed, question under review: icon and text, not only color -->
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="{StaticResource SpaceS}"
+                        IsVisible="{Binding HasSourceChangeNotice}"
+                        SemanticProperties.Description="{Binding SourceChangeNotice, StringFormat='Aviso: {0}'}">
+                        <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                        <Label Grid.Column="1" Style="{StaticResource CaptionLabel}" Text="{Binding SourceChangeNotice}" VerticalOptions="Center" />
+                    </Grid>
+
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding Options}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:QuizOptionItem">
@@ -243,6 +253,14 @@
                                         </HorizontalStackLayout>
                                         <Label Text="{Binding SelectedAnswerText}" IsVisible="{Binding ShowSelectedAnswer}" />
                                         <Label Text="{Binding CorrectAnswerText}" IsVisible="{Binding ShowCorrectAnswer}" />
+                                        <Grid
+                                            ColumnDefinitions="Auto,*"
+                                            ColumnSpacing="{StaticResource SpaceS}"
+                                            IsVisible="{Binding HasSourceChangeNotice}"
+                                            SemanticProperties.Description="{Binding SourceChangeNotice, StringFormat='Aviso: {0}'}">
+                                            <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                                            <Label Grid.Column="1" Style="{StaticResource CaptionLabel}" Text="{Binding SourceChangeNotice}" VerticalOptions="Center" />
+                                        </Grid>
                                         <VerticalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding ShowDetails}">
                                             <Label Text="{Binding Explanation}" />
                                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding ReferenceText}" />
