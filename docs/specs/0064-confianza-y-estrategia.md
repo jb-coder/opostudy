@@ -131,7 +131,7 @@ Registra en `IOpoStudyApi`/`ApiJsonContext` lo que cambie (los DTOs ya existen; 
 - [x] Estadísticas muestra el acierto «seguro» y «dudo», el punto de equilibrio según la penalización de la oposición y la recomendación (con al menos 20 dudosas).
 - [x] El resultado del simulacro muestra las dudosas respondidas y los puntos ganados o perdidos por arriesgar en ellas.
 - [x] El índice del simulacro marca las respondidas con «Dudo».
-- [ ] TalkBack, tema claro y oscuro y fuente al 200 % verificados (claro, oscuro, 200 % y auditoría en el emulador; falta que el usuario verifique TalkBack).
+- [x] TalkBack, tema claro y oscuro y fuente al 200 % verificados (claro, oscuro, 200 % y auditoría en el emulador; TalkBack verificado por el usuario).
 - [x] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
 
 ## Plan de tests
