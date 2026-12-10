@@ -167,3 +167,14 @@ Skill `maui-ui` (claro, oscuro, 200 %, auditoría y TalkBack).
 - Integración (`DailySessionsEndpointsTests`, `FakeTimeProvider`): usuario nuevo (todo nuevas, de los temas más flojos); con pendientes y falladas (prioridad y cuentas); con fecha de examen (tamaño sugerido); todo visto (refuerzo); 404; 422 con oposición sin preguntas activas; aislamiento entre usuarios; `POST` crea el test en orden y responder `N` preguntas cumple el objetivo; sync de `DailySession` sin tema (y con tema → 400).
 - Unitarios Mobile.Core: `DailySessionTextsTests` (singular/plural, categorías a 0 omitidas, frase de TalkBack, objetivo cumplido); `HomeViewModelTests` (tarjeta con desglose, oculta con 0 preguntas o si falla la carga, «Empezar» crea y navega, 422 recarga, fallo de red cae a offline, ya no carga `GetDueReviewsAsync`); `DailySessionStore`/`OfflineQuizService` (guardar y sustituir copia, responder quita el item, refuerzo hasta `size`, sin snapshot → excepción, sin contenido → excepción, `DeleteUserDataAsync`); migración SQLite v3 → v4 sin perder datos; serialización de los DTOs en `ApiJsonContext`.
 - Manual (AppHost + emulador): tarjeta en claro, oscuro y 200 %, auditoría y TalkBack; hacer la sesión y ver el objetivo cumplido; abrir Inicio con conexión, pasar a modo avión, hacer la sesión y sincronizar al volver.
+
+## Decisiones de implementación
+- La sincronización rechaza un test `DailySession` con tema con el 400 de `mode` y el mensaje de modo no válido; `QuizAttempt.Create` no lo rechaza (se comporta como `Custom`).
+- La categoría de cada pregunta la decide `Compose`, no la consulta: una pregunta pendiente y fallada a la vez cuenta como `Due`.
+- Las candidatas de refuerzo solo se consultan si repasos, falladas y nuevas no llegan al tamaño.
+- El orden de los temas sale de `StudyPlanQueries.GetAsync`, que ya excluye los temas sin preguntas activas.
+- `GET` y `POST` componen con `Random.Shared`: el orden dentro de una categoría puede cambiar entre la vista previa y el test creado, pero las cuentas coinciden.
+- Sin conexión, `DailyGoal`, `AnsweredToday` y `GoalMetToday` valen 0, 0 y `false` (la copia no los guarda): la línea de objetivo cumplido no se muestra sin conexión.
+- Con `OfflineState.IsOffline`, la tarjeta y «Empezar» van directamente a la copia local; si una carga en línea falla por conectividad, también. Cualquier 422 al crear recarga la tarjeta.
+- El refuerzo sin conexión puede incluir preguntas respondidas hoy: al responder salen de la copia y pasan a ser candidatas de refuerzo.
+- Para TalkBack, el título, la cuenta, el desglose y la línea de objetivo van en un solo bloque con una `SemanticProperties.Description`; el botón va aparte y siempre visible.

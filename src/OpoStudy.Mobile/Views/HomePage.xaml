@@ -6,6 +6,7 @@
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:daily="clr-namespace:OpoStudy.Mobile.Core.DailySessions;assembly=OpoStudy.Mobile.Core"
     xmlns:plans="clr-namespace:OpoStudy.Mobile.Core.StudyPlans;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:HomeViewModel"
@@ -56,6 +57,41 @@
                         </HorizontalStackLayout>
                     </Border>
                 </FlexLayout>
+
+                <!-- Main action of Home. Hidden when the session has no questions. The button is always visible (no tap on the card). -->
+                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding HasDailySession}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                        <VerticalStackLayout
+                            Spacing="{StaticResource SpaceS}"
+                            SemanticProperties.Description="{Binding DailySessionDescription}"
+                            SemanticProperties.HeadingLevel="Level2">
+                            <Label
+                                Style="{StaticResource SubtitleLabel}"
+                                Text="{x:Static daily:DailySessionTexts.CardTitle}"
+                                AutomationProperties.IsInAccessibleTree="False" />
+                            <Label
+                                FontFamily="AppBold"
+                                Text="{Binding DailySessionCountText}"
+                                AutomationProperties.IsInAccessibleTree="False" />
+                            <Label
+                                Text="{Binding DailySessionBreakdownText}"
+                                IsVisible="{Binding HasDailySessionBreakdown}"
+                                AutomationProperties.IsInAccessibleTree="False" />
+                            <Label
+                                Text="{x:Static daily:DailySessionTexts.GoalMet}"
+                                IsVisible="{Binding IsDailySessionGoalMet}"
+                                AutomationProperties.IsInAccessibleTree="False" />
+                        </VerticalStackLayout>
+                        <Button
+                            Text="{x:Static daily:DailySessionTexts.StartButton}"
+                            Command="{Binding StartDailySessionCommand}"
+                            SemanticProperties.Hint="Crea la sesión de hoy y la abre" />
+                        <Label
+                            Style="{StaticResource ErrorLabel}"
+                            Text="{Binding DailySessionErrorMessage}"
+                            IsVisible="{Binding HasDailySessionError}" />
+                    </VerticalStackLayout>
+                </Border>
 
                 <Border Style="{StaticResource HeroCard}">
                     <VerticalStackLayout Spacing="{StaticResource SpaceL}">
@@ -235,16 +271,6 @@
                         Title="Hacer un test"
                         Detail="Elige un tema y repasa la aclaración de cada pregunta"
                         Command="{Binding StartQuizCommand}" />
-                    <controls:ListRow
-                        Icon="{x:Static res:Icons.Review}"
-                        Title="Repaso de hoy"
-                        Detail="{Binding DueReviewsText}"
-                        Command="{Binding StartDueReviewCommand}"
-                        IsVisible="{Binding HasDueReviews}" />
-                    <Label
-                        Style="{StaticResource ErrorLabel}"
-                        Text="{Binding DueReviewErrorMessage}"
-                        IsVisible="{Binding HasDueReviewError}" />
                 </VerticalStackLayout>
 
                 <!-- The server status only shows when something failed. -->

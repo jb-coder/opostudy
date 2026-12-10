@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
+using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Gradings;
 using OpoStudy.Contracts.MockExams;
@@ -54,6 +55,7 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(StatsResponse))]
 [JsonSerializable(typeof(ActivityResponse))]
 [JsonSerializable(typeof(StudyPlanResponse))]
+[JsonSerializable(typeof(DailySessionResponse))]
 [JsonSerializable(typeof(UpdateExamDateRequest))]
 [JsonSerializable(typeof(IReadOnlyList<ExamExerciseResponse>))]
 [JsonSerializable(typeof(CreateMockExamRequest))]

@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Auth;
@@ -10,6 +11,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 public sealed partial class OfflineQuizService(
     LocalQuizStore store,
     KnownMistakeStore mistakes,
+    DailySessionStore dailySessions,
     IOfflineContentStore content,
     IAuthService auth,
     TimeProvider time,
@@ -19,6 +21,7 @@ public sealed partial class OfflineQuizService(
     private const string RandomMode = "Random";
     private const string ByTopicMode = "ByTopic";
     private const string ReviewMode = QuizTitles.ReviewMode;
+    private const string PracticeSource = "Practice";
 
     private readonly Random _random = random ?? Random.Shared;
 
@@ -196,6 +199,121 @@ public sealed partial class OfflineQuizService(
         Guid? topicId = offline?.Topics.FirstOrDefault(t => t.Questions.Any(q => q.Id == questionId))?.Id;
         await mistakes.ApplyAnswerAsync(userId, examId, questionId, topicId, isCorrect, cancellationToken);
         await mistakes.AddAnsweredAsync(userId, examId, questionId, cancellationToken);
+        await dailySessions.RemoveQuestionAsync(userId, examId, questionId, cancellationToken);
+    }
+
+    public Task SaveDailySessionAsync(Guid examId, DailySessionResponse response, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(response);
+
+        return dailySessions.ReplaceAsync(RequireUser(), examId, response.Size, response.Items, time.GetUtcNow(), cancellationToken);
+    }
+
+    public async Task<DailySessionResponse?> GetDailySessionAsync(Guid examId, CancellationToken cancellationToken = default)
+    {
+        var userId = RequireUser();
+        if (await content.GetAsync(examId, cancellationToken) is not { } offline
+            || await dailySessions.GetAsync(userId, examId, cancellationToken) is not { } stored)
+        {
+            return null;
+        }
+
+        return ComposeDailySession(examId, stored, offline);
+    }
+
+    public async Task<QuizResponse> CreateDailySessionAsync(Guid examId, CancellationToken cancellationToken = default)
+    {
+        var userId = RequireUser();
+        var offline = await content.GetAsync(examId, cancellationToken)
+            ?? throw new OfflineQuizException(OfflineQuizException.NoContentDownloaded);
+        var stored = await dailySessions.GetAsync(userId, examId, cancellationToken)
+            ?? throw new OfflineQuizException(OfflineQuizException.DailySessionNeedsConnection);
+        var session = ComposeDailySession(examId, stored, offline);
+        if (session.Items.Count == 0)
+        {
+            throw new OfflineQuizException(OfflineQuizException.NoQuestionsAvailable);
+        }
+
+        var quiz = new LocalQuiz(
+            Guid.CreateVersion7(),
+            userId,
+            examId,
+            null,
+            QuizTitles.DailySessionMode,
+            QuizTitles.DailySession,
+            time.GetUtcNow(),
+            [.. session.Items.Select(i => i.QuestionId)],
+            Finished: false);
+        await store.InsertAsync(quiz, [], cancellationToken);
+        return OfflineQuizBuilder.Build(quiz, [], offline)
+            ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
+    }
+
+    /// <summary>
+    /// The remaining questions of the copy that are in the cache, in order, plus practice questions from the cache up to the
+    /// size: one by one across the topics of the copy (by first appearance) and then the rest by number, random within each topic.
+    /// </summary>
+    private DailySessionResponse ComposeDailySession(Guid examId, StoredDailySession stored, OfflineContentResponse offline)
+    {
+        var cached = OfflineQuizBuilder.IndexQuestions(offline);
+        var items = stored.Items.Where(i => cached.ContainsKey(i.QuestionId)).ToList();
+
+        var missing = stored.Size - items.Count;
+        if (missing > 0)
+        {
+            var inSession = items.Select(i => i.QuestionId).ToHashSet();
+            var topicOrder = items.Select(i => i.TopicId).Distinct().ToList();
+            var topics = topicOrder
+                .Select(id => offline.Topics.FirstOrDefault(t => t.Id == id))
+                .OfType<OfflineTopicResponse>()
+                .Concat(offline.Topics.Where(t => !topicOrder.Contains(t.Id)).OrderBy(t => t.Number))
+                .ToList();
+            var queues = topics
+                .Select(t =>
+                {
+                    var ids = t.Questions.Select(q => q.Id).Where(id => !inSession.Contains(id)).ToArray();
+                    _random.Shuffle(ids);
+                    return (TopicId: t.Id, Ids: new Queue<Guid>(ids));
+                })
+                .Where(q => q.Ids.Count > 0)
+                .ToList();
+
+            while (missing > 0 && queues.Count > 0)
+            {
+                foreach (var (topicId, ids) in queues)
+                {
+                    if (missing == 0)
+                    {
+                        break;
+                    }
+
+                    var questionId = ids.Dequeue();
+                    if (inSession.Add(questionId))
+                    {
+                        items.Add(new DailySessionItemResponse(questionId, topicId, PracticeSource));
+                        missing--;
+                    }
+                }
+
+                queues.RemoveAll(q => q.Ids.Count == 0);
+            }
+        }
+
+        int Count(string source) => items.Count(i => i.Source == source);
+        var today = DateOnly.FromDateTime(time.GetLocalNow().DateTime);
+        return new DailySessionResponse(
+            examId,
+            today,
+            stored.Size,
+            items.Count,
+            Count("Due"),
+            Count("Mistake"),
+            Count("Unseen"),
+            Count(PracticeSource),
+            DailyGoal: 0,
+            AnsweredToday: 0,
+            GoalMetToday: false,
+            items);
     }
 
     public async Task AdoptAsync(QuizResponse quiz, string title, CancellationToken cancellationToken = default)
@@ -294,6 +412,7 @@ public sealed partial class OfflineQuizService(
     {
         await store.DeleteUserDataAsync(userId, cancellationToken);
         await mistakes.DeleteUserDataAsync(userId, cancellationToken);
+        await dailySessions.DeleteUserDataAsync(userId, cancellationToken);
     }
 
     private string RequireUser() =>
