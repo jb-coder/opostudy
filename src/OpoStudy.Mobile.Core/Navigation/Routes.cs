@@ -25,6 +25,8 @@ public static class Routes
     public const string ExamDate = "exam-date";
     public const string MockExams = "mock-exams";
     public const string MockExam = "mock-exam";
+    public const string NoteEditor = "note-editor";
+    public const string QuestionNotes = "question-notes";
 
     /// <summary>Relative route that pops the current page.</summary>
     public const string Back = "..";

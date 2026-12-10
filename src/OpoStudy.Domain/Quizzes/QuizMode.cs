@@ -31,4 +31,7 @@ public enum QuizMode
 
     /// <summary>Retake of another quiz of the user: its active questions, in random order; keeps the topic of the original.</summary>
     Retake,
+
+    /// <summary>Review of the questions the user has a note on; the topic is optional.</summary>
+    Notes,
 }

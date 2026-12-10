@@ -58,6 +58,14 @@ public interface IOpoStudyApi
     [Delete("/api/v1/questions/{questionId}/bookmark")]
     Task UnbookmarkQuestionAsync(Guid questionId, CancellationToken cancellationToken = default);
 
+    /// <summary>All the notes of the user (spec 0069).</summary>
+    [Get("/api/v1/question-notes")]
+    Task<IReadOnlyList<QuestionNoteResponse>> GetQuestionNotesAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Saves (or, with empty text, deletes) the note; <c>200</c> returns the stored note, <c>204</c> means no note remains.</summary>
+    [Put("/api/v1/questions/{questionId}/note")]
+    Task<IApiResponse<QuestionNoteResponse>> SaveQuestionNoteAsync(Guid questionId, [Body] SaveQuestionNoteRequest request, CancellationToken cancellationToken = default);
+
     [Post("/api/v1/questions/{questionId}/reports")]
     Task ReportQuestionAsync(Guid questionId, [Body] CreateQuestionReportRequest request, CancellationToken cancellationToken = default);
 

@@ -472,7 +472,7 @@ public sealed class QuizSyncEndpointsTests(ApiFactory factory)
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         using var problem = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync(Ct));
         problem.RootElement.GetProperty("errors").GetProperty("mode")[0].GetString()
-            .ShouldBe("El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas o la sesión de estudiar hoy.");
+            .ShouldBe("El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas, tests de notas o la sesión de estudiar hoy.");
     }
 
     [Fact]

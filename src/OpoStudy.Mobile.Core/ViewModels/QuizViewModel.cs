@@ -12,6 +12,7 @@ using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
@@ -83,9 +84,16 @@ public sealed record SummaryItem(
     string? CorrectAnswer = null,
     bool IsAnswered = true,
     string? SourceUrl = null,
-    string? SourceChangeNotice = null)
+    string? SourceChangeNotice = null,
+    Guid QuestionId = default,
+    string? Note = null)
 {
     public const string UnansweredText = "Sin responder";
+
+    /// <summary>The user has a note on the question (shown whether it was answered or not: the quiz is over).</summary>
+    public bool HasNote => !string.IsNullOrEmpty(Note);
+
+    public string NoteButtonText => QuestionNoteTexts.ButtonText(HasNote);
 
     /// <summary>The question has no answer (a finished quiz synchronized with gaps): it has no feedback.</summary>
     public bool IsUnanswered => !IsAnswered;
@@ -135,6 +143,7 @@ public sealed partial class QuizViewModel(
     IExternalLinkOpener linkOpener,
     IAppLifecycle lifecycle,
     TimeProvider timeProvider,
+    IQuestionNoteStore notes,
     ILogger<QuizViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
     /// <summary>Shown instead of the XP while the answer waits to be synchronized.</summary>
@@ -172,6 +181,9 @@ public sealed partial class QuizViewModel(
     private bool _isLeaving;
 
     private List<QuestionState> _questions = [];
+
+    /// <summary>The user's notes on the questions of this quiz by question id.</summary>
+    private Dictionary<Guid, string> _noteTexts = [];
 
     private int _index;
 
@@ -282,6 +294,8 @@ public sealed partial class QuizViewModel(
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(AnswerCommand))]
     [NotifyPropertyChangedFor(nameof(CanChooseConfidence))]
+    [NotifyPropertyChangedFor(nameof(ShowNoteSection))]
+    [NotifyPropertyChangedFor(nameof(ShowNoteCard))]
     public partial bool IsAnswered { get; set; }
 
     /// <summary>Optional confidence marked before answering (<see cref="ConfidenceChoice"/>); <c>null</c> when nothing is marked.</summary>
@@ -300,6 +314,22 @@ public sealed partial class QuizViewModel(
 
     /// <summary>Whether the answer shown is wrong (only meaningful while <see cref="IsAnswered"/>).</summary>
     public bool IsIncorrect => !IsCorrect;
+
+    /// <summary>The user's note on the current question; empty when there is none.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasCurrentNote))]
+    [NotifyPropertyChangedFor(nameof(ShowNoteCard))]
+    [NotifyPropertyChangedFor(nameof(NoteButtonText))]
+    public partial string CurrentNote { get; set; } = string.Empty;
+
+    public bool HasCurrentNote => CurrentNote.Length > 0;
+
+    /// <summary>The note area (card and button) appears only once the question is answered, never before.</summary>
+    public bool ShowNoteSection => IsAnswered;
+
+    public bool ShowNoteCard => IsAnswered && HasCurrentNote;
+
+    public string NoteButtonText => QuestionNoteTexts.ButtonText(HasCurrentNote);
 
     [ObservableProperty]
     public partial string FeedbackTitle { get; set; } = string.Empty;
@@ -422,10 +452,13 @@ public sealed partial class QuizViewModel(
         lifecycle.Resumed -= OnAppResumed;
         lifecycle.Stopped += OnAppStopped;
         lifecycle.Resumed += OnAppResumed;
+        notes.Changed -= OnNoteChanged;
+        notes.Changed += OnNoteChanged;
         _pageVisible = true;
         ResumeTimer();
         if (IsLoaded)
         {
+            await ReloadNotesAsync(PageToken);
             return;
         }
 
@@ -437,6 +470,7 @@ public sealed partial class QuizViewModel(
 
     public override void OnDisappearing()
     {
+        notes.Changed -= OnNoteChanged;
         lifecycle.Stopped -= OnAppStopped;
         lifecycle.Resumed -= OnAppResumed;
         _pageVisible = false;
@@ -503,6 +537,7 @@ public sealed partial class QuizViewModel(
                 }
             }
 
+            await LoadNotesAsync(cancellationToken);
             ShowFirstPending();
             IsLoaded = true;
             if (IsFinished)
@@ -1098,6 +1133,7 @@ public sealed partial class QuizViewModel(
         }
 
         IsCurrentBookmarked = question.IsBookmarked;
+        CurrentNote = _noteTexts.GetValueOrDefault(question.QuestionId, string.Empty);
         IsAnswered = false;
         Confidence = null;
         IsCorrect = false;
@@ -1180,25 +1216,125 @@ public sealed partial class QuizViewModel(
         ResultText = $"{correct} de {total} correctas";
         var percentage = total == 0 ? 0 : (int)Math.Round(correct * 100.0 / total, MidpointRounding.AwayFromZero);
         PercentageText = string.Create(CultureInfo.InvariantCulture, $"{percentage} %");
-        SummaryItems =
-        [
-            .. _questions.Select((q, i) => new SummaryItem(
-                i + 1,
-                q.Statement,
-                q.Feedback?.IsCorrect ?? false,
-                q.Feedback?.Explanation ?? string.Empty,
-                q.Feedback?.LegalReference ?? string.Empty,
-                OptionText(q, q.Feedback?.SelectedOptionId),
-                OptionText(q, q.Feedback?.CorrectOptionId),
-                IsAnswered: q.Feedback is not null,
-                SourceUrl: q.Feedback?.SourceUrl,
-                SourceChangeNotice: q.SourceChangeNotice)),
-        ];
+        SummaryItems = BuildSummaryItems();
         QuizXpText = IsOffline ? PendingSyncText : _quizXp > 0 ? LevelCard.QuizTotalText(_quizXp) : string.Empty;
         Progress = 1;
         ScoreText = FormatScore(_correctCount, _incorrectCount);
         IsFinished = true;
     }
+
+    private IReadOnlyList<SummaryItem> BuildSummaryItems() =>
+    [
+        .. _questions.Select((q, i) => new SummaryItem(
+            i + 1,
+            q.Statement,
+            q.Feedback?.IsCorrect ?? false,
+            q.Feedback?.Explanation ?? string.Empty,
+            q.Feedback?.LegalReference ?? string.Empty,
+            OptionText(q, q.Feedback?.SelectedOptionId),
+            OptionText(q, q.Feedback?.CorrectOptionId),
+            IsAnswered: q.Feedback is not null,
+            SourceUrl: q.Feedback?.SourceUrl,
+            SourceChangeNotice: q.SourceChangeNotice,
+            QuestionId: q.QuestionId,
+            Note: _noteTexts.GetValueOrDefault(q.QuestionId))),
+    ];
+
+    /// <summary>Reads the notes of every question of the quiz from the local database. A failure only leaves the notes out.</summary>
+    private async Task LoadNotesAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var found = await notes.GetManyAsync([.. _questions.Select(q => q.QuestionId)], cancellationToken);
+            _noteTexts = found.ToDictionary(n => n.Key, n => n.Value);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogNotesFailed(ex, ex.GetType().FullName);
+            _noteTexts = [];
+        }
+    }
+
+    /// <summary>Reads the notes again (the page is back on screen, perhaps after the editor) and refreshes what is shown.</summary>
+    private async Task ReloadNotesAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await LoadNotesAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            // The page went away before the notes arrived.
+            return;
+        }
+
+        if (_questions.Count > 0)
+        {
+            CurrentNote = _noteTexts.GetValueOrDefault(_questions[_index].QuestionId, string.Empty);
+        }
+
+        if (IsFinished)
+        {
+            SummaryItems = BuildSummaryItems();
+        }
+    }
+
+    private void OnNoteChanged(object? sender, Guid questionId) => _ = RefreshNoteAsync(questionId);
+
+    /// <summary>Reads one note again after the editor saved it, and updates the question or the summary that shows it.</summary>
+    private async Task RefreshNoteAsync(Guid questionId)
+    {
+        try
+        {
+            var text = await notes.GetAsync(questionId);
+            if (string.IsNullOrEmpty(text))
+            {
+                _noteTexts.Remove(questionId);
+            }
+            else
+            {
+                _noteTexts[questionId] = text;
+            }
+
+            if (_questions.Count > 0 && _questions[_index].QuestionId == questionId)
+            {
+                CurrentNote = text ?? string.Empty;
+            }
+
+            if (IsFinished)
+            {
+                SummaryItems = BuildSummaryItems();
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogNotesFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    /// <summary>Opens the editor on the note of the current question (only once it is answered).</summary>
+    [RelayCommand]
+    private Task EditNoteAsync() =>
+        IsAnswered && _questions.Count > 0 ? OpenNoteEditorAsync(_questions[_index]) : Task.CompletedTask;
+
+    /// <summary>Opens the editor on the note of a question of the summary.</summary>
+    [RelayCommand]
+    private Task EditSummaryNoteAsync(SummaryItem? item)
+    {
+        var question = item is null ? null : _questions.Find(q => q.QuestionId == item.QuestionId);
+        return question is null ? Task.CompletedTask : OpenNoteEditorAsync(question);
+    }
+
+    private Task OpenNoteEditorAsync(QuestionState question)
+    {
+        // The title is the context only for a quiz by topic; otherwise the store completes it from the offline copy.
+        var contextTitle = _topicId is not null && _quiz?.Mode == "ByTopic" ? QuizTitle : null;
+        var draft = new QuestionNoteDraft(question.QuestionId, _examId, _topicId, contextTitle, question.Statement);
+        return navigation.GoToAsync(Routes.NoteEditor, new Dictionary<string, object> { [QueryKeys.NoteDraft] = draft });
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not read the notes ({ExceptionType})")]
+    private partial void LogNotesFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not open a source link ({ExceptionType})")]
     private partial void LogOpenSourceUrlFailed(Exception exception, string? exceptionType);

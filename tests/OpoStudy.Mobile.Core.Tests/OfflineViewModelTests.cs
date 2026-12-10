@@ -111,7 +111,7 @@ public sealed class TopicsOfflineViewModelTests
 
     private TopicsViewModel CreateSut()
     {
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), Substitute.For<IQuestionNoteStore>(), NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -252,7 +252,7 @@ public sealed class QuizOfflineViewModelTests
             _offline.Synchronizer,
             _offline.State,
             Substitute.For<IExternalLinkOpener>(),
-            _lifecycle, _clock, NullLogger<QuizViewModel>.Instance);
+            _lifecycle, _clock, Substitute.For<IQuestionNoteStore>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test aleatorio" });
         return sut;
     }
@@ -1016,6 +1016,8 @@ public sealed class OfflineSynchronizerTests : IDisposable
 
     private readonly IQuizSyncService _sync = Substitute.For<IQuizSyncService>();
 
+    private readonly IQuestionNoteSync _notes = Substitute.For<IQuestionNoteSync>();
+
     private readonly OfflineState _state;
 
     private readonly OfflineSynchronizer _sut;
@@ -1025,7 +1027,7 @@ public sealed class OfflineSynchronizerTests : IDisposable
         _network.HasInternet.Returns(true);
         _state = new OfflineState(_network);
         _sync.FlushAsync(null, Arg.Any<CancellationToken>()).Returns(new SyncResult(0, 0));
-        _sut = new OfflineSynchronizer(_quizzes, _sync, _state, _network, NullLogger<OfflineSynchronizer>.Instance);
+        _sut = new OfflineSynchronizer(_quizzes, _sync, _notes, _state, _network, NullLogger<OfflineSynchronizer>.Instance);
     }
 
     public void Dispose()
@@ -1058,6 +1060,48 @@ public sealed class OfflineSynchronizerTests : IDisposable
         _sync.FlushAsync(null, Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException());
 
         (await _sut.SyncAsync(TestContext.Current.CancellationToken)).ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task SyncAsync_Always_SendsTheNotesAndThenBringsTheServersOnes()
+    {
+        var calls = new List<string>();
+        _notes.FlushAsync(Arg.Any<CancellationToken>()).Returns(_ =>
+        {
+            calls.Add("flush");
+            return Task.FromResult(false);
+        });
+        _notes.PullAsync(Arg.Any<CancellationToken>()).Returns(_ =>
+        {
+            calls.Add("pull");
+            return Task.CompletedTask;
+        });
+
+        await _sut.SyncAsync(TestContext.Current.CancellationToken);
+
+        calls.ShouldBe(["flush", "pull"]);
+    }
+
+    [Fact]
+    public async Task SyncAsync_QuizFlushThrows_StillSyncsTheNotes()
+    {
+        _sync.FlushAsync(null, Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException());
+
+        await _sut.SyncAsync(TestContext.Current.CancellationToken);
+
+        await _notes.Received(1).FlushAsync(Arg.Any<CancellationToken>());
+        await _notes.Received(1).PullAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task SyncAsync_NotesSyncThrows_KeepsTheAnswersResultAndDoesNotThrow()
+    {
+        _sync.FlushAsync(null, Arg.Any<CancellationToken>()).Returns(new SyncResult(2, 0));
+        _notes.FlushAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException());
+
+        (await _sut.SyncAsync(TestContext.Current.CancellationToken)).ShouldBe(2);
+
+        await _notes.DidNotReceive().PullAsync(Arg.Any<CancellationToken>());
     }
 
     [Fact]

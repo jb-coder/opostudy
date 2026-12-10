@@ -36,6 +36,7 @@ public static class Limits
     public const int MaxOptions = 6;
     public const int MaxQuestionsPerQuiz = 100;
     public const int MaxTopicsPerQuiz = 200;
+    public const int MaxQuestionNotesPerUser = 2000;
     public const int MaxMockExamMinutes = 240;
     public const int MaxMockExamScore = 100;
 

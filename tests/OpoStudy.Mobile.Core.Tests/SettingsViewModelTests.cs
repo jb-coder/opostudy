@@ -70,6 +70,8 @@ public sealed class SettingsViewModelTests
     private static StreakResponse StreakWith(int goal) =>
         new(goal, new DateOnly(2026, 11, 20), 7, false, 5, 12, [], 1, 2, 200, 0);
 
+    private readonly IQuestionNoteStore _noteStore = Substitute.For<IQuestionNoteStore>();
+
     private SettingsViewModel CreateSut() =>
         new(
             _api,
@@ -80,6 +82,7 @@ public sealed class SettingsViewModelTests
             new CrashReportingService(_crashReporter, new PreferencesCrashReportSettings(_preferences)),
             _selectedExams,
             _offline.Quizzes,
+            _noteStore,
             _appInfo,
             _time,
             _announcer,
@@ -619,6 +622,7 @@ public sealed class SettingsViewModelTests
         await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
 
         await _offline.Quizzes.Received(1).DeleteUserDataAsync("uid-1", Arg.Any<CancellationToken>());
+        await _noteStore.Received(1).DeleteUserDataAsync("uid-1", Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -630,6 +634,7 @@ public sealed class SettingsViewModelTests
         await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
 
         await _offline.Quizzes.DidNotReceiveWithAnyArgs().DeleteUserDataAsync(default!, TestContext.Current.CancellationToken);
+        await _noteStore.DidNotReceiveWithAnyArgs().DeleteUserDataAsync(default!, TestContext.Current.CancellationToken);
     }
 
     [Fact]

@@ -18,4 +18,5 @@ public static class QueryKeys
     public const string ExerciseNumber = "exerciseNumber";
     public const string PassScore = "passScore";
     public const string OfficialExamId = "officialExamId";
+    public const string NoteDraft = "noteDraft";
 }

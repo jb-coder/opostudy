@@ -4,6 +4,7 @@ using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.ViewModels;
 
 namespace OpoStudy.Mobile.Core.Offline;
@@ -251,6 +252,36 @@ public sealed partial class OfflineQuizService(
             QuizTitles.Retake,
             time.GetUtcNow(),
             pool,
+            Finished: false);
+        await store.InsertAsync(quiz, [], cancellationToken);
+        return OfflineQuizBuilder.Build(quiz, [], offline)
+            ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
+    }
+
+    public async Task<QuizResponse> CreateNotesAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(questionIds);
+        var userId = RequireUser();
+        var offline = await content.GetAsync(examId, cancellationToken)
+            ?? throw new OfflineQuizException(OfflineQuizException.NoContentDownloaded);
+
+        var cached = OfflineQuizBuilder.IndexQuestions(offline);
+        var pool = questionIds.Distinct().Where(cached.ContainsKey).ToArray();
+        if (pool.Length == 0)
+        {
+            throw new OfflineQuizException(OfflineQuizException.NoNotesAvailable);
+        }
+
+        _random.Shuffle(pool);
+        var quiz = new LocalQuiz(
+            Guid.CreateVersion7(),
+            userId,
+            examId,
+            null,
+            QuizTitles.NotesMode,
+            QuizTitles.Notes,
+            time.GetUtcNow(),
+            [.. pool.Take(QuestionNoteTexts.MaxQuizQuestions)],
             Finished: false);
         await store.InsertAsync(quiz, [], cancellationToken);
         return OfflineQuizBuilder.Build(quiz, [], offline)

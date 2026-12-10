@@ -9,6 +9,7 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Diagnostics;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Reminders;
@@ -122,6 +123,8 @@ public static class MauiProgram
         services.AddSingleton<DailySessionStore>();
         services.AddSingleton<ISavedQuizSetupStore, SavedQuizSetupStore>();
         services.AddSingleton<IOfflineContentStore, OfflineContentStore>();
+        services.AddSingleton<IQuestionNoteSync, QuestionNoteSync>();
+        services.AddSingleton<IQuestionNoteStore, QuestionNoteStore>();
         services.AddSingleton<IOfflineQuizService, OfflineQuizService>();
         services.AddSingleton<IQuizSyncService, QuizSyncService>();
         services.AddSingleton<OfflineSynchronizer>();
@@ -176,6 +179,10 @@ public static class MauiProgram
         services.AddTransient<MockExamsPage>();
         services.AddTransient<MockExamViewModel>();
         services.AddTransient<MockExamPage>();
+        services.AddTransient<NoteEditorViewModel>();
+        services.AddTransient<NoteEditorPage>();
+        services.AddTransient<QuestionNotesViewModel>();
+        services.AddTransient<QuestionNotesPage>();
 #if DEBUG
         services.AddTransient<StyleGuidePage>();
 #endif

@@ -11,6 +11,7 @@ using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.Flashcards;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
@@ -29,6 +30,7 @@ public sealed partial class FlashcardsViewModel(
     ReminderService reminders,
     OfflineState offlineState,
     IExternalLinkOpener linkOpener,
+    IQuestionNoteStore notes,
     ILogger<FlashcardsViewModel> logger) : ViewModelBase(announcer), IQueryReceiver
 {
     private Guid _examId;
@@ -40,6 +42,8 @@ public sealed partial class FlashcardsViewModel(
     private int _count = 20;
 
     private List<FlashcardResponse> _cards = [];
+
+    private Dictionary<Guid, string> _noteTexts = [];
 
     private int _index;
 
@@ -80,6 +84,7 @@ public sealed partial class FlashcardsViewModel(
     /// <summary>Whether the back of the card is shown. The state is ours: the page only animates the change.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAnswerHidden))]
+    [NotifyPropertyChangedFor(nameof(ShowNote))]
     [NotifyCanExecuteChangedFor(nameof(ShowAnswerCommand))]
     [NotifyCanExecuteChangedFor(nameof(RateCommand))]
     public partial bool IsAnswerShown { get; set; }
@@ -94,6 +99,17 @@ public sealed partial class FlashcardsViewModel(
     public partial string Explanation { get; set; } = string.Empty;
 
     public bool HasExplanation => Explanation.Length > 0;
+
+    /// <summary>The user's note on the card's question (read only here); empty when there is none.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNote))]
+    [NotifyPropertyChangedFor(nameof(ShowNote))]
+    public partial string Note { get; set; } = string.Empty;
+
+    public bool HasNote => Note.Length > 0;
+
+    /// <summary>The note appears with the back of the card, under the explanation.</summary>
+    public bool ShowNote => IsAnswerShown && HasNote;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasLegalReference))]
@@ -210,6 +226,7 @@ public sealed partial class FlashcardsViewModel(
             var deck = await api.GetFlashcardsAsync(_examId, _source, _topicId, _count, cancellationToken);
             offlineState.ReportSuccess();
             _cards = [.. deck.Cards];
+            _noteTexts = await ReadNotesAsync(cancellationToken);
             _index = 0;
             _knewCount = 0;
             _goalMet = false;
@@ -349,6 +366,7 @@ public sealed partial class FlashcardsViewModel(
             Answer = string.Empty;
             Explanation = string.Empty;
             LegalReferenceText = string.Empty;
+            Note = string.Empty;
             SourceUrl = null;
             return;
         }
@@ -360,6 +378,7 @@ public sealed partial class FlashcardsViewModel(
         Answer = card.Answer;
         Explanation = card.Explanation ?? string.Empty;
         LegalReferenceText = string.IsNullOrWhiteSpace(card.LegalReference) ? string.Empty : $"Fuente: {card.LegalReference}";
+        Note = _noteTexts.GetValueOrDefault(card.QuestionId, string.Empty);
         SourceUrl = card.SourceUrl;
         RefreshCardState();
     }
@@ -382,6 +401,24 @@ public sealed partial class FlashcardsViewModel(
         RefreshCardState();
         Announce(_goalMet ? $"{SummaryText}. {GoalMetText}" : SummaryText);
     }
+
+    /// <summary>The notes of the deck's questions from the local database. A failure only leaves them out.</summary>
+    private async Task<Dictionary<Guid, string>> ReadNotesAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var found = await notes.GetManyAsync([.. _cards.Select(c => c.QuestionId)], cancellationToken);
+            return found.ToDictionary(n => n.Key, n => n.Value);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogNotesFailed(ex, ex.GetType().FullName);
+            return [];
+        }
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not read the notes ({ExceptionType})")]
+    private partial void LogNotesFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the flashcards ({ExceptionType})")]
     private partial void LogLoadFailed(Exception exception, string? exceptionType);

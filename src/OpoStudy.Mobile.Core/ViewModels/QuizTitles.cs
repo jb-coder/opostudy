@@ -15,10 +15,12 @@ public static class QuizTitles
     public const string SpacedReviewMode = "SpacedReview";
     public const string DailySessionMode = "DailySession";
     public const string BookmarksMode = "Bookmarks";
+    public const string NotesMode = "Notes";
     public const string PracticalCaseMode = "PracticalCase";
     public const string CustomMode = "Custom";
     public const string RetakeMode = "Retake";
     public const string Bookmarks = "Preguntas marcadas";
+    public const string Notes = "Preguntas con nota";
     public const string MockExam = "Simulacro";
     public const string Custom = "Test personalizado";
     public const string Retake = "Test repetido";
@@ -55,6 +57,11 @@ public static class QuizTitles
         if (quiz.Mode == BookmarksMode)
         {
             return Bookmarks;
+        }
+
+        if (quiz.Mode == NotesMode)
+        {
+            return Notes;
         }
 
         if (quiz.Mode == CustomMode)

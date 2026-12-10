@@ -25,6 +25,7 @@ public sealed class OpoStudyDbContext(DbContextOptions<OpoStudyDbContext> option
     public DbSet<DailyActivity> DailyActivities => Set<DailyActivity>();
     public DbSet<ReviewSchedule> ReviewSchedules => Set<ReviewSchedule>();
     public DbSet<QuestionBookmark> QuestionBookmarks => Set<QuestionBookmark>();
+    public DbSet<QuestionNote> QuestionNotes => Set<QuestionNote>();
     public DbSet<QuestionReport> QuestionReports => Set<QuestionReport>();
     public DbSet<ExamDate> ExamDates => Set<ExamDate>();
     public DbSet<LegalNorm> LegalNorms => Set<LegalNorm>();

@@ -15,6 +15,9 @@ public static class DbConstraintNames
     /// <summary>Primary key of question_bookmarks: a violation means two requests bookmarked the same question at once.</summary>
     public const string QuestionBookmarksPrimaryKey = "pk_question_bookmarks";
 
+    /// <summary>Primary key of question_notes: a violation means two requests created the same note at once.</summary>
+    public const string QuestionNotesPrimaryKey = "pk_question_notes";
+
     /// <summary>Partial unique index of question_reports: a violation means the user already has an open report of the question (also under concurrent requests).</summary>
     public const string QuestionReportsOneOpenPerUserIndex = "ux_question_reports_one_open_per_user";
 

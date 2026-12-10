@@ -41,7 +41,7 @@ public sealed class TopicsFlashcardsViewModelTests
             _offline.Quizzes,
             _offline.State,
             Substitute.For<IScreenReaderAnnouncer>(),
-            NullLogger<TopicsViewModel>.Instance);
+            Substitute.For<IQuestionNoteStore>(), NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         await sut.OnAppearingAsync();
         return sut;

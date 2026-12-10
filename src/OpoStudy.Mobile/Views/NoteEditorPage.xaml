@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:ViewModelPage
+    x:Class="OpoStudy.Mobile.Views.NoteEditorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:notes="clr-namespace:OpoStudy.Mobile.Core.Notes;assembly=OpoStudy.Mobile.Core"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="vm:NoteEditorViewModel"
+    Shell.PresentationMode="ModalAnimated"
+    Shell.NavBarIsVisible="False"
+    Title="{x:Static notes:QuestionNoteTexts.EditorTitle}">
+
+    <!-- Modal page with its own header, like the quiz: the Android back button and "Cancelar" both run CancelCommand, which asks before discarding changes. -->
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceL}">
+            <Label
+                Style="{StaticResource TitleLabel}"
+                Text="{x:Static notes:QuestionNoteTexts.EditorTitle}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Style="{StaticResource CaptionLabel}"
+                Text="{Binding Statement}"
+                MaxLines="3"
+                LineBreakMode="TailTruncation" />
+
+            <Border Style="{StaticResource AnswerEditorBorder}">
+                <Editor
+                    Style="{StaticResource AnswerEditorStyle}"
+                    Text="{Binding Text}"
+                    MaxLength="{x:Static notes:QuestionNoteTexts.MaxLength}"
+                    AutoSize="TextChanges"
+                    SemanticProperties.Description="{x:Static notes:QuestionNoteTexts.EditorDescription}"
+                    SemanticProperties.Hint="{x:Static notes:QuestionNoteTexts.EditorHint}" />
+            </Border>
+            <Label
+                Style="{StaticResource CaptionLabel}"
+                HorizontalOptions="End"
+                Text="{Binding CounterText}" />
+
+            <Label
+                Style="{StaticResource ErrorLabel}"
+                Text="{Binding ErrorMessage}"
+                IsVisible="{Binding HasError}" />
+
+            <Button
+                Style="{StaticResource PrimaryButton}"
+                Text="{x:Static notes:QuestionNoteTexts.Save}"
+                Command="{Binding SaveCommand}" />
+            <Button
+                Style="{StaticResource SecondaryButton}"
+                Text="{x:Static notes:QuestionNoteTexts.Delete}"
+                Command="{Binding DeleteCommand}"
+                IsVisible="{Binding HasNote}" />
+            <Button
+                Style="{StaticResource SecondaryButton}"
+                Text="{x:Static notes:QuestionNoteTexts.Cancel}"
+                Command="{Binding CancelCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</views:ViewModelPage>

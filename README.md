@@ -81,7 +81,7 @@ Decisiones y glosario en [`docs/adr/0001-stack-y-arquitectura.md`](docs/adr/0001
 |---|---|---|
 | ✅ Hecho | [`v0.10.0`](https://github.com/jb-coder/opostudy/milestone/10?closed=1) ([releases](https://github.com/jb-coder/opostudy/releases)) | Selectores rediseñados e historial de tests |
 | 🚧 En curso | [`v0.11.0`](https://github.com/jb-coder/opostudy/milestone/14) | README renovado, exámenes oficiales, sesión «Estudiar hoy», enlaces al BOE, avisos de cambios normativos y estrategia con penalización |
-| ⏭️ Siguiente | [`v0.12.0`](https://github.com/jb-coder/opostudy/milestone/15) | Tiempo por pregunta, rehacer tests, repaso espaciado con FSRS, modo tarjeta, notas y buscador |
+| ⏭️ Siguiente | [`v0.12.0`](https://github.com/jb-coder/opostudy/milestone/15) | Tiempo por pregunta, rehacer tests, repaso espaciado con FSRS, modo tarjeta y notas personales (hechos); falta el buscador |
 | ⏭️ Siguiente | [`v0.13.0`](https://github.com/jb-coder/opostudy/milestone/16) | Cuenta atrás y segundo intento en supuestos, widget de Android, fichas del Bloque I |
 | 🎯 Meta | [`v1.0.0`](https://github.com/jb-coder/opostudy/milestone/7) | Publicación en Google Play |
 
