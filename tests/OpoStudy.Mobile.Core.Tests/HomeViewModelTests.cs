@@ -9,6 +9,7 @@ using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 
 using OpoStudy.Contracts.DailySessions;
+using OpoStudy.Contracts.Flashcards;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Reviews;
@@ -1136,5 +1137,70 @@ public sealed class HomeViewModelTests
         await _navigation.Received(1).GoToAsync(
             Routes.ExamDate,
             Arg.Is<IReadOnlyDictionary<string, object>>(p => !p.ContainsKey(QueryKeys.ExamDate) && (string)p[QueryKeys.Today] == "2026-11-20"));
+    }
+
+    [Fact]
+    public async Task RefreshCommand_DueReviews_ShowsFlashcardsButtonWithCount()
+    {
+        GivenSession(Session(due: 12, unseen: 3));
+
+        var sut = await LoadedAsync();
+
+        sut.ShowFlashcardsButton.ShouldBeTrue();
+        sut.FlashcardsButtonText.ShouldBe("Repasar 12 pendientes con tarjetas");
+    }
+
+    [Fact]
+    public async Task RefreshCommand_NoDueReviews_HidesFlashcardsButton()
+    {
+        GivenSession(Session(unseen: 5));
+
+        var sut = await LoadedAsync();
+
+        sut.ShowFlashcardsButton.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_DueReviewsOffline_HidesFlashcardsButton()
+    {
+        GivenSession(Session(due: 4));
+        var sut = await LoadedAsync();
+        sut.ShowFlashcardsButton.ShouldBeTrue();
+
+        _offline.Network.HasInternet.Returns(false);
+        _offline.State.ReportConnectivityFailure();
+
+        sut.ShowFlashcardsButton.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OpenFlashcardsCommand_DueReviews_NavigatesWithDueSourceAndCappedCount()
+    {
+        GivenSession(Session(due: 250));
+        var sut = await LoadedAsync();
+
+        await sut.OpenFlashcardsCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync(
+            Routes.Flashcards,
+            Arg.Is<IReadOnlyDictionary<string, object>>(p =>
+                (Guid)p[QueryKeys.ExamId] == ExamA
+                && !p.ContainsKey(QueryKeys.TopicId)
+                && (FlashcardSource)p[QueryKeys.FlashcardSource] == FlashcardSource.Due
+                && (int)p[QueryKeys.FlashcardCount] == 100
+                && (string)p[QueryKeys.QuizTitle] == "Tarjetas: repaso de hoy"));
+    }
+
+    [Fact]
+    public async Task OpenFlashcardsCommand_FewDueReviews_UsesTheDueCountAsDeckSize()
+    {
+        GivenSession(Session(due: 7, mistakes: 2));
+        var sut = await LoadedAsync();
+
+        await sut.OpenFlashcardsCommand.ExecuteAsync(null);
+
+        await _navigation.Received(1).GoToAsync(
+            Routes.Flashcards,
+            Arg.Is<IReadOnlyDictionary<string, object>>(p => (int)p[QueryKeys.FlashcardCount] == 7));
     }
 }

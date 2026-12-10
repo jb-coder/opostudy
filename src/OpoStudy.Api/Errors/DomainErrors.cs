@@ -42,6 +42,7 @@ internal static class DomainErrors
     public const string GradingAlreadyPending = "grading.already_pending";
     public const string GradingInvalidAnswerCount = "grading.invalid_answer_count";
     public const string GradingQuotaExceeded = "grading.quota_exceeded";
+    public const string FlashcardNotEligible = "flashcard.not_eligible";
     public const string InvalidRequest = "request.invalid";
     public const string ConcurrencyConflict = "concurrency.conflict";
 
@@ -83,6 +84,7 @@ internal static class DomainErrors
             [DailySessionNoQuestions] = (StatusCodes.Status422UnprocessableEntity, "No hay preguntas disponibles para estudiar hoy."),
             [QuizNoBookmarks] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas marcadas aquí."),
             [QuestionAlreadyReported] = (StatusCodes.Status409Conflict, "Ya reportaste esta pregunta. La revisaremos pronto."),
+            [FlashcardNotEligible] = (StatusCodes.Status400BadRequest, "Esta pregunta no se puede repasar como tarjeta."),
             [QuestionNotFound] = (StatusCodes.Status404NotFound, "La pregunta no existe."),
             ["quiz.invalid_question_count"] = (StatusCodes.Status422UnprocessableEntity, "Un test debe tener entre 1 y 100 preguntas."),
             [ExamNotFound] = (StatusCodes.Status404NotFound, "La oposición no existe."),

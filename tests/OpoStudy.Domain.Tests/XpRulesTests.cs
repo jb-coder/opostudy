@@ -8,6 +8,10 @@ public sealed class XpRulesTests
 {
     private static readonly DateTimeOffset Now = new(2026, 3, 10, 10, 0, 0, TimeSpan.Zero);
 
+    [Fact]
+    public void Flashcard_Constant_IsTwo() =>
+        XpRules.Flashcard.ShouldBe(2);
+
     [Theory]
     [InlineData(true, 10)]
     [InlineData(false, 2)]

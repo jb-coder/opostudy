@@ -38,7 +38,7 @@
 | 📝 **Tests con aclaración**<br>Cada respuesta incluye su explicación y la fuente legal. | ⏱️ **Simulacros**<br>Con tiempo y penalización por error, como en el examen. |
 | 🔁 **Repaso espaciado**<br>Algoritmo FSRS: cada pregunta vuelve justo cuando ibas a olvidarla. | 🤖 **Supuestos con IA**<br>Supuestos prácticos corregidos por IA con rúbrica. |
 | 🔥 **Racha y XP**<br>Racha, XP y protectores de racha. | 📶 **Modo sin conexión**<br>Tests offline que se sincronizan después. |
-| ♿ **Accesible**<br>WCAG 2.2 AA, tema claro y oscuro. | |
+| ♿ **Accesible**<br>WCAG 2.2 AA, tema claro y oscuro. | 🃏 **Modo tarjeta**<br>Sin opciones: recuerda la respuesta, gírala y di si la sabías. |
 
 ## El contenido en cifras
 

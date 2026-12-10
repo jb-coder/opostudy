@@ -7,10 +7,12 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 
 using OpoStudy.Contracts.Exams;
+using OpoStudy.Contracts.Flashcards;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Exams;
+using OpoStudy.Mobile.Core.Flashcards;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Services;
@@ -128,6 +130,14 @@ public sealed partial class TopicsViewModel(
     [NotifyPropertyChangedFor(nameof(RandomCardDescription))]
     public partial bool BookmarkedOnly { get; set; }
 
+    /// <summary>Flashcard mode (spec 0068): topics and the random row open flashcards instead of a quiz. Excludes <see cref="MistakesOnly"/>.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RandomCardTitle))]
+    [NotifyPropertyChangedFor(nameof(RandomCardSubtitle))]
+    [NotifyPropertyChangedFor(nameof(RandomCardDescription))]
+    [NotifyPropertyChangedFor(nameof(CanReviewMistakes))]
+    public partial bool FlashcardMode { get; set; }
+
     /// <summary>Whether the "only bookmarked" switch can be used: bookmarks live on the server.</summary>
     public bool CanReviewBookmarks => !MistakesNeedConnection;
 
@@ -155,7 +165,7 @@ public sealed partial class TopicsViewModel(
     public partial bool MistakesNeedConnection { get; set; }
 
     /// <summary>Whether the "only mistakes" switch can be used.</summary>
-    public bool CanReviewMistakes => !MistakesLoadFailed && !MistakesNeedConnection && MistakeTotal > 0;
+    public bool CanReviewMistakes => !FlashcardMode && !MistakesLoadFailed && !MistakesNeedConnection && MistakeTotal > 0;
 
     /// <summary>Why the switch is disabled; empty while it is usable.</summary>
     public string MistakesHint =>
@@ -166,9 +176,10 @@ public sealed partial class TopicsViewModel(
 
     public bool HasMistakesHint => MistakesHint.Length > 0;
 
-    public string RandomCardTitle => MistakesOnly ? "Repasar todas las falladas" : BookmarkedOnly ? QuizTitles.Bookmarks : QuizTitles.RandomQuiz;
+    public string RandomCardTitle => FlashcardMode ? (BookmarkedOnly ? FlashcardTexts.BookmarkedRowTitle : FlashcardTexts.AllTopicsRowTitle) : MistakesOnly ? "Repasar todas las falladas" : BookmarkedOnly ? QuizTitles.Bookmarks : QuizTitles.RandomQuiz;
 
-    public string RandomCardSubtitle => MistakesOnly ? QuizTitles.MistakeTotalText(MistakeTotal)
+    public string RandomCardSubtitle => FlashcardMode ? (BookmarkedOnly ? FlashcardTexts.BookmarkedRowDetail : FlashcardTexts.AllTopicsRowDetail)
+        : MistakesOnly ? QuizTitles.MistakeTotalText(MistakeTotal)
         : BookmarkedOnly ? "Tus preguntas marcadas de todos los temas"
         : "Preguntas de todos los temas";
 
@@ -232,6 +243,14 @@ public sealed partial class TopicsViewModel(
         }
 
         UpdateTopics();
+    }
+
+    partial void OnFlashcardModeChanged(bool value)
+    {
+        if (value)
+        {
+            MistakesOnly = false;
+        }
     }
 
     partial void OnBookmarkedOnlyChanged(bool value)
@@ -476,7 +495,14 @@ public sealed partial class TopicsViewModel(
     {
         ArgumentNullException.ThrowIfNull(topic);
 
-        return topic.IsAvailable ? StartQuizAsync(topic.Id, TitleFor(topic.Title), cancellationToken) : Task.CompletedTask;
+        if (!topic.IsAvailable)
+        {
+            return Task.CompletedTask;
+        }
+
+        return FlashcardMode
+            ? StartFlashcardsAsync(topic.Id, BookmarkedOnly ? FlashcardTexts.BookmarkedTitle : FlashcardTexts.ForTopic(topic.Title))
+            : StartQuizAsync(topic.Id, TitleFor(topic.Title), cancellationToken);
     }
 
     private string TitleFor(string topicTitle) => BookmarkedOnly ? QuizTitles.Bookmarks : QuizTitles.ForTopic(topicTitle, MistakesOnly);
@@ -485,7 +511,42 @@ public sealed partial class TopicsViewModel(
 
     [RelayCommand(CanExecute = nameof(CanStartRandomQuiz))]
     private Task StartRandomQuizAsync(CancellationToken cancellationToken) =>
-        StartQuizAsync(null, BookmarkedOnly ? QuizTitles.Bookmarks : QuizTitles.ForExam(MistakesOnly), cancellationToken);
+        FlashcardMode
+            ? StartFlashcardsAsync(null, BookmarkedOnly ? FlashcardTexts.BookmarkedTitle : FlashcardTexts.AllTopicsTitle)
+            : StartQuizAsync(null, BookmarkedOnly ? QuizTitles.Bookmarks : QuizTitles.ForExam(MistakesOnly), cancellationToken);
+
+    /// <summary>Opens the flashcards of a topic or of the whole exam. They need the server, so without a connection it only warns.</summary>
+    private async Task StartFlashcardsAsync(Guid? topicId, string title)
+    {
+        ErrorMessage = null;
+        if (OfflineState.IsOffline)
+        {
+            ErrorMessage = FlashcardTexts.NeedsConnection;
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            var parameters = new Dictionary<string, object>
+            {
+                [QueryKeys.ExamId] = _examId,
+                [QueryKeys.FlashcardSource] = BookmarkedOnly ? FlashcardSource.Bookmarked : FlashcardSource.All,
+                [QueryKeys.FlashcardCount] = SelectedQuestionCount,
+                [QueryKeys.QuizTitle] = title,
+            };
+            if (topicId is { } id)
+            {
+                parameters[QueryKeys.TopicId] = id;
+            }
+
+            await navigation.GoToAsync(Routes.Flashcards, parameters);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
 
     private bool CanStartRandomQuiz() => IsNotBusy && IsRandomCardAvailable;
 

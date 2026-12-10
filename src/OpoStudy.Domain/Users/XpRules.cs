@@ -5,6 +5,9 @@ public static class XpRules
 {
     public const int CorrectAnswer = 10;
     public const int IncorrectAnswer = 2;
+    /// <summary>XP of a rated flashcard (spec 0068): fixed, because the self-assessment is not verifiable.</summary>
+    public const int Flashcard = 2;
+
     public const int GoalMetBonus = 50;
     public const int StreakBonusPerDay = 5;
     public const int MaxStreakBonus = 50;
