@@ -1,7 +1,26 @@
 namespace OpoStudy.Contracts.Stats;
 
 /// <summary>Statistics of the user for one exam.</summary>
-public sealed record StatsResponse(Guid ExamId, QuizStatsResponse Quizzes, PracticalCaseStatsResponse PracticalCases);
+public sealed record StatsResponse(
+    Guid ExamId,
+    QuizStatsResponse Quizzes,
+    PracticalCaseStatsResponse PracticalCases,
+    ConfidenceStatsResponse Confidence);
+
+/// <summary>Accuracy by declared confidence and whether answering unsure questions pays off.</summary>
+/// <param name="PenaltyRatio">Fraction of a correct answer that each wrong one subtracts; <c>null</c>: the exam has no exercises.</param>
+/// <param name="BreakEvenPercent">0-100, 1 decimal; <c>null</c> with <paramref name="PenaltyRatio"/> <c>null</c>.</param>
+/// <param name="NetPerTen">Net correct answers per ten unsure answers; <c>null</c> below the minimum sample or without penalty ratio.</param>
+/// <param name="Advice">Name of the <c>GuessingAdvice</c>.</param>
+public sealed record ConfidenceStatsResponse(
+    int SureAnsweredCount,
+    int SureCorrectCount,
+    int UnsureAnsweredCount,
+    int UnsureCorrectCount,
+    decimal? PenaltyRatio,
+    decimal? BreakEvenPercent,
+    decimal? NetPerTen,
+    string Advice);
 
 /// <summary>Quiz statistics. <paramref name="Topics"/> only has the topics with some answer, weakest first.</summary>
 /// <param name="AnsweredCount">Answered questions, repeated ones and reviews included.</param>

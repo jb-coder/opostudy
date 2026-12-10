@@ -112,6 +112,10 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Usuario | `User` |
   | Test realizado (intento) | `QuizAttempt` (`Quiz`, para no confundirlo con los tests de código) |
   | Respuesta del usuario | `QuizAnswer` |
+  | Confianza en la respuesta (Seguro, Dudo) | `AnswerConfidence` (`Sure`, `Unsure`) |
+  | Punto de equilibrio de la penalización | `BreakEven` |
+  | Recomendación de estrategia (responder o dejar en blanco) | `GuessingAdvice` (`NoPenalty`, `NotEnoughData`, `Answer`, `LeaveBlank`) |
+  | Efecto de arriesgar en un simulacro | `RiskEffect` |
   | Racha | `Streak` |
   | Objetivo diario | `DailyGoal` |
   | Actividad diaria | `DailyActivity` |

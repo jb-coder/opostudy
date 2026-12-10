@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 using OpoStudy.Api.Errors;
 using OpoStudy.Api.Features.Progress;
+using OpoStudy.Api.Features.Quizzes;
 using OpoStudy.Api.Features.Users;
 using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.Quizzes;
@@ -198,6 +199,12 @@ internal static class MockExamsEndpoints
             errors["answers"] = ["Las respuestas deben tener pregunta y opción, y no repetir la pregunta."];
         }
 
+        Dictionary<Guid, AnswerConfidence> confidences = [];
+        if (errors.Count == 0 && !ConfidenceParser.TryBuildMap(answers!, out confidences))
+        {
+            errors["confidence"] = [ConfidenceParser.ErrorMessage];
+        }
+
         if (errors.Count > 0)
         {
             return TypedResults.ValidationProblem(errors);
@@ -219,7 +226,7 @@ internal static class MockExamsEndpoints
         // Domain rule violations (foreign question or option, already submitted) and concurrency conflicts
         // are translated by DomainRuleExceptionHandler.
         var now = timeProvider.GetUtcNow();
-        var submitted = attempt.Submit([.. questions.Values], selections, now);
+        var submitted = attempt.Submit([.. questions.Values], selections, now, confidences);
 
         var xpGained = 0;
         foreach (var item in submitted)
@@ -298,6 +305,13 @@ internal static class MockExamsEndpoints
             })
             .ToList();
 
+        var unsureCorrect = attempt.Answers.Count(a => a.Confidence == AnswerConfidence.Unsure && a.IsCorrect == true);
+        var unsureIncorrect = attempt.Answers.Count(a => a.Confidence == AnswerConfidence.Unsure && a.IsCorrect == false);
+        decimal? riskEffect = unsureCorrect + unsureIncorrect == 0
+            ? null
+            : MockExamScoring.RiskEffect(
+                attempt.CorrectCount, attempt.IncorrectCount, unsureCorrect, unsureIncorrect, rules.QuestionCount, rules.MaxScore, rules.PenaltyRatio);
+
         return new MockExamResultResponse(
             attempt.Id,
             rules.ExerciseNumber,
@@ -314,6 +328,9 @@ internal static class MockExamsEndpoints
             rules.MaxScore,
             rules.PassScore,
             attempt.Passed,
-            items);
+            items,
+            unsureCorrect,
+            unsureIncorrect,
+            riskEffect);
     }
 }

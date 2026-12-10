@@ -67,6 +67,52 @@ public static class StatsTexts
 
     public const string NoValue = "—";
 
+    public const string ConfidenceSection = "Arriesgar o dejar en blanco";
+
+    public const string ConfidenceEmpty = "Marca «Seguro» o «Dudo» al responder y aquí verás si te compensa arriesgar.";
+
+    public const string NoPenaltyLine = "Los fallos no restan: responde siempre.";
+
+    /// <summary>Minimum «Dudo» answers before the API recommends anything (mirrors the domain rule).</summary>
+    public const int MinUnsureAnswers = 20;
+
+    /// <summary><c>Cuando estás seguro: 86 % de acierto (120)</c>; «sin datos» without answers.</summary>
+    public static string ConfidenceRow(string label, int correct, int answered) =>
+        answered <= 0
+            ? $"{label}: sin datos"
+            : string.Create(Culture, $"{label}: {Percent(correct, answered)} de acierto ({answered})");
+
+    public static string SureRow(ConfidenceStatsResponse c) => ConfidenceRow("Cuando estás seguro", c.SureCorrectCount, c.SureAnsweredCount);
+
+    public static string UnsureRow(ConfidenceStatsResponse c) => ConfidenceRow("Cuando dudas", c.UnsureCorrectCount, c.UnsureAnsweredCount);
+
+    /// <summary>Break-even sentence; empty when the exam has no penalty rule.</summary>
+    public static string PenaltyLine(decimal? penaltyRatio, decimal? breakEvenPercent) => penaltyRatio switch
+    {
+        null => string.Empty,
+        0m => NoPenaltyLine,
+        { } ratio => string.Create(
+            Culture,
+            $"Cada fallo resta {ratio:0.##} aciertos: arriesgar compensa si aciertas más del {Math.Round(breakEvenPercent ?? 0m, 0, MidpointRounding.AwayFromZero)} %."),
+    };
+
+    /// <summary>The recommendation for the «Dudo» answers; empty when there is nothing to add.</summary>
+    public static string AdviceLine(ConfidenceStatsResponse c)
+    {
+        ArgumentNullException.ThrowIfNull(c);
+
+        return c.Advice switch
+        {
+            "Answer" when c.NetPerTen is { } net =>
+                string.Create(Culture, $"Te compensa responder las dudosas: de cada 10, ganas {net:0.#} aciertos netos."),
+            "LeaveBlank" when c.NetPerTen is { } net =>
+                string.Create(Culture, $"Te compensa dejar en blanco las dudosas: de cada 10 que respondes, pierdes {Math.Abs(net):0.#} aciertos netos."),
+            "NotEnoughData" when c.PenaltyRatio is not null =>
+                string.Create(Culture, $"Necesitas al menos {MinUnsureAnswers} respuestas marcadas con «Dudo» para recomendarte algo (llevas {c.UnsureAnsweredCount})."),
+            _ => string.Empty,
+        };
+    }
+
     /// <summary>Accessible name of the practice button of a topic, e.g. <c>Practicar Tema 3. La Constitución</c>.</summary>
     public static string PracticeTopicDescription(string title) => $"Practicar {title}";
 

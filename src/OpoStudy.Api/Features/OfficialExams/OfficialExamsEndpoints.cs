@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 using OpoStudy.Api.Errors;
 using OpoStudy.Api.Features.Progress;
+using OpoStudy.Api.Features.Quizzes;
 using OpoStudy.Api.Features.Users;
 using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.OfficialExams;
@@ -184,6 +185,12 @@ internal static class OfficialExamsEndpoints
             errors["answers"] = ["Las respuestas deben tener pregunta y opción, y no repetir la pregunta."];
         }
 
+        Dictionary<Guid, AnswerConfidence> confidences = [];
+        if (errors.Count == 0 && !ConfidenceParser.TryBuildMap(answers!, out confidences))
+        {
+            errors["confidence"] = [ConfidenceParser.ErrorMessage];
+        }
+
         if (errors.Count > 0)
         {
             return TypedResults.ValidationProblem(errors);
@@ -210,7 +217,7 @@ internal static class OfficialExamsEndpoints
         // Domain rule violations (foreign question or option, already submitted) and concurrency conflicts
         // are translated by DomainRuleExceptionHandler.
         var now = timeProvider.GetUtcNow();
-        var submitted = attempt.SubmitOfficialExam(exam, [.. questions.Values], selections, now);
+        var submitted = attempt.SubmitOfficialExam(exam, [.. questions.Values], selections, now, confidences);
 
         // Only the questions that count give progress; the questions of an official exam are not part of the spaced review.
         var xpGained = 0;

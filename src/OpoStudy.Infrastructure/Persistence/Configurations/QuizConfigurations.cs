@@ -64,6 +64,7 @@ internal sealed class QuizAnswerConfiguration : IEntityTypeConfiguration<QuizAns
         builder.ToTable("quiz_answers");
         builder.HasKey(a => new { a.QuizAttemptId, a.QuestionId });
         builder.Ignore(a => a.IsAnswered);
+        builder.Property(a => a.Confidence).HasConversion<string>().HasMaxLength(10);
         builder.HasIndex(a => new { a.QuizAttemptId, a.Order }).IsUnique();
 
         builder.HasOne<Question>().WithMany().HasForeignKey(a => a.QuestionId).OnDelete(DeleteBehavior.Restrict);

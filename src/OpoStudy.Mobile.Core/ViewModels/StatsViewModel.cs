@@ -166,6 +166,35 @@ public sealed partial class StatsViewModel(
     [ObservableProperty]
     public partial string GradingsSummaryText { get; set; } = string.Empty;
 
+    /// <summary>Whether any answer was marked «Seguro» or «Dudo»; without them the card only explains how to start.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowConfidenceEmpty))]
+    public partial bool HasConfidenceData { get; set; }
+
+    public bool ShowConfidenceEmpty => !HasConfidenceData;
+
+    [ObservableProperty]
+    public partial string SureRowText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string UnsureRowText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPenaltyText))]
+    public partial string PenaltyText { get; set; } = string.Empty;
+
+    public bool HasPenaltyText => PenaltyText.Length > 0;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasAdviceText))]
+    public partial string AdviceText { get; set; } = string.Empty;
+
+    public bool HasAdviceText => AdviceText.Length > 0;
+
+    /// <summary>The whole card as one sentence group for the screen reader.</summary>
+    [ObservableProperty]
+    public partial string ConfidenceDescription { get; set; } = string.Empty;
+
     [ObservableProperty]
     public partial bool HasScores { get; set; }
 
@@ -580,8 +609,21 @@ public sealed partial class StatsViewModel(
         RebuildPlanTopics();
     }
 
+    private void ApplyConfidence(ConfidenceStatsResponse confidence)
+    {
+        HasConfidenceData = confidence.SureAnsweredCount + confidence.UnsureAnsweredCount > 0;
+        SureRowText = StatsTexts.SureRow(confidence);
+        UnsureRowText = StatsTexts.UnsureRow(confidence);
+        PenaltyText = HasConfidenceData ? StatsTexts.PenaltyLine(confidence.PenaltyRatio, confidence.BreakEvenPercent) : string.Empty;
+        AdviceText = HasConfidenceData ? StatsTexts.AdviceLine(confidence) : string.Empty;
+        ConfidenceDescription = HasConfidenceData
+            ? string.Join(' ', new[] { StatsTexts.ConfidenceSection + ".", SureRowText + ".", UnsureRowText + ".", PenaltyText, AdviceText }.Where(t => t.Length > 0))
+            : $"{StatsTexts.ConfidenceSection}. {StatsTexts.ConfidenceEmpty}";
+    }
+
     private void ApplyStats(StatsResponse stats)
     {
+        ApplyConfidence(stats.Confidence);
         var quizzes = stats.Quizzes;
         var gradings = stats.PracticalCases;
         var zone = time.LocalTimeZone;
@@ -620,6 +662,7 @@ public sealed partial class StatsViewModel(
         ClearPlan();
         ErrorMessage = null;
         _showAllTopics = false;
+        ApplyConfidence(new ConfidenceStatsResponse(0, 0, 0, 0, null, null, null, "NotEnoughData"));
         AnsweredText = string.Empty;
         AccuracyText = string.Empty;
         HasAccuracy = false;

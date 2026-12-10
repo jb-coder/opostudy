@@ -112,6 +112,7 @@ public sealed partial class MockExamQuestionItem : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAnswered))]
     [NotifyPropertyChangedFor(nameof(StatusText))]
+    [NotifyPropertyChangedFor(nameof(IndexLabel))]
     [NotifyPropertyChangedFor(nameof(IndexDescription))]
     public partial Guid? SelectedOptionId { get; set; }
 
@@ -119,11 +120,24 @@ public sealed partial class MockExamQuestionItem : ObservableObject
     [NotifyPropertyChangedFor(nameof(IndexDescription))]
     public partial bool IsCurrent { get; set; }
 
+    /// <summary>Optional confidence (<see cref="ConfidenceChoice"/>); it can be marked before or after choosing an option.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StatusText))]
+    [NotifyPropertyChangedFor(nameof(IndexLabel))]
+    [NotifyPropertyChangedFor(nameof(IndexDescription))]
+    public partial string? Confidence { get; set; }
+
     public bool IsAnswered => SelectedOptionId is not null;
 
-    public string StatusText => IsAnswered ? "respondida" : "en blanco";
+    public string StatusText => !IsAnswered ? "en blanco" : Confidence == ConfidenceChoice.Unsure ? "dudosa" : "respondida";
+
+    [RelayCommand]
+    private void ToggleConfidence(string? choice) => Confidence = ConfidenceChoice.Toggle(Confidence, choice);
 
     public string NumberText => Number.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>Visible text of the index tile: the number, with a "?" when answered as unsure (a mark that does not depend on color). The reader hears the state in <see cref="IndexDescription"/>.</summary>
+    public string IndexLabel => IsAnswered && Confidence == ConfidenceChoice.Unsure ? NumberText + "?" : NumberText;
 
     /// <summary>What the screen reader says for the index button: the state is text, not only a color.</summary>
     public string IndexDescription => IsOfficial
@@ -142,6 +156,7 @@ public sealed partial class MockExamQuestionItem : ObservableObject
     public void Clear()
     {
         SelectedOptionId = null;
+        Confidence = null;
         foreach (var option in Options)
         {
             option.IsSelected = false;
@@ -236,7 +251,6 @@ public sealed partial class MockExamViewModel(
 
     /// <summary>The question index: one group in a mock exam, one per part (with its title) in an official exam.</summary>
     public ObservableCollection<MockExamIndexGroup> IndexGroups { get; } = [];
-
     /// <summary>The screen shows an official exam (original numbers, parts and cases) instead of a mock exam.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowMockBreakdown))]
@@ -355,6 +369,17 @@ public sealed partial class MockExamViewModel(
 
     [ObservableProperty]
     public partial string NetText { get; set; } = string.Empty;
+
+    /// <summary>"Dudosas respondidas: …" line of a mock exam result; empty when no unsure question was answered.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasRiskLine))]
+    public partial string UnsureText { get; set; } = string.Empty;
+
+    /// <summary>What answering the unsure questions did to the score; empty when there is nothing to say (and in official exams).</summary>
+    [ObservableProperty]
+    public partial string RiskText { get; set; } = string.Empty;
+
+    public bool HasRiskLine => ShowMockBreakdown && UnsureText.Length > 0;
 
     [ObservableProperty]
     public partial string TimeText { get; set; } = string.Empty;
@@ -773,7 +798,7 @@ public sealed partial class MockExamViewModel(
         {
             var answers = Questions
                 .Where(q => q.SelectedOptionId is not null)
-                .Select(q => new MockExamAnswer(q.Id, q.SelectedOptionId!.Value))
+                .Select(q => new MockExamAnswer(q.Id, q.SelectedOptionId!.Value, q.Confidence))
                 .ToList();
             var (result, xpGained) = await SendAsync(new SubmitMockExamRequest(answers));
             ShowResult(result, xpGained);
@@ -825,6 +850,8 @@ public sealed partial class MockExamViewModel(
         string NotPassedReason,
         string BreakdownText,
         string NetText,
+        string UnsureText,
+        string RiskText,
         IReadOnlyList<OfficialPartResultLine> Parts,
         IReadOnlyList<ExamSourceLink> Sources,
         IReadOnlyList<MockExamResultLine> Lines);
@@ -840,6 +867,8 @@ public sealed partial class MockExamViewModel(
         string.Empty,
         MockExamTexts.Breakdown(result.CorrectCount, result.IncorrectCount, result.BlankCount),
         MockExamTexts.NetCalculation(result.CorrectCount, result.IncorrectCount, result.PenaltyRatio),
+        result.RiskEffect is null ? string.Empty : MockExamTexts.UnsureAnswered(result.UnsureCorrectCount, result.UnsureIncorrectCount),
+        result.RiskEffect is { } effect ? MockExamTexts.RiskEffect(effect) : string.Empty,
         [],
         [],
         [.. result.Items.OrderBy(i => i.Order).Select(ToLine)]);
@@ -856,6 +885,8 @@ public sealed partial class MockExamViewModel(
             OfficialExamTexts.ScoreLine(result.Score, result.MaxScore),
             OfficialExamTexts.PassRequirement(result.PassScore, result.Parts.Any(p => p.PassScore is not null)),
             OfficialExamTexts.NotPassedReason(result),
+            string.Empty,
+            string.Empty,
             string.Empty,
             string.Empty,
             [.. result.Parts.OrderBy(p => p.Number).Select(p => new OfficialPartResultLine(
@@ -877,6 +908,8 @@ public sealed partial class MockExamViewModel(
         NotPassedReason = result.NotPassedReason;
         BreakdownText = result.BreakdownText;
         NetText = result.NetText;
+        UnsureText = result.UnsureText;
+        RiskText = result.RiskText;
         PartLines = result.Parts;
         Sources = result.Sources;
         OnPropertyChanged(nameof(PartLines));

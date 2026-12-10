@@ -142,6 +142,26 @@
                         </FlexLayout>
                     </Border>
 
+                    <!-- Risk or leave blank: accuracy by declared confidence and the break-even. One block for the reader. -->
+                    <Border IsVisible="{Binding ShowStatsBlocks}">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceS}" SemanticProperties.Description="{Binding ConfidenceDescription}">
+                            <Label
+                                Style="{StaticResource SubtitleLabel}"
+                                Text="{x:Static stats:StatsTexts.ConfidenceSection}"
+                                AutomationProperties.IsInAccessibleTree="False" />
+                            <Label
+                                Text="{x:Static stats:StatsTexts.ConfidenceEmpty}"
+                                IsVisible="{Binding ShowConfidenceEmpty}"
+                                AutomationProperties.IsInAccessibleTree="False" />
+                            <VerticalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding HasConfidenceData}">
+                                <Label Text="{Binding SureRowText}" AutomationProperties.IsInAccessibleTree="False" />
+                                <Label Text="{Binding UnsureRowText}" AutomationProperties.IsInAccessibleTree="False" />
+                                <Label Style="{StaticResource CaptionLabel}" Text="{Binding PenaltyText}" IsVisible="{Binding HasPenaltyText}" AutomationProperties.IsInAccessibleTree="False" />
+                                <Label Text="{Binding AdviceText}" IsVisible="{Binding HasAdviceText}" AutomationProperties.IsInAccessibleTree="False" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
                     <Button
                         Style="{StaticResource SecondaryButton}"
                         Text="{x:Static history:QuizHistoryTexts.OpenHistory}"

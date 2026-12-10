@@ -158,6 +158,11 @@
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
+
+                        <!-- Optional confidence: can be marked before or after choosing an option -->
+                        <controls:ConfidencePicker
+                            Confidence="{Binding Confidence}"
+                            ToggleCommand="{Binding ToggleConfidenceCommand}" />
                     </VerticalStackLayout>
 
                     <Button
@@ -171,7 +176,7 @@
                             Style="{StaticResource SubtitleLabel}"
                             Text="Preguntas"
                             SemanticProperties.HeadingLevel="Level2" />
-                        <Label Style="{StaticResource CaptionLabel}" Text="Rellena: respondida. Con marco: pregunta actual." />
+                        <Label Style="{StaticResource CaptionLabel}" Text="{x:Static texts:MockExamTexts.IndexLegend}" />
                         <!-- One group per part in an official exam (its title above); a single group without title in a mock exam -->
                         <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding IndexGroups}">
                             <BindableLayout.ItemTemplate>
@@ -206,7 +211,7 @@
                                                     <Button
                                                         Style="{StaticResource IndexCellButton}"
                                                         Margin="{StaticResource IndexCellMargin}"
-                                                        Text="{Binding NumberText}"
+                                                        Text="{Binding IndexLabel}"
                                                         Command="{Binding GoToQuestionCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamViewModel}}}"
                                                         CommandParameter="{Binding .}"
                                                         SemanticProperties.Description="{Binding IndexDescription}">
@@ -278,6 +283,8 @@
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding PassScoreText}" />
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding BreakdownText}" IsVisible="{Binding ShowMockBreakdown}" />
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding NetText}" IsVisible="{Binding ShowMockBreakdown}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding UnsureText}" IsVisible="{Binding HasRiskLine}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding RiskText}" IsVisible="{Binding HasRiskLine}" />
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding TimeText}" />
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding XpText}" IsVisible="{Binding HasXpText}" />
                     </VerticalStackLayout>

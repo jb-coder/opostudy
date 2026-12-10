@@ -13,6 +13,7 @@ public sealed class QuizAnswer
     public Guid? SelectedOptionId { get; private set; }
     public bool? IsCorrect { get; private set; }
     public DateTimeOffset? AnsweredAt { get; private set; }
+    public AnswerConfidence? Confidence { get; private set; }
 
     public bool IsAnswered => SelectedOptionId is not null;
 
@@ -23,10 +24,11 @@ public sealed class QuizAnswer
         Order = order,
     };
 
-    internal void Record(Guid optionId, bool isCorrect, DateTimeOffset now)
+    internal void Record(Guid optionId, bool isCorrect, DateTimeOffset now, AnswerConfidence? confidence)
     {
         SelectedOptionId = optionId;
         IsCorrect = isCorrect;
         AnsweredAt = now;
+        Confidence = confidence;
     }
 }

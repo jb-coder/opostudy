@@ -266,4 +266,23 @@ public sealed class OfficialExamAttemptTests
 
         attempt.DeadlineAt.ShouldBe(Now.AddMinutes(180));
     }
+
+    [Fact]
+    public void SubmitOfficialExam_WithConfidences_StoresThemOnlyOnAnsweredQuestions()
+    {
+        var fixture = OfficialExamFixture.Create(77, 82, 155);
+        var attempt = Start(fixture);
+        var selections = Select(fixture, [1, 2], []);
+        var confidences = new Dictionary<Guid, AnswerConfidence>
+        {
+            [fixture.Questions[1].Id] = AnswerConfidence.Unsure,
+            [fixture.Questions[3].Id] = AnswerConfidence.Sure,
+        };
+
+        attempt.SubmitOfficialExam(fixture.Exam, [.. fixture.Questions.Values], selections, Now, confidences);
+
+        attempt.Answers.Single(a => a.QuestionId == fixture.Questions[1].Id).Confidence.ShouldBe(AnswerConfidence.Unsure);
+        attempt.Answers.Single(a => a.QuestionId == fixture.Questions[2].Id).Confidence.ShouldBeNull();
+        attempt.Answers.Single(a => a.QuestionId == fixture.Questions[3].Id).Confidence.ShouldBeNull();
+    }
 }

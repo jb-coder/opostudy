@@ -10,7 +10,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 /// </summary>
 public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposable
 {
-    private const int CurrentVersion = 4;
+    private const int CurrentVersion = 5;
 
     // pending_answers.synced = 1 marks answers the server already has (adopted from an online quiz, or sent already);
     // they are kept only to know what was answered and are never sent again.
@@ -84,6 +84,9 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
             PRIMARY KEY (user_id, exam_id, question_id));
         """;
 
+    // Not in SchemaV1: fresh installs run V1 and then this ALTER, so the column is added exactly once.
+    private const string SchemaV5 = "ALTER TABLE pending_answers ADD COLUMN confidence TEXT NULL;";
+
     private readonly string _connectionString = new SqliteConnectionStringBuilder
     {
         DataSource = options.DatabasePath,
@@ -143,6 +146,11 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
                 await ExecuteAsync(connection, SchemaV2, cancellationToken, transaction);
                 await ExecuteAsync(connection, SchemaV3, cancellationToken, transaction);
                 await ExecuteAsync(connection, SchemaV4, cancellationToken, transaction);
+                if (version < 5)
+                {
+                    await ExecuteAsync(connection, SchemaV5, cancellationToken, transaction);
+                }
+
                 await ExecuteAsync(connection, $"PRAGMA user_version = {CurrentVersion};", cancellationToken, transaction);
                 await transaction.CommitAsync(cancellationToken);
             }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="OpoStudy.Mobile.Views.Controls.ConfidencePicker"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    x:DataType="controls:ConfidencePicker"
+    SemanticProperties.Description="Confianza en la respuesta (opcional)">
+
+    <!-- Two toggle buttons: the marked one is filled and the other only outlined, so the state also shows in grayscale. No check mark in the text: it would break label-in-name (WCAG 2.5.3) against the "Dudo, marcado" description. The caption is hidden from the reader: the group description already says the same. -->
+    <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
+        <Label
+            Style="{StaticResource CaptionLabel}"
+            Text="¿Cómo de seguro estás? (opcional)"
+            AutomationProperties.IsInAccessibleTree="False" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceM}">
+            <Button x:Name="SureButton" Text="Seguro" Clicked="OnSureClicked" />
+            <Button x:Name="UnsureButton" Grid.Column="1" Text="Dudo" Clicked="OnUnsureClicked" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

@@ -264,7 +264,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
         sut.IsOffline.ShouldBeFalse();
         sut.IsAnswered.ShouldBeFalse();
         await _offline.Quizzes.DidNotReceive().AdoptAsync(Arg.Any<QuizResponse>(), Arg.Any<string>(), Arg.Any<CancellationToken>());
-        await _offline.Quizzes.DidNotReceive().AnswerAsync(Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+        await _offline.Quizzes.DidNotReceive().AnswerAsync(Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>());
         sut.CaseStatement!.IsExpanded.ShouldBeTrue();
     }
 
