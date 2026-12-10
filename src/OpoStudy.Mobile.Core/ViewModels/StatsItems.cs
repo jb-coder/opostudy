@@ -28,13 +28,16 @@ public sealed partial class TopicStatItem(TopicStatsResponse topic, TimeZoneInfo
 
     public string LastPracticeText => StatsTexts.LastPractice(Topic.LastAnsweredAt, zone);
 
-    /// <summary>Score and last practice on one line: <c>72 % · 18 de 25 · Última práctica: 12 nov 2026</c>.</summary>
-    public string SummaryText => $"{ScoreText} · {LastPracticeText}";
+    /// <summary>Score, last practice and pace on one line: <c>72 % · 18 de 25 · Última práctica: 12 nov 2026 · 45 s por pregunta</c>.</summary>
+    public string SummaryText => $"{ScoreText} · {LastPracticeText}{PaceText}";
+
+    /// <summary><c> · 45 s por pregunta</c>, or empty without timed answers.</summary>
+    private string PaceText => StatsTexts.TopicPace(Topic.AverageSeconds);
 
     /// <summary>Whether the topic has active questions to practice.</summary>
     public bool HasQuestions => Topic.AvailableQuestionCount > 0;
 
-    public string AccessibilityText => $"{Title}. {ScoreText}. {LastPracticeText}";
+    public string AccessibilityText => $"{Title}. {ScoreText}. {LastPracticeText}{PaceText}";
 
     public string PracticeDescription => StatsTexts.PracticeTopicDescription(Title);
 
@@ -59,6 +62,20 @@ public sealed record ScoreBarItem(CaseScoreResponse Score, TimeZoneInfo Zone)
     public string DateText => StatsTexts.DayMonth(StatsTexts.LocalDate(Score.SubmittedAt, Zone));
 
     public string AccessibilityText => $"{Score.CaseTitle}, {DateText}: {PercentText}";
+}
+
+/// <summary>One row of the weekly pace chart: the week, its average and a bar scaled to the slowest week.</summary>
+/// <param name="Week">The week.</param>
+/// <param name="SlowestSeconds">Average of the slowest week of the chart; the bar of that week is full.</param>
+public sealed record PaceWeekItem(PaceWeekResponse Week, decimal SlowestSeconds)
+{
+    public bool HasData => Week.TimedAnswerCount > 0 && Week.AverageSeconds is not null;
+
+    /// <summary>Bar length as a fraction (0 to 1) of the slowest week; no bar without data.</summary>
+    public double Fraction => HasData && SlowestSeconds > 0 ? (double)Math.Clamp(Week.AverageSeconds!.Value / SlowestSeconds, 0m, 1m) : 0;
+
+    /// <summary><c>Semana del 1 dic: 52 s</c>; also what the screen reader says.</summary>
+    public string Text => StatsTexts.PaceWeekLine(Week);
 }
 
 /// <summary>The best grading of a practical case.</summary>

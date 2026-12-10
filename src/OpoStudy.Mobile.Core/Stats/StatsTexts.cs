@@ -113,6 +113,54 @@ public static class StatsTexts
         };
     }
 
+    public const string PaceSection = "Ritmo";
+
+    public const string PaceEmpty = "Responde unas cuantas preguntas y aquí verás cuánto tardas en cada una.";
+
+    public const string PaceEvolution = "Evolución semanal";
+
+    public const string NoWeekData = "sin datos";
+
+    /// <summary><c>Tardas 48 s por pregunta de media (320 respuestas).</c></summary>
+    public static string PaceAverageLine(decimal averageSeconds, int timedAnswerCount) =>
+        string.Create(Culture, $"Tardas {PaceFormat.Duration(averageSeconds)} por pregunta de media ({Count(timedAnswerCount, "respuesta", "respuestas")}).");
+
+    /// <summary><c>En el examen tienes 1 min por pregunta.</c></summary>
+    public static string PaceExamLine(decimal examSecondsPerQuestion) =>
+        $"En el examen tienes {PaceFormat.Duration(examSecondsPerQuestion)} por pregunta.";
+
+    /// <summary>The verdict; empty below <see cref="PaceFormat.MinTimedAnswers"/> timed answers or without the exam pace.</summary>
+    public static string PaceVerdict(PaceStatsResponse pace)
+    {
+        ArgumentNullException.ThrowIfNull(pace);
+
+        if (pace.TimedAnswerCount < PaceFormat.MinTimedAnswers
+            || pace.AverageSeconds is not { } average
+            || pace.ExamQuestionCount is not { } questions
+            || pace.ExamDurationMinutes is not { } duration)
+        {
+            return string.Empty;
+        }
+
+        var projected = PaceFormat.ProjectedMinutes(average, questions);
+        return projected <= duration
+            ? $"Vas bien de tiempo: harías el examen en {projected} min de {duration}."
+            : $"Vas justo de tiempo: necesitarías {projected} min y tienes {duration}.";
+    }
+
+    /// <summary><c>Semana del 1 dic: 52 s</c>; <c>sin datos</c> for a week without answers.</summary>
+    public static string PaceWeekLine(PaceWeekResponse week)
+    {
+        ArgumentNullException.ThrowIfNull(week);
+
+        var value = week.AverageSeconds is { } seconds && week.TimedAnswerCount > 0 ? PaceFormat.Duration(seconds) : NoWeekData;
+        return string.Create(Culture, $"Semana del {week.WeekStart.Day} {MonthAbbreviations[week.WeekStart.Month - 1]}: {value}");
+    }
+
+    /// <summary><c> · 45 s por pregunta</c> for the topic rows; empty without a time.</summary>
+    public static string TopicPace(decimal? averageSeconds) =>
+        averageSeconds is { } seconds ? $" · {PaceFormat.Duration(seconds)} por pregunta" : string.Empty;
+
     /// <summary>Accessible name of the practice button of a topic, e.g. <c>Practicar Tema 3. La Constitución</c>.</summary>
     public static string PracticeTopicDescription(string title) => $"Practicar {title}";
 

@@ -165,6 +165,58 @@ public sealed class StatsTextsTests
     [Fact]
     public void AdviceLine_NoPenalty_IsEmpty() => StatsTexts.AdviceLine(Confidence(advice: "NoPenalty", ratio: 0m)).ShouldBeEmpty();
 
+    [Theory]
+    [InlineData(0, "0 s")]
+    [InlineData(48, "48 s")]
+    [InlineData(59.4, "59 s")]
+    [InlineData(59.5, "1 min")]
+    [InlineData(60, "1 min")]
+    [InlineData(72, "1 min 12 s")]
+    [InlineData(130, "2 min 10 s")]
+    public void Duration_FormatsWholeSeconds(double seconds, string expected) =>
+        PaceFormat.Duration((decimal)seconds).ShouldBe(expected);
+
+    [Fact]
+    public void PaceAverageLine_ShowsAverageAndCount() =>
+        StatsTexts.PaceAverageLine(48m, 320).ShouldBe("Tardas 48 s por pregunta de media (320 respuestas).");
+
+    [Fact]
+    public void PaceAverageLine_OneAnswer_UsesTheSingular() =>
+        StatsTexts.PaceAverageLine(72m, 1).ShouldBe("Tardas 1 min 12 s por pregunta de media (1 respuesta).");
+
+    [Fact]
+    public void PaceExamLine_ShowsTheExamPace() =>
+        StatsTexts.PaceExamLine(60m).ShouldBe("En el examen tienes 1 min por pregunta.");
+
+    [Theory]
+    [InlineData(20, 48.0, "Vas bien de tiempo: harías el examen en 80 min de 100.")]
+    [InlineData(20, 60.0, "Vas bien de tiempo: harías el examen en 100 min de 100.")]
+    [InlineData(20, 69.0, "Vas justo de tiempo: necesitarías 115 min y tienes 100.")]
+    public void PaceVerdict_WithEnoughAnswers_SaysIfYouMakeIt(int answers, double average, string expected) =>
+        StatsTexts.PaceVerdict(new PaceStatsResponse(answers, (decimal)average, 60m, 100, 100, [])).ShouldBe(expected);
+
+    [Fact]
+    public void PaceVerdict_BelowTheMinimum_IsEmpty() =>
+        StatsTexts.PaceVerdict(new PaceStatsResponse(19, 48m, 60m, 100, 100, [])).ShouldBeEmpty();
+
+    [Fact]
+    public void PaceVerdict_WithoutExamPace_IsEmpty() =>
+        StatsTexts.PaceVerdict(new PaceStatsResponse(50, 48m, null, null, null, [])).ShouldBeEmpty();
+
+    [Fact]
+    public void PaceWeekLine_WithData_ShowsTheAverage() =>
+        StatsTexts.PaceWeekLine(new PaceWeekResponse(new DateOnly(2026, 12, 1), 10, 52m)).ShouldBe("Semana del 1 dic: 52 s");
+
+    [Fact]
+    public void PaceWeekLine_WithoutData_SaysSoWithoutDecimals() =>
+        StatsTexts.PaceWeekLine(new PaceWeekResponse(new DateOnly(2026, 11, 24), 0, null)).ShouldBe("Semana del 24 nov: sin datos");
+
+    [Fact]
+    public void TopicPace_WithAverage_AddsItAfterASeparator() => StatsTexts.TopicPace(45m).ShouldBe(" · 45 s por pregunta");
+
+    [Fact]
+    public void TopicPace_WithoutAverage_IsEmpty() => StatsTexts.TopicPace(null).ShouldBeEmpty();
+
     private static ConfidenceStatsResponse Confidence(
         int sureAnswered = 0,
         int sureCorrect = 0,

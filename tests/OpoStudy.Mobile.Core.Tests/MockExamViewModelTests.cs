@@ -36,6 +36,8 @@ public sealed class MockExamViewModelTests
 
     private readonly FakeTimeProvider _time = new(Start);
 
+    private readonly FakeAppLifecycle _lifecycle = new();
+
     private readonly Guid _examId = Guid.NewGuid();
 
     private readonly Guid _mockExamId = Guid.NewGuid();
@@ -49,7 +51,7 @@ public sealed class MockExamViewModelTests
         _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
         _api.SubmitMockExamAsync(_mockExamId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>())
             .Returns(call => new SubmitMockExamResponse(BuildResult(_exam, call.Arg<SubmitMockExamRequest>()), 12));
-        var sut = new MockExamViewModel(_api, _navigation, _dialogs, _announcer, _linkOpener, _time, NullLogger<MockExamViewModel>.Instance);
+        var sut = new MockExamViewModel(_api, _navigation, _dialogs, _announcer, _linkOpener, _time, _lifecycle, NullLogger<MockExamViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object>
         {
             [QueryKeys.ExamId] = _examId,
@@ -700,5 +702,167 @@ public sealed class MockExamViewModelTests
 
         sut.HasRiskLine.ShouldBeFalse();
         sut.RiskText.ShouldBeEmpty();
+    }
+
+    private async Task<MockExamViewModel> StartedAsync(int questionCount = 4, int durationMinutes = 50)
+    {
+        var sut = CreateSut(questionCount, durationMinutes);
+        await sut.OnAppearingAsync();
+        return sut;
+    }
+
+    private static int? SentTime(SubmitMockExamRequest request, MockExamQuestionItem question) =>
+        request.Answers.Single(a => a.QuestionId == question.Id).TimeSpentMs;
+
+    private SubmitMockExamRequest SubmittedRequest() =>
+        _api.ReceivedCalls()
+            .Where(c => c.GetMethodInfo().Name == nameof(IOpoStudyApi.SubmitMockExamAsync))
+            .Select(c => (SubmitMockExamRequest)c.GetArguments()[1]!)
+            .Single();
+
+    [Fact]
+    public async Task Submit_QuestionVisitedSeveralTimes_SumsTheVisits()
+    {
+        var sut = await StartedAsync();
+        var first = sut.Questions[0];
+        sut.SelectOptionCommand.Execute(first.Options[0]);
+        _time.Advance(TimeSpan.FromSeconds(20));
+        sut.GoToQuestionCommand.Execute(sut.Questions[1]);
+        sut.SelectOptionCommand.Execute(sut.Questions[1].Options[0]);
+        _time.Advance(TimeSpan.FromSeconds(7));
+        sut.GoToQuestionCommand.Execute(first);
+        _time.Advance(TimeSpan.FromSeconds(15));
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        var request = SubmittedRequest();
+        SentTime(request, first).ShouldBe(35_000);
+        SentTime(request, sut.Questions[1]).ShouldBe(7_000);
+    }
+
+    [Fact]
+    public async Task Submit_OnlyAnsweredQuestionsSendTheirTime()
+    {
+        var sut = await StartedAsync();
+        sut.SelectOptionCommand.Execute(sut.Questions[0].Options[0]);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        sut.GoToQuestionCommand.Execute(sut.Questions[1]);
+        _time.Advance(TimeSpan.FromSeconds(30));
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        var request = SubmittedRequest();
+        request.Answers.Count.ShouldBe(1);
+        SentTime(request, sut.Questions[0]).ShouldBe(10_000);
+    }
+
+    [Fact]
+    public async Task Submit_AppInBackgroundOrPageHidden_DoesNotCountThatTime()
+    {
+        var sut = await StartedAsync();
+        sut.SelectOptionCommand.Execute(sut.Questions[0].Options[0]);
+        _time.Advance(TimeSpan.FromSeconds(10));
+        _lifecycle.Stop();
+        _time.Advance(TimeSpan.FromSeconds(90));
+        _lifecycle.Resume();
+        _time.Advance(TimeSpan.FromSeconds(5));
+        sut.OnDisappearing();
+        _time.Advance(TimeSpan.FromSeconds(90));
+        await sut.OnAppearingAsync();
+        _time.Advance(TimeSpan.FromSeconds(2));
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        SentTime(SubmittedRequest(), sut.Questions[0]).ShouldBe(17_000);
+    }
+
+    [Fact]
+    public async Task ClearAnswer_AnsweredQuestion_KeepsTheTimeSpent()
+    {
+        var sut = await StartedAsync();
+        var question = sut.Questions[0];
+        sut.SelectOptionCommand.Execute(question.Options[0]);
+        _time.Advance(TimeSpan.FromSeconds(12));
+        sut.ClearAnswerCommand.Execute(null);
+        _time.Advance(TimeSpan.FromSeconds(8));
+        sut.SelectOptionCommand.Execute(question.Options[1]);
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        SentTime(SubmittedRequest(), question).ShouldBe(20_000);
+    }
+
+    [Fact]
+    public async Task Submit_SubmissionFails_TheQuestionOnScreenKeepsCounting()
+    {
+        var sut = await StartedAsync();
+        sut.SelectOptionCommand.Execute(sut.Questions[0].Options[0]);
+        _api.SubmitMockExamAsync(_mockExamId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _time.Advance(TimeSpan.FromSeconds(6));
+        await sut.SubmitCommand.ExecuteAsync(null);
+        _time.Advance(TimeSpan.FromSeconds(4));
+        _api.SubmitMockExamAsync(_mockExamId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>())
+            .Returns(call => new SubmitMockExamResponse(BuildResult(_exam, call.Arg<SubmitMockExamRequest>()), 12));
+
+        await sut.RetrySubmitCommand.ExecuteAsync(null);
+
+        _api.ReceivedCalls()
+            .Where(c => c.GetMethodInfo().Name == nameof(IOpoStudyApi.SubmitMockExamAsync))
+            .Select(c => SentTime((SubmitMockExamRequest)c.GetArguments()[1]!, sut.Questions[0]))
+            .ShouldBe([6_000, 10_000]);
+    }
+
+    [Fact]
+    public async Task OnDisappearing_UnsubscribesFromTheAppLifecycle()
+    {
+        var sut = await StartedAsync();
+        _lifecycle.HasListeners.ShouldBeTrue();
+
+        sut.OnDisappearing();
+
+        _lifecycle.HasListeners.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Submit_WithTimedAnswers_ShowsPaceProjectionAndSlowest()
+    {
+        var sut = await StartedAsync(questionCount: 3, durationMinutes: 1);
+        _api.SubmitMockExamAsync(_mockExamId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>())
+            .Returns(call =>
+            {
+                var result = BuildResult(_exam, call.Arg<SubmitMockExamRequest>());
+                var items = result.Items
+                    .Select(i => i with { TimeSpentMs = (i.Order + 1) * 40_000 })
+                    .ToList();
+                return new SubmitMockExamResponse(result with { Items = items, TimedAnswerCount = 20, AverageSeconds = 48m, ExamSecondsPerQuestion = 60m }, 12);
+            });
+        foreach (var question in sut.Questions)
+        {
+            sut.GoToQuestionCommand.Execute(question);
+            sut.SelectOptionCommand.Execute(question.Options[0]);
+        }
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        sut.HasPaceLine.ShouldBeTrue();
+        sut.PaceText.ShouldBe("Tu ritmo: 48 s por pregunta. Examen: 1 min por pregunta (3 preguntas en 1 min).");
+        sut.ProjectionText.ShouldBe("A este ritmo harías las 3 preguntas en 2 min: te faltaría 1 min.");
+        sut.SlowestText.ShouldBe("Donde más tardaste: pregunta 3 (2 min), 2 (1 min 20 s) y 1 (40 s).");
+        sut.ResultLines[0].TimeText.ShouldBe("Tiempo: 40 s");
+        sut.ResultLines[0].AccessibilityText.ShouldEndWith("Tiempo: 40 s");
+    }
+
+    [Fact]
+    public async Task Submit_WithoutTimes_ShowsNoPaceLines()
+    {
+        var sut = await StartedAsync();
+        sut.SelectOptionCommand.Execute(sut.Questions[0].Options[0]);
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        sut.HasPaceLine.ShouldBeFalse();
+        sut.HasProjectionLine.ShouldBeFalse();
+        sut.HasSlowestLine.ShouldBeFalse();
+        sut.ResultLines.ShouldAllBe(l => !l.HasTimeText);
     }
 }

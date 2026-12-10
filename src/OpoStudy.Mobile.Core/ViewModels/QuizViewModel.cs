@@ -133,6 +133,8 @@ public sealed partial class QuizViewModel(
     IOfflineSynchronizer synchronizer,
     OfflineState offlineState,
     IExternalLinkOpener linkOpener,
+    IAppLifecycle lifecycle,
+    TimeProvider timeProvider,
     ILogger<QuizViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
     /// <summary>Shown instead of the XP while the answer waits to be synchronized.</summary>
@@ -150,6 +152,14 @@ public sealed partial class QuizViewModel(
     private const string NeedCommentMessage = "Cuéntanos qué está mal.";
 
     private const int CommentMaxLength = 500;
+
+    // Time on the current question, from showing it to tapping an option. It stops while the app is in the background
+    // or another page is on top, so the time away is not counted.
+    private readonly QuestionStopwatch _stopwatch = new(timeProvider);
+
+    private bool _questionInProgress;
+
+    private bool _pageVisible = true;
 
     private Guid _quizId;
 
@@ -408,6 +418,12 @@ public sealed partial class QuizViewModel(
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+        lifecycle.Stopped -= OnAppStopped;
+        lifecycle.Resumed -= OnAppResumed;
+        lifecycle.Stopped += OnAppStopped;
+        lifecycle.Resumed += OnAppResumed;
+        _pageVisible = true;
+        ResumeTimer();
         if (IsLoaded)
         {
             return;
@@ -416,6 +432,28 @@ public sealed partial class QuizViewModel(
         if (LoadCommand.CanExecute(null))
         {
             await LoadCommand.ExecuteAsync(null);
+        }
+    }
+
+    public override void OnDisappearing()
+    {
+        lifecycle.Stopped -= OnAppStopped;
+        lifecycle.Resumed -= OnAppResumed;
+        _pageVisible = false;
+        _stopwatch.Pause();
+        base.OnDisappearing();
+    }
+
+    private void OnAppStopped(object? sender, EventArgs e) => _stopwatch.Pause();
+
+    private void OnAppResumed(object? sender, EventArgs e) => ResumeTimer();
+
+    /// <summary>Continues the time of the question in progress, if the page is on screen.</summary>
+    private void ResumeTimer()
+    {
+        if (_questionInProgress && _pageVisible)
+        {
+            _stopwatch.Resume();
         }
     }
 
@@ -492,15 +530,20 @@ public sealed partial class QuizViewModel(
         IsBusy = true;
         ErrorMessage = null;
         ClearNotice();
+
+        // The time stops when the option is tapped; the server applies the cap of 5 minutes.
+        _stopwatch.Pause();
+        _questionInProgress = false;
+        var timeSpentMs = QuestionStopwatch.ToMilliseconds(_stopwatch.Elapsed);
         try
         {
             if (IsOffline)
             {
-                await AnswerOfflineAsync(question, option, cancellationToken);
+                await AnswerOfflineAsync(question, option, timeSpentMs, cancellationToken);
                 return;
             }
 
-            var response = await api.SubmitAnswerAsync(_quizId, new SubmitAnswerRequest(question.QuestionId, option.Id, Confidence), cancellationToken);
+            var response = await api.SubmitAnswerAsync(_quizId, new SubmitAnswerRequest(question.QuestionId, option.Id, Confidence, timeSpentMs), cancellationToken);
             OfflineState.ReportSuccess();
             question.Feedback = response.Feedback;
             question.XpText = LevelCard.AnswerXpText(response.Xp);
@@ -533,7 +576,7 @@ public sealed partial class QuizViewModel(
             try
             {
                 await AdoptCurrentQuizAsync(cancellationToken);
-                await AnswerOfflineAsync(question, option, cancellationToken);
+                await AnswerOfflineAsync(question, option, timeSpentMs, cancellationToken);
             }
             catch (Exception inner) when (inner is not OperationCanceledException)
             {
@@ -549,6 +592,12 @@ public sealed partial class QuizViewModel(
         finally
         {
             IsBusy = false;
+            if (!IsAnswered)
+            {
+                // The answer did not go through: the question is still open and keeps counting.
+                _questionInProgress = true;
+                ResumeTimer();
+            }
         }
     }
 
@@ -596,9 +645,9 @@ public sealed partial class QuizViewModel(
         await offlineQuizzes.AdoptAsync(current, QuizTitle, cancellationToken);
     }
 
-    private async Task AnswerOfflineAsync(QuestionState question, QuizOptionItem option, CancellationToken cancellationToken)
+    private async Task AnswerOfflineAsync(QuestionState question, QuizOptionItem option, int timeSpentMs, CancellationToken cancellationToken)
     {
-        var result = await offlineQuizzes.AnswerAsync(_quizId, question.QuestionId, option.Id, Confidence, cancellationToken);
+        var result = await offlineQuizzes.AnswerAsync(_quizId, question.QuestionId, option.Id, Confidence, timeSpentMs, cancellationToken);
         IsOffline = true;
         question.Feedback = result.Feedback;
         question.XpText = PendingXpText;
@@ -995,6 +1044,11 @@ public sealed partial class QuizViewModel(
         SourceChangeNotice = question.SourceChangeNotice;
         XpText = question.XpText;
         NextButtonText = FindNextPending(index) < 0 ? "Ver resultado" : "Siguiente pregunta";
+
+        // Only a question that is still open is timed; going back to an answered one measures nothing.
+        _stopwatch.Reset();
+        _questionInProgress = question.Feedback is null;
+        ResumeTimer();
 
         if (question.Feedback is { } feedback)
         {

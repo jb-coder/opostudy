@@ -1,6 +1,7 @@
 using System.Globalization;
 
 using OpoStudy.Contracts.MockExams;
+using OpoStudy.Mobile.Core.Stats;
 
 namespace OpoStudy.Mobile.Core.MockExams;
 
@@ -126,6 +127,55 @@ public static class MockExamTexts
 
     public static string TimeUsed(TimeSpan used, int durationMinutes) =>
         $"Tiempo: {Clock(used)} de {Clock(TimeSpan.FromMinutes(durationMinutes))}";
+
+    /// <summary><c>Tu ritmo: 48 s por pregunta. Examen: 1 min por pregunta (100 preguntas en 100 min).</c></summary>
+    public static string PaceLine(decimal averageSeconds, decimal examSecondsPerQuestion, int questionCount, int durationMinutes) =>
+        $"Tu ritmo: {PaceFormat.Duration(averageSeconds)} por pregunta. "
+        + $"Examen: {PaceFormat.Duration(examSecondsPerQuestion)} por pregunta ({questionCount} preguntas en {durationMinutes} min).";
+
+    /// <summary>The projection of the whole exam at the user's pace; empty below <see cref="PaceFormat.MinTimedAnswers"/> timed answers.</summary>
+    public static string ProjectionLine(decimal averageSeconds, int timedAnswerCount, int questionCount, int durationMinutes)
+    {
+        if (timedAnswerCount < PaceFormat.MinTimedAnswers)
+        {
+            return string.Empty;
+        }
+
+        var projected = PaceFormat.ProjectedMinutes(averageSeconds, questionCount);
+        var spare = durationMinutes - projected;
+        var head = $"A este ritmo harías las {questionCount} preguntas en {projected} min";
+        return spare switch
+        {
+            0 => $"{head}: justo a tiempo.",
+            > 0 => $"{head}: {(spare == 1 ? "te sobraría" : "te sobrarían")} {spare} min.",
+            _ => $"{head}: {(spare == -1 ? "te faltaría" : "te faltarían")} {-spare} min.",
+        };
+    }
+
+    /// <summary><c>Donde más tardaste: pregunta 12 (2 min 10 s), 40 (1 min 55 s) y 7 (1 min 30 s).</c> The 3 slowest; ties by question number; empty without times.</summary>
+    public static string SlowestLine(IEnumerable<(int Number, int TimeSpentMs)> answers)
+    {
+        ArgumentNullException.ThrowIfNull(answers);
+
+        var slowest = answers
+            .OrderByDescending(a => a.TimeSpentMs)
+            .ThenBy(a => a.Number)
+            .Take(SlowestCount)
+            .Select(a => $"{a.Number} ({PaceFormat.Duration(a.TimeSpentMs)})")
+            .ToList();
+        return slowest.Count switch
+        {
+            0 => string.Empty,
+            1 => $"Donde más tardaste: pregunta {slowest[0]}.",
+            _ => $"Donde más tardaste: pregunta {string.Join(", ", slowest.Take(slowest.Count - 1))} y {slowest[^1]}.",
+        };
+    }
+
+    /// <summary>How many questions «Donde más tardaste» lists.</summary>
+    public const int SlowestCount = 3;
+
+    /// <summary><c>Tiempo: 1 min 10 s</c>, in the correction of one question.</summary>
+    public static string QuestionTime(int timeSpentMs) => $"Tiempo: {PaceFormat.Duration(timeSpentMs)}";
 
     public static string Outcome(string outcome) => outcome switch
     {

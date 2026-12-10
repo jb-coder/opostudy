@@ -86,6 +86,25 @@ public sealed class OpoStudyApiTests
         response.PracticalCases.AveragePercent.ShouldBeNull();
     }
 
+    [Fact]
+    public async Task GetStatsAsync_WithPace_DeserializesWeeksAndTopicAverage()
+    {
+        var examId = Guid.NewGuid();
+        using var handler = new StubHandler(
+            $$$"""{"examId":"{{{examId}}}","quizzes":{"answeredCount":4,"correctCount":3,"finishedQuizCount":1,"availableTopicCount":2,"topics":[{"topicId":"{{{Guid.NewGuid()}}}","number":1,"title":"Tema 1","section":null,"answeredCount":4,"correctCount":3,"lastAnsweredAt":"2026-12-01T10:00:00+00:00","availableQuestionCount":5,"averageSeconds":45.5}]},"practicalCases":{"completedCount":0,"averagePercent":null,"bestScores":[],"recentScores":[]},"pace":{"timedAnswerCount":4,"averageSeconds":45.5,"examSecondsPerQuestion":60.0,"examQuestionCount":100,"examDurationMinutes":100,"weeks":[{"weekStart":"2026-11-30","timedAnswerCount":4,"averageSeconds":45.5},{"weekStart":"2026-12-07","timedAnswerCount":0,"averageSeconds":null}]}}""");
+        using var client = new HttpClient(handler) { BaseAddress = new Uri("http://localhost:5054") };
+        var api = RestService.ForGenerated<IOpoStudyApi>(client, ApiJsonContext.Default);
+
+        var response = await api.GetStatsAsync(examId, TestContext.Current.CancellationToken);
+
+        response.Quizzes.Topics.Single().AverageSeconds.ShouldBe(45.5m);
+        response.Pace.TimedAnswerCount.ShouldBe(4);
+        response.Pace.ExamQuestionCount.ShouldBe(100);
+        response.Pace.Weeks.Count.ShouldBe(2);
+        response.Pace.Weeks[0].WeekStart.ShouldBe(new DateOnly(2026, 11, 30));
+        response.Pace.Weeks[1].AverageSeconds.ShouldBeNull();
+    }
+
     private sealed class StubHandler(string json) : HttpMessageHandler
     {
         public Uri? LastRequestUri { get; private set; }

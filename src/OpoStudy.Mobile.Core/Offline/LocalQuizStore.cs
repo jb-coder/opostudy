@@ -19,7 +19,7 @@ public sealed record LocalQuiz(
     bool Finished);
 
 /// <summary>An answer of a local quiz. <paramref name="Synced"/> answers are already on the server and are never sent.</summary>
-public sealed record LocalAnswer(Guid QuestionId, Guid OptionId, DateTimeOffset AnsweredAt, bool IsCorrect, bool Synced, string? Confidence = null);
+public sealed record LocalAnswer(Guid QuestionId, Guid OptionId, DateTimeOffset AnsweredAt, bool IsCorrect, bool Synced, string? Confidence = null, int? TimeSpentMs = null);
 
 [JsonSerializable(typeof(Guid[]))]
 internal sealed partial class OfflineJsonContext : JsonSerializerContext;
@@ -193,8 +193,8 @@ public sealed class LocalQuizStore(OfflineDatabase database)
         await using var command = connection.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = """
-            INSERT OR IGNORE INTO pending_answers (quiz_id, question_id, option_id, answered_at, is_correct, synced, confidence)
-            VALUES ($quizId, $questionId, $optionId, $answeredAt, $isCorrect, $synced, $confidence)
+            INSERT OR IGNORE INTO pending_answers (quiz_id, question_id, option_id, answered_at, is_correct, synced, confidence, time_spent_ms)
+            VALUES ($quizId, $questionId, $optionId, $answeredAt, $isCorrect, $synced, $confidence, $timeSpentMs)
             """;
         command.Parameters.AddWithValue("$quizId", SqliteValues.ToText(quizId));
         command.Parameters.AddWithValue("$questionId", SqliteValues.ToText(answer.QuestionId));
@@ -203,6 +203,7 @@ public sealed class LocalQuizStore(OfflineDatabase database)
         command.Parameters.AddWithValue("$isCorrect", answer.IsCorrect ? 1 : 0);
         command.Parameters.AddWithValue("$synced", answer.Synced ? 1 : 0);
         command.Parameters.AddWithValue("$confidence", (object?)answer.Confidence ?? DBNull.Value);
+        command.Parameters.AddWithValue("$timeSpentMs", (object?)answer.TimeSpentMs ?? DBNull.Value);
         return await command.ExecuteNonQueryAsync(cancellationToken) > 0;
     }
 
@@ -211,7 +212,7 @@ public sealed class LocalQuizStore(OfflineDatabase database)
         await using var connection = await database.OpenAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = $"""
-            SELECT question_id, option_id, answered_at, is_correct, synced, confidence FROM pending_answers
+            SELECT question_id, option_id, answered_at, is_correct, synced, confidence, time_spent_ms FROM pending_answers
             WHERE quiz_id = $quizId {(onlyPending ? "AND synced = 0" : string.Empty)}
             ORDER BY answered_at, rowid
             """;
@@ -226,7 +227,8 @@ public sealed class LocalQuizStore(OfflineDatabase database)
                 SqliteValues.ToDate(reader.GetString(2)),
                 reader.GetInt32(3) != 0,
                 reader.GetInt32(4) != 0,
-                reader.IsDBNull(5) ? null : reader.GetString(5)));
+                reader.IsDBNull(5) ? null : reader.GetString(5),
+                reader.IsDBNull(6) ? null : reader.GetInt32(6)));
         }
 
         return answers;

@@ -307,4 +307,39 @@ public sealed class QuizSyncServiceTests : IDisposable
 
         (await _store.GetAnswersAsync(quiz.Id, Ct)).ShouldHaveSingleItem().Confidence.ShouldBe("Sure");
     }
+
+    [Fact]
+    public async Task FlushAsync_AnswerWithTimeSpent_SendsIt()
+    {
+        var quiz = await AddQuizAsync(0, finished: true);
+        await _store.AddAnswerAsync(
+            quiz.Id,
+            new LocalAnswer(OfflineTestData.QuestionId(1, 1), OfflineTestData.CorrectOptionId(1, 1), _time.GetUtcNow(), true, Synced: false, TimeSpentMs: 48_000),
+            3,
+            Ct);
+        await _store.AddAnswerAsync(
+            quiz.Id,
+            new LocalAnswer(OfflineTestData.QuestionId(1, 2), OfflineTestData.CorrectOptionId(1, 2), _time.GetUtcNow().AddMinutes(1), true, Synced: false),
+            3,
+            Ct);
+
+        await _sut.FlushAsync(null, Ct);
+
+        await _api.Received(1).SyncQuizAsync(
+            Arg.Is<SyncQuizRequest>(r => r.Answers.Count == 2 && r.Answers[0].TimeSpentMs == 48_000 && r.Answers[1].TimeSpentMs == null),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task GetAnswersAsync_AnswerWithTimeSpent_ReadsItBack()
+    {
+        var quiz = await AddQuizAsync(0);
+        await _store.AddAnswerAsync(
+            quiz.Id,
+            new LocalAnswer(OfflineTestData.QuestionId(1, 1), OfflineTestData.CorrectOptionId(1, 1), _time.GetUtcNow(), true, Synced: false, TimeSpentMs: 1_234),
+            3,
+            Ct);
+
+        (await _store.GetAnswersAsync(quiz.Id, Ct)).ShouldHaveSingleItem().TimeSpentMs.ShouldBe(1_234);
+    }
 }
