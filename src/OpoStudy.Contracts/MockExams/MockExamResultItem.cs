@@ -14,4 +14,5 @@ public sealed record MockExamResultItem(
     string Explanation,
     string LegalReference,
     string? SourceUrl,
-    DateOnly? SourceChangedOn);
+    DateOnly? SourceChangedOn,
+    int? TimeSpentMs = null);

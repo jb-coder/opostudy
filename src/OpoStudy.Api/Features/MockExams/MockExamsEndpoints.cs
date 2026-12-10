@@ -205,6 +205,12 @@ internal static class MockExamsEndpoints
             errors["confidence"] = [ConfidenceParser.ErrorMessage];
         }
 
+        Dictionary<Guid, int> timesSpentMs = [];
+        if (errors.Count == 0 && !TimeSpentValidator.TryBuildMap(answers!, out timesSpentMs))
+        {
+            errors["timeSpentMs"] = [TimeSpentValidator.ErrorMessage];
+        }
+
         if (errors.Count > 0)
         {
             return TypedResults.ValidationProblem(errors);
@@ -226,7 +232,7 @@ internal static class MockExamsEndpoints
         // Domain rule violations (foreign question or option, already submitted) and concurrency conflicts
         // are translated by DomainRuleExceptionHandler.
         var now = timeProvider.GetUtcNow();
-        var submitted = attempt.Submit([.. questions.Values], selections, now, confidences);
+        var submitted = attempt.Submit([.. questions.Values], selections, now, confidences, timesSpentMs);
 
         var xpGained = 0;
         foreach (var item in submitted)
@@ -301,7 +307,8 @@ internal static class MockExamsEndpoints
                     question.Explanation,
                     question.LegalReference,
                     question.SourceUrl,
-                    question.SourceChangedOn);
+                    question.SourceChangedOn,
+                    answer.TimeSpentMs);
             })
             .ToList();
 
@@ -311,6 +318,11 @@ internal static class MockExamsEndpoints
             ? null
             : MockExamScoring.RiskEffect(
                 attempt.CorrectCount, attempt.IncorrectCount, unsureCorrect, unsureIncorrect, rules.QuestionCount, rules.MaxScore, rules.PenaltyRatio);
+
+        var timed = attempt.Answers.Where(a => a.TimeSpentMs is not null).ToList();
+        decimal? averageSeconds = timed.Count == 0
+            ? null
+            : Math.Round((decimal)timed.Average(a => a.TimeSpentMs!.Value) / 1000m, 1, MidpointRounding.AwayFromZero);
 
         return new MockExamResultResponse(
             attempt.Id,
@@ -331,6 +343,9 @@ internal static class MockExamsEndpoints
             items,
             unsureCorrect,
             unsureIncorrect,
-            riskEffect);
+            riskEffect,
+            timed.Count,
+            averageSeconds,
+            AnswerTiming.ExamSecondsPerQuestion(rules.Duration, rules.QuestionCount));
     }
 }

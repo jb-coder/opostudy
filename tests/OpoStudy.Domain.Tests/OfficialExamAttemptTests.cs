@@ -285,4 +285,23 @@ public sealed class OfficialExamAttemptTests
         attempt.Answers.Single(a => a.QuestionId == fixture.Questions[2].Id).Confidence.ShouldBeNull();
         attempt.Answers.Single(a => a.QuestionId == fixture.Questions[3].Id).Confidence.ShouldBeNull();
     }
+
+    [Fact]
+    public void SubmitOfficialExam_WithTimesSpent_StoresThemOnlyOnAnsweredQuestions()
+    {
+        var fixture = OfficialExamFixture.Create(77, 82, 155);
+        var attempt = Start(fixture);
+        var selections = Select(fixture, [1, 2], []);
+        var times = new Dictionary<Guid, int>
+        {
+            [fixture.Questions[1].Id] = 30_000,
+            [fixture.Questions[3].Id] = 10_000,
+        };
+
+        attempt.SubmitOfficialExam(fixture.Exam, [.. fixture.Questions.Values], selections, Now, timesSpentMs: times);
+
+        attempt.Answers.Single(a => a.QuestionId == fixture.Questions[1].Id).TimeSpentMs.ShouldBe(30_000);
+        attempt.Answers.Single(a => a.QuestionId == fixture.Questions[2].Id).TimeSpentMs.ShouldBeNull();
+        attempt.Answers.Single(a => a.QuestionId == fixture.Questions[3].Id).TimeSpentMs.ShouldBeNull();
+    }
 }

@@ -191,6 +191,12 @@ internal static class OfficialExamsEndpoints
             errors["confidence"] = [ConfidenceParser.ErrorMessage];
         }
 
+        Dictionary<Guid, int> timesSpentMs = [];
+        if (errors.Count == 0 && !TimeSpentValidator.TryBuildMap(answers!, out timesSpentMs))
+        {
+            errors["timeSpentMs"] = [TimeSpentValidator.ErrorMessage];
+        }
+
         if (errors.Count > 0)
         {
             return TypedResults.ValidationProblem(errors);
@@ -217,7 +223,7 @@ internal static class OfficialExamsEndpoints
         // Domain rule violations (foreign question or option, already submitted) and concurrency conflicts
         // are translated by DomainRuleExceptionHandler.
         var now = timeProvider.GetUtcNow();
-        var submitted = attempt.SubmitOfficialExam(exam, [.. questions.Values], selections, now, confidences);
+        var submitted = attempt.SubmitOfficialExam(exam, [.. questions.Values], selections, now, confidences, timesSpentMs);
 
         // Only the questions that count give progress; the questions of an official exam are not part of the spaced review.
         var xpGained = 0;

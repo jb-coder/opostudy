@@ -35,6 +35,7 @@ internal static class StatsEndpoints
         Guid? examId,
         CurrentUserService currentUser,
         OpoStudyDbContext db,
+        TimeProvider timeProvider,
         CancellationToken cancellationToken)
     {
         if (examId is null || examId == Guid.Empty)
@@ -55,7 +56,8 @@ internal static class StatsEndpoints
         var quizzes = await StatsQueries.GetQuizStatsAsync(db, user.Id, examId.Value, cancellationToken);
         var practicalCases = await StatsQueries.GetPracticalCaseStatsAsync(db, user.Id, examId.Value, cancellationToken);
         var confidence = await StatsQueries.GetConfidenceStatsAsync(db, user.Id, examId.Value, cancellationToken);
-        return TypedResults.Ok(new StatsResponse(examId.Value, quizzes, practicalCases, confidence));
+        var pace = await StatsQueries.GetPaceStatsAsync(db, user, examId.Value, timeProvider.GetUtcNow(), cancellationToken);
+        return TypedResults.Ok(new StatsResponse(examId.Value, quizzes, practicalCases, confidence, pace));
     }
 
     private static async Task<Results<Ok<ActivityResponse>, ValidationProblem>> GetActivity(

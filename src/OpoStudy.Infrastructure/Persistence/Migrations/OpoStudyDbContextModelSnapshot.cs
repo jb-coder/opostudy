@@ -796,6 +796,10 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("selected_option_id");
 
+                    b.Property<int?>("TimeSpentMs")
+                        .HasColumnType("integer")
+                        .HasColumnName("time_spent_ms");
+
                     b.HasKey("QuizAttemptId", "QuestionId")
                         .HasName("pk_quiz_answers");
 

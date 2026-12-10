@@ -340,6 +340,11 @@ internal static class QuizzesEndpoints
             errors["confidence"] = [ConfidenceParser.ErrorMessage];
         }
 
+        if (!TimeSpentValidator.IsValid(request.TimeSpentMs))
+        {
+            errors["timeSpentMs"] = [TimeSpentValidator.ErrorMessage];
+        }
+
         if (errors.Count > 0)
         {
             return TypedResults.ValidationProblem(errors);
@@ -371,7 +376,7 @@ internal static class QuizzesEndpoints
 
         // Domain rule violations are translated by DomainRuleExceptionHandler; so is a concurrency conflict on save.
         var now = timeProvider.GetUtcNow();
-        var result = attempt.Answer(question, request.OptionId, now, confidence);
+        var result = attempt.Answer(question, request.OptionId, now, confidence, request.TimeSpentMs);
         var recorded = await progress.RecordAnswerAsync(
             user, request.QuestionId, result.IsCorrect, now, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
         await db.SaveChangesAsync(cancellationToken);
@@ -485,7 +490,7 @@ internal static class QuizzesEndpoints
             }
             else
             {
-                var result = attempt.Answer(question, answer.OptionId, at, ConfidenceParser.ParseValidated(answer.Confidence));
+                var result = attempt.Answer(question, answer.OptionId, at, ConfidenceParser.ParseValidated(answer.Confidence), answer.TimeSpentMs);
                 var recorded = await progress.RecordAnswerAsync(
                     user, answer.QuestionId, result.IsCorrect, at, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
                 xp += recorded.Xp.Gained;
@@ -539,6 +544,10 @@ internal static class QuizzesEndpoints
         else if (answers.Any(a => !ConfidenceParser.TryParse(a.Confidence, out _)))
         {
             errors["confidence"] = [ConfidenceParser.ErrorMessage];
+        }
+        else if (answers.Any(a => !TimeSpentValidator.IsValid(a.TimeSpentMs)))
+        {
+            errors["timeSpentMs"] = [TimeSpentValidator.ErrorMessage];
         }
 
         return errors;
