@@ -179,6 +179,7 @@
                                     <Button
                                         Style="{StaticResource TextButton}"
                                         HorizontalOptions="Start"
+                                        Padding="0,8"
                                         Text="{Binding SourceLinkText}"
                                         Command="{Binding OpenSourceUrlCommand}"
                                         CommandParameter="{Binding SourceUrl}"
@@ -248,6 +249,7 @@
                                             <Button
                                                 Style="{StaticResource TextButton}"
                                                 HorizontalOptions="Start"
+                                                Padding="0,8"
                                                 Text="{Binding SourceLinkText}"
                                                 Command="{Binding OpenSourceUrlCommand, Source={RelativeSource AncestorType={x:Type vm:QuizViewModel}}}"
                                                 CommandParameter="{Binding SourceUrl}"
