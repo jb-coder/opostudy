@@ -51,7 +51,7 @@ En `docs/adr/0001-stack-y-arquitectura.md`, sustituye «Caja (de Leitner) → `B
 - `NextInterval(stability, desiredRetention)` como en *Decisiones*.
 - `NextDifficulty(d, rating)`: `ΔD = −w6·(rating−3)`; `D' = D + ΔD·(10−D)/9`; reversión a la media `w7·InitialDifficulty(Easy, sin acotar) + (1−w7)·D'`; acotada.
 - `NextStability(d, s, r, rating, elapsedDays)`:
-  - `elapsedDays == 0` → corto plazo: `S · e^(w17·(rating−3+w18)) · S^(−w19)`, con ese factor llevado a ≥ 1 si `rating ≥ Good`.
+  - `elapsedDays == 0` → corto plazo: `S · e^(w17·(rating−3+w18)) · S^(−w19)`, con ese factor llevado a ≥ 1 si `rating ≥ Hard`.
   - `Again` → `min(w11 · D^(−w12) · ((S+1)^w13 − 1) · e^(w14·(1−R)), S / e^(w17·w18))`.
   - Resto → `S · (1 + e^w8 · (11−D) · S^(−w9) · (e^(w10·(1−R)) − 1) · (w15 si Hard) · (w16 si Easy))`.
   - Siempre ≥ `MinStability`.
