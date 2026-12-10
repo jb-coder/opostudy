@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+
 using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
@@ -12,6 +13,7 @@ public sealed partial class OfflineQuizService(
     LocalQuizStore store,
     KnownMistakeStore mistakes,
     DailySessionStore dailySessions,
+    ISavedQuizSetupStore savedSetups,
     IOfflineContentStore content,
     IAuthService auth,
     TimeProvider time,
@@ -221,6 +223,40 @@ public sealed partial class OfflineQuizService(
         return ComposeDailySession(examId, stored, offline);
     }
 
+    public async Task<QuizResponse> CreateRetakeAsync(
+        Guid examId,
+        Guid? topicId,
+        IReadOnlyList<Guid> questionIds,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(questionIds);
+        var userId = RequireUser();
+        var offline = await content.GetAsync(examId, cancellationToken)
+            ?? throw new OfflineQuizException(OfflineQuizException.NoContentDownloaded);
+
+        var cached = OfflineQuizBuilder.IndexQuestions(offline);
+        var pool = questionIds.Distinct().Where(cached.ContainsKey).ToArray();
+        if (pool.Length == 0)
+        {
+            throw new OfflineQuizException(OfflineQuizException.RetakeQuestionsNotCached);
+        }
+
+        _random.Shuffle(pool);
+        var quiz = new LocalQuiz(
+            Guid.CreateVersion7(),
+            userId,
+            examId,
+            topicId,
+            QuizTitles.RetakeMode,
+            QuizTitles.Retake,
+            time.GetUtcNow(),
+            pool,
+            Finished: false);
+        await store.InsertAsync(quiz, [], cancellationToken);
+        return OfflineQuizBuilder.Build(quiz, [], offline)
+            ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
+    }
+
     public async Task<QuizResponse> CreateDailySessionAsync(Guid examId, CancellationToken cancellationToken = default)
     {
         var userId = RequireUser();
@@ -413,6 +449,7 @@ public sealed partial class OfflineQuizService(
         await store.DeleteUserDataAsync(userId, cancellationToken);
         await mistakes.DeleteUserDataAsync(userId, cancellationToken);
         await dailySessions.DeleteUserDataAsync(userId, cancellationToken);
+        await savedSetups.DeleteUserDataAsync(userId, cancellationToken);
     }
 
     private string RequireUser() =>

@@ -930,6 +930,14 @@ public sealed class HomeViewModelTests
     }
 
     [Fact]
+    public void For_RetakeSummary_UsesTheRetakeTitle()
+    {
+        var quiz = new QuizSummaryResponse(Guid.NewGuid(), ExamA, Guid.NewGuid(), "Tema 1", "Retake", DateTimeOffset.UtcNow, null, 5, 1, 0);
+
+        QuizTitles.For(quiz).ShouldBe("Test repetido");
+    }
+
+    [Fact]
     public void For_SpacedReviewSummary_UsesTheReviewTitle()
     {
         var quiz = new QuizSummaryResponse(Guid.NewGuid(), ExamA, null, null, "SpacedReview", DateTimeOffset.UtcNow, null, 5, 1, 0);

@@ -14,6 +14,7 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
@@ -643,6 +644,127 @@ public sealed class QuizViewModelTests
     private void GivenAnswer(QuizQuestionResponse question, Guid selected, Guid correct, bool finished, int ok, int ko, int total) =>
         _api.SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.QuestionId == question.QuestionId), Arg.Any<CancellationToken>())
             .Returns(new AnswerFeedbackResponse(question.QuestionId, Feedback(selected, correct), finished, ok, ko, ok + ko, total, new OpoStudy.Contracts.Progress.DailyProgressResponse(1, 10, false, 0), new OpoStudy.Contracts.Progress.XpGainResponse(10, 0, 10, 1, false)));
+
+    private QuizResponse RetakeOf(string mode, params QuizQuestionResponse[] questions) =>
+        Quiz(0, 0, questions) with { Mode = mode };
+
+    [Fact]
+    public async Task RetakeCommand_Online_CallsTheApiAndReplacesThePageWithTheNewQuiz()
+    {
+        var question = Question(1);
+        GivenQuiz(RetakeOf("ByTopic", question));
+        var retake = new QuizResponse(Guid.NewGuid(), Guid.NewGuid(), null, "Retake", DateTimeOffset.UtcNow, null, 0, 0, [question]);
+        _api.RetakeQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(retake);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.RetakeCommand.ExecuteAsync(null);
+
+        Received.InOrder(() =>
+        {
+            _navigation.GoToAsync(Routes.Back);
+            _navigation.GoToAsync(
+                Routes.Quiz,
+                Arg.Is<IReadOnlyDictionary<string, object>>(p =>
+                    (Guid)p[QueryKeys.QuizId] == retake.Id && (string)p[QueryKeys.QuizTitle] == "Test repetido"));
+        });
+        await _offline.Quizzes.DidNotReceiveWithAnyArgs().CreateRetakeAsync(default, default, default!, TestContext.Current.CancellationToken);
+        sut.IsBusy.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RetakeCommand_ConnectivityError_FallsBackToTheOfflinePath()
+    {
+        var question = Question(1);
+        var quiz = RetakeOf("ByTopic", question) with { TopicId = Guid.NewGuid() };
+        GivenQuiz(quiz);
+        _api.RetakeQuizAsync(_quizId, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var retake = new QuizResponse(Guid.NewGuid(), quiz.ExamId, quiz.TopicId, "Retake", DateTimeOffset.UtcNow, null, 0, 0, [question]);
+        _offline.Quizzes.CreateRetakeAsync(quiz.ExamId, quiz.TopicId, Arg.Any<IReadOnlyList<Guid>>(), Arg.Any<CancellationToken>()).Returns(retake);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.RetakeCommand.ExecuteAsync(null);
+
+        await _offline.Quizzes.Received(1).CreateRetakeAsync(
+            quiz.ExamId, quiz.TopicId, Arg.Is<IReadOnlyList<Guid>>(ids => ids.SequenceEqual(new[] { question.QuestionId })), Arg.Any<CancellationToken>());
+        await _navigation.Received(1).GoToAsync(Routes.Quiz, Arg.Any<IReadOnlyDictionary<string, object>>());
+        _offline.State.IsOffline.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task RetakeCommand_LocalQuiz_GoesStraightToTheOfflinePath()
+    {
+        var question = Question(1);
+        var quiz = RetakeOf("Random", question);
+        _offline.Quizzes.GetAsync(_quizId, Arg.Any<CancellationToken>()).Returns(quiz);
+        var retake = new QuizResponse(Guid.NewGuid(), quiz.ExamId, null, "Retake", DateTimeOffset.UtcNow, null, 0, 0, [question]);
+        _offline.Quizzes.CreateRetakeAsync(quiz.ExamId, null, Arg.Any<IReadOnlyList<Guid>>(), Arg.Any<CancellationToken>()).Returns(retake);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.RetakeCommand.ExecuteAsync(null);
+
+        await _api.DidNotReceiveWithAnyArgs().RetakeQuizAsync(default, TestContext.Current.CancellationToken);
+        await _navigation.Received(1).GoToAsync(Routes.Quiz, Arg.Any<IReadOnlyDictionary<string, object>>());
+    }
+
+    [Fact]
+    public async Task RetakeCommand_Api422_ShowsTheErrorAndDoesNotNavigate()
+    {
+        GivenQuiz(RetakeOf("ByTopic", Question(1)));
+        _api.RetakeQuizAsync(_quizId, Arg.Any<CancellationToken>()).ThrowsAsync(await CreateApiExceptionAsync(HttpStatusCode.UnprocessableEntity));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.RetakeCommand.ExecuteAsync(null);
+
+        sut.HasError.ShouldBeTrue();
+        await _navigation.DidNotReceiveWithAnyArgs().GoToAsync(default!, default);
+        sut.IsBusy.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RetakeCommand_OfflineFallbackWithoutCachedQuestions_ShowsTheOfflineMessage()
+    {
+        GivenQuiz(RetakeOf("ByTopic", Question(1)));
+        _api.RetakeQuizAsync(_quizId, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _offline.Quizzes.CreateRetakeAsync(default, default, default!, TestContext.Current.CancellationToken)
+            .ReturnsForAnyArgs(Task.FromException<QuizResponse>(new OfflineQuizException(OfflineQuizException.RetakeQuestionsNotCached)));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.RetakeCommand.ExecuteAsync(null);
+
+        sut.ErrorMessage.ShouldBe(OfflineQuizException.RetakeQuestionsNotCached);
+        await _navigation.DidNotReceiveWithAnyArgs().GoToAsync(default!, default);
+    }
+
+    [Theory]
+    [InlineData("MockExam", false)]
+    [InlineData("OfficialExam", false)]
+    [InlineData("PracticalCase", false)]
+    [InlineData("ByTopic", true)]
+    [InlineData("Custom", true)]
+    [InlineData("Retake", true)]
+    public async Task CanRetake_DependsOnTheModeOfTheQuiz(string mode, bool expected)
+    {
+        GivenQuiz(RetakeOf(mode, Question(1)));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.CanRetake.ShouldBe(expected);
+    }
+
+    [Fact]
+    public async Task CanRetake_QuizWithoutQuestions_IsFalse()
+    {
+        GivenQuiz(RetakeOf("ByTopic"));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        sut.CanRetake.ShouldBeFalse();
+    }
 
     [Fact]
     public async Task AnswerCommand_Answered_SavesReminderSnapshot()

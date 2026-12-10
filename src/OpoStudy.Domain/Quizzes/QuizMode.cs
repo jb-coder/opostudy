@@ -28,4 +28,7 @@ public enum QuizMode
 
     /// <summary>Session of the day, composed by priority from reviews, mistakes and new questions; no topic.</summary>
     DailySession,
+
+    /// <summary>Retake of another quiz of the user: its active questions, in random order; keeps the topic of the original.</summary>
+    Retake,
 }

@@ -46,7 +46,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _dailySessions, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
+    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _dailySessions, Substitute.For<ISavedQuizSetupStore>(), _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
 
     private static MistakeSummaryResponse Mistakes(params (int Topic, int Question)[] mistakes)
     {
@@ -244,6 +244,18 @@ public sealed class OfflineQuizServiceTests : IDisposable
         await sut.DeleteUserDataAsync("user-a", Ct);
 
         (await sut.GetKnownMistakesAsync(ExamId, Ct)).ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task DeleteUserDataAsync_AlsoDeletesTheSavedSetups()
+    {
+        var setups = new SavedQuizSetupStore(_temp.Database, _auth, _time, NullLogger<SavedQuizSetupStore>.Instance);
+        var sut = new OfflineQuizService(_store, _mistakes, _dailySessions, setups, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, new Random(1));
+        await setups.AddAsync(new SavedQuizSetup(Guid.NewGuid(), ExamId, "Mi test", null, ViewModels.CustomQuizFilterChoice.All, 10, _time.GetUtcNow(), null), Ct);
+
+        await sut.DeleteUserDataAsync("user-a", Ct);
+
+        (await setups.ListAsync(ExamId, Ct)).ShouldBeEmpty();
     }
 
     [Fact]
@@ -487,6 +499,58 @@ public sealed class OfflineQuizServiceTests : IDisposable
         latest.ShouldNotBeNull();
         latest.Id.ShouldBe(newest.Id);
         latest.Title.ShouldBe("Tema 2");
+    }
+
+    [Fact]
+    public async Task CreateRetakeAsync_QuestionsInCache_CreatesRetakeWithThoseQuestionsAndTheTopic()
+    {
+        var sut = CreateSut();
+        Guid[] ids = [.. Enumerable.Range(1, 3).Select(i => OfflineTestData.QuestionId(1, i))];
+
+        var quiz = await sut.CreateRetakeAsync(ExamId, OfflineTestData.TopicId(1), ids, Ct);
+
+        quiz.Mode.ShouldBe("Retake");
+        quiz.TopicId.ShouldBe(OfflineTestData.TopicId(1));
+        quiz.Questions.Select(q => q.QuestionId).ShouldBe(ids, ignoreOrder: true);
+        quiz.Questions.ShouldAllBe(q => q.Feedback == null);
+        var stored = await _store.GetAsync(quiz.Id, "user-a", Ct);
+        stored.ShouldNotBeNull();
+        stored.Mode.ShouldBe("Retake");
+        stored.Title.ShouldBe("Test repetido");
+        stored.Finished.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task CreateRetakeAsync_UncachedAndDuplicatedIds_UsesOnlyCachedQuestionsWithoutDuplicates()
+    {
+        var sut = CreateSut();
+        var cached = OfflineTestData.QuestionId(1, 1);
+
+        var quiz = await sut.CreateRetakeAsync(ExamId, null, [cached, Guid.NewGuid(), cached, OfflineTestData.QuestionId(2, 1)], Ct);
+
+        quiz.TopicId.ShouldBeNull();
+        quiz.Questions.Select(q => q.QuestionId).ShouldBe([cached, OfflineTestData.QuestionId(2, 1)], ignoreOrder: true);
+    }
+
+    [Fact]
+    public async Task CreateRetakeAsync_NoCachedQuestion_ThrowsTheNotDownloadedMessage()
+    {
+        var sut = CreateSut();
+
+        var exception = await Should.ThrowAsync<OfflineQuizException>(() => sut.CreateRetakeAsync(ExamId, null, [Guid.NewGuid()], Ct));
+
+        exception.Message.ShouldBe("Las preguntas de este test no están en el contenido descargado.");
+    }
+
+    [Fact]
+    public async Task CreateRetakeAsync_ExamNotDownloaded_ThrowsNoContentMessage()
+    {
+        var sut = CreateSut();
+
+        var exception = await Should.ThrowAsync<OfflineQuizException>(
+            () => sut.CreateRetakeAsync(Guid.NewGuid(), null, [OfflineTestData.QuestionId(1, 1)], Ct));
+
+        exception.Message.ShouldBe(OfflineQuizException.NoContentDownloaded);
     }
 
     [Fact]

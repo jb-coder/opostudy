@@ -189,6 +189,8 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Aviso de cambio normativo | `OutdatedNote` |
   | Intento de examen oficial | `QuizAttempt` con `Mode = OfficialExam` |
   | Mejor intento | `BestAttempt` |
+  | Test repetido (las mismas preguntas que otro test, en otro orden) | `Retake` (`QuizAttempt` con `Mode = Retake`) |
+  | Configuración guardada (de un test personalizado, solo en el móvil) | `SavedQuizSetup` |
 
 ### Calidad
 - **Tests**:

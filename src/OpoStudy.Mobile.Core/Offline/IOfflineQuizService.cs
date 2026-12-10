@@ -34,6 +34,12 @@ public interface IOfflineQuizService
         CustomQuizFilter filter,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Creates a <c>Retake</c> quiz with the <paramref name="questionIds"/> that are in the cache of the exam (no duplicates, shuffled),
+    /// keeping <paramref name="topicId"/>. Throws <see cref="OfflineQuizException"/> without content or when none of them is cached.
+    /// </summary>
+    Task<QuizResponse> CreateRetakeAsync(Guid examId, Guid? topicId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default);
+
     /// <summary>Stores the server's answered questions of the exam as the local copy.</summary>
     Task SaveAnsweredAsync(Guid examId, AnsweredQuestionsResponse response, CancellationToken cancellationToken = default);
 
