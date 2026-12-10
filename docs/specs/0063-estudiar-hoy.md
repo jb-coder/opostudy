@@ -2,7 +2,7 @@
 
 - **Issue:** #190
 - **Milestone:** v0.11.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Hoy el repaso espaciado, las falladas y las preguntas nuevas son entradas separadas, y el usuario tiene que decidir qué hacer cada día. Un solo botón en Inicio arma la sesión del día con lo que más rinde (repasos pendientes, después falladas y, por último, preguntas nuevas de los temas más flojos), del tamaño del objetivo diario y con su desglose visible antes de empezar. Funciona sin conexión con la última sesión preparada y el contenido en caché.
@@ -151,16 +151,16 @@ Skill `maui-ui` (claro, oscuro, 200 %, auditoría y TalkBack).
 - No hacen falta secretos.
 
 ## Criterios de aceptación
-- [ ] `DailySessionPlanner` compone por prioridad (repasos más atrasados → falladas → nuevas de los 3 temas más flojos por turnos → refuerzo), sin repetir preguntas y sin pasar de `size`; `Size` respeta el objetivo diario, el sugerido y el máximo por test.
-- [ ] `GET daily-session` devuelve el tamaño, el desglose y los items de la sesión del usuario actual; con fecha de examen y un sugerido mayor que el objetivo, el tamaño es el sugerido.
-- [ ] Si no hay repasos ni falladas, la sesión se completa con preguntas nuevas de los temas más flojos; si todo está visto, con refuerzo.
-- [ ] `POST daily-session` crea un test `DailySession` con las preguntas en el orden del plan; terminarlo cumple el objetivo diario y actualiza racha, XP, repaso espaciado y falladas como cualquier test.
-- [ ] Oposición inexistente → 404; sin preguntas → 422 `daily_session.no_questions`. Los datos de otro usuario no influyen en la sesión.
-- [ ] La sincronización acepta tests `DailySession` sin tema.
-- [ ] Inicio muestra «Estudiar hoy» con el número de preguntas y su desglose, y ya no muestra «Repaso de hoy».
-- [ ] Sin conexión, la sesión se arma con la última copia y el contenido en caché, sin repetir lo ya respondido, y se sincroniza al volver la conexión.
-- [ ] TalkBack, tema claro y oscuro y fuente al 200 % verificados.
-- [ ] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
+- [x] `DailySessionPlanner` compone por prioridad (repasos más atrasados → falladas → nuevas de los 3 temas más flojos por turnos → refuerzo), sin repetir preguntas y sin pasar de `size`; `Size` respeta el objetivo diario, el sugerido y el máximo por test.
+- [x] `GET daily-session` devuelve el tamaño, el desglose y los items de la sesión del usuario actual; con fecha de examen y un sugerido mayor que el objetivo, el tamaño es el sugerido.
+- [x] Si no hay repasos ni falladas, la sesión se completa con preguntas nuevas de los temas más flojos; si todo está visto, con refuerzo.
+- [x] `POST daily-session` crea un test `DailySession` con las preguntas en el orden del plan; terminarlo cumple el objetivo diario y actualiza racha, XP, repaso espaciado y falladas como cualquier test.
+- [x] Oposición inexistente → 404; sin preguntas → 422 `daily_session.no_questions`. Los datos de otro usuario no influyen en la sesión.
+- [x] La sincronización acepta tests `DailySession` sin tema.
+- [x] Inicio muestra «Estudiar hoy» con el número de preguntas y su desglose, y ya no muestra «Repaso de hoy».
+- [x] Sin conexión, la sesión se arma con la última copia y el contenido en caché, sin repetir lo ya respondido, y se sincroniza al volver la conexión.
+- [ ] TalkBack, tema claro y oscuro y fuente al 200 % verificados (claro, oscuro, 200 % y auditoría sin hallazgos en el emulador; falta TalkBack).
+- [x] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
 
 ## Plan de tests
 - Unitarios Domain (`DailySessionPlannerTests`, `Random` con semilla): `Size` (objetivo, sugerido mayor, sugerido menor, `null`, tope 100); prioridad completa; duplicado due+fallada cuenta como `Due`; orden por `DueOn`; reparto por turnos entre 3 temas y entrada del cuarto cuando uno se agota; refuerzo solo cuando falta; menos candidatas que `size`; `size` 0. `QuizAttempt.Create` con `DailySession`.
@@ -178,3 +178,4 @@ Skill `maui-ui` (claro, oscuro, 200 %, auditoría y TalkBack).
 - Con `OfflineState.IsOffline`, la tarjeta y «Empezar» van directamente a la copia local; si una carga en línea falla por conectividad, también. Cualquier 422 al crear recarga la tarjeta.
 - El refuerzo sin conexión puede incluir preguntas respondidas hoy: al responder salen de la copia y pasan a ser candidatas de refuerzo.
 - Para TalkBack, el título, la cuenta, el desglose y la línea de objetivo van en un solo bloque con una `SemanticProperties.Description`; el botón va aparte y siempre visible.
+- Revisión en el emulador (AppHost local): tarjeta en claro, oscuro y 200 % sin cortes, `AuditUiDump` sin hallazgos; «Empezar» abre «Estudiar hoy» en línea y en modo avión, y el test hecho sin conexión se sincroniza con sus respuestas al volver la conexión.
