@@ -217,14 +217,14 @@ Sigue la skill `content-author` (fuentes primarias, nada inventado) con estas re
 - Ningún secreto nuevo.
 
 ## Criterios de aceptación
-- [ ] El examen C1.2003 de 2025 está importado completo: 100 ordinarias + 7 de reserva, 3 supuestos, la plantilla definitiva (26 = B; anuladas 77, 82 y 155) y las 4 fuentes. `--validate-only` pasa y la reimportación es idempotente.
-- [ ] El intento muestra las preguntas en el orden y con la numeración del original, con 180 minutos y la entrega automática del simulacro.
-- [ ] La nota aplica la fórmula de las bases por parte (1,2 por acierto, −1/3 por fallo), las anuladas y las reservas no usadas no cuentan, la 156 y la 157 sí, y el apto exige 48 y el mínimo de cada parte (tests con los ejemplos de esta spec).
-- [ ] El resultado muestra el aviso de cambio normativo en las preguntas que lo tienen, y cada examen cita sus fuentes oficiales (cuestionario, plantillas y BOJA) en la lista y en el resultado.
-- [ ] «Exámenes oficiales» en Simulacros muestra la nota del mejor intento.
-- [ ] Al empezar no se revelan respuestas; responder pregunta a pregunta → 422; entregar dos veces → 409; el intento de otro usuario → 404; los intentos oficiales no salen en el historial de tests.
-- [ ] Revisión visual en claro, oscuro y al 200 %: la lista con los exámenes oficiales, una pregunta de supuesto con su texto, una reserva y el resultado con partes, una anulada y un aviso. Build sin warnings (backend y `net10.0-android`).
-- [ ] Glosario del ADR 0001, nota en `content/LICENSE`, CHANGELOG (`[Unreleased]`) y roadmap actualizados.
+- [x] El examen C1.2003 de 2025 está importado completo: 100 ordinarias + 7 de reserva, 3 supuestos, la plantilla definitiva (26 = B; anuladas 77, 82 y 155) y las 4 fuentes. `--validate-only` pasa y la reimportación es idempotente.
+- [x] El intento muestra las preguntas en el orden y con la numeración del original, con 180 minutos y la entrega automática del simulacro.
+- [x] La nota aplica la fórmula de las bases por parte (1,2 por acierto, −1/3 por fallo), las anuladas y las reservas no usadas no cuentan, la 156 y la 157 sí, y el apto exige 48 y el mínimo de cada parte (tests con los ejemplos de esta spec).
+- [x] El resultado muestra el aviso de cambio normativo en las preguntas que lo tienen, y cada examen cita sus fuentes oficiales (cuestionario, plantillas y BOJA) en la lista y en el resultado.
+- [x] «Exámenes oficiales» en Simulacros muestra la nota del mejor intento.
+- [x] Al empezar no se revelan respuestas; responder pregunta a pregunta → 422; entregar dos veces → 409; el intento de otro usuario → 404; los intentos oficiales no salen en el historial de tests.
+- [x] Revisión visual en claro, oscuro y al 200 %: la lista con los exámenes oficiales, una pregunta de supuesto con su texto, una reserva y el resultado con partes, una anulada y un aviso. Build sin warnings (backend y `net10.0-android`).
+- [x] Glosario del ADR 0001, nota en `content/LICENSE`, CHANGELOG (`[Unreleased]`) y roadmap actualizados.
 
 ## Plan de tests
 - **Unitarios Domain:**
