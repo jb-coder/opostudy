@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 using OpoStudy.Contracts.MockExams;
+using OpoStudy.Contracts.OfficialExams;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Infrastructure.Persistence;
 
@@ -182,6 +183,23 @@ public sealed class QuizRetakeEndpointsTests(ApiFactory factory)
         mockExam.ShouldNotBeNull();
 
         var response = await client.PostAsync(RetakeUri(mockExam.Id), null, Ct);
+
+        await response.ShouldBeProblemAsync(HttpStatusCode.UnprocessableEntity, "quiz.retake_not_allowed");
+    }
+
+    [Fact]
+    public async Task RetakeQuiz_OfficialExam_Returns422()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var official = await ContentSeeder.SeedOfficialExamAsync(factory.Services, content);
+        using var client = factory.CreateClientFor(NewUid());
+        var started = await client.PostAsync(
+            new Uri($"/api/v1/official-exams/{official.Exam.Id}/attempts", UriKind.Relative), null, Ct);
+        started.StatusCode.ShouldBe(HttpStatusCode.Created);
+        var attempt = await started.Content.ReadFromJsonAsync<OfficialExamAttemptResponse>(Ct);
+        attempt.ShouldNotBeNull();
+
+        var response = await client.PostAsync(RetakeUri(attempt.Id), null, Ct);
 
         await response.ShouldBeProblemAsync(HttpStatusCode.UnprocessableEntity, "quiz.retake_not_allowed");
     }

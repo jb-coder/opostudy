@@ -146,6 +146,8 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
 
     private readonly IDialogService _dialogs;
 
+    private readonly TimeProvider _time;
+
     private readonly ILogger<CustomQuizViewModel> _logger;
 
     private Guid _examId;
@@ -160,9 +162,11 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         IDialogService dialogs,
         OfflineState offlineState,
         IScreenReaderAnnouncer announcer,
+        TimeProvider time,
         ILogger<CustomQuizViewModel> logger)
         : base(offlineState, announcer)
     {
+        _time = time;
         _api = api;
         _navigation = navigation;
         _selectedExams = selectedExams;
@@ -592,7 +596,7 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
             topicIds,
             SelectedFilter,
             SelectedQuestionCount,
-            DateTimeOffset.UtcNow,
+            _time.GetUtcNow(),
             null);
         try
         {

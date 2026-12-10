@@ -1,6 +1,7 @@
 using System.Net;
 
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Time.Testing;
 
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
@@ -28,6 +29,7 @@ public sealed class CustomQuizViewModelTests
     private readonly INavigationService _navigation = Substitute.For<INavigationService>();
     private readonly ISavedQuizSetupStore _setups = Substitute.For<ISavedQuizSetupStore>();
     private readonly IDialogService _dialogs = Substitute.For<IDialogService>();
+    private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 3, 5, 9, 30, 0, TimeSpan.Zero));
     private readonly Guid _examId = Guid.NewGuid();
     private readonly TopicResponse[] _topics =
     [
@@ -54,6 +56,7 @@ public sealed class CustomQuizViewModelTests
             _dialogs,
             _offline.State,
             Substitute.For<IScreenReaderAnnouncer>(),
+            _time,
             NullLogger<CustomQuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
@@ -287,7 +290,8 @@ public sealed class CustomQuizViewModelTests
 
         await _setups.Received(1).AddAsync(
             Arg.Is<SavedQuizSetup>(s => s.Name == "Todo fallado" && s.TopicIds == null && s.ExamId == _examId
-                && s.Filter == CustomQuizFilterChoice.Mistakes && s.QuestionCount == 30),
+                && s.Filter == CustomQuizFilterChoice.Mistakes && s.QuestionCount == 30
+                && s.CreatedAt == _time.GetUtcNow()),
             Arg.Any<CancellationToken>());
     }
 
