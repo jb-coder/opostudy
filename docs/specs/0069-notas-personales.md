@@ -113,7 +113,7 @@ Sube `CurrentVersion` a 8 y aplica `SchemaV8` como `SchemaV7` (idempotente).
   - `FlushAsync(ct)`: envía cada fila `dirty = 1` del usuario, por `updated_at`, con `SaveQuestionNoteAsync`.
     - `200` → guarda en la fila lo que devuelve el servidor (texto, fecha, tema, título, enunciado) y `dirty = 0`.
     - `204` → borra la fila.
-    - Un 4xx que no sea 401, 408 ni 429 (400, 404, 422…) → borra la fila, como `QuizSyncService`, y lo registra en el log (sin ids de usuario).
+    - Solo se descarta la fila (con aviso en el log, sin ids de usuario) con un 400, con un 404 cuyo ProblemDetails tenga el código `question.not_found` y con un 422 con el código `question_note.limit_reached`. Cualquier otro 4xx (un 404 o 405 de ruta, p. ej. la app desplegada antes que la API, 401, 408, 429…) o 5xx, y los errores de conectividad, dejan la nota pendiente y paran el bucle.
     - Error de conectividad, 401, 408, 429 o 5xx → la deja pendiente y para el bucle.
     - Si durante el envío la fila ha cambiado (otro `SaveAsync`), no la sobrescribe: compara `updated_at` antes de aplicar la respuesta.
     - Devuelve si quedan pendientes.

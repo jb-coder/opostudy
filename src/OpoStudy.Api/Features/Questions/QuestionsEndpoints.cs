@@ -160,25 +160,25 @@ internal static class QuestionsEndpoints
         var now = timeProvider.GetUtcNow();
         var at = request.UpdatedAt < now ? request.UpdatedAt : now;
 
-        var note = await db.QuestionNotes.FirstOrDefaultAsync(n => n.UserId == userId && n.QuestionId == questionId, cancellationToken);
+        // The writes below are conditional on the stored date, so two concurrent requests cannot make an older edit win.
+        var exists = await db.QuestionNotes.AnyAsync(n => n.UserId == userId && n.QuestionId == questionId, cancellationToken);
         if (text.Length == 0)
         {
-            if (note is not null && note.UpdatedAt > at)
+            if (exists)
             {
-                return TypedResults.Ok(await LoadNoteResponseAsync(db, userId, questionId, cancellationToken));
-            }
-
-            if (note is not null)
-            {
-                await db.QuestionNotes
-                    .Where(n => n.UserId == userId && n.QuestionId == questionId)
+                var deleted = await db.QuestionNotes
+                    .Where(n => n.UserId == userId && n.QuestionId == questionId && n.UpdatedAt <= at)
                     .ExecuteDeleteAsync(cancellationToken);
+                if (deleted == 0)
+                {
+                    return await ServerNoteAsync(db, userId, questionId, cancellationToken);
+                }
             }
 
             return TypedResults.NoContent();
         }
 
-        if (note is null)
+        if (!exists)
         {
             if (await db.QuestionNotes.CountAsync(n => n.UserId == userId, cancellationToken) >= Limits.MaxQuestionNotesPerUser)
             {
@@ -189,6 +189,7 @@ internal static class QuestionsEndpoints
             try
             {
                 await db.SaveChangesAsync(cancellationToken);
+                return TypedResults.Ok(await LoadNoteResponseAsync(db, userId, questionId, cancellationToken));
             }
             catch (DbUpdateException ex) when (ex.InnerException is PostgresException
             {
@@ -198,21 +199,28 @@ internal static class QuestionsEndpoints
             {
                 // A concurrent request created the note first: continue as if it already existed.
                 db.ChangeTracker.Clear();
-                note = await db.QuestionNotes.FirstAsync(n => n.UserId == userId && n.QuestionId == questionId, cancellationToken);
-                if (note.UpdatedAt <= at)
-                {
-                    note.Update(text, at);
-                    await db.SaveChangesAsync(cancellationToken);
-                }
             }
         }
-        else if (note.UpdatedAt <= at)
+
+        var updated = await db.QuestionNotes
+            .Where(n => n.UserId == userId && n.QuestionId == questionId && n.UpdatedAt <= at)
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(n => n.Text, text).SetProperty(n => n.UpdatedAt, at.ToUniversalTime()),
+                cancellationToken);
+        if (updated == 0)
         {
-            note.Update(text, at);
-            await db.SaveChangesAsync(cancellationToken);
+            return await ServerNoteAsync(db, userId, questionId, cancellationToken);
         }
 
         return TypedResults.Ok(await LoadNoteResponseAsync(db, userId, questionId, cancellationToken));
+    }
+
+    /// <summary>What the server holds after a write that lost against a newer edit: 200 with the note, or 204 if it is gone.</summary>
+    private static async Task<Results<Ok<QuestionNoteResponse>, NoContent, ValidationProblem, ProblemHttpResult>> ServerNoteAsync(
+        OpoStudyDbContext db, Guid userId, Guid questionId, CancellationToken cancellationToken)
+    {
+        var current = await NoteResponses(db, userId, questionId).FirstOrDefaultAsync(cancellationToken);
+        return current is null ? TypedResults.NoContent() : TypedResults.Ok(current);
     }
 
     private static Task<QuestionNoteResponse> LoadNoteResponseAsync(OpoStudyDbContext db, Guid userId, Guid questionId, CancellationToken cancellationToken) =>

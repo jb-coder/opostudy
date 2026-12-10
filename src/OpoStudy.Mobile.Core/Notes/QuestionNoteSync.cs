@@ -20,6 +20,9 @@ public sealed partial class QuestionNoteSync(
     IAuthService auth,
     ILogger<QuestionNoteSync> logger) : IQuestionNoteSync, IDisposable
 {
+    private const string QuestionNotFoundCode = "question.not_found";
+    private const string LimitReachedCode = "question_note.limit_reached";
+
     private readonly SemaphoreSlim _lock = new(1, 1);
 
     public void Dispose() => _lock.Dispose();
@@ -126,7 +129,13 @@ public sealed partial class QuestionNoteSync(
                 return false;
             }
 
-            if (status is HttpStatusCode.Unauthorized or HttpStatusCode.RequestTimeout or HttpStatusCode.TooManyRequests || (int)status >= 500)
+            // Only answers that mean "this note will never be accepted" drop it. Anything else (a missing route because the
+            // app is newer than the API, 405, 403, 5xx...) keeps the text pending: losing what the user wrote is worse than retrying.
+            var code = response.Error is { } error ? ApiErrorMessages.ProblemCode(error) : null;
+            var neverAccepted = status == HttpStatusCode.BadRequest
+                || (status == HttpStatusCode.NotFound && code == QuestionNotFoundCode)
+                || (status == HttpStatusCode.UnprocessableEntity && code == LimitReachedCode);
+            if (!neverAccepted)
             {
                 LogRetryLater((int)status);
                 return false;

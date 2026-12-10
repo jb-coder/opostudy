@@ -4,6 +4,7 @@ using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.ViewModels;
 
 namespace OpoStudy.Mobile.Core.Offline;
@@ -24,7 +25,6 @@ public sealed partial class OfflineQuizService(
     private const string ByTopicMode = "ByTopic";
     private const string ReviewMode = QuizTitles.ReviewMode;
     private const string PracticeSource = "Practice";
-    private const int NotesQuizMaxQuestions = 100; // Limits.MaxQuestionsPerQuiz
 
     private readonly Random _random = random ?? Random.Shared;
 
@@ -281,7 +281,7 @@ public sealed partial class OfflineQuizService(
             QuizTitles.NotesMode,
             QuizTitles.Notes,
             time.GetUtcNow(),
-            [.. pool.Take(NotesQuizMaxQuestions)],
+            [.. pool.Take(QuestionNoteTexts.MaxQuizQuestions)],
             Finished: false);
         await store.InsertAsync(quiz, [], cancellationToken);
         return OfflineQuizBuilder.Build(quiz, [], offline)

@@ -143,6 +143,40 @@ public sealed class QuestionNotesEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task SaveNote_StoredNoteIsNewerThanTheWrite_UpdateAffectsNoRowAndReturnsTheServerNote()
+    {
+        var (content, client, userId) = await StartAsync();
+        var question = content.ActiveQuestionsOf(content.Topic1).First();
+        var newer = DateTimeOffset.UtcNow.AddMinutes(30);
+        await SeedNoteAsync(userId, question.Id, "newer", newer);
+
+        var response = await client.PutAsJsonAsync(NoteUri(question.Id), new SaveQuestionNoteRequest("older", DateTimeOffset.UtcNow.AddMinutes(-1)), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var body = (await response.Content.ReadFromJsonAsync<QuestionNoteResponse>(Ct))!;
+        body.Text.ShouldBe("newer");
+        body.UpdatedAt.ShouldBe(newer, TimeSpan.FromMilliseconds(1));
+        var stored = (await FindNoteAsync(userId, question.Id))!;
+        stored.Text.ShouldBe("newer");
+        stored.UpdatedAt.ShouldBe(newer, TimeSpan.FromMilliseconds(1));
+    }
+
+    [Fact]
+    public async Task SaveNote_StoredNoteIsNewerThanTheDelete_DeleteAffectsNoRowAndReturnsTheServerNote()
+    {
+        var (content, client, userId) = await StartAsync();
+        var question = content.ActiveQuestionsOf(content.Topic1).First();
+        var newer = DateTimeOffset.UtcNow.AddMinutes(30);
+        await SeedNoteAsync(userId, question.Id, "newer", newer);
+
+        var response = await client.PutAsJsonAsync(NoteUri(question.Id), new SaveQuestionNoteRequest(null, DateTimeOffset.UtcNow.AddMinutes(-1)), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await response.Content.ReadFromJsonAsync<QuestionNoteResponse>(Ct))!.Text.ShouldBe("newer");
+        (await FindNoteAsync(userId, question.Id))!.Text.ShouldBe("newer");
+    }
+
+    [Fact]
     public async Task SaveNote_DeleteWithoutNote_ReturnsNoContent()
     {
         var (content, client, _) = await StartAsync();
@@ -476,6 +510,15 @@ public sealed class QuestionNotesEndpointsTests(ApiFactory factory)
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
         return await db.QuestionNotes.AsNoTracking().FirstOrDefaultAsync(n => n.UserId == userId && n.QuestionId == questionId, Ct);
+    }
+
+    /// <summary>Writes a note straight into the database (the API clamps future dates, so this is the only way to get one newer than a request).</summary>
+    private async Task SeedNoteAsync(Guid userId, Guid questionId, string text, DateTimeOffset updatedAt)
+    {
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+        db.QuestionNotes.Add(QuestionNote.Create(userId, questionId, text, updatedAt));
+        await db.SaveChangesAsync(Ct);
     }
 
     private async Task<int> CountNotesAsync(Guid userId)

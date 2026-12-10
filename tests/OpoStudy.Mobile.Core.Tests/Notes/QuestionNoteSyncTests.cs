@@ -94,6 +94,16 @@ public sealed class QuestionNoteSyncTests : IDisposable
             content,
             new RefitSettings());
 
+    private static async Task<IApiResponse<QuestionNoteResponse>> ErrorReplyAsync(HttpStatusCode status, string? code)
+    {
+        var error = await OfflineTestData.ApiExceptionAsync(status, code);
+        return new ApiResponse<QuestionNoteResponse>(
+            new HttpResponseMessage(status) { RequestMessage = new HttpRequestMessage(HttpMethod.Put, "http://localhost/api/v1/questions/x/note") },
+            null,
+            new RefitSettings(),
+            error);
+    }
+
     private void GivenReply(int question, IApiResponse<QuestionNoteResponse> reply) =>
         _api.SaveQuestionNoteAsync(Q(question), Arg.Any<SaveQuestionNoteRequest>(), Arg.Any<CancellationToken>())
             .Returns(Task.FromResult(reply));
@@ -140,14 +150,14 @@ public sealed class QuestionNoteSyncTests : IDisposable
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.NotFound)]
-    [InlineData(HttpStatusCode.UnprocessableEntity)]
-    [InlineData(HttpStatusCode.BadRequest)]
-    public async Task FlushAsync_ServerRejectsTheNote_DropsItAndContinuesWithTheNext(HttpStatusCode status)
+    [InlineData(HttpStatusCode.NotFound, "question.not_found")]
+    [InlineData(HttpStatusCode.UnprocessableEntity, "question_note.limit_reached")]
+    [InlineData(HttpStatusCode.BadRequest, null)]
+    public async Task FlushAsync_ServerRejectsTheNote_DropsItAndContinuesWithTheNext(HttpStatusCode status, string? code)
     {
         await InsertAsync("user-a", 1, "Rechazada", T0, dirty: true);
         await InsertAsync("user-a", 2, "Buena", T0.AddMinutes(1), dirty: true);
-        GivenReply(1, Reply(status));
+        GivenReply(1, await ErrorReplyAsync(status, code));
         GivenReply(2, Reply(HttpStatusCode.OK, Server(2, "Buena", T0.AddMinutes(1))));
 
         (await _sut.FlushAsync(Ct)).ShouldBeFalse();
@@ -162,11 +172,15 @@ public sealed class QuestionNoteSyncTests : IDisposable
     [InlineData(HttpStatusCode.Unauthorized)]
     [InlineData(HttpStatusCode.RequestTimeout)]
     [InlineData(HttpStatusCode.TooManyRequests)]
+    [InlineData(HttpStatusCode.NotFound)]
+    [InlineData(HttpStatusCode.MethodNotAllowed)]
+    [InlineData(HttpStatusCode.Forbidden)]
+    [InlineData(HttpStatusCode.UnprocessableEntity)]
     public async Task FlushAsync_RetryableStatus_KeepsTheNoteAndStopsTheLoop(HttpStatusCode status)
     {
         await InsertAsync("user-a", 1, "Primera", T0, dirty: true);
         await InsertAsync("user-a", 2, "Segunda", T0.AddMinutes(1), dirty: true);
-        GivenReply(1, Reply(status));
+        GivenReply(1, await ErrorReplyAsync(status, null));
 
         (await _sut.FlushAsync(Ct)).ShouldBeTrue();
 
