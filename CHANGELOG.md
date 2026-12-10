@@ -9,6 +9,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Añadido
 
 - Exámenes oficiales de convocatorias anteriores en Simulacros, con las preguntas, el orden, el tiempo y la penalización del examen real, la plantilla definitiva (anuladas y reservas incluidas) y una nota por partes. Cada pregunta trae su aclaración y su fuente, y un aviso si la norma ha cambiado desde el examen. Primer examen: Ayudantes Técnicos, opción Informática (C1.2003) de la Junta de Andalucía, 22-02-2025 (#189).
+- Enlace «Ver en el BOE» / «Ver en EUR-Lex» en la corrección de cada pregunta (test, resumen, historial, simulacros y exámenes oficiales): abre en el navegador el artículo exacto del texto consolidado. Las preguntas de normas del BOE y de reglamentos de la UE ya llevan su enlace (573); las de fuentes técnicas no lo muestran (#191).
 
 ## [0.10.0] - 2026-12-09
 
