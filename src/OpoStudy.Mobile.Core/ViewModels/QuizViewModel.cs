@@ -10,6 +10,7 @@ using Microsoft.Extensions.Logging;
 using OpoStudy.Contracts.Questions;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
@@ -80,7 +81,8 @@ public sealed record SummaryItem(
     string LegalReference,
     string? SelectedAnswer = null,
     string? CorrectAnswer = null,
-    bool IsAnswered = true)
+    bool IsAnswered = true,
+    string? SourceUrl = null)
 {
     public const string UnansweredText = "Sin responder";
 
@@ -105,6 +107,13 @@ public sealed record SummaryItem(
 
     public string ReferenceText => $"Fuente: {LegalReference}";
 
+    /// <summary>The source link is offered with the details of a failed question, when it has a valid one.</summary>
+    public bool HasSourceUrl => ShowDetails && SourceLinkTexts.TryGetUri(SourceUrl, out _);
+
+    public string SourceLinkText => SourceLinkTexts.Label(SourceUrl);
+
+    public string SourceLinkDescription => SourceLinkTexts.Description(SourceUrl);
+
     /// <summary>Failed questions show their explanation and legal reference.</summary>
     public bool ShowDetails => !IsCorrect && !IsUnanswered;
 }
@@ -119,6 +128,7 @@ public sealed partial class QuizViewModel(
     IOfflineQuizService offlineQuizzes,
     IOfflineSynchronizer synchronizer,
     OfflineState offlineState,
+    IExternalLinkOpener linkOpener,
     ILogger<QuizViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
     /// <summary>Shown instead of the XP while the answer waits to be synchronized.</summary>
@@ -274,6 +284,20 @@ public sealed partial class QuizViewModel(
 
     [ObservableProperty]
     public partial string LegalReferenceText { get; set; } = string.Empty;
+
+    /// <summary>Link to the text of the legal source of the answered question; <c>null</c> when it has none.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSourceUrl))]
+    [NotifyPropertyChangedFor(nameof(SourceLinkText))]
+    [NotifyPropertyChangedFor(nameof(SourceLinkDescription))]
+    public partial string? SourceUrl { get; set; }
+
+    public bool HasSourceUrl => SourceLinkTexts.TryGetUri(SourceUrl, out _);
+
+    public string SourceLinkText => SourceLinkTexts.Label(SourceUrl);
+
+    public string SourceLinkDescription => SourceLinkTexts.Description(SourceUrl);
+
 
     /// <summary>Goal-met line of the notice (shown with the <c>Correct</c> icon); empty when the answer did not meet the daily goal.</summary>
     [ObservableProperty]
@@ -945,6 +969,7 @@ public sealed partial class QuizViewModel(
         FeedbackTitle = string.Empty;
         Explanation = string.Empty;
         LegalReferenceText = string.Empty;
+        SourceUrl = null;
         XpText = question.XpText;
         NextButtonText = FindNextPending(index) < 0 ? "Ver resultado" : "Siguiente pregunta";
 
@@ -956,6 +981,26 @@ public sealed partial class QuizViewModel(
         UpdateProgress();
     }
 
+    /// <summary>Opens the link to the legal source in the system browser. Only allowed https links are opened.</summary>
+    [RelayCommand]
+    private async Task OpenSourceUrlAsync(string? url)
+    {
+        if (!SourceLinkTexts.TryGetUri(url, out var uri))
+        {
+            await dialogs.AlertAsync(SourceLinkTexts.OpenFailedTitle, SourceLinkTexts.OpenFailed);
+            return;
+        }
+
+        try
+        {
+            await linkOpener.OpenAsync(uri);
+        }
+        catch (Exception ex)
+        {
+            LogOpenSourceUrlFailed(ex, ex.GetType().FullName);
+            await dialogs.AlertAsync(SourceLinkTexts.OpenFailedTitle, SourceLinkTexts.OpenFailed);
+        }
+    }
     private void ShowFeedback(AnswerFeedback feedback)
     {
         foreach (var option in Options)
@@ -969,6 +1014,7 @@ public sealed partial class QuizViewModel(
         FeedbackTitle = feedback.IsCorrect ? "¡Correcto!" : "Incorrecto";
         Explanation = feedback.Explanation;
         LegalReferenceText = $"Fuente: {feedback.LegalReference}";
+        SourceUrl = feedback.SourceUrl;
         IsAnswered = true;
     }
 
@@ -1003,13 +1049,17 @@ public sealed partial class QuizViewModel(
                 q.Feedback?.LegalReference ?? string.Empty,
                 OptionText(q, q.Feedback?.SelectedOptionId),
                 OptionText(q, q.Feedback?.CorrectOptionId),
-                IsAnswered: q.Feedback is not null)),
+                IsAnswered: q.Feedback is not null,
+                SourceUrl: q.Feedback?.SourceUrl)),
         ];
         QuizXpText = IsOffline ? PendingSyncText : _quizXp > 0 ? LevelCard.QuizTotalText(_quizXp) : string.Empty;
         Progress = 1;
         ScoreText = FormatScore(_correctCount, _incorrectCount);
         IsFinished = true;
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not open a source link ({ExceptionType})")]
+    private partial void LogOpenSourceUrlFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the quiz ({ExceptionType})")]
     private partial void LogLoadFailed(Exception exception, string? exceptionType);

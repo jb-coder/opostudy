@@ -247,6 +247,7 @@ public sealed class QuizOfflineViewModelTests
             _offline.Quizzes,
             _offline.Synchronizer,
             _offline.State,
+            Substitute.For<IExternalLinkOpener>(),
             NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test aleatorio" });
         return sut;

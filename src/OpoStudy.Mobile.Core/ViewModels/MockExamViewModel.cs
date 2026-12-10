@@ -11,6 +11,7 @@ using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.OfficialExams;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
+using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.MockExams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Services;
@@ -161,8 +162,16 @@ public sealed record MockExamResultLine(
     string ReferenceText,
     bool IsReserve = false,
     string? CaseTitle = null,
-    string? OutdatedText = null)
+    string? OutdatedText = null,
+    string? SourceUrl = null)
 {
+    /// <summary>The source link is offered with the details of a failed question, when it has a valid one.</summary>
+    public bool HasSourceUrl => ShowDetails && SourceLinkTexts.TryGetUri(SourceUrl, out _);
+
+    public string SourceLinkText => SourceLinkTexts.Label(SourceUrl);
+
+    public string SourceLinkDescription => SourceLinkTexts.Description(SourceUrl);
+
     public bool IsCorrect => Outcome == "Correct";
 
     public bool IsIncorrect => Outcome == "Incorrect";
@@ -909,7 +918,8 @@ public sealed partial class MockExamViewModel(
             $"Respuesta correcta: {DescribeOption(item.Options, item.CorrectOptionId)}",
             item.Outcome != "Correct",
             item.Explanation,
-            $"Fuente: {item.LegalReference}");
+            $"Fuente: {item.LegalReference}",
+            SourceUrl: item.SourceUrl);
     }
 
     private static MockExamResultLine ToLine(OfficialExamResultItem item, IReadOnlyDictionary<string, string> caseTitles)
@@ -927,7 +937,8 @@ public sealed partial class MockExamViewModel(
             $"Fuente: {item.LegalReference}",
             item.IsReserve,
             item.CaseCode is { } code ? caseTitles.GetValueOrDefault(code) : null,
-            string.IsNullOrWhiteSpace(item.OutdatedNote) ? null : OfficialExamTexts.Outdated(item.OutdatedNote));
+            string.IsNullOrWhiteSpace(item.OutdatedNote) ? null : OfficialExamTexts.Outdated(item.OutdatedNote),
+            item.SourceUrl);
     }
 
     /// <summary>Opens a source of the official exam in the system browser. Only https links are opened.</summary>
@@ -953,6 +964,26 @@ public sealed partial class MockExamViewModel(
         }
     }
 
+    /// <summary>Opens the link to the legal source of a question in the system browser. Only allowed https links are opened.</summary>
+    [RelayCommand]
+    private async Task OpenSourceUrlAsync(string? url)
+    {
+        if (!SourceLinkTexts.TryGetUri(url, out var uri))
+        {
+            await dialogs.AlertAsync(SourceLinkTexts.OpenFailedTitle, SourceLinkTexts.OpenFailed);
+            return;
+        }
+
+        try
+        {
+            await linkOpener.OpenAsync(uri);
+        }
+        catch (Exception ex)
+        {
+            LogOpenSourceFailed(ex, ex.GetType().FullName);
+            await dialogs.AlertAsync(SourceLinkTexts.OpenFailedTitle, SourceLinkTexts.OpenFailed);
+        }
+    }
     // ---- Leaving ----
 
     /// <summary>Back button (toolbar and Android): asks first while the mock exam is in progress.</summary>
