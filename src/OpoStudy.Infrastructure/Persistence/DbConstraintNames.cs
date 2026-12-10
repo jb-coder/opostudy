@@ -23,4 +23,13 @@ public static class DbConstraintNames
 
     /// <summary>Primary key of exam_dates: a violation means two requests set the same user's date of an exam at once.</summary>
     public const string ExamDatesPrimaryKey = "pk_exam_dates";
+
+    /// <summary>Partial index of questions flagged as under review (source_changed_on is not null).</summary>
+    public const string QuestionsSourceChangedIndex = "ix_questions_source_changed_on";
+
+    /// <summary>Primary key of legal_norms.</summary>
+    public const string LegalNormsPrimaryKey = "pk_legal_norms";
+
+    /// <summary>Primary key of legal_norm_blocks.</summary>
+    public const string LegalNormBlocksPrimaryKey = "pk_legal_norm_blocks";
 }

@@ -22,18 +22,33 @@ public sealed class Question
     /// <summary>Practical case the question belongs to; <c>null</c> for the questions of a topic.</summary>
     public Guid? PracticalCaseId { get; private set; }
 
+    /// <summary>Official exam the question belongs to; <c>null</c> for the questions of a topic or a practical case.</summary>
+    public Guid? OfficialExamId { get; private set; }
+
     /// <summary>Stable identifier coming from the versioned content (e.g. <c>malaga-c1/t01/0001</c>).</summary>
     public string Key { get; private set; }
 
     public string Statement { get; private set; }
     public string Explanation { get; private set; }
     public string LegalReference { get; private set; }
+
+    /// <summary>Optional link to the text of the legal source (BOE or EUR-Lex); <c>null</c> when the question has none.</summary>
+    public string? SourceUrl { get; private set; }
+
+    /// <summary>Date the author last checked the question against the consolidated text of its source (from the content).</summary>
+    public DateOnly? SourceVerifiedOn { get; private set; }
+
+    /// <summary>Date the source was modified after the question was written; set by the Worker, <c>null</c> when not under review.</summary>
+    public DateOnly? SourceChangedOn { get; private set; }
+
     public bool IsActive { get; private set; }
 
     /// <summary>The options sorted by <see cref="AnswerOption.Order"/>, whatever order the persistence loaded them in.</summary>
     public IReadOnlyList<AnswerOption> Options => [.. _options.OrderBy(o => o.Order)];
 
     public bool IsPracticalCaseQuestion => PracticalCaseId is not null;
+
+    public bool IsOfficialExamQuestion => OfficialExamId is not null;
 
     public AnswerOption CorrectOption => _options.Single(o => o.IsCorrect);
 
@@ -43,9 +58,11 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null)
     {
-        return Build(topicId, null, key, statement, explanation, legalReference, options);
+        return Build(topicId, null, null, key, statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
     }
 
     /// <summary>Creates a question of a test practical case (no topic).</summary>
@@ -55,17 +72,34 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options) =>
-        Build(null, practicalCaseId, key, statement, explanation, legalReference, options);
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null) =>
+        Build(null, practicalCaseId, null, key, statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
 
-    private static Question Build(
-        Guid? topicId,
-        Guid? practicalCaseId,
+    /// <summary>Creates a question of an official exam (no topic, no practical case).</summary>
+    public static Question CreateForOfficialExam(
+        Guid officialExamId,
         string key,
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null) =>
+        Build(null, null, officialExamId, key, statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
+
+    private static Question Build(
+        Guid? topicId,
+        Guid? practicalCaseId,
+        Guid? officialExamId,
+        string key,
+        string statement,
+        string explanation,
+        string legalReference,
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl,
+        DateOnly? sourceVerifiedOn)
     {
         ArgumentNullException.ThrowIfNull(options);
         ValidateOptions(options);
@@ -75,8 +109,11 @@ public sealed class Question
             Id = Guid.CreateVersion7(),
             TopicId = topicId,
             PracticalCaseId = practicalCaseId,
+            OfficialExamId = officialExamId,
             Key = Guard.RequiredText(key, Limits.Key, "question.invalid_key"),
             IsActive = true,
+            SourceUrl = SourceUrlPolicy.Normalize(sourceUrl),
+            SourceVerifiedOn = sourceVerifiedOn,
         };
         (question.Statement, question.Explanation, question.LegalReference) =
             ValidateTexts(statement, explanation, legalReference);
@@ -97,14 +134,16 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null)
     {
-        if (IsPracticalCaseQuestion)
+        if (IsPracticalCaseQuestion || IsOfficialExamQuestion)
         {
             throw OwnerKindChanged();
         }
 
-        Apply(statement, explanation, legalReference, options);
+        Apply(statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
         TopicId = topicId;
     }
 
@@ -114,26 +153,49 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null)
     {
         if (!IsPracticalCaseQuestion)
         {
             throw OwnerKindChanged();
         }
 
-        Apply(statement, explanation, legalReference, options);
+        Apply(statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
         PracticalCaseId = practicalCaseId;
+    }
+
+    /// <summary>Updates a question of an official exam; same rules as <see cref="Update"/>.</summary>
+    public void UpdateForOfficialExam(
+        Guid officialExamId,
+        string statement,
+        string explanation,
+        string legalReference,
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null)
+    {
+        if (!IsOfficialExamQuestion)
+        {
+            throw OwnerKindChanged();
+        }
+
+        Apply(statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
+        OfficialExamId = officialExamId;
     }
 
     private static DomainRuleException OwnerKindChanged() => new(
         "question.owner_kind_changed",
-        "No se puede mover una pregunta entre un tema y un supuesto; crea otra con una key nueva y desactiva esta.");
+        "No se puede mover una pregunta entre un tema, un supuesto y un examen oficial; crea otra con una key nueva y desactiva esta.");
 
     private void Apply(
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl,
+        DateOnly? sourceVerifiedOn)
     {
         ArgumentNullException.ThrowIfNull(options);
         ValidateOptions(options);
@@ -147,12 +209,35 @@ public sealed class Question
         // Validate everything first so a failure leaves the question untouched.
         var texts = ValidateTexts(statement, explanation, legalReference);
         var optionTexts = options.Select(AnswerOption.ValidateText).ToArray();
+        var url = SourceUrlPolicy.Normalize(sourceUrl);
 
         (Statement, Explanation, LegalReference) = texts;
+        SourceUrl = url;
+        SourceVerifiedOn = sourceVerifiedOn;
+        if (SourceVerifiedOn >= SourceChangedOn)
+        {
+            SourceChangedOn = null;
+        }
+
         foreach (var option in _options)
         {
             option.Apply(optionTexts[option.Order], options[option.Order].IsCorrect);
         }
+    }
+
+    /// <summary>
+    /// Flags the question as under review because its source changed on <paramref name="changedOn"/>. Does nothing when the
+    /// author already verified the source on or after that date, or when a more recent change is already flagged.
+    /// </summary>
+    public bool MarkSourceChanged(DateOnly changedOn)
+    {
+        if (SourceVerifiedOn >= changedOn || SourceChangedOn >= changedOn)
+        {
+            return false;
+        }
+
+        SourceChangedOn = changedOn;
+        return true;
     }
 
     public void Activate() => IsActive = true;

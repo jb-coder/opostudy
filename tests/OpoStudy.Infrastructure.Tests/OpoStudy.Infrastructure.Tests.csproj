@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="LegalChanges\Resources\*.json" />
   </ItemGroup>
 
   <ItemGroup>

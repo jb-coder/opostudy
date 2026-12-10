@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 96.2 dispone que «el programa de ordenador será protegido únicamente si fuese original, en el sentido de ser una creación intelectual propia de su autor». La inscripción registral es solo una posibilidad («podrán ser objeto de inscripción», art. 101), no un requisito de la protección. Tampoco se exige divulgación ni patentabilidad: el artículo 96.3 solo prevé que los programas que formen parte de una patente puedan gozar, además, de la protección de la propiedad industrial.",
-      "legalReference": "TRLPI, art. 96.2"
+      "legalReference": "TRLPI, art. 96.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a96"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 96.4 excluye de la protección mediante derechos de autor «las ideas y principios en los que se basan cualquiera de los elementos de un programa de ordenador incluidos los que sirven de fundamento a sus interfaces». Sí están protegidos la documentación técnica y los manuales de uso (art. 96.1), cualquier forma de expresión del programa (art. 96.3) y el programa original, es decir, la creación intelectual propia de su autor (art. 96.2).",
-      "legalReference": "TRLPI, art. 96.4"
+      "legalReference": "TRLPI, art. 96.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a96"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 97.4 establece que la titularidad de los derechos de explotación «tanto el programa fuente como el programa objeto, corresponderán, exclusivamente, al empresario, salvo pacto en contrario». No hay reparto entre fuente y objeto ni copropiedad: el empresario es el único titular salvo que se haya pactado otra cosa.",
-      "legalReference": "TRLPI, art. 97.4"
+      "legalReference": "TRLPI, art. 97.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a97"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 98.2 fija una duración de «setenta años, computados desde el día 1 de enero del año siguiente al de la divulgación lícita del programa o al de su creación si no se hubiera divulgado». El cómputo no depende de la inscripción registral. Cuando el autor es una persona natural, la duración es la prevista en el Título III del Libro I (art. 98.1).",
-      "legalReference": "TRLPI, art. 98.2"
+      "legalReference": "TRLPI, art. 98.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a98"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El artículo 99 señala que, ante la cesión del derecho de uso, «se entenderá, salvo prueba en contrario, que dicha cesión tiene carácter no exclusivo e intransferible, presumiéndose, asimismo, que lo es para satisfacer únicamente las necesidades del usuario». Las otras combinaciones de exclusividad y transferibilidad no son la presunción legal.",
-      "legalReference": "TRLPI, art. 99"
+      "legalReference": "TRLPI, art. 99",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a99"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0006",
@@ -144,7 +149,8 @@
         }
       ],
       "explanation": "El artículo 100.2 dispone que «la realización de una copia de seguridad por parte de quien tiene derecho a utilizar el programa no podrá impedirse por contrato en cuanto resulte necesaria para dicha utilización». Es un límite a los derechos de explotación, por lo que no exige autorización del titular, no puede prohibirse contractualmente en esos términos y no está reservada al titular de los derechos.",
-      "legalReference": "TRLPI, art. 100.2"
+      "legalReference": "TRLPI, art. 100.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a100"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0007",
@@ -168,7 +174,8 @@
         }
       ],
       "explanation": "El artículo 100.5.c) exige «que dichos actos se limiten a aquellas partes del programa original que resulten necesarias para conseguir la interoperabilidad». Fallan las demás opciones: los actos los realiza el usuario legítimo u otra persona facultada para utilizar una copia, o alguien en su nombre (letra a), y la excepción solo opera si la información necesaria no ha sido puesta previamente y de manera fácil y rápida a su disposición (letra b), es decir, justo lo contrario de lo que dice la segunda opción.",
-      "legalReference": "TRLPI, art. 100.5"
+      "legalReference": "TRLPI, art. 100.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a100"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0008",
@@ -192,7 +199,8 @@
         }
       ],
       "explanation": "El artículo 101 señala que los derechos sobre los programas, sus sucesivas versiones y los programas derivados «podrán ser objeto de inscripción en el Registro de la Propiedad Intelectual», y que reglamentariamente se determinarán los elementos de los programas registrados que serán susceptibles de consulta pública. La inscripción es, por tanto, facultativa y se hace en el Registro de la Propiedad Intelectual, sin que se condicione a la divulgación del programa.",
-      "legalReference": "TRLPI, art. 101"
+      "legalReference": "TRLPI, art. 101",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a101"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0009",
@@ -216,7 +224,8 @@
         }
       ],
       "explanation": "El artículo 102.c) considera infractores a «quienes pongan en circulación o tengan con fines comerciales cualquier instrumento cuyo único uso sea facilitar la supresión o neutralización no autorizadas de cualquier dispositivo técnico utilizado para proteger un programa de ordenador». Las otras tres conductas están amparadas por los límites del artículo 100: copia de seguridad (apartado 2), observación y estudio del funcionamiento (apartado 3) y corrección de errores por el usuario legítimo (apartado 1).",
-      "legalReference": "TRLPI, art. 102.c)"
+      "legalReference": "TRLPI, art. 102.c)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a102"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0010",
@@ -240,7 +249,8 @@
         }
       ],
       "explanation": "El artículo 103 permite al titular «instar las acciones y procedimientos que, con carácter general, se disponen en el Título I, Libro III de la presente Ley y las medidas cautelares procedentes, conforme a lo dispuesto en la Ley de Enjuiciamiento Civil». Las demás normas no son la remisión que hace el precepto para las medidas cautelares.",
-      "legalReference": "TRLPI, art. 103"
+      "legalReference": "TRLPI, art. 103",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a103"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0011",
@@ -264,7 +274,8 @@
         }
       ],
       "explanation": "El artículo 96.1 define el programa de ordenador como «toda secuencia de instrucciones o indicaciones destinadas a ser utilizadas, directa o indirectamente, en un sistema informático para realizar una función o una tarea o para obtener un resultado determinado, cualquiera que fuere su forma de expresión y fijación». Las demás opciones restringen la definición: la forma de expresión y de fijación es indiferente, el uso puede ser directo o indirecto y no se limita a la ejecución automatizada sin intervención humana.",
-      "legalReference": "TRLPI, art. 96.1"
+      "legalReference": "TRLPI, art. 96.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a96"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0012",
@@ -288,7 +299,8 @@
         }
       ],
       "explanation": "El artículo 96.3 dispone que la protección «se extiende a cualesquiera versiones sucesivas del programa así como a los programas derivados, salvo aquellas creadas con el fin de ocasionar efectos nocivos a un sistema informático». Sustituir al programa original, ampliar sus funcionalidades o distribuirlo gratuitamente no excluyen la protección de la versión o del programa derivado.",
-      "legalReference": "TRLPI, art. 96.3"
+      "legalReference": "TRLPI, art. 96.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a96"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0013",
@@ -312,7 +324,8 @@
         }
       ],
       "explanation": "El artículo 97.1 considera autor del programa a «la persona o grupo de personas naturales que lo hayan creado, o la persona jurídica que sea contemplada como titular de los derechos de autor en los casos expresamente previstos por esta Ley». La autoría no se atribuye a quien encarga o financia el programa, a quien lo explota ni a quien figura inscrito en el Registro.",
-      "legalReference": "TRLPI, art. 97.1"
+      "legalReference": "TRLPI, art. 97.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a97"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0014",
@@ -336,7 +349,8 @@
         }
       ],
       "explanation": "El artículo 97.3 establece que los derechos de autor sobre un programa que sea resultado unitario de la colaboración entre varios autores «serán propiedad común y corresponderán a todos éstos en la proporción que determinen». No pertenecen a un único autor, ya coordine la colaboración o aporte la mayor parte del código, ni se atribuyen a cada uno por separado sobre su parte.",
-      "legalReference": "TRLPI, art. 97.3"
+      "legalReference": "TRLPI, art. 97.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a97"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0015",
@@ -360,7 +374,8 @@
         }
       ],
       "explanation": "El artículo 99 dispone que la primera venta en la Unión Europea de una copia «agotará el derecho de distribución de dicha copia, salvo el derecho de controlar el subsiguiente alquiler del programa o de una copia del mismo». La reventa, la donación y la exportación a otro Estado miembro de esa copia quedan, por tanto, fuera del control del titular.",
-      "legalReference": "TRLPI, art. 99"
+      "legalReference": "TRLPI, art. 99",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a99"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0016",
@@ -384,7 +399,8 @@
         }
       ],
       "explanation": "El artículo 100.4 dispone que «El autor, salvo pacto en contrario, no podrá oponerse a que el cesionario titular de derechos de explotación realice o autorice la realización de versiones sucesivas de su programa ni de programas derivados del mismo». Inscribir el programa a nombre del cesionario, divulgarlo con otra denominación o cederlo en exclusiva sin consentimiento no están amparados por este precepto.",
-      "legalReference": "TRLPI, art. 100.4"
+      "legalReference": "TRLPI, art. 100.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a100"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0017",
@@ -408,7 +424,8 @@
         }
       ],
       "explanation": "El artículo 100.6.b) exige que la información obtenida «Sólo se comunique a terceros cuando sea necesario para la interoperabilidad del programa creado de forma independiente». El precepto no condiciona la comunicación a que los terceros tengan licencia sobre el programa original ni exige poner la información en conocimiento del titular o conservarla en un registro a su disposición.",
-      "legalReference": "TRLPI, art. 100.6.b)"
+      "legalReference": "TRLPI, art. 100.6.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a100"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0018",
@@ -432,7 +449,8 @@
         }
       ],
       "explanation": "El artículo 100.7 dispone que los apartados 5 y 6 no podrán interpretarse «de manera que permitan que su aplicación perjudique de forma injustificada los legítimos intereses del titular de los derechos o sea contraria a una explotación normal del programa informático». Las demás opciones no son el límite que fija el precepto.",
-      "legalReference": "TRLPI, art. 100.7"
+      "legalReference": "TRLPI, art. 100.7",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a100"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0019",
@@ -456,7 +474,8 @@
         }
       ],
       "explanation": "El artículo 102.a) considera infractores a «Quienes pongan en circulación una o más copias de un programa de ordenador conociendo o pudiendo presumir su naturaleza ilegítima». Basta, por tanto, con conocer o poder presumir esa naturaleza: el precepto no exige una advertencia previa del titular, ni ánimo de lucro, ni que las copias procedan de una licencia resuelta.",
-      "legalReference": "TRLPI, art. 102.a)"
+      "legalReference": "TRLPI, art. 102.a)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a102"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0020",
@@ -480,7 +499,8 @@
         }
       ],
       "explanation": "El artículo 14.j).1.º exige aportar «La totalidad del código fuente en formato digital cuyo contenido pueda ser examinado por el registro». No bastan un extracto, solo las partes propias ni un resumen de la estructura. El mismo apartado j) pide además el ejecutable del programa y una memoria descriptiva, que no son el objeto de esta pregunta.",
-      "legalReference": "RD 611/2023, art. 14.j)"
+      "legalReference": "RD 611/2023, art. 14.j)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-16215#a1-6"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0021",
@@ -504,7 +524,8 @@
         }
       ],
       "explanation": "El artículo 31.3 dispone que «El acceso al ejemplar identificativo de los programas de ordenador requerirá que la expedición de copia certificada sea solicitada de forma conjunta por todos los titulares de los derechos de explotación de la obra». La regla de que cualquiera de los cotitulares puede acceder a la parte de la obra de la que es titular rige para las demás obras, no para los programas de ordenador.",
-      "legalReference": "RD 611/2023, art. 31.3"
+      "legalReference": "RD 611/2023, art. 31.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-16215#a3-3"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0022",
@@ -528,7 +549,8 @@
         }
       ],
       "explanation": "El artículo 4.4.c) no considera invenciones, entre otros, «los programas de ordenadores», y el 4.5 precisa que esa exclusión de la patentabilidad opera «solamente en la medida en que la solicitud de patente o la patente se refiera exclusivamente a una de ellas considerada como tal». La falta de inscripción, de actividad inventiva o la divulgación previa del código fuente no son el criterio del apartado 4.5.",
-      "legalReference": "Ley 24/2015, art. 4.4.c) y 4.5"
+      "legalReference": "Ley 24/2015, art. 4.4.c) y 4.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-8328#a4"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0023",
@@ -552,7 +574,8 @@
         }
       ],
       "explanation": "El artículo 270.1 castiga a quien, «con ánimo de obtener un beneficio económico directo o indirecto y en perjuicio de tercero», reproduzca, plagie, distribuya, comunique públicamente o explote económicamente una obra sin la autorización de los titulares de los derechos. El tipo no exige que el beneficio sea directo ni de notoria importancia, ni habitualidad, organización o escala industrial.",
-      "legalReference": "Código Penal, art. 270.1"
+      "legalReference": "Código Penal, art. 270.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a270"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0024",
@@ -576,7 +599,8 @@
         }
       ],
       "explanation": "El artículo 17.4 establece que «Las Administraciones procurarán la incorporación a la aplicación original de aquellas modificaciones o adaptaciones realizadas sobre cualquier aplicación que se haya obtenido desde un directorio de aplicaciones reutilizables». Registrarlas como aplicación nueva, licenciarlas aparte o pedir autorización previa a la Administración titular no son las previsiones del precepto.",
-      "legalReference": "RD 4/2010 (ENI), art. 17.4"
+      "legalReference": "RD 4/2010 (ENI), art. 17.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a17"
     },
     {
       "key": "malaga-programador-c1/proteccion-software/0025",
@@ -600,7 +624,8 @@
         }
       ],
       "explanation": "La medida mp.sw.1.r5.1 dispone que el desarrollador elaborará y mantendrá actualizada la relación formal de componentes software de terceros y añade: «Se mantendrá un histórico de los componentes utilizados en las diferentes versiones del software». El inventario de licencias, el registro de vulnerabilidades y los informes de pruebas de cada componente no figuran en esta medida.",
-      "legalReference": "RD 311/2022 (ENS), anexo II, mp.sw.1.r5"
+      "legalReference": "RD 311/2022 (ENS), anexo II, mp.sw.1.r5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#ai-2"
     }
   ]
 }

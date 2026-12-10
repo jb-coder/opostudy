@@ -26,6 +26,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 3, 1, 8, 0, 0, TimeSpan.Zero));
     private readonly LocalQuizStore _store;
     private readonly KnownMistakeStore _mistakes;
+    private readonly DailySessionStore _dailySessions;
     private readonly OfflineContentStore _content;
 
     public OfflineQuizServiceTests()
@@ -33,6 +34,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         _auth.UserId.Returns("user-a");
         _store = new LocalQuizStore(_temp.Database);
         _mistakes = new KnownMistakeStore(_temp.Database);
+        _dailySessions = new DailySessionStore(_temp.Database);
         var api = Substitute.For<IOpoStudyApi>();
         api.GetOfflineContentAsync(ExamId, Arg.Any<string?>(), Arg.Any<CancellationToken>())
             .Returns(OfflineTestData.ContentResponse(HttpStatusCode.OK, OfflineTestData.Content()));
@@ -44,7 +46,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
+    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _dailySessions, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
 
     private static MistakeSummaryResponse Mistakes(params (int Topic, int Question)[] mistakes)
     {
@@ -111,6 +113,18 @@ public sealed class OfflineQuizServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task CreateReviewAsync_WithFlaggedQuestion_CarriesSourceChangedOnFromTheCachedContent()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1), (1, 2)), Ct);
+
+        var quiz = await sut.CreateReviewAsync(ExamId, OfflineTestData.TopicId(1), 10, Ct);
+
+        quiz.Questions.Single(q => q.QuestionId == OfflineTestData.QuestionId(1, 1)).SourceChangedOn.ShouldBe(OfflineTestData.FlaggedOn);
+        quiz.Questions.Single(q => q.QuestionId == OfflineTestData.QuestionId(1, 2)).SourceChangedOn.ShouldBeNull();
+    }
+
+    [Fact]
     public async Task CreateReviewAsync_WithoutTopic_UsesEveryMistakeCappedAtTheCount()
     {
         var sut = CreateSut();
@@ -162,8 +176,8 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var other = quiz.Questions.First(q => q.QuestionId != OfflineTestData.QuestionId(1, 1));
         var otherNumber = Locate(other.QuestionId).Number;
 
-        await sut.AnswerAsync(quiz.Id, fixedQuestion.QuestionId, OfflineTestData.CorrectOptionId(1, 1), Ct);
-        await sut.AnswerAsync(quiz.Id, other.QuestionId, OfflineTestData.WrongOptionId(1, otherNumber), Ct);
+        await sut.AnswerAsync(quiz.Id, fixedQuestion.QuestionId, OfflineTestData.CorrectOptionId(1, 1), null, Ct);
+        await sut.AnswerAsync(quiz.Id, other.QuestionId, OfflineTestData.WrongOptionId(1, otherNumber), null, Ct);
 
         var known = await sut.GetKnownMistakesAsync(ExamId, Ct);
         known.ShouldNotBeNull();
@@ -183,7 +197,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
             await command.ExecuteNonQueryAsync(Ct);
         }
 
-        var result = await sut.AnswerAsync(quiz.Id, OfflineTestData.QuestionId(1, 1), OfflineTestData.CorrectOptionId(1, 1), Ct);
+        var result = await sut.AnswerAsync(quiz.Id, OfflineTestData.QuestionId(1, 1), OfflineTestData.CorrectOptionId(1, 1), null, Ct);
 
         result.Feedback.IsCorrect.ShouldBeTrue();
         result.AnsweredCount.ShouldBe(1);
@@ -211,7 +225,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
         var question = quiz.Questions[0];
         var number = Locate(question.QuestionId).Number;
-        await sut.AnswerAsync(quiz.Id, question.QuestionId, OfflineTestData.WrongOptionId(1, number), Ct);
+        await sut.AnswerAsync(quiz.Id, question.QuestionId, OfflineTestData.WrongOptionId(1, number), null, Ct);
 
         // The server still reports the old state.
         await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1)), Ct);
@@ -304,12 +318,13 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var (topic, number) = Locate(quiz.Questions[0].QuestionId);
         _time.Advance(TimeSpan.FromMinutes(5));
 
-        var result = await sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.CorrectOptionId(topic, number), Ct);
+        var result = await sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.CorrectOptionId(topic, number), null, Ct);
 
         result.Feedback.IsCorrect.ShouldBeTrue();
         result.Feedback.CorrectOptionId.ShouldBe(OfflineTestData.CorrectOptionId(topic, number));
         result.Feedback.Explanation.ShouldBe($"Aclaración {topic}.{number}");
         result.Feedback.LegalReference.ShouldBe($"Art. {number} de la ley {topic}");
+        result.Feedback.SourceUrl.ShouldBe(OfflineTestData.SourceUrl(topic, number));
         result.ShouldSatisfyAllConditions(
             r => r.CorrectCount.ShouldBe(1),
             r => r.IncorrectCount.ShouldBe(0),
@@ -328,7 +343,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
         var (topic, number) = Locate(quiz.Questions[0].QuestionId);
 
-        var result = await sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.WrongOptionId(topic, number), Ct);
+        var result = await sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.WrongOptionId(topic, number), null, Ct);
 
         result.Feedback.IsCorrect.ShouldBeFalse();
         result.Feedback.SelectedOptionId.ShouldBe(OfflineTestData.WrongOptionId(topic, number));
@@ -345,7 +360,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         foreach (var question in quiz.Questions)
         {
             var (topic, number) = Locate(question.QuestionId);
-            last = await sut.AnswerAsync(quiz.Id, question.QuestionId, OfflineTestData.CorrectOptionId(topic, number), Ct);
+            last = await sut.AnswerAsync(quiz.Id, question.QuestionId, OfflineTestData.CorrectOptionId(topic, number), null, Ct);
         }
 
         last!.QuizFinished.ShouldBeTrue();
@@ -360,10 +375,10 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var sut = CreateSut();
         var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
         var (topic, number) = Locate(quiz.Questions[0].QuestionId);
-        await sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.CorrectOptionId(topic, number), Ct);
+        await sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.CorrectOptionId(topic, number), null, Ct);
 
         await Should.ThrowAsync<InvalidOperationException>(
-            () => sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.WrongOptionId(topic, number), Ct));
+            () => sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.WrongOptionId(topic, number), null, Ct));
     }
 
     [Fact]
@@ -377,7 +392,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
             Ct);
 
         await Should.ThrowAsync<InvalidOperationException>(
-            () => CreateSut().AnswerAsync(quizId, orphanQuestion, Guid.NewGuid(), Ct));
+            () => CreateSut().AnswerAsync(quizId, orphanQuestion, Guid.NewGuid(), null, Ct));
     }
 
     [Fact]
@@ -387,7 +402,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
 
         await Should.ThrowAsync<InvalidOperationException>(
-            () => sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, Guid.NewGuid(), Ct));
+            () => sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, Guid.NewGuid(), null, Ct));
     }
 
     [Fact]
@@ -396,7 +411,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var sut = CreateSut();
         var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
         var (topic, number) = Locate(quiz.Questions[1].QuestionId);
-        await sut.AnswerAsync(quiz.Id, quiz.Questions[1].QuestionId, OfflineTestData.WrongOptionId(topic, number), Ct);
+        await sut.AnswerAsync(quiz.Id, quiz.Questions[1].QuestionId, OfflineTestData.WrongOptionId(topic, number), null, Ct);
 
         var reloaded = await sut.GetAsync(quiz.Id, Ct);
 
@@ -439,7 +454,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var third = online.Questions[2].QuestionId;
         var (topic, number) = Locate(third);
 
-        var result = await sut.AnswerAsync(online.Id, third, OfflineTestData.CorrectOptionId(topic, number), Ct);
+        var result = await sut.AnswerAsync(online.Id, third, OfflineTestData.CorrectOptionId(topic, number), null, Ct);
 
         result.QuizFinished.ShouldBeTrue();
         result.AnsweredCount.ShouldBe(3);
@@ -489,7 +504,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var sut = CreateSut();
         var quiz = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
         var (topic, number) = Locate(quiz.Questions[0].QuestionId);
-        await sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.CorrectOptionId(topic, number), Ct);
+        await sut.AnswerAsync(quiz.Id, quiz.Questions[0].QuestionId, OfflineTestData.CorrectOptionId(topic, number), null, Ct);
 
         _auth.UserId.Returns("user-b");
 
@@ -497,7 +512,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         (await sut.GetLatestUnfinishedAsync(Ct)).ShouldBeNull();
         (await sut.PendingAnswerCountAsync(Ct)).ShouldBe(0);
         await Should.ThrowAsync<InvalidOperationException>(
-            () => sut.AnswerAsync(quiz.Id, quiz.Questions[1].QuestionId, OfflineTestData.CorrectOptionId(topic, number), Ct));
+            () => sut.AnswerAsync(quiz.Id, quiz.Questions[1].QuestionId, OfflineTestData.CorrectOptionId(topic, number), null, Ct));
 
         _auth.UserId.Returns("user-a");
         (await sut.PendingAnswerCountAsync(Ct)).ShouldBe(1);
@@ -522,7 +537,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         var sut = CreateSut();
         var mine = await sut.CreateAsync(ExamId, OfflineTestData.TopicId(1), 3, Ct);
         var (topic, number) = Locate(mine.Questions[0].QuestionId);
-        await sut.AnswerAsync(mine.Id, mine.Questions[0].QuestionId, OfflineTestData.CorrectOptionId(topic, number), Ct);
+        await sut.AnswerAsync(mine.Id, mine.Questions[0].QuestionId, OfflineTestData.CorrectOptionId(topic, number), null, Ct);
         _auth.UserId.Returns("user-b");
         var theirs = await sut.CreateAsync(ExamId, null, 2, Ct);
 
@@ -571,7 +586,8 @@ public sealed class OfflineQuizServiceTests : IDisposable
                     true,
                     OfflineTestData.CorrectOptionId(1, n),
                     $"Aclaración 1.{n}",
-                    $"Art. {n} de la ley 1")
+                    $"Art. {n} de la ley 1", null)
                 : null,
-            false))]);
+            false,
+            null))]);
 }

@@ -79,6 +79,53 @@ internal static class StatsQueries
             rows);
     }
 
+    /// <summary>Accuracy by declared confidence (one grouped query) and the guessing advice for the penalty of the exam.</summary>
+    public static async Task<ConfidenceStatsResponse> GetConfidenceStatsAsync(OpoStudyDbContext db, Guid userId, Guid examId, CancellationToken cancellationToken)
+    {
+        var rows = await (
+            from x in db.Set<QuizAnswer>()
+            join a in db.QuizAttempts on x.QuizAttemptId equals a.Id
+            where a.UserId == userId && a.ExamId == examId && x.IsCorrect != null && x.Confidence != null
+            group x by x.Confidence into g
+            select new
+            {
+                Confidence = g.Key,
+                Answered = g.Count(),
+                Correct = g.Count(x => x.IsCorrect == true),
+            })
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        var sure = rows.FirstOrDefault(r => r.Confidence == AnswerConfidence.Sure);
+        var unsure = rows.FirstOrDefault(r => r.Confidence == AnswerConfidence.Unsure);
+        var unsureAnswered = unsure?.Answered ?? 0;
+        var unsureCorrect = unsure?.Correct ?? 0;
+
+        // The penalty of the exam is the one of its first exercise.
+        decimal? penaltyRatio = await db.ExamExercises
+            .AsNoTracking()
+            .Where(e => e.ExamId == examId)
+            .OrderBy(e => e.Number)
+            .Select(e => (decimal?)e.PenaltyRatio)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        var advice = GuessingStrategy.Advise(unsureAnswered, unsureCorrect, penaltyRatio);
+        decimal? breakEven = penaltyRatio is { } p ? Math.Round(GuessingStrategy.BreakEven(p) * 100, 1, MidpointRounding.AwayFromZero) : null;
+        decimal? netPerTen = penaltyRatio is { } ratio && unsureAnswered >= GuessingStrategy.MinUnsureAnswers
+            ? GuessingStrategy.NetPerTen(unsureAnswered, unsureCorrect, ratio)
+            : null;
+
+        return new ConfidenceStatsResponse(
+            sure?.Answered ?? 0,
+            sure?.Correct ?? 0,
+            unsureAnswered,
+            unsureCorrect,
+            penaltyRatio,
+            breakEven,
+            netPerTen,
+            advice.ToString());
+    }
+
     public static async Task<PracticalCaseStatsResponse> GetPracticalCaseStatsAsync(OpoStudyDbContext db, Guid userId, Guid examId, CancellationToken cancellationToken)
     {
         var gradings = await (

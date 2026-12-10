@@ -248,4 +248,16 @@ public sealed class QuizAttemptTests
 
         ex.Code.ShouldBe("quiz.finished");
     }
+
+    [Fact]
+    public void Answer_WithConfidence_StoresIt()
+    {
+        var attempt = NewAttempt();
+
+        attempt.Answer(_q1, _q1.CorrectOption.Id, Now, AnswerConfidence.Unsure);
+        attempt.Answer(_q2, _q2.CorrectOption.Id, Now);
+
+        attempt.Answers.Single(a => a.QuestionId == _q1.Id).Confidence.ShouldBe(AnswerConfidence.Unsure);
+        attempt.Answers.Single(a => a.QuestionId == _q2.Id).Confidence.ShouldBeNull();
+    }
 }

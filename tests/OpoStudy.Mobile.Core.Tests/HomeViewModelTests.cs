@@ -8,6 +8,7 @@ using Microsoft.Extensions.Time.Testing;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 
+using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Reviews;
@@ -18,6 +19,7 @@ using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.Updates;
@@ -648,22 +650,13 @@ public sealed class HomeViewModelTests
         sut.IsBusy.ShouldBeFalse();
     }
 
-    // ---- Spaced review card ----
+    // ---- Estudiar hoy card ----
 
     private static readonly Guid ExamA = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
-    private static readonly Guid ExamB = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
 
-    private static DueReviewSummaryResponse Due(params (Guid Id, string Name, int Count)[] exams) =>
-        new(exams.Sum(e => e.Count), [.. exams.Select(e => new ExamDueReviewsResponse(e.Id, e.Name, e.Count))]);
-
-    private async Task<HomeViewModel> LoadedAsync(DueReviewSummaryResponse? due)
+    private async Task<HomeViewModel> LoadedAsync()
     {
         _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
-        if (due is not null)
-        {
-            _api.GetDueReviewsAsync(Arg.Any<CancellationToken>()).Returns(due);
-        }
-
         var sut = CreateSut();
         await sut.RefreshCommand.ExecuteAsync(null);
         return sut;
@@ -678,155 +671,262 @@ public sealed class HomeViewModelTests
         return await ApiException.Create(request, HttpMethod.Post, response, new RefitSettings());
     }
 
-    [Fact]
-    public async Task RefreshCommand_DueReviews_ShowsCardWithPluralText()
-    {
-        var sut = await LoadedAsync(Due((ExamA, "A", 5)));
+    private static DailySessionResponse Session(
+        int due = 0,
+        int mistakes = 0,
+        int unseen = 0,
+        int practice = 0,
+        bool goalMet = false,
+        Guid? examId = null) =>
+        new(
+            examId ?? ExamA,
+            new DateOnly(2026, 11, 20),
+            due + mistakes + unseen + practice,
+            due + mistakes + unseen + practice,
+            due,
+            mistakes,
+            unseen,
+            practice,
+            10,
+            goalMet ? 10 : 3,
+            goalMet,
+            []);
 
-        sut.HasDueReviews.ShouldBeTrue();
-        sut.DueReviewsText.ShouldBe("5 preguntas para repasar hoy");
+    private void GivenSession(DailySessionResponse? session)
+    {
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns(new SelectedExam(ExamA, "Programador C1"));
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        if (session is not null)
+        {
+            _api.GetDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).Returns(session);
+        }
     }
 
     [Fact]
-    public async Task RefreshCommand_OneDueReview_ShowsSingularText()
+    public async Task RefreshCommand_DailySession_ShowsCardWithBreakdownAndDescription()
     {
-        var sut = await LoadedAsync(Due((ExamA, "A", 1)));
+        GivenSession(Session(due: 12, mistakes: 5, unseen: 8, practice: 3));
+        var sut = await LoadedAsync();
 
-        sut.DueReviewsText.ShouldBe("1 pregunta para repasar hoy");
+        sut.HasDailySession.ShouldBeTrue();
+        sut.DailySessionCountText.ShouldBe("28 preguntas");
+        sut.DailySessionBreakdownText.ShouldBe("12 repasos · 5 falladas · 8 nuevas · 3 de refuerzo");
+        sut.DailySessionDescription.ShouldBe("Estudiar hoy: 28 preguntas. 12 repasos, 5 falladas, 8 nuevas y 3 de refuerzo.");
+        sut.IsDailySessionGoalMet.ShouldBeFalse();
     }
 
     [Fact]
-    public async Task RefreshCommand_NoDueReviews_HidesCard()
+    public async Task RefreshCommand_DailySessionGoalMet_ShowsGoalMetLine()
     {
-        var sut = await LoadedAsync(Due());
+        GivenSession(Session(unseen: 10, goalMet: true));
+        var sut = await LoadedAsync();
 
-        sut.HasDueReviews.ShouldBeFalse();
+        sut.IsDailySessionGoalMet.ShouldBeTrue();
     }
 
     [Fact]
-    public async Task RefreshCommand_DueReviewsFail_HidesCardWithoutMessage()
+    public async Task RefreshCommand_DailySessionWithoutQuestions_HidesCard()
     {
-        _api.GetDueReviewsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
-        var sut = await LoadedAsync(null);
+        GivenSession(Session());
+        var sut = await LoadedAsync();
 
-        sut.HasDueReviews.ShouldBeFalse();
-        sut.HasDueReviewError.ShouldBeFalse();
+        sut.HasDailySession.ShouldBeFalse();
     }
 
     [Fact]
-    public async Task StartDueReviewCommand_OneExam_CreatesQuizWithDueOnlyAndNavigates()
+    public async Task RefreshCommand_DailySessionFails_HidesCardWithoutMessage()
+    {
+        GivenSession(null);
+        _api.GetDailySessionAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).ThrowsAsync(new InvalidOperationException());
+        var sut = await LoadedAsync();
+
+        sut.HasDailySession.ShouldBeFalse();
+        sut.HasDailySessionError.ShouldBeFalse();
+        sut.HasError.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_NoSelectedExam_HidesDailySessionWithoutCallingTheApi()
+    {
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns((SelectedExam?)null);
+        var sut = await LoadedAsync();
+
+        sut.HasDailySession.ShouldBeFalse();
+        await _api.DidNotReceive().GetDailySessionAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task RefreshCommand_DailySession_SavesTheOfflineCopy()
+    {
+        var session = Session(due: 2);
+        GivenSession(session);
+        await LoadedAsync();
+
+        await _offline.Quizzes.Received(1).SaveDailySessionAsync(ExamA, session, Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task RefreshCommand_SavingTheCopyFails_StillShowsTheCard()
+    {
+        GivenSession(Session(due: 2));
+        _offline.Quizzes.SaveDailySessionAsync(Arg.Any<Guid>(), Arg.Any<DailySessionResponse>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new InvalidOperationException());
+        var sut = await LoadedAsync();
+
+        sut.HasDailySession.ShouldBeTrue();
+        sut.HasError.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_DailySessionConnectivityFailure_ShowsTheOfflineSession()
+    {
+        GivenSession(null);
+        _api.GetDailySessionAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _offline.Quizzes.GetDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).Returns(Session(mistakes: 1, practice: 4));
+        var sut = await LoadedAsync();
+
+        sut.HasDailySession.ShouldBeTrue();
+        sut.DailySessionBreakdownText.ShouldBe("1 fallada · 4 de refuerzo");
+    }
+
+    [Fact]
+    public async Task RefreshCommand_DailySessionConnectivityFailureWithoutCopy_HidesCard()
+    {
+        GivenSession(null);
+        _api.GetDailySessionAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _offline.Quizzes.GetDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).Returns((DailySessionResponse?)null);
+        var sut = await LoadedAsync();
+
+        sut.HasDailySession.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_AlreadyLoaded_ReloadsTheDailySession()
+    {
+        GivenSession(Session(due: 1));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.OnAppearingAsync();
+
+        await _api.Received(2).GetDailySessionAsync(ExamA, Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task StartDailySessionCommand_Online_CreatesTheSessionAndNavigates()
     {
         var quizId = Guid.NewGuid();
-        _api.CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>()).Returns(NewQuiz(quizId));
-        var sut = await LoadedAsync(Due((ExamA, "A", 35)));
+        GivenSession(Session(due: 3));
+        _api.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).Returns(NewQuiz(quizId));
+        var sut = await LoadedAsync();
 
-        await sut.StartDueReviewCommand.ExecuteAsync(null);
+        await sut.StartDailySessionCommand.ExecuteAsync(null);
 
-        await _api.Received(1).CreateQuizAsync(
-            Arg.Is<CreateQuizRequest>(r => r.ExamId == ExamA && r.TopicId == null && r.QuestionCount == 20 && r.DueOnly && !r.MistakesOnly),
-            Arg.Any<CancellationToken>());
         await _navigation.Received(1).GoToAsync(
             Routes.Quiz,
-            Arg.Is<IReadOnlyDictionary<string, object>>(q => (Guid)q[QueryKeys.QuizId] == quizId && (string)q[QueryKeys.QuizTitle] == "Repaso de hoy"));
-        await _dialogs.DidNotReceive().ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>());
+            Arg.Is<IReadOnlyDictionary<string, object>>(q => (Guid)q[QueryKeys.QuizId] == quizId && (string)q[QueryKeys.QuizTitle] == "Estudiar hoy"));
+        sut.HasDailySessionError.ShouldBeFalse();
+        sut.StartDailySessionCommand.CanExecute(null).ShouldBeTrue();
     }
 
     [Fact]
-    public async Task StartDueReviewCommand_FewDue_UsesTheCount()
+    public async Task StartDailySessionCommand_WhileCreating_IsDisabledAndIgnoresASecondTap()
     {
-        _api.CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>()).Returns(NewQuiz(Guid.NewGuid()));
-        var sut = await LoadedAsync(Due((ExamA, "A", 3)));
+        var gate = new TaskCompletionSource<QuizResponse>();
+        GivenSession(Session(due: 3));
+        _api.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).Returns(gate.Task);
+        var sut = await LoadedAsync();
 
-        await sut.StartDueReviewCommand.ExecuteAsync(null);
+        var first = sut.StartDailySessionCommand.ExecuteAsync(null);
+        sut.StartDailySessionCommand.CanExecute(null).ShouldBeFalse();
+        await sut.StartDailySessionCommand.ExecuteAsync(null);
+        gate.SetResult(NewQuiz(Guid.NewGuid()));
+        await first;
 
-        await _api.Received(1).CreateQuizAsync(Arg.Is<CreateQuizRequest>(r => r.QuestionCount == 3), Arg.Any<CancellationToken>());
+        await _api.Received(1).CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>());
+        sut.StartDailySessionCommand.CanExecute(null).ShouldBeTrue();
     }
 
     [Fact]
-    public async Task StartDueReviewCommand_SeveralExams_AsksWhichAndUsesTheChosen()
+    public async Task StartDailySessionCommand_NoQuestions422_ShowsMessageAndReloadsTheCard()
     {
-        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("B");
-        _api.CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>()).Returns(NewQuiz(Guid.NewGuid()));
-        var sut = await LoadedAsync(Due((ExamA, "A", 2), (ExamB, "B", 4)));
+        GivenSession(Session(due: 3));
+        var sut = await LoadedAsync();
+        _api.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>())
+            .ThrowsAsync(await ProblemAsync(HttpStatusCode.UnprocessableEntity, """{"title":"No hay preguntas disponibles para estudiar hoy.","code":"daily_session.no_questions"}"""));
+        _api.GetDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).Returns(Session());
 
-        await sut.StartDueReviewCommand.ExecuteAsync(null);
+        await sut.StartDailySessionCommand.ExecuteAsync(null);
 
-        await _dialogs.Received(1).ChooseAsync(Arg.Any<string>(), "Cancelar", Arg.Is<IReadOnlyList<string>>(o => o.Count == 2 && o[0] == "A" && o[1] == "B"));
-        await _api.Received(1).CreateQuizAsync(Arg.Is<CreateQuizRequest>(r => r.ExamId == ExamB && r.QuestionCount == 4), Arg.Any<CancellationToken>());
-    }
-
-    [Fact]
-    public async Task StartDueReviewCommand_ChoiceCancelled_DoesNothing()
-    {
-        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns((string?)null);
-        var sut = await LoadedAsync(Due((ExamA, "A", 2), (ExamB, "B", 4)));
-
-        await sut.StartDueReviewCommand.ExecuteAsync(null);
-
-        await _api.DidNotReceive().CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>());
+        sut.HasDailySession.ShouldBeFalse();
+        await _api.Received(2).GetDailySessionAsync(ExamA, Arg.Any<CancellationToken>());
         await _navigation.DidNotReceive().GoToAsync(Arg.Any<string>(), Arg.Any<IReadOnlyDictionary<string, object>>());
     }
 
     [Fact]
-    public async Task StartDueReviewCommand_WhileCreating_IsDisabled()
+    public async Task StartDailySessionCommand_OtherError_ShowsMessageAndKeepsCard()
     {
-        var gate = new TaskCompletionSource<QuizResponse>();
-        _api.CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>()).Returns(gate.Task);
-        var sut = await LoadedAsync(Due((ExamA, "A", 2)));
+        GivenSession(Session(due: 3));
+        var sut = await LoadedAsync();
+        _api.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>())
+            .ThrowsAsync(await ProblemAsync(HttpStatusCode.InternalServerError, """{"title":"Fallo"}"""));
 
-        var running = sut.StartDueReviewCommand.ExecuteAsync(null);
-        sut.StartDueReviewCommand.CanExecute(null).ShouldBeFalse();
+        await sut.StartDailySessionCommand.ExecuteAsync(null);
 
-        gate.SetResult(NewQuiz(Guid.NewGuid()));
-        await running;
-        sut.StartDueReviewCommand.CanExecute(null).ShouldBeTrue();
+        sut.HasDailySessionError.ShouldBeTrue();
+        sut.HasDailySession.ShouldBeTrue();
+        sut.StartDailySessionCommand.CanExecute(null).ShouldBeTrue();
     }
 
     [Fact]
-    public async Task StartDueReviewCommand_SecondTapWhileChoosingExam_DoesNotCreateASecondQuiz()
+    public async Task StartDailySessionCommand_ConnectivityFailure_FallsBackToTheOfflineSession()
     {
-        var choice = new TaskCompletionSource<string?>();
-        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns(choice.Task);
-        _api.CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>()).Returns(NewQuiz(Guid.NewGuid()));
-        var sut = await LoadedAsync(Due((ExamA, "A", 2), (ExamB, "B", 4)));
+        var quizId = Guid.NewGuid();
+        GivenSession(Session(due: 3));
+        var sut = await LoadedAsync();
+        _api.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _offline.Quizzes.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).Returns(NewQuiz(quizId));
 
-        var first = sut.StartDueReviewCommand.ExecuteAsync(null);
-        sut.StartDueReviewCommand.CanExecute(null).ShouldBeFalse();
-        var second = sut.StartDueReviewCommand.ExecuteAsync(null);
-        choice.SetResult("A");
-        await first;
-        await second;
+        await sut.StartDailySessionCommand.ExecuteAsync(null);
 
-        await _api.Received(1).CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>());
-        sut.StartDueReviewCommand.CanExecute(null).ShouldBeTrue();
+        await _navigation.Received(1).GoToAsync(
+            Routes.Quiz,
+            Arg.Is<IReadOnlyDictionary<string, object>>(q => (Guid)q[QueryKeys.QuizId] == quizId && (string)q[QueryKeys.QuizTitle] == "Estudiar hoy"));
+        sut.HasDailySessionError.ShouldBeFalse();
     }
 
     [Fact]
-    public async Task StartDueReviewCommand_NoDueReviews422_ShowsMessageAndReloadsCount()
+    public async Task StartDailySessionCommand_OfflineWithoutCopy_ShowsTheOfflineMessage()
     {
-        var sut = await LoadedAsync(Due((ExamA, "A", 2)));
-        _api.CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>())
-            .ThrowsAsync(await ProblemAsync(HttpStatusCode.UnprocessableEntity, """{"title":"No tienes preguntas para repasar hoy.","code":"quiz.no_due_reviews"}"""));
-        _api.GetDueReviewsAsync(Arg.Any<CancellationToken>()).Returns(Due());
+        GivenSession(Session(due: 3));
+        var sut = await LoadedAsync();
+        _api.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        _offline.Quizzes.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>())
+            .ThrowsAsync(new OfflineQuizException(OfflineQuizException.DailySessionNeedsConnection));
 
-        await sut.StartDueReviewCommand.ExecuteAsync(null);
+        await sut.StartDailySessionCommand.ExecuteAsync(null);
 
-        sut.DueReviewErrorMessage.ShouldBe("No tienes preguntas para repasar hoy.");
-        sut.HasDueReviews.ShouldBeFalse();
-        await _api.Received(2).GetDueReviewsAsync(Arg.Any<CancellationToken>());
+        sut.DailySessionErrorMessage.ShouldBe("Para estudiar hoy sin conexión, abre antes Inicio con conexión.");
+        await _navigation.DidNotReceive().GoToAsync(Arg.Any<string>(), Arg.Any<IReadOnlyDictionary<string, object>>());
     }
 
     [Fact]
-    public async Task StartDueReviewCommand_OtherError_ShowsMessageAndKeepsCard()
+    public async Task RefreshCommand_NoLongerLoadsTheDueReviews()
     {
-        var sut = await LoadedAsync(Due((ExamA, "A", 2)));
-        _api.CreateQuizAsync(Arg.Any<CreateQuizRequest>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        GivenSession(Session(due: 1));
+        await LoadedAsync();
 
-        await sut.StartDueReviewCommand.ExecuteAsync(null);
+        await _api.DidNotReceive().GetDueReviewsAsync(Arg.Any<CancellationToken>());
+    }
 
-        sut.DueReviewErrorMessage.ShouldBe(ApiErrorMessages.Unreachable);
-        sut.HasDueReviews.ShouldBeTrue();
-        sut.StartDueReviewCommand.CanExecute(null).ShouldBeTrue();
+    [Fact]
+    public void For_DailySessionSummary_UsesTheDailySessionTitle()
+    {
+        var quiz = new QuizSummaryResponse(Guid.NewGuid(), ExamA, null, null, "DailySession", DateTimeOffset.UtcNow, null, 5, 1, 0);
+
+        QuizTitles.For(quiz).ShouldBe("Estudiar hoy");
     }
 
     [Fact]
@@ -869,7 +969,7 @@ public sealed class HomeViewModelTests
         sut.GoalProgressText.ShouldBeEmpty();
         sut.LevelTitleText.ShouldBeEmpty();
         sut.HasUnfinishedQuiz.ShouldBeFalse();
-        sut.HasDueReviews.ShouldBeFalse();
+        sut.HasDailySession.ShouldBeFalse();
     }
 
     [Fact]

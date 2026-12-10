@@ -12,4 +12,6 @@ public sealed record MockExamResultItem(
     Guid CorrectOptionId,
     string Outcome,
     string Explanation,
-    string LegalReference);
+    string LegalReference,
+    string? SourceUrl,
+    DateOnly? SourceChangedOn);

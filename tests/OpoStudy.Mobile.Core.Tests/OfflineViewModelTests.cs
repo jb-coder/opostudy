@@ -107,7 +107,7 @@ public sealed class TopicsOfflineViewModelTests
     private readonly OfflineTopicResponse _topic = new(Guid.NewGuid(), 1, "Tema 1. Constitución", null, [Question(), Question()]);
 
     private static OfflineQuestionResponse Question() =>
-        new(Guid.NewGuid(), "Statement", "Explanation", "Art. 1", [new OfflineOptionResponse(Guid.NewGuid(), 1, "A", true)]);
+        new(Guid.NewGuid(), "Statement", "Explanation", "Art. 1", [new OfflineOptionResponse(Guid.NewGuid(), 1, "A", true)], null, null);
 
     private TopicsViewModel CreateSut()
     {
@@ -247,6 +247,7 @@ public sealed class QuizOfflineViewModelTests
             _offline.Quizzes,
             _offline.Synchronizer,
             _offline.State,
+            Substitute.For<IExternalLinkOpener>(),
             NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test aleatorio" });
         return sut;
@@ -259,13 +260,14 @@ public sealed class QuizOfflineViewModelTests
             $"Statement {order}",
             [.. Enumerable.Range(1, 3).Select(i => new QuizOptionResponse(Guid.NewGuid(), i, $"Option {i}"))],
             feedback,
-            false);
+            false,
+            null);
 
     private QuizResponse Quiz(params QuizQuestionResponse[] questions) =>
         new(_quizId, _examId, null, "Random", DateTimeOffset.UtcNow, null, 0, 0, questions);
 
     private static AnswerFeedback Feedback(QuizQuestionResponse question, int selected = 0) =>
-        new(question.Options[selected].Id, selected == 0, question.Options[0].Id, "Explanation", "Art. 1 CE");
+        new(question.Options[selected].Id, selected == 0, question.Options[0].Id, "Explanation", "Art. 1 CE", null);
 
     private void GivenOnlineAnswer(QuizQuestionResponse question) =>
         _api.SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.QuestionId == question.QuestionId), Arg.Any<CancellationToken>())
@@ -283,7 +285,7 @@ public sealed class QuizOfflineViewModelTests
     private void GivenOfflineAnswer(QuizQuestionResponse question, bool finished, int ok, int ko)
     {
         var answered = ok + ko;
-        _offline.Quizzes.AnswerAsync(_quizId, question.QuestionId, Arg.Any<Guid>(), Arg.Any<CancellationToken>())
+        _offline.Quizzes.AnswerAsync(_quizId, question.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>())
             .Returns(new OfflineAnswerResult(Feedback(question), finished, ok, ko, answered, 3));
     }
 
@@ -330,8 +332,8 @@ public sealed class QuizOfflineViewModelTests
             "Test aleatorio",
             Arg.Any<CancellationToken>());
         await _api.Received(2).SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>());
-        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q2.QuestionId, Arg.Any<Guid>(), Arg.Any<CancellationToken>());
-        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q3.QuestionId, Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q2.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>());
+        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q3.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>());
         sut.ShowOfflineBanner.ShouldBeTrue();
     }
 
@@ -412,7 +414,7 @@ public sealed class QuizOfflineViewModelTests
         var q1 = Question(1);
         _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
         _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
-        _offline.Quizzes.AnswerAsync(_quizId, q1.QuestionId, Arg.Any<Guid>(), Arg.Any<CancellationToken>())
+        _offline.Quizzes.AnswerAsync(_quizId, q1.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>())
             .ThrowsAsync(new InvalidOperationException("not cached"));
         var sut = CreateSut();
         await sut.OnAppearingAsync();
@@ -440,6 +442,21 @@ public sealed class QuizOfflineViewModelTests
     }
 
     [Fact]
+    public async Task OnAppearingAsync_LocalQuizWithFlaggedQuestion_ShowsTheNotice()
+    {
+        var q1 = Question(1) with { SourceChangedOn = new DateOnly(2026, 12, 1) };
+        var q2 = Question(2);
+        _offline.Quizzes.GetAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1, q2));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.IsOffline.ShouldBeTrue();
+        sut.HasSourceChangeNotice.ShouldBeTrue();
+        sut.SourceChangeNotice.ShouldBe("Esta norma se modificó el 01/12/2026 y la pregunta está en revisión.");
+    }
+
+    [Fact]
     public async Task AnswerCommand_LocalQuiz_AnswersLocallyWithoutCallingTheApi()
     {
         var q1 = Question(1);
@@ -464,6 +481,87 @@ public sealed class QuizOfflineViewModelTests
 
         sut.IsOffline.ShouldBeFalse();
         sut.ShowOfflineBanner.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task AnswerCommand_ConfidenceMarked_SendsItOnline()
+    {
+        var q1 = Question(1);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
+        GivenOnlineAnswer(q1);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.ToggleConfidenceCommand.Execute(ConfidenceChoice.Unsure);
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await _api.Received(1).SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.Confidence == "Unsure"), Arg.Any<CancellationToken>());
+        sut.CanChooseConfidence.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task AnswerCommand_NothingMarked_SendsNullConfidence()
+    {
+        var q1 = Question(1);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
+        GivenOnlineAnswer(q1);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await _api.Received(1).SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.Confidence == null), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task ToggleConfidenceCommand_TapMarkedAndOther_ClearsAndSwitches()
+    {
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(Question(1)));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.CanChooseConfidence.ShouldBeTrue();
+
+        sut.ToggleConfidenceCommand.Execute(ConfidenceChoice.Sure);
+        sut.Confidence.ShouldBe("Sure");
+        sut.ToggleConfidenceCommand.Execute(ConfidenceChoice.Unsure);
+        sut.Confidence.ShouldBe("Unsure");
+        sut.ToggleConfidenceCommand.Execute(ConfidenceChoice.Unsure);
+        sut.Confidence.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task NextCommand_AfterMarkingConfidence_ResetsItForTheNextQuestion()
+    {
+        var q1 = Question(1);
+        var q2 = Question(2);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1, q2));
+        GivenOnlineAnswer(q1);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.ToggleConfidenceCommand.Execute(ConfidenceChoice.Sure);
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await sut.NextCommand.ExecuteAsync(null);
+
+        sut.Confidence.ShouldBeNull();
+        sut.CanChooseConfidence.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task AnswerCommand_Offline_StoresConfidenceLocally()
+    {
+        var q1 = Question(1);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
+        _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new HttpRequestException());
+        GivenOfflineAnswer(q1, finished: true, ok: 1, ko: 0);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.ToggleConfidenceCommand.Execute(ConfidenceChoice.Unsure);
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q1.QuestionId, Arg.Any<Guid>(), "Unsure", Arg.Any<CancellationToken>());
     }
 }
 

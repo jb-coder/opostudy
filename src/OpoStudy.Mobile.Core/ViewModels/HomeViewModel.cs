@@ -1,16 +1,18 @@
 using System.Globalization;
+using System.Net;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using Microsoft.Extensions.Logging;
 
+using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
-using OpoStudy.Contracts.Reviews;
 using OpoStudy.Contracts.StudyPlans;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.DailySessions;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
@@ -21,7 +23,7 @@ using OpoStudy.Mobile.Core.Updates;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
-/// <summary>Home screen: daily goal, streak, level, unfinished quiz and spaced review cards.</summary>
+/// <summary>Home screen: daily goal, streak, level, unfinished quiz and "Estudiar hoy" cards.</summary>
 public sealed partial class HomeViewModel(
     IOpoStudyApi api,
     INavigationService navigation,
@@ -38,8 +40,6 @@ public sealed partial class HomeViewModel(
     IExternalLinkOpener linkOpener,
     ILogger<HomeViewModel> logger) : OfflineAwareViewModel(offlineState, announcer)
 {
-    private const string NoDueReviewsCode = "quiz.no_due_reviews";
-
     /// <summary>Account the displayed state was loaded for.</summary>
     private string? _loadedUserId;
 
@@ -94,7 +94,7 @@ public sealed partial class HomeViewModel(
 
     partial void OnBuyFreezeErrorMessageChanged(string? value) => Announce(value);
 
-    partial void OnDueReviewErrorMessageChanged(string? value) => Announce(value);
+    partial void OnDailySessionErrorMessageChanged(string? value) => Announce(value);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasStreak))]
@@ -218,8 +218,8 @@ public sealed partial class HomeViewModel(
                 await LoadStreakAsync(CancellationToken.None);
                 await LoadLevelAsync(CancellationToken.None);
                 await LoadUnfinishedQuizAsync(CancellationToken.None);
-                await LoadDueReviewsAsync(CancellationToken.None);
                 await LoadStudyPlanAsync(CancellationToken.None);
+                await LoadDailySessionAsync(CancellationToken.None);
             }
 
             return;
@@ -238,7 +238,7 @@ public sealed partial class HomeViewModel(
         _streakVersion++;
         _levelVersion++;
         _quizVersion++;
-        _dueReviewsVersion++;
+        _dailySessionVersion++;
         _studyPlanVersion++;
 
         ApiVersion = null;
@@ -270,9 +270,9 @@ public sealed partial class HomeViewModel(
         UnfinishedQuizTitle = string.Empty;
         UnfinishedQuizProgressText = string.Empty;
 
-        ApplyDueReviews(null);
+        ApplyDailySession(null);
         ApplyStudyPlan(null, null);
-        DueReviewErrorMessage = null;
+        DailySessionErrorMessage = null;
         BuyStreakFreezeCommand.NotifyCanExecuteChanged();
     }
 
@@ -331,13 +331,14 @@ public sealed partial class HomeViewModel(
             await synchronizer.SyncAsync(cancellationToken);
             ShowDiscardedNotice();
 
-            // The plan never throws and does not depend on the rest: it loads alongside them.
+            // The plan and the session never throw and do not depend on the rest: they load alongside them.
             var studyPlan = LoadStudyPlanAsync(cancellationToken);
+            var dailySession = LoadDailySessionAsync(cancellationToken);
             await LoadStreakAsync(cancellationToken);
             await LoadLevelAsync(cancellationToken);
             await LoadUnfinishedQuizAsync(cancellationToken);
-            await LoadDueReviewsAsync(cancellationToken);
             await studyPlan;
+            await dailySession;
         }
         catch (Exception ex)
         {
@@ -349,6 +350,7 @@ public sealed partial class HomeViewModel(
 
                 // The "unfinished quiz" card can still come from the local database.
                 await LoadUnfinishedQuizAsync(cancellationToken);
+                await LoadDailySessionAsync(cancellationToken);
             }
         }
         finally
@@ -643,117 +645,193 @@ public sealed partial class HomeViewModel(
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the study plan ({ExceptionType})")]
     private partial void LogStudyPlanFailed(Exception exception, string? exceptionType);
 
-    /// <summary>Bumped by every load, so a slower, older response never overwrites a newer one.</summary>
-    private int _dueReviewsVersion;
+    /// <summary>Bumped by every "Estudiar hoy" load, so a slower, older response never overwrites a newer one.</summary>
+    private int _dailySessionVersion;
 
-    private IReadOnlyList<ExamDueReviewsResponse> _dueExams = [];
+    private Guid _dailySessionExamId;
 
-    /// <summary>Whether the "Repaso de hoy" card is shown: only when some question is due.</summary>
+    /// <summary>Whether the "Estudiar hoy" card is shown: only when the session has questions.</summary>
     [ObservableProperty]
-    public partial bool HasDueReviews { get; set; }
-
-    [ObservableProperty]
-    public partial string DueReviewsText { get; set; } = string.Empty;
-
-    /// <summary>False while the review quiz is being created, so the button cannot be pressed twice.</summary>
-    [ObservableProperty]
-    public partial bool IsDueReviewEnabled { get; set; } = true;
+    public partial bool HasDailySession { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasDueReviewError))]
-    public partial string? DueReviewErrorMessage { get; set; }
+    public partial string DailySessionCountText { get; set; } = string.Empty;
 
-    public bool HasDueReviewError => DueReviewErrorMessage is not null;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDailySessionBreakdown))]
+    public partial string DailySessionBreakdownText { get; set; } = string.Empty;
 
-    /// <summary>Loads the spaced review card. Failures hide it, without a message.</summary>
-    private async Task LoadDueReviewsAsync(CancellationToken cancellationToken)
+    public bool HasDailySessionBreakdown => DailySessionBreakdownText.Length > 0;
+
+    /// <summary>One sentence with the whole card for the screen reader.</summary>
+    [ObservableProperty]
+    public partial string DailySessionDescription { get; set; } = string.Empty;
+
+    /// <summary>Whether today's goal is met (the card adds a line saying another session is possible).</summary>
+    [ObservableProperty]
+    public partial bool IsDailySessionGoalMet { get; set; }
+
+    /// <summary>False while the session quiz is being created, so the button cannot be pressed twice.</summary>
+    [ObservableProperty]
+    public partial bool IsDailySessionEnabled { get; set; } = true;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDailySessionError))]
+    public partial string? DailySessionErrorMessage { get; set; }
+
+    public bool HasDailySessionError => DailySessionErrorMessage is not null;
+
+    /// <summary>
+    /// Loads the "Estudiar hoy" card of the selected exam. It never throws: without a selected exam or on any failure the card
+    /// stays hidden (the failure is only logged). When the server cannot be reached it comes from the local copy.
+    /// </summary>
+    private async Task LoadDailySessionAsync(CancellationToken cancellationToken)
     {
-        var version = ++_dueReviewsVersion;
+        var version = ++_dailySessionVersion;
+        var selected = auth.UserId is { } userId ? selectedExams.Find(userId) : null;
+        if (selected is null)
+        {
+            ApplyDailySession(null);
+            return;
+        }
+
+        DailySessionResponse? session;
+        if (OfflineState.IsOffline)
+        {
+            session = await ReadOfflineDailySessionAsync(selected.ExamId, cancellationToken);
+            if (version == _dailySessionVersion)
+            {
+                _dailySessionExamId = selected.ExamId;
+                ApplyDailySession(session);
+            }
+
+            return;
+        }
+
         try
         {
-            var due = await api.GetDueReviewsAsync(cancellationToken);
+            session = await api.GetDailySessionAsync(selected.ExamId, cancellationToken);
             OfflineState.ReportSuccess();
-            if (version == _dueReviewsVersion)
-            {
-                ApplyDueReviews(due);
-            }
+            await SaveDailySessionCopyAsync(selected.ExamId, session, cancellationToken);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            LogDueReviewsFailed(ex, ex.GetType().FullName);
+            LogDailySessionFailed(ex, ex.GetType().FullName);
             ReportIfConnectivity(ex, cancellationToken);
-            if (version == _dueReviewsVersion)
-            {
-                ApplyDueReviews(null);
-            }
+            session = ConnectivityErrors.IsConnectivityError(ex, cancellationToken)
+                ? await ReadOfflineDailySessionAsync(selected.ExamId, cancellationToken)
+                : null;
         }
-    }
 
-    private void ApplyDueReviews(DueReviewSummaryResponse? due)
-    {
-        _dueExams = due?.Exams ?? [];
-        DueReviewsText = due is null ? string.Empty : DueReviewCard.CountText(due.Total);
-        HasDueReviews = due is { Total: > 0 };
-        if (!HasDueReviews)
+        if (version == _dailySessionVersion)
         {
-            DueReviewErrorMessage = null;
+            _dailySessionExamId = selected.ExamId;
+            ApplyDailySession(session);
         }
     }
 
-    [RelayCommand(CanExecute = nameof(IsDueReviewEnabled))]
-    private async Task StartDueReviewAsync(CancellationToken cancellationToken)
+    /// <summary>Keeps the preview as the offline copy. A failure is only logged.</summary>
+    private async Task SaveDailySessionCopyAsync(Guid examId, DailySessionResponse session, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await offlineQuizzes.SaveDailySessionAsync(examId, session, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogDailySessionCopyFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    /// <summary>The session built from the local copy, or null without copy or on failure.</summary>
+    private async Task<DailySessionResponse?> ReadOfflineDailySessionAsync(Guid examId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await offlineQuizzes.GetDailySessionAsync(examId, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogDailySessionCopyFailed(ex, ex.GetType().FullName);
+            return null;
+        }
+    }
+
+    private void ApplyDailySession(DailySessionResponse? session)
+    {
+        var visible = session is { QuestionCount: > 0 };
+        HasDailySession = visible;
+        DailySessionCountText = visible ? DailySessionTexts.QuestionCount(session!.QuestionCount) : string.Empty;
+        DailySessionBreakdownText = visible ? DailySessionTexts.Breakdown(session!) : string.Empty;
+        DailySessionDescription = visible ? DailySessionTexts.Description(session!) : string.Empty;
+        IsDailySessionGoalMet = visible && session!.GoalMetToday;
+        if (!visible)
+        {
+            DailySessionErrorMessage = null;
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(IsDailySessionEnabled))]
+    private async Task StartDailySessionAsync(CancellationToken cancellationToken)
     {
         // ExecuteAsync does not check CanExecute and a second call would start its own body: guard here.
-        if (_dueExams.Count == 0 || !IsDueReviewEnabled)
+        if (_dailySessionExamId == Guid.Empty || !IsDailySessionEnabled)
         {
             return;
         }
 
-        // Disabled from the start (also while the exam dialog is open), so a double tap cannot create two quizzes.
-        IsDueReviewEnabled = false;
+        var examId = _dailySessionExamId;
+        IsDailySessionEnabled = false;
+        DailySessionErrorMessage = null;
         try
         {
-            var exam = _dueExams[0];
-            if (_dueExams.Count > 1)
+            QuizResponse quiz;
+            if (OfflineState.IsOffline)
             {
-                var choice = await dialogs.ChooseAsync("¿Qué oposición quieres repasar?", "Cancelar", [.. _dueExams.Select(e => e.ExamName)]);
-                if (choice is null || _dueExams.FirstOrDefault(e => e.ExamName == choice) is not { } chosen)
+                quiz = await offlineQuizzes.CreateDailySessionAsync(examId, cancellationToken);
+            }
+            else
+            {
+                try
                 {
-                    return;
+                    quiz = await api.CreateDailySessionAsync(examId, cancellationToken);
+                    OfflineState.ReportSuccess();
                 }
-
-                exam = chosen;
+                catch (Exception ex) when (ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
+                {
+                    LogDailySessionCreateFailed(ex, ex.GetType().FullName);
+                    OfflineState.ReportConnectivityFailure();
+                    quiz = await offlineQuizzes.CreateDailySessionAsync(examId, cancellationToken);
+                }
             }
 
-            DueReviewErrorMessage = null;
-            var quiz = await api.CreateQuizAsync(
-                new CreateQuizRequest(exam.ExamId, null, DueReviewCard.QuestionCount(exam.Count), DueOnly: true),
-                cancellationToken);
-            OfflineState.ReportSuccess();
             await navigation.GoToAsync(
                 Routes.Quiz,
-                new Dictionary<string, object> { [QueryKeys.QuizId] = quiz.Id, [QueryKeys.QuizTitle] = DueReviewCard.QuizTitle });
+                new Dictionary<string, object> { [QueryKeys.QuizId] = quiz.Id, [QueryKeys.QuizTitle] = QuizTitles.DailySession });
+        }
+        catch (OfflineQuizException ex)
+        {
+            DailySessionErrorMessage = ex.Message;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            LogDueReviewFailed(ex, ex.GetType().FullName);
+            LogDailySessionCreateFailed(ex, ex.GetType().FullName);
             var message = ApiErrorMessages.From(ex);
-            ReportIfConnectivity(ex, cancellationToken);
-            if (ApiErrorMessages.ProblemCode(ex) == NoDueReviewsCode)
+            if (ex is Refit.ApiException { StatusCode: HttpStatusCode.UnprocessableEntity })
             {
-                // The count was stale: reload it (this may hide the card).
-                await LoadDueReviewsAsync(cancellationToken);
+                // The preview was stale: reload it (this may hide the card).
+                await LoadDailySessionAsync(cancellationToken);
             }
 
-            DueReviewErrorMessage = message;
+            DailySessionErrorMessage = message;
         }
         finally
         {
-            IsDueReviewEnabled = true;
+            IsDailySessionEnabled = true;
         }
     }
 
-    partial void OnIsDueReviewEnabledChanged(bool value) => StartDueReviewCommand.NotifyCanExecuteChanged();
+    partial void OnIsDailySessionEnabledChanged(bool value) => StartDailySessionCommand.NotifyCanExecuteChanged();
 
     private void ReportIfConnectivity(Exception exception, CancellationToken cancellationToken)
     {
@@ -864,11 +942,14 @@ public sealed partial class HomeViewModel(
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the last quiz ({ExceptionType})")]
     private partial void LogQuizzesFailed(Exception exception, string? exceptionType);
 
-    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the due reviews ({ExceptionType})")]
-    private partial void LogDueReviewsFailed(Exception exception, string? exceptionType);
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the daily session ({ExceptionType})")]
+    private partial void LogDailySessionFailed(Exception exception, string? exceptionType);
 
-    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not create the review quiz ({ExceptionType})")]
-    private partial void LogDueReviewFailed(Exception exception, string? exceptionType);
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not use the local copy of the daily session ({ExceptionType})")]
+    private partial void LogDailySessionCopyFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not create the daily session quiz ({ExceptionType})")]
+    private partial void LogDailySessionCreateFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the level ({ExceptionType})")]
     private partial void LogLevelFailed(Exception exception, string? exceptionType);

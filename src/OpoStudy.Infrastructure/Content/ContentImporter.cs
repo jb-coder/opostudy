@@ -60,12 +60,20 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         return !current.Where((o, i) => o.Text != content.Options[i].Text.Trim() || o.IsCorrect != content.Options[i].IsCorrect).Any();
     }
 
-    private static bool SameQuestion(Question question, Guid? topicId, Guid? practicalCaseId, QuestionContent content) =>
+    /// <summary>True when the content verifies the source on or after the date it was flagged, so the flag has to be cleared.</summary>
+    private static bool IsSourceMarkCleared(Question question, QuestionContent content) =>
+        content.SourceVerifiedOn >= question.SourceChangedOn;
+
+    private static bool SameQuestion(Question question, Guid? topicId, Guid? practicalCaseId, Guid? officialExamId, QuestionContent content) =>
         question.TopicId == topicId
         && question.PracticalCaseId == practicalCaseId
+        && question.OfficialExamId == officialExamId
         && question.Statement == content.Statement.Trim()
         && question.Explanation == content.Explanation.Trim()
         && question.LegalReference == content.LegalReference.Trim()
+        && question.SourceUrl == SourceUrlPolicy.Normalize(content.SourceUrl)
+        && question.SourceVerifiedOn == content.SourceVerifiedOn
+        && !IsSourceMarkCleared(question, content)
         && SameOptions(question, content);
 
     private async Task<ImportReport> ApplyAsync(IReadOnlyList<ExamContent> exams, bool dryRun, CancellationToken ct)
@@ -75,11 +83,13 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         var questionCounts = new Counter();
         var caseCounts = new Counter();
         var exerciseCounts = new Counter();
+        var officialExamCounts = new Counter();
         var warnings = new List<string>();
 
         var slugs = exams.Select(e => e.Slug).ToList();
         var contentKeys = exams.SelectMany(e => e.Topics).SelectMany(t => t.Questions)
             .Concat(exams.SelectMany(e => e.PracticalCases).SelectMany(c => c.TestQuestions))
+            .Concat(exams.SelectMany(e => e.OfficialExamItems).SelectMany(o => o.Questions).Select(q => q.Question))
             .Select(q => q.Key).ToHashSet(StringComparer.Ordinal);
         var keyList = contentKeys.ToList();
         var contentCaseKeys = exams.SelectMany(e => e.PracticalCases).Select(c => c.Key).ToHashSet(StringComparer.Ordinal);
@@ -93,9 +103,12 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             .Where(c => examIds.Contains(c.ExamId) || caseKeyList.Contains(c.Key))
             .ToDictionaryAsync(c => c.Key, StringComparer.Ordinal, ct);
         var caseIds = dbCases.Values.Select(c => c.Id).ToList();
+        var dbOfficialExams = await db.OfficialExams.Where(o => examIds.Contains(o.ExamId)).ToListAsync(ct);
+        var officialExamIds = dbOfficialExams.Select(o => o.Id).ToList();
         var dbQuestions = await db.Questions
             .Where(q => (q.TopicId != null && topicIds.Contains(q.TopicId.Value))
                 || (q.PracticalCaseId != null && caseIds.Contains(q.PracticalCaseId.Value))
+                || (q.OfficialExamId != null && officialExamIds.Contains(q.OfficialExamId.Value))
                 || keyList.Contains(q.Key))
             .ToDictionaryAsync(q => q.Key, StringComparer.Ordinal, ct);
 
@@ -111,7 +124,7 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             {
                 foreach (var question in topic.Questions)
                 {
-                    UpsertQuestion(question, topicIdsBySlug[topic.Slug], null, dbQuestions, questionCounts);
+                    UpsertQuestion(question, topicIdsBySlug[topic.Slug], null, null, dbQuestions, questionCounts);
                 }
             }
 
@@ -122,9 +135,11 @@ public sealed class ContentImporter(OpoStudyDbContext db)
                 var dbCase = UpsertPracticalCase(practicalCase, exam.Id, dbCases, caseCounts);
                 foreach (var question in practicalCase.TestQuestions)
                 {
-                    UpsertQuestion(question, null, dbCase.Id, dbQuestions, questionCounts);
+                    UpsertQuestion(question, null, dbCase.Id, null, dbQuestions, questionCounts);
                 }
             }
+
+            UpsertOfficialExams(exam, content, dbOfficialExams, dbQuestions, officialExamCounts, questionCounts);
 
             foreach (var practicalCase in dbCases.Values.Where(c => c.IsActive && c.ExamId == exam.Id && !contentCaseKeys.Contains(c.Key)))
             {
@@ -154,7 +169,104 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         }
 
         await db.SaveChangesAsync(ct);
-        return new ImportReport(examCounts.ToCounts(), topicCounts.ToCounts(), questionCounts.ToCounts(), caseCounts.ToCounts(), warnings, dryRun, exerciseCounts.ToCounts());
+        return new ImportReport(
+            examCounts.ToCounts(),
+            topicCounts.ToCounts(),
+            questionCounts.ToCounts(),
+            caseCounts.ToCounts(),
+            warnings,
+            dryRun,
+            exerciseCounts.ToCounts(),
+            officialExamCounts.ToCounts());
+    }
+
+    /// <summary>
+    /// Upserts the official exams of an exam by slug, with their questions. An official exam that is gone from the content is deactivated,
+    /// and so are its questions, and a question that is gone from an exam is deactivated too (never deleted: attempts reference them).
+    /// </summary>
+    private void UpsertOfficialExams(
+        Exam exam,
+        ExamContent content,
+        List<OfficialExam> dbOfficialExams,
+        Dictionary<string, Question> dbQuestions,
+        Counter counts,
+        Counter questionCounts)
+    {
+        foreach (var item in content.OfficialExamItems)
+        {
+            try
+            {
+                var candidate = OfficialExam.Create(
+                    exam.Id, item.Slug, item.Title, item.Organization, item.CallReference, item.HeldOn, item.DurationMinutes, item.PassScore, item.Sources, item.Parts, item.Cases);
+                var official = dbOfficialExams.FirstOrDefault(o => o.ExamId == exam.Id && o.Slug == candidate.Slug);
+                var isNew = official is null;
+                var changed = false;
+                if (official is null)
+                {
+                    official = candidate;
+                    db.OfficialExams.Add(official);
+                    dbOfficialExams.Add(official);
+                }
+                else if (!official.HasSameDetailsAs(candidate))
+                {
+                    official.Update(
+                        item.Title, item.Organization, item.CallReference, item.HeldOn, item.DurationMinutes, item.PassScore, item.Sources, item.Parts, item.Cases);
+                    changed = true;
+                }
+
+                var placements = new List<OfficialExamQuestionData>();
+                foreach (var question in item.Questions)
+                {
+                    var dbQuestion = UpsertQuestion(question.Question, null, null, official.Id, dbQuestions, questionCounts);
+                    placements.Add(new OfficialExamQuestionData(
+                        dbQuestion.Id, question.Number, question.PartNumber, question.IsReserve, question.IsAnnulled, question.CaseCode, question.OutdatedNote));
+                }
+
+                changed |= official.SetQuestions(placements);
+
+                if (isNew)
+                {
+                    counts.Created++;
+                }
+                else
+                {
+                    if (changed)
+                    {
+                        counts.Updated++;
+                    }
+
+                    if (!official.IsActive)
+                    {
+                        official.Activate();
+                        counts.Reactivated++;
+                    }
+                }
+            }
+            catch (DomainRuleException ex)
+            {
+                throw new ContentImportException($"No se puede importar el examen oficial '{item.Slug}': {ex.Message} [{ex.Code}]", ex);
+            }
+        }
+
+        var slugs = content.OfficialExamItems.Select(o => o.Slug).ToHashSet(StringComparer.Ordinal);
+        var examOfficialExams = dbOfficialExams.Where(o => o.ExamId == exam.Id).ToList();
+        foreach (var official in examOfficialExams.Where(o => o.IsActive && !slugs.Contains(o.Slug)))
+        {
+            official.Deactivate();
+            counts.Deactivated++;
+        }
+
+        // Questions of this exam's official exams (including the ones no longer in the content) that are gone from the content.
+        var officialIds = examOfficialExams.Select(o => o.Id).ToHashSet();
+        var contentKeys = content.OfficialExamItems.SelectMany(o => o.Questions).Select(q => q.Question.Key).ToHashSet(StringComparer.Ordinal);
+        foreach (var question in dbQuestions.Values.Where(q => q.IsActive
+            && q.OfficialExamId is { } ownerId
+            && officialIds.Contains(ownerId)
+            && !contentKeys.Contains(q.Key)))
+        {
+            question.Deactivate();
+            questionCounts.Deactivated++;
+        }
     }
 
     /// <summary>Upserts the exercises by number. Exercises no longer in the file are deleted (counted as Deactivated): nothing references them.</summary>
@@ -256,31 +368,43 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         return ids;
     }
 
-    private void UpsertQuestion(QuestionContent content, Guid? topicId, Guid? practicalCaseId, Dictionary<string, Question> dbQuestions, Counter counts)
+    private Question UpsertQuestion(
+        QuestionContent content,
+        Guid? topicId,
+        Guid? practicalCaseId,
+        Guid? officialExamId,
+        Dictionary<string, Question> dbQuestions,
+        Counter counts)
     {
         var options = content.Options;
         if (!dbQuestions.TryGetValue(content.Key, out var question))
         {
-            question = practicalCaseId is { } caseId
-                ? Question.CreateForPracticalCase(caseId, content.Key, content.Statement, content.Explanation, content.LegalReference, options)
-                : Question.Create(topicId!.Value, content.Key, content.Statement, content.Explanation, content.LegalReference, options);
+            question = officialExamId is { } examId
+                ? Question.CreateForOfficialExam(examId, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn)
+                : practicalCaseId is { } caseId
+                    ? Question.CreateForPracticalCase(caseId, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn)
+                    : Question.Create(topicId!.Value, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn);
             db.Questions.Add(question);
             dbQuestions[content.Key] = question;
             counts.Created++;
-            return;
+            return question;
         }
 
-        if (!SameQuestion(question, topicId, practicalCaseId, content))
+        if (!SameQuestion(question, topicId, practicalCaseId, officialExamId, content))
         {
             try
             {
-                if (practicalCaseId is { } caseId)
+                if (officialExamId is { } examId)
                 {
-                    question.UpdateForPracticalCase(caseId, content.Statement, content.Explanation, content.LegalReference, options);
+                    question.UpdateForOfficialExam(examId, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn);
+                }
+                else if (practicalCaseId is { } caseId)
+                {
+                    question.UpdateForPracticalCase(caseId, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn);
                 }
                 else
                 {
-                    question.Update(topicId!.Value, content.Statement, content.Explanation, content.LegalReference, options);
+                    question.Update(topicId!.Value, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn);
                 }
             }
             catch (DomainRuleException ex)
@@ -296,6 +420,8 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             question.Activate();
             counts.Reactivated++;
         }
+
+        return question;
     }
 
     private static bool SamePracticalCase(PracticalCase practicalCase, Guid examId, PracticalCaseContent content)

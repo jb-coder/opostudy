@@ -183,4 +183,22 @@ public sealed class MockExamAttemptTests
     {
         NewMockExam().BlankCount.ShouldBe(0);
     }
+
+    [Fact]
+    public void Submit_WithConfidences_StoresThemOnlyOnAnsweredQuestions()
+    {
+        var attempt = NewMockExam();
+        var selections = new Dictionary<Guid, Guid> { [_q1.Id] = Option(_q1, 0), [_q2.Id] = Option(_q2, 0) };
+        var confidences = new Dictionary<Guid, AnswerConfidence>
+        {
+            [_q1.Id] = AnswerConfidence.Sure,
+            [_q3.Id] = AnswerConfidence.Unsure,
+        };
+
+        attempt.Submit([_q1, _q2, _q3], selections, Now.AddMinutes(1), confidences);
+
+        attempt.Answers.Single(a => a.QuestionId == _q1.Id).Confidence.ShouldBe(AnswerConfidence.Sure);
+        attempt.Answers.Single(a => a.QuestionId == _q2.Id).Confidence.ShouldBeNull();
+        attempt.Answers.Single(a => a.QuestionId == _q3.Id).Confidence.ShouldBeNull();
+    }
 }

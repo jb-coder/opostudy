@@ -81,6 +81,9 @@ public static class MockExamTexts
     public static string Announcement(int minutesLeft) =>
         minutesLeft == 1 ? "Queda 1 minuto" : $"Quedan {minutesLeft} minutos";
 
+    /// <summary>Legend of the question index tiles (mock and official exams).</summary>
+    public const string IndexLegend = "Rellena: respondida. Con «?»: dudosa. Con marco: pregunta actual.";
+
     public static string Position(int number, int total) => $"Pregunta {number} de {total}";
 
     public static string Answered(int answered, int total) =>
@@ -95,6 +98,22 @@ public static class MockExamTexts
 
     public static string Breakdown(int correct, int incorrect, int blank) =>
         $"{correct} {(correct == 1 ? "acierto" : "aciertos")} · {incorrect} {(incorrect == 1 ? "fallo" : "fallos")} · {blank} en blanco";
+
+    /// <summary>"Dudosas respondidas: 6 (4 bien, 2 mal)"; singular when there is one.</summary>
+    public static string UnsureAnswered(int correct, int incorrect)
+    {
+        var total = correct + incorrect;
+        var label = total == 1 ? "Dudosa respondida" : "Dudosas respondidas";
+        return $"{label}: {total} ({correct} bien, {incorrect} mal)";
+    }
+
+    /// <summary>What risking on the unsure questions did to the score, with 2 decimals in es-ES.</summary>
+    public static string RiskEffect(decimal effect) => effect switch
+    {
+        > 0 => $"Arriesgar en las dudosas te dio +{effect.ToString("0.00", Culture)} puntos",
+        < 0 => $"Arriesgar en las dudosas te quitó {(-effect).ToString("0.00", Culture)} puntos",
+        _ => "Arriesgar en las dudosas no cambió tu nota",
+    };
 
     public static string NetCalculation(int correct, int incorrect, decimal penaltyRatio)
     {

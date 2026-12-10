@@ -10,7 +10,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 /// </summary>
 public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposable
 {
-    private const int CurrentVersion = 3;
+    private const int CurrentVersion = 5;
 
     // pending_answers.synced = 1 marks answers the server already has (adopted from an online quiz, or sent already);
     // they are kept only to know what was answered and are never sent again.
@@ -66,6 +66,26 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
             question_id TEXT NOT NULL,
             PRIMARY KEY (user_id, exam_id, question_id));
         """;
+
+    private const string SchemaV4 = """
+        CREATE TABLE IF NOT EXISTS daily_session_snapshots (
+            user_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            size INTEGER NOT NULL,
+            fetched_at TEXT NOT NULL,
+            PRIMARY KEY (user_id, exam_id));
+        CREATE TABLE IF NOT EXISTS daily_session_items (
+            user_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            position INTEGER NOT NULL,
+            question_id TEXT NOT NULL,
+            topic_id TEXT NOT NULL,
+            source TEXT NOT NULL,
+            PRIMARY KEY (user_id, exam_id, question_id));
+        """;
+
+    // Not in SchemaV1: fresh installs run V1 and then this ALTER, so the column is added exactly once.
+    private const string SchemaV5 = "ALTER TABLE pending_answers ADD COLUMN confidence TEXT NULL;";
 
     private readonly string _connectionString = new SqliteConnectionStringBuilder
     {
@@ -125,6 +145,12 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
 
                 await ExecuteAsync(connection, SchemaV2, cancellationToken, transaction);
                 await ExecuteAsync(connection, SchemaV3, cancellationToken, transaction);
+                await ExecuteAsync(connection, SchemaV4, cancellationToken, transaction);
+                if (version < 5)
+                {
+                    await ExecuteAsync(connection, SchemaV5, cancellationToken, transaction);
+                }
+
                 await ExecuteAsync(connection, $"PRAGMA user_version = {CurrentVersion};", cancellationToken, transaction);
                 await transaction.CommitAsync(cancellationToken);
             }

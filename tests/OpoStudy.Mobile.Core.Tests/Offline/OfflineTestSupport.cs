@@ -52,8 +52,11 @@ internal static class OfflineTestData
                 t,
                 $"Tema {t}",
                 null,
-                [.. Enumerable.Range(1, questionsPerTopic).Select(q => Question(t, q))]))]);
+                [.. Enumerable.Range(1, questionsPerTopic).Select(q => Question(t, q, t == 1 && q == 1 ? FlaggedOn : null))]))]);
     }
+
+    /// <summary>Question 1 of topic 1 in <see cref="Content"/> is under review since this date; the others are not.</summary>
+    public static readonly DateOnly FlaggedOn = new(2026, 12, 1);
 
     public static Guid TopicId(int topic) => new($"22222222-0000-0000-0000-{topic:D12}");
 
@@ -66,12 +69,16 @@ internal static class OfflineTestData
 
     public static Guid WrongOptionId(int topic, int question) => OptionId(topic, question, 1);
 
-    public static OfflineQuestionResponse Question(int topic, int question) => new(
+    public static OfflineQuestionResponse Question(int topic, int question, DateOnly? sourceChangedOn = null) => new(
         QuestionId(topic, question),
         $"Pregunta {topic}.{question}",
         $"Aclaración {topic}.{question}",
         $"Art. {question} de la ley {topic}",
-        [.. Enumerable.Range(1, 3).Select(o => new OfflineOptionResponse(OptionId(topic, question, o), o, $"Opción {o}", o == 2))]);
+        [.. Enumerable.Range(1, 3).Select(o => new OfflineOptionResponse(OptionId(topic, question, o), o, $"Opción {o}", o == 2))],
+        SourceUrl(topic, question),
+        sourceChangedOn);
+
+    public static string SourceUrl(int topic, int question) => $"https://www.boe.es/buscar/act.php?id=BOE-A-2015-{topic}#a{question}";
 
     public static ApiResponse<OfflineContentResponse> ContentResponse(HttpStatusCode status, OfflineContentResponse? content) =>
         new(

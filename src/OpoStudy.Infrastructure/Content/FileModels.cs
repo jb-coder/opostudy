@@ -52,12 +52,71 @@ internal sealed class TopicFileQuestion
     public required IReadOnlyList<TopicFileOption> Options { get; init; }
     public required string Explanation { get; init; }
     public required string LegalReference { get; init; }
+    public string? SourceUrl { get; init; }
+    public DateOnly? SourceVerifiedOn { get; init; }
 }
 
 internal sealed class TopicFileOption
 {
     public required string Text { get; init; }
     public required bool IsCorrect { get; init; }
+}
+
+internal sealed class OfficialExamFile
+{
+    [JsonPropertyName("$schema")]
+    public string? Schema { get; init; }
+
+    public required string Slug { get; init; }
+    public required string Title { get; init; }
+    public required string Organization { get; init; }
+    public required string CallReference { get; init; }
+    public required DateOnly HeldOn { get; init; }
+    public required int DurationMinutes { get; init; }
+    public required decimal PassScore { get; init; }
+    public required IReadOnlyList<OfficialExamFileSource> Sources { get; init; }
+    public required IReadOnlyList<OfficialExamFilePart> Parts { get; init; }
+    public IReadOnlyList<OfficialExamFileCase>? Cases { get; init; }
+    public required IReadOnlyList<OfficialExamFileQuestion> Questions { get; init; }
+}
+
+internal sealed class OfficialExamFileSource
+{
+    public required string Label { get; init; }
+    public required string Url { get; init; }
+}
+
+internal sealed class OfficialExamFilePart
+{
+    public required int Number { get; init; }
+    public required string Title { get; init; }
+    public required int OrdinaryCount { get; init; }
+    public required decimal MaxScore { get; init; }
+    public decimal? PassScore { get; init; }
+    public required int PenaltyDivisor { get; init; }
+}
+
+internal sealed class OfficialExamFileCase
+{
+    public required string Code { get; init; }
+    public required string Title { get; init; }
+    public required string Statement { get; init; }
+}
+
+internal sealed class OfficialExamFileQuestion
+{
+    public required int Number { get; init; }
+    public required int Part { get; init; }
+    public required bool Reserve { get; init; }
+    public required bool Annulled { get; init; }
+    public string? Case { get; init; }
+    public required string Statement { get; init; }
+    public required IReadOnlyList<TopicFileOption> Options { get; init; }
+    public required string Explanation { get; init; }
+    public required string LegalReference { get; init; }
+    public string? SourceUrl { get; init; }
+    public DateOnly? SourceVerifiedOn { get; init; }
+    public string? OutdatedNote { get; init; }
 }
 
 internal sealed class PracticalCaseFile

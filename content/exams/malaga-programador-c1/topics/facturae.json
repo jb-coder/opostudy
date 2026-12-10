@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 10.1.c) se refiere a «otros medios que los interesados hayan comunicado a la Agencia Estatal de Administración Tributaria con carácter previo a su utilización y hayan sido validados por la misma». Exige, pues, comunicación previa, no posterior, y además la validación de la Agencia. La letra c) no se refiere a un pacto con el destinatario ni a una inscripción o aprobación sectorial.",
-      "legalReference": "RD 1619/2012, art. 10.1.c)"
+      "legalReference": "RD 1619/2012, art. 10.1.c)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696#a10"
     },
     {
       "key": "malaga-programador-c1/facturae/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 7.1 exige un mensaje «ajustado al modelo semántico de datos EN16931 del Comité Europeo de Normalización y bajo una de las siguientes sintaxis»: CII, UBL (con las adaptaciones necesarias), «Mensaje EDIFACT de factura» y mensaje Facturae. ASC X12, JSON y ebXML no figuran en esa lista.",
-      "legalReference": "RD 238/2026, art. 7.1"
+      "legalReference": "RD 238/2026, art. 7.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7295#a7"
     },
     {
       "key": "malaga-programador-c1/facturae/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El apartado 2 del anexo I establece que «Dentro del documento de factura electrónica será obligatorio […] informar del órgano gestor, la unidad tramitadora y la oficina contable destinatarios. Y opcionalmente, del órgano proponente.» Por eso el órgano gestor, la oficina contable y la unidad tramitadora son de cumplimentación obligatoria y solo el órgano proponente es opcional.",
-      "legalReference": "Orden HAP/1074/2014, anexo I, apartado 2"
+      "legalReference": "Orden HAP/1074/2014, anexo I, apartado 2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#ani"
     },
     {
       "key": "malaga-programador-c1/facturae/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 5 bis.4 dispone que las facturas con extensiones sectoriales no aprobadas «serán rechazadas por el punto general de entrada de facturas electrónicas al que hayan sido enviadas». La Orden no prevé admitirlas ignorando la extensión, tramitarlas con un requerimiento ni remitirlas para su aprobación. La aprobación de una extensión sectorial se hace por «resolución conjunta […]» (art. 5 bis.3.c)), por un procedimiento distinto de la presentación de la factura.",
-      "legalReference": "Orden HAP/1074/2014, art. 5 bis.4"
+      "legalReference": "Orden HAP/1074/2014, art. 5 bis.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a5bis"
     },
     {
       "key": "malaga-programador-c1/facturae/0005",
@@ -264,7 +268,8 @@
         }
       ],
       "explanation": "La disposición adicional tercera establece que la factura electrónica «será válida y tendrá los mismos efectos tributarios que la factura en soporte papel» y que «podrá ser utilizada como justificante a efectos de permitir la deducibilidad de la operación de conformidad con la normativa de cada tributo». La disposición no prevé que sirva como justificante para una devolución de oficio, una exención ni una compensación de deudas.",
-      "legalReference": "Ley 25/2013, disposición adicional tercera"
+      "legalReference": "Ley 25/2013, disposición adicional tercera",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#datercera"
     },
     {
       "key": "malaga-programador-c1/facturae/0012",
@@ -288,7 +293,8 @@
         }
       ],
       "explanation": "El artículo 5.2.b) dispone que la solicitud del sello electrónico avanzado podrá formularse «bien mediante comparecencia presencial de una persona física que acredite su representación, bien por medios electrónicos mediante el DNI electrónico y la remisión de los documentos que acrediten su poder de representación en formato papel o electrónico». No prevé otros medios electrónicos de solicitud, como el certificado del representante, Cl@ve o la sede electrónica.",
-      "legalReference": "Ley 25/2013, art. 5.2.b)"
+      "legalReference": "Ley 25/2013, art. 5.2.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#a5"
     },
     {
       "key": "malaga-programador-c1/facturae/0013",
@@ -312,7 +318,8 @@
         }
       ],
       "explanation": "El artículo 5 bis.1 define las extensiones como «fragmentos adicionales de información estructurada, añadidos a aquélla, con un esquema propio distinto al de dicha factura». No comparten, por tanto, el esquema de la factura. Tampoco hay un esquema común: las únicas extensiones válidas son las sectoriales, cuya iniciativa corresponde a un sector de actividad (art. 5 bis.2), y no las define el punto general de entrada, sino que las proponen las asociaciones más representativas del sector y se aprueban por resolución conjunta (art. 5 bis.3.a) y c)).",
-      "legalReference": "Orden HAP/1074/2014, art. 5 bis.1"
+      "legalReference": "Orden HAP/1074/2014, art. 5 bis.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a5bis"
     },
     {
       "key": "malaga-programador-c1/facturae/0014",
@@ -336,7 +343,8 @@
         }
       ],
       "explanation": "El artículo 5 bis.3.d) dispone que las extensiones sectoriales aprobadas «se publicarán, con indicación de su fecha de obligatoriedad, que no podrá ser superior a sesenta días desde su fecha de publicación». El límite máximo es, por tanto, de sesenta días: ni treinta días, ni noventa días, ni seis meses.",
-      "legalReference": "Orden HAP/1074/2014, art. 5 bis.3.d)"
+      "legalReference": "Orden HAP/1074/2014, art. 5 bis.3.d)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a5bis"
     },
     {
       "key": "malaga-programador-c1/facturae/0015",
@@ -360,7 +368,8 @@
         }
       ],
       "explanation": "El artículo 5 ter describe la información anexa como «información complementaria a la propia de la factura electrónica que explica, justifica o detalla la información contenida en la misma». No sustituye ni corrige los datos de la factura, ni sirve para validarlos o sellarlos, ni para resumirlos u ordenarlos.",
-      "legalReference": "Orden HAP/1074/2014, art. 5 ter"
+      "legalReference": "Orden HAP/1074/2014, art. 5 ter",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a5ter"
     },
     {
       "key": "malaga-programador-c1/facturae/0016",
@@ -384,7 +393,8 @@
         }
       ],
       "explanation": "El apartado 3 del anexo III define el «esquema de datos explícito» como «El conjunto de datos que el formato de la factura electrónica define explícitamente» y precisa: «Excluye, por tanto, lo que pueda contener cualquier extensión o anexo de la factura electrónica, sea estructurado o no». Los datos que el formato define, sean totales, opcionales u obligatorios, forman parte del esquema explícito.",
-      "legalReference": "Orden HAP/1074/2014, anexo III, apartado 3"
+      "legalReference": "Orden HAP/1074/2014, anexo III, apartado 3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#aniii"
     },
     {
       "key": "malaga-programador-c1/facturae/0017",
@@ -408,7 +418,8 @@
         }
       ],
       "explanation": "El artículo 8.3 dispone que los controles de gestión usuales «deberán permitir crear una pista de auditoría fiable que establezca la necesaria conexión entre la factura y la entrega de bienes o prestación de servicios que la misma documenta». La norma no exige un registro de acceso, una copia de seguridad ni un historial de cambios.",
-      "legalReference": "RD 1619/2012, art. 8.3"
+      "legalReference": "RD 1619/2012, art. 8.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696#a8"
     },
     {
       "key": "malaga-programador-c1/facturae/0018",
@@ -432,7 +443,8 @@
         }
       ],
       "explanation": "El artículo 9.2 establece que «La expedición, transmisión y recepción de la factura electrónica estará condicionada a que su destinatario haya dado su consentimiento, excepto en los supuestos de factura electrónica obligatoria establecidos en el artículo 8 bis». La norma exige el consentimiento del destinatario, no una comunicación a la Administración tributaria, la designación de una plataforma ni un alta censal.",
-      "legalReference": "RD 1619/2012, art. 9.2"
+      "legalReference": "RD 1619/2012, art. 9.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696#a9"
     },
     {
       "key": "malaga-programador-c1/facturae/0019",
@@ -456,7 +468,8 @@
         }
       ],
       "explanation": "El artículo 7.5 dispone que el código único «necesariamente incluirá el número de identificación fiscal del emisor; el número y serie de la factura y la fecha de expedición de la factura». El texto no incluye entre sus componentes la fecha de la operación, el importe ni el número de identificación fiscal del receptor.",
-      "legalReference": "RD 238/2026, art. 7.5"
+      "legalReference": "RD 238/2026, art. 7.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7295#a7"
     },
     {
       "key": "malaga-programador-c1/facturae/0020",
@@ -480,7 +493,8 @@
         }
       ],
       "explanation": "El artículo 3.6 prohíbe que esas facturas incorporen «otros ficheros integrados o embebidos» y añade: «No obstante lo anterior, las facturas electrónicas interconectadas a través de la solución pública de facturación electrónica podrán remitirse junto con la firma electrónica». El artículo 3.4 precisa además que, al quedar a disposición inmediata de la Administración, «no se debe remitir copia fiel de las mismas».",
-      "legalReference": "Orden HAC/1028/2026, art. 3.6"
+      "legalReference": "Orden HAC/1028/2026, art. 3.6",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-20587#a3"
     },
     {
       "key": "malaga-programador-c1/facturae/0021",

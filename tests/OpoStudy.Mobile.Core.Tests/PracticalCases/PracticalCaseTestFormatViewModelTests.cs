@@ -47,7 +47,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
 
     private QuizViewModel CreateQuizSut()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Supuesto padrón" });
         return sut;
     }
@@ -64,7 +64,8 @@ public sealed class PracticalCaseTestFormatViewModelTests
             $"Statement {order}",
             [.. ids.Select((id, i) => new QuizOptionResponse(id, i + 1, $"Option {i + 1}"))],
             feedback,
-            false);
+            false,
+            null);
     }
 
     private QuizResponse CaseQuiz(params QuizQuestionResponse[] questions) =>
@@ -86,7 +87,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
         _api.SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.QuestionId == question.QuestionId), Arg.Any<CancellationToken>())
             .Returns(new AnswerFeedbackResponse(
                 question.QuestionId,
-                new AnswerFeedback(selected, true, selected, "Explanation", "PostgreSQL 17, 7.2"),
+                new AnswerFeedback(selected, true, selected, "Explanation", "PostgreSQL 17, 7.2", null),
                 finished,
                 ok,
                 ko,
@@ -225,7 +226,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
     [Fact]
     public async Task OnAppearingAsync_ResumedPracticalCaseQuizWithAnswers_StartsCollapsed()
     {
-        var done = Question(0, new AnswerFeedback(Guid.NewGuid(), false, Guid.NewGuid(), "Explanation", "Art. 1"));
+        var done = Question(0, new AnswerFeedback(Guid.NewGuid(), false, Guid.NewGuid(), "Explanation", "Art. 1", null));
         _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(CaseQuiz(done, Question(1)));
         var sut = CreateQuizSut();
 
@@ -263,7 +264,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
         sut.IsOffline.ShouldBeFalse();
         sut.IsAnswered.ShouldBeFalse();
         await _offline.Quizzes.DidNotReceive().AdoptAsync(Arg.Any<QuizResponse>(), Arg.Any<string>(), Arg.Any<CancellationToken>());
-        await _offline.Quizzes.DidNotReceive().AnswerAsync(Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+        await _offline.Quizzes.DidNotReceive().AnswerAsync(Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>());
         sut.CaseStatement!.IsExpanded.ShouldBeTrue();
     }
 
@@ -286,7 +287,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
     public async Task OnAppearingAsync_ResumedQuizWithoutTitle_UsesTheTitleOfTheCase()
     {
         _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(CaseQuiz(Question(0)));
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId });
 
         await sut.OnAppearingAsync();

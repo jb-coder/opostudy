@@ -6,6 +6,7 @@
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:content="clr-namespace:OpoStudy.Mobile.Core.Content;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:QuizViewModel"
     Shell.NavBarIsVisible="False"
@@ -113,6 +114,22 @@
                         LineHeight="{StaticResource StatementLineHeight}"
                         Text="{Binding CurrentStatement}" />
 
+                    <!-- Norm changed, question under review: icon and text, not only color -->
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="{StaticResource SpaceS}"
+                        IsVisible="{Binding HasSourceChangeNotice}"
+                        SemanticProperties.Description="{Binding SourceChangeNotice, StringFormat='Aviso: {0}'}">
+                        <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                        <Label Grid.Column="1" Style="{StaticResource CaptionLabel}" Text="{Binding SourceChangeNotice}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Optional confidence, only before answering: tapping an option answers at once -->
+                    <controls:ConfidencePicker
+                        Confidence="{Binding Confidence}"
+                        ToggleCommand="{Binding ToggleConfidenceCommand}"
+                        IsVisible="{Binding CanChooseConfidence}" />
+
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding Options}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:QuizOptionItem">
@@ -175,6 +192,16 @@
                                 <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceS}">
                                     <Label Style="{StaticResource BodyLabel}" Text="{Binding Explanation}" />
                                     <Label Style="{StaticResource CaptionLabel}" Text="{Binding LegalReferenceText}" />
+                                    <Button
+                                        Style="{StaticResource TextButton}"
+                                        HorizontalOptions="Start"
+                                        Padding="0,8"
+                                        Text="{Binding SourceLinkText}"
+                                        Command="{Binding OpenSourceUrlCommand}"
+                                        CommandParameter="{Binding SourceUrl}"
+                                        IsVisible="{Binding HasSourceUrl}"
+                                        SemanticProperties.Description="{Binding SourceLinkDescription}"
+                                        SemanticProperties.Hint="{x:Static content:SourceLinkTexts.Hint}" />
                                 </VerticalStackLayout>
                             </Grid>
                         </VerticalStackLayout>
@@ -232,9 +259,27 @@
                                         </HorizontalStackLayout>
                                         <Label Text="{Binding SelectedAnswerText}" IsVisible="{Binding ShowSelectedAnswer}" />
                                         <Label Text="{Binding CorrectAnswerText}" IsVisible="{Binding ShowCorrectAnswer}" />
+                                        <Grid
+                                            ColumnDefinitions="Auto,*"
+                                            ColumnSpacing="{StaticResource SpaceS}"
+                                            IsVisible="{Binding HasSourceChangeNotice}"
+                                            SemanticProperties.Description="{Binding SourceChangeNotice, StringFormat='Aviso: {0}'}">
+                                            <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                                            <Label Grid.Column="1" Style="{StaticResource CaptionLabel}" Text="{Binding SourceChangeNotice}" VerticalOptions="Center" />
+                                        </Grid>
                                         <VerticalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding ShowDetails}">
                                             <Label Text="{Binding Explanation}" />
                                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding ReferenceText}" />
+                                            <Button
+                                                Style="{StaticResource TextButton}"
+                                                HorizontalOptions="Start"
+                                                Padding="0,8"
+                                                Text="{Binding SourceLinkText}"
+                                                Command="{Binding OpenSourceUrlCommand, Source={RelativeSource AncestorType={x:Type vm:QuizViewModel}}}"
+                                                CommandParameter="{Binding SourceUrl}"
+                                                IsVisible="{Binding HasSourceUrl}"
+                                                SemanticProperties.Description="{Binding SourceLinkDescription}"
+                                                SemanticProperties.Hint="{x:Static content:SourceLinkTexts.Hint}" />
                                         </VerticalStackLayout>
                                     </VerticalStackLayout>
                                 </Border>

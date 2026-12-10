@@ -27,6 +27,7 @@ OpoStudy es una app móvil para repasar oposiciones. Arranca con una sola: Progr
 - El proveedor se configura detrás de `ILlmCorrector`. Al principio es Gemini (free tier); Claude u otros quedan como alternativa, y cambiar es solo cuestión de configuración.
 - Las API keys viven únicamente en el backend.
 - Las correcciones son asíncronas: una tabla hace de cola y el Worker la procesa con `FOR UPDATE SKIP LOCKED`.
+- El Worker consulta cada día la API de datos abiertos del BOE (única llamada saliente a la legislación) y marca las preguntas cuyo artículo ha cambiado (spec 0062).
 - Cada usuario tiene una cuota mensual.
 
 ### Autenticación
@@ -80,6 +81,9 @@ Milestones de GitHub (título y descripción tal como figuran allí):
 | `v0.8.0` | Contenido 2.ª ronda (2.ª parte): tandas 3 a 10 de preguntas por tema |
 | `v0.9.0` | Mejoras antes del despliegue: aviso de versión, informes de fallos, tests personalizados, fecha del examen y limpieza de simulacros |
 | `v0.10.0` | Mejoras de la app: selectores rediseñados, historial de tests y dependencias |
+| `v0.11.0` | Escaparate y entrenador diario: README renovado, exámenes oficiales, sesión «Estudiar hoy», enlaces al BOE, avisos de cambios normativos y estrategia con penalización |
+| `v0.12.0` | Ritmo y repaso: tiempo por pregunta, rehacer tests y configuraciones guardadas, modo tarjeta, FSRS, notas personales y buscador |
+| `v0.13.0` | Supuestos y extras: cuenta atrás y segundo intento en supuestos, widget de Android y fichas de repaso del Bloque I |
 | Sin versión | Despliegue en VPS (Tailscale, Compose, backups, observabilidad) |
 | `v1.0.0` | Producción y publicación en Play Store: dominio, App Check, anuncios y premium |
 | `v1.1.0` | iOS |
@@ -100,9 +104,18 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Opción | `AnswerOption` |
   | Aclaración | `Explanation` |
   | Fuente (referencia legal o técnica) | `LegalReference` |
+  | Enlace a la fuente | `SourceUrl` |
+  | Norma vigilada | `LegalNorm` |
+  | Bloque de la norma | `LegalNormBlock` |
+  | Fecha de modificación de la fuente | `SourceChangedOn` |
+  | Fecha de verificación de la fuente | `SourceVerifiedOn` |
   | Usuario | `User` |
   | Test realizado (intento) | `QuizAttempt` (`Quiz`, para no confundirlo con los tests de código) |
   | Respuesta del usuario | `QuizAnswer` |
+  | Confianza en la respuesta (Seguro, Dudo) | `AnswerConfidence` (`Sure`, `Unsure`) |
+  | Punto de equilibrio de la penalización | `BreakEven` |
+  | Recomendación de estrategia (responder o dejar en blanco) | `GuessingAdvice` (`NoPenalty`, `NotEnoughData`, `Answer`, `LeaveBlank`) |
+  | Efecto de arriesgar en un simulacro | `RiskEffect` |
   | Racha | `Streak` |
   | Objetivo diario | `DailyGoal` |
   | Actividad diaria | `DailyActivity` |
@@ -159,6 +172,20 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Test personalizado (varios temas o solo no vistas) | `QuizAttempt` con `Mode = Custom` |
   | Pregunta vista (ya respondida alguna vez por el usuario) | `AnsweredQuestion` |
   | Pregunta no vista | `UnseenQuestion` (filtro `UnseenOnly`) |
+  | Sesión «Estudiar hoy» (la del día, compuesta por prioridad) | `DailySession` (`QuizAttempt` con `Mode = DailySession`) |
+  | Categoría (de una pregunta en la sesión) | `DailySessionSource` (`Due`, `Mistake`, `Unseen`, `Practice`) |
+  | Refuerzo (pregunta ya vista de un tema flojo) | `Practice` |
+  | Examen oficial (de una convocatoria anterior) | `OfficialExam` |
+  | Parte (de un examen oficial) | `OfficialExamPart` |
+  | Supuesto (de un examen oficial) | `OfficialExamCase` |
+  | Fuente (del examen oficial) | `OfficialExamSource` |
+  | Pregunta de reserva | `IsReserve` |
+  | Pregunta anulada | `IsAnnulled` |
+  | Pregunta evaluable | `Evaluable` |
+  | Reserva no usada | `UnusedReserve` |
+  | Aviso de cambio normativo | `OutdatedNote` |
+  | Intento de examen oficial | `QuizAttempt` con `Mode = OfficialExam` |
+  | Mejor intento | `BestAttempt` |
 
 ### Calidad
 - **Tests**:

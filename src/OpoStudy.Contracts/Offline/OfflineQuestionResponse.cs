@@ -6,4 +6,6 @@ public sealed record OfflineQuestionResponse(
     string Statement,
     string Explanation,
     string LegalReference,
-    IReadOnlyList<OfflineOptionResponse> Options);
+    IReadOnlyList<OfflineOptionResponse> Options,
+    string? SourceUrl,
+    DateOnly? SourceChangedOn);

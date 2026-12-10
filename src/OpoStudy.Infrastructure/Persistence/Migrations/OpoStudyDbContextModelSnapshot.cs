@@ -18,7 +18,7 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -118,6 +118,116 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_exam_exercises_exam_id_number");
 
                     b.ToTable("exam_exercises", (string)null);
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Exams.OfficialExam", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("CallReference")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("call_reference");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("duration_minutes");
+
+                    b.Property<Guid>("ExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("exam_id");
+
+                    b.Property<DateOnly>("HeldOn")
+                        .HasColumnType("date")
+                        .HasColumnName("held_on");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Organization")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("organization");
+
+                    b.Property<decimal>("PassScore")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("numeric(6,2)")
+                        .HasColumnName("pass_score");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("slug");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("title");
+
+                    b.HasKey("Id")
+                        .HasName("pk_official_exams");
+
+                    b.HasIndex("ExamId", "Slug")
+                        .IsUnique()
+                        .HasDatabaseName("ix_official_exams_exam_id_slug");
+
+                    b.ToTable("official_exams", (string)null);
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Exams.OfficialExamQuestion", b =>
+                {
+                    b.Property<Guid>("OfficialExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("official_exam_id");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<string>("CaseCode")
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("case_code");
+
+                    b.Property<bool>("IsAnnulled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_annulled");
+
+                    b.Property<bool>("IsReserve")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_reserve");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("integer")
+                        .HasColumnName("number");
+
+                    b.Property<string>("OutdatedNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("outdated_note");
+
+                    b.Property<int>("PartNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_number");
+
+                    b.HasKey("OfficialExamId", "QuestionId")
+                        .HasName("pk_official_exam_questions");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_official_exam_questions_question_id");
+
+                    b.HasIndex("OfficialExamId", "Number")
+                        .IsUnique()
+                        .HasDatabaseName("ix_official_exam_questions_official_exam_id_number");
+
+                    b.ToTable("official_exam_questions", (string)null);
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Exams.Topic", b =>
@@ -318,6 +428,49 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("grading_answers", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.LegalNorms.LegalNorm", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("CheckedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("checked_at");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_legal_norms");
+
+                    b.ToTable("legal_norms", (string)null);
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.LegalNorms.LegalNormBlock", b =>
+                {
+                    b.Property<string>("NormId")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("norm_id");
+
+                    b.Property<string>("BlockId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("block_id");
+
+                    b.Property<DateOnly>("UpdatedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("updated_on");
+
+                    b.HasKey("NormId", "BlockId")
+                        .HasName("pk_legal_norm_blocks");
+
+                    b.ToTable("legal_norm_blocks", (string)null);
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.PracticalCases.PracticalCase", b =>
                 {
                     b.Property<Guid>("Id")
@@ -480,9 +633,26 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(300)")
                         .HasColumnName("legal_reference");
 
+                    b.Property<Guid?>("OfficialExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("official_exam_id");
+
                     b.Property<Guid?>("PracticalCaseId")
                         .HasColumnType("uuid")
                         .HasColumnName("practical_case_id");
+
+                    b.Property<DateOnly?>("SourceChangedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("source_changed_on");
+
+                    b.Property<string>("SourceUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("source_url");
+
+                    b.Property<DateOnly?>("SourceVerifiedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("source_verified_on");
 
                     b.Property<string>("Statement")
                         .IsRequired()
@@ -501,15 +671,22 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_questions_key");
 
+                    b.HasIndex("OfficialExamId")
+                        .HasDatabaseName("ix_questions_official_exam_id");
+
                     b.HasIndex("PracticalCaseId")
                         .HasDatabaseName("ix_questions_practical_case_id");
+
+                    b.HasIndex("SourceChangedOn")
+                        .HasDatabaseName("ix_questions_source_changed_on")
+                        .HasFilter("source_changed_on IS NOT NULL");
 
                     b.HasIndex("TopicId")
                         .HasDatabaseName("ix_questions_topic_id");
 
                     b.ToTable("questions", null, t =>
                         {
-                            t.HasCheckConstraint("ck_questions_owner", "(topic_id IS NULL) <> (practical_case_id IS NULL)");
+                            t.HasCheckConstraint("ck_questions_owner", "num_nonnulls(topic_id, practical_case_id, official_exam_id) = 1");
                         });
                 });
 
@@ -602,6 +779,11 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("answered_at");
 
+                    b.Property<string>("Confidence")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("confidence");
+
                     b.Property<bool?>("IsCorrect")
                         .HasColumnType("boolean")
                         .HasColumnName("is_correct");
@@ -653,6 +835,18 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("mode");
+
+                    b.Property<TimeSpan?>("OfficialExamDuration")
+                        .HasColumnType("interval")
+                        .HasColumnName("official_exam_duration");
+
+                    b.Property<Guid?>("OfficialExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("official_exam_id");
+
+                    b.Property<bool?>("OfficialExamPassed")
+                        .HasColumnType("boolean")
+                        .HasColumnName("official_exam_passed");
 
                     b.Property<Guid?>("PracticalCaseId")
                         .HasColumnType("uuid")
@@ -726,6 +920,9 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ExamId")
                         .HasDatabaseName("ix_quiz_attempts_exam_id");
+
+                    b.HasIndex("OfficialExamId")
+                        .HasDatabaseName("ix_quiz_attempts_official_exam_id");
 
                     b.HasIndex("PracticalCaseId")
                         .HasDatabaseName("ix_quiz_attempts_practical_case_id");
@@ -956,6 +1153,130 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_exam_exercises_exams_exam_id");
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Exams.OfficialExam", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Exams.Exam", null)
+                        .WithMany()
+                        .HasForeignKey("ExamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_official_exams_exams_exam_id");
+
+                    b.OwnsMany("OpoStudy.Domain.Exams.OfficialExamCase", "Cases", b1 =>
+                        {
+                            b1.Property<Guid>("OfficialExamId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<string>("Code")
+                                .IsRequired();
+
+                            b1.Property<string>("Statement")
+                                .IsRequired();
+
+                            b1.Property<string>("Title")
+                                .IsRequired();
+
+                            b1.HasKey("OfficialExamId", "__synthesizedOrdinal")
+                                .HasName("pk_official_exams");
+
+                            b1.ToTable("official_exams");
+
+                            b1
+                                .ToJson("cases")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OfficialExamId")
+                                .HasConstraintName("fk_official_exams_official_exams_official_exam_id");
+                        });
+
+                    b.OwnsMany("OpoStudy.Domain.Exams.OfficialExamPart", "Parts", b1 =>
+                        {
+                            b1.Property<Guid>("OfficialExamId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<decimal>("MaxScore");
+
+                            b1.Property<int>("Number");
+
+                            b1.Property<int>("OrdinaryCount");
+
+                            b1.Property<decimal?>("PassScore");
+
+                            b1.Property<int>("PenaltyDivisor");
+
+                            b1.Property<string>("Title")
+                                .IsRequired();
+
+                            b1.HasKey("OfficialExamId", "__synthesizedOrdinal")
+                                .HasName("pk_official_exams");
+
+                            b1.ToTable("official_exams");
+
+                            b1
+                                .ToJson("parts")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OfficialExamId")
+                                .HasConstraintName("fk_official_exams_official_exams_official_exam_id");
+                        });
+
+                    b.OwnsMany("OpoStudy.Domain.Exams.OfficialExamSource", "Sources", b1 =>
+                        {
+                            b1.Property<Guid>("OfficialExamId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<string>("Label")
+                                .IsRequired();
+
+                            b1.Property<string>("Url")
+                                .IsRequired();
+
+                            b1.HasKey("OfficialExamId", "__synthesizedOrdinal")
+                                .HasName("pk_official_exams");
+
+                            b1.ToTable("official_exams");
+
+                            b1
+                                .ToJson("sources")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OfficialExamId")
+                                .HasConstraintName("fk_official_exams_official_exams_official_exam_id");
+                        });
+
+                    b.Navigation("Cases");
+
+                    b.Navigation("Parts");
+
+                    b.Navigation("Sources");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Exams.OfficialExamQuestion", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Exams.OfficialExam", null)
+                        .WithMany("Questions")
+                        .HasForeignKey("OfficialExamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_official_exam_questions_official_exams_official_exam_id");
+
+                    b.HasOne("OpoStudy.Domain.Questions.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_official_exam_questions_questions_question_id");
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Exams.Topic", b =>
                 {
                     b.HasOne("OpoStudy.Domain.Exams.Exam", null)
@@ -1023,6 +1344,16 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.Navigation("Criteria");
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.LegalNorms.LegalNormBlock", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.LegalNorms.LegalNorm", null)
+                        .WithMany("Blocks")
+                        .HasForeignKey("NormId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_legal_norm_blocks_legal_norms_norm_id");
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.PracticalCases.PracticalCase", b =>
                 {
                     b.HasOne("OpoStudy.Domain.Exams.Exam", null)
@@ -1083,6 +1414,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("OpoStudy.Domain.Questions.Question", b =>
                 {
+                    b.HasOne("OpoStudy.Domain.Exams.OfficialExam", null)
+                        .WithMany()
+                        .HasForeignKey("OfficialExamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_questions_official_exams_official_exam_id");
+
                     b.HasOne("OpoStudy.Domain.PracticalCases.PracticalCase", null)
                         .WithMany()
                         .HasForeignKey("PracticalCaseId")
@@ -1162,6 +1499,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_quiz_attempts_exams_exam_id");
 
+                    b.HasOne("OpoStudy.Domain.Exams.OfficialExam", null)
+                        .WithMany()
+                        .HasForeignKey("OfficialExamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_quiz_attempts_official_exams_official_exam_id");
+
                     b.HasOne("OpoStudy.Domain.PracticalCases.PracticalCase", null)
                         .WithMany()
                         .HasForeignKey("PracticalCaseId")
@@ -1235,9 +1578,19 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_users_exams_active_exam_id");
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Exams.OfficialExam", b =>
+                {
+                    b.Navigation("Questions");
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Gradings.Grading", b =>
                 {
                     b.Navigation("Answers");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.LegalNorms.LegalNorm", b =>
+                {
+                    b.Navigation("Blocks");
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.PracticalCases.PracticalCase", b =>

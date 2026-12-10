@@ -3,11 +3,13 @@ using Microsoft.Extensions.Options;
 
 using OpoStudy.Api.Authentication;
 using OpoStudy.Api.Errors;
+using OpoStudy.Api.Features.DailySessions;
 using OpoStudy.Api.Features.Exams;
 using OpoStudy.Api.Features.Gradings;
 using OpoStudy.Api.Features.PracticalCases;
 using OpoStudy.Api.Features.Progress;
 using OpoStudy.Api.Features.MockExams;
+using OpoStudy.Api.Features.OfficialExams;
 using OpoStudy.Api.Features.Quizzes;
 using OpoStudy.Api.Features.Questions;
 using OpoStudy.Api.Features.Reviews;
@@ -77,10 +79,12 @@ api.MapQuizzesEndpoints();
 api.MapReviewsEndpoints();
 api.MapQuestionsEndpoints();
 api.MapMockExamsEndpoints();
+api.MapOfficialExamsEndpoints();
 api.MapProgressEndpoints();
 api.MapGradingsEndpoints();
 api.MapStatsEndpoints();
 api.MapStudyPlansEndpoints();
+api.MapDailySessionsEndpoints();
 
 app.Run();
 

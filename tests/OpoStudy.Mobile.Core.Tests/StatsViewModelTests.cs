@@ -99,10 +99,14 @@ public sealed class StatsViewModelTests
                 [
                     new CaseScoreResponse(Guid.NewGuid(), "Caso A", new DateTimeOffset(2026, 11, 1, 10, 0, 0, TimeSpan.Zero), 10m, 25, 40m),
                     new CaseScoreResponse(Guid.NewGuid(), "Caso A", new DateTimeOffset(2026, 11, 9, 10, 0, 0, TimeSpan.Zero), 18.5m, 25, 74m),
-                ]));
+                ]),
+            NoConfidence());
+
+    private static ConfidenceStatsResponse NoConfidence() =>
+        new(0, 0, 0, 0, null, null, null, "NotEnoughData");
 
     private static StatsResponse EmptyStats() =>
-        new(ExamA.Id, new QuizStatsResponse(0, 0, 0, 12, []), new PracticalCaseStatsResponse(0, null, [], []));
+        new(ExamA.Id, new QuizStatsResponse(0, 0, 0, 12, []), new PracticalCaseStatsResponse(0, null, [], []), NoConfidence());
 
     private static ActivityResponse Activity(DateOnly? today = null, params DayActivityResponse[] days) =>
         new(today ?? Today, 10, days);
@@ -222,6 +226,19 @@ public sealed class StatsViewModelTests
         sut.ShowNoGradings.ShouldBeTrue();
         sut.ShowNoAnswers.ShouldBeFalse();
         sut.HasScores.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_StatsWithoutConfidenceFromOlderApi_ShowsTheConfidenceEmptyState()
+    {
+        _api.GetStatsAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(FullStats() with { Confidence = null! });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasConfidenceData.ShouldBeFalse();
+        sut.ShowConfidenceEmpty.ShouldBeTrue();
+        sut.HasStats.ShouldBeTrue();
     }
 
     [Fact]
@@ -1256,5 +1273,37 @@ public sealed class StatsViewModelTests
         item.SeenText.ShouldBe("2/4 vistas");
         item.LevelText.ShouldBe("Baja");
         item.Coverage.ShouldBe(0.5);
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_StatsWithoutConfidence_ShowsTheHintInsteadOfRows()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>()).Returns(FullStats());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasConfidenceData.ShouldBeFalse();
+        sut.ShowConfidenceEmpty.ShouldBeTrue();
+        sut.HasAdviceText.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_StatsWithConfidence_ShowsRowsPenaltyAndAdvice()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>())
+            .Returns(FullStats() with { Confidence = new ConfidenceStatsResponse(120, 103, 35, 14, 0.33m, 24.8m, -0.6m, "LeaveBlank") });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasConfidenceData.ShouldBeTrue();
+        sut.SureRowText.ShouldBe("Cuando estás seguro: 86 % de acierto (120)");
+        sut.UnsureRowText.ShouldBe("Cuando dudas: 40 % de acierto (35)");
+        sut.PenaltyText.ShouldBe("Cada fallo resta 0,33 aciertos: arriesgar compensa si aciertas más del 25 %.");
+        sut.AdviceText.ShouldBe("Te compensa dejar en blanco las dudosas: de cada 10 que respondes, pierdes 0,6 aciertos netos.");
+        sut.ConfidenceDescription.ShouldContain("Cuando dudas");
     }
 }

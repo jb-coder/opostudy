@@ -1,5 +1,6 @@
 using System.Text.Json;
 
+using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
 
@@ -61,5 +62,45 @@ public sealed class OfflineJsonContextTests
         var response = JsonSerializer.Deserialize(json, ApiJsonContext.Default.SyncQuizResponse);
 
         response.ShouldBe(new SyncQuizResponse(quizId, 2, 1, 0, 15, true));
+    }
+
+    [Fact]
+    public void DailySessionResponse_Deserialize_MapsEverything()
+    {
+        const string json = """
+            {"examId":"11111111-1111-1111-1111-111111111111","today":"2026-11-20","size":10,"questionCount":3,"dueCount":1,"mistakeCount":1,"unseenCount":1,"practiceCount":0,"dailyGoal":10,"answeredToday":4,"goalMetToday":false,
+            "items":[{"questionId":"22222222-2222-2222-2222-222222222222","topicId":"33333333-3333-3333-3333-333333333333","source":"Due"}]}
+            """;
+
+        var session = JsonSerializer.Deserialize(json, ApiJsonContext.Default.DailySessionResponse);
+
+        session.ShouldNotBeNull();
+        session.Today.ShouldBe(new DateOnly(2026, 11, 20));
+        (session.Size, session.QuestionCount, session.DueCount, session.AnsweredToday).ShouldBe((10, 3, 1, 4));
+        session.Items.Single().Source.ShouldBe("Due");
+    }
+
+    [Fact]
+    public void DailySessionResponse_RoundTrip_KeepsTheItems()
+    {
+        var session = new DailySessionResponse(
+            Guid.NewGuid(),
+            new DateOnly(2026, 11, 20),
+            5,
+            1,
+            0,
+            0,
+            0,
+            1,
+            10,
+            0,
+            false,
+            [new DailySessionItemResponse(Guid.NewGuid(), Guid.NewGuid(), "Practice")]);
+
+        var back = JsonSerializer.Deserialize(JsonSerializer.Serialize(session, ApiJsonContext.Default.DailySessionResponse), ApiJsonContext.Default.DailySessionResponse);
+
+        back.ShouldNotBeNull();
+        back.Items.ShouldBe(session.Items);
+        back.PracticeCount.ShouldBe(1);
     }
 }

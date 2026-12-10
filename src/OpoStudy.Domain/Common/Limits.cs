@@ -39,6 +39,25 @@ public static class Limits
     public const int MaxMockExamMinutes = 240;
     public const int MaxMockExamScore = 100;
 
+    public const int CallReference = 500;
+    public const int SourceLabel = 100;
+    public const int SourceUrl = 500;
+    public const int LegalNormId = 30;
+    public const int LegalNormBlockId = 50;
+    public const int PartTitle = 100;
+    public const int CaseCode = 5;
+    public const int OutdatedNote = 1000;
+    public const int MaxOfficialExamSources = 10;
+    public const int MaxOfficialExamParts = 5;
+    public const int MaxOfficialExamPartQuestions = 200;
+    public const int MaxOfficialExamPartScore = 1000;
+    public const int MaxOfficialExamPenaltyDivisor = 10;
+    public const int MaxOfficialExamQuestionNumber = 999;
+    public const int MaxOfficialExamMinutes = 240;
+
+    /// <summary>Most questions of an official exam (ordinary plus reserve); an official exam attempt is not limited by <see cref="MaxQuestionsPerQuiz"/>.</summary>
+    public const int MaxOfficialExamQuestions = 200;
+
     public const int TimeZone = 64;
     public const int MinDailyGoal = 5;
     public const int MaxDailyGoal = 100;

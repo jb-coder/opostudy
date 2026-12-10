@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 140 establece que «los Alcaldes serán elegidos por los Concejales o por los vecinos». Lo que el precepto exige que se haga por sufragio universal, igual, libre, directo y secreto es la elección de los Concejales por los vecinos, no la del Alcalde, por lo que las opciones que limitan la elección a uno solo de los dos procedimientos son incorrectas. El concejo abierto aparece en el artículo solo para remitir a la ley sus condiciones, no como único caso de elección del Alcalde por los vecinos.",
-      "legalReference": "CE, art. 140"
+      "legalReference": "CE, art. 140",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a140"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 141.1 dispone que «cualquier alteración de los límites provinciales habrá de ser aprobada por las Cortes Generales mediante ley orgánica». No basta una ley ordinaria ni un real decreto, y la competencia no corresponde al Parlamento de la Comunidad Autónoma, sino a las Cortes Generales.",
-      "legalReference": "CE, art. 141.1"
+      "legalReference": "CE, art. 141.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a141"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "Entre las potestades y prerrogativas que el artículo 4.1 atribuye en todo caso a los municipios, las provincias y las islas figuran las potestades reglamentaria y de autoorganización (letra a), la potestad de programación o planificación (letra c) y la potestad de revisión de oficio de sus actos y acuerdos (letra g). La potestad legislativa no aparece en ninguna de las letras a) a h) de ese apartado, por lo que es la única opción que NO les corresponde según este artículo.",
-      "legalReference": "Ley 7/1985, art. 4.1"
+      "legalReference": "Ley 7/1985, art. 4.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a4"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 20.1.b) señala que «la Junta de Gobierno Local existe en todos los municipios con población superior a 5.000 habitantes y en los de menos, cuando así lo disponga su reglamento orgánico o así lo acuerde el Pleno de su ayuntamiento». Los tramos de 20.000 y 50.000 habitantes son los que el artículo 26.1 utiliza para otros servicios mínimos, y el de 1.000 habitantes es el del artículo 36.1.b) para garantizar los servicios de secretaría e intervención; ninguno de ellos rige la existencia de la Junta de Gobierno Local.",
-      "legalReference": "Ley 7/1985, art. 20.1.b)"
+      "legalReference": "Ley 7/1985, art. 20.1.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a20"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El artículo 22.2.d) atribuye al Pleno «la aprobación del reglamento orgánico y de las ordenanzas». Dictar bandos (art. 21.1.e), aprobar la oferta de empleo público (art. 21.1.g) y ejercer la jefatura de la Policía Municipal (art. 21.1.i) son atribuciones del Alcalde.",
-      "legalReference": "Ley 7/1985, art. 22.2.d)"
+      "legalReference": "Ley 7/1985, art. 22.2.d)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a22"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0006",
@@ -144,7 +149,8 @@
         }
       ],
       "explanation": "El artículo 26.1.c) dispone que «en los Municipios con población superior a 20.000 habitantes, además» de los servicios anteriores, deben prestar «protección civil, evaluación e información de situaciones de necesidad social y la atención inmediata a personas en situación o riesgo de exclusión social, prevención y extinción de incendios e instalaciones deportivas de uso público». La protección civil no figura entre los servicios exigidos en todos los Municipios (letra a); el tramo de 5.000 habitantes (letra b) añade parque público, biblioteca pública y tratamiento de residuos, y el de 50.000 (letra d) añade el transporte colectivo urbano de viajeros y el medio ambiente urbano.",
-      "legalReference": "Ley 7/1985, art. 26.1.c)"
+      "legalReference": "Ley 7/1985, art. 26.1.c)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a26"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0007",
@@ -168,7 +174,8 @@
         }
       ],
       "explanation": "El artículo 27.1 establece que la delegación «deberá determinar el alcance, contenido, condiciones y duración de ésta, que no podrá ser inferior a cinco años». Por tanto, una duración de uno, dos o tres años no cumple el mínimo legal.",
-      "legalReference": "Ley 7/1985, art. 27.1"
+      "legalReference": "Ley 7/1985, art. 27.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a27"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0008",
@@ -192,7 +199,8 @@
         }
       ],
       "explanation": "El artículo 33.2.d) atribuye al Pleno «la aprobación de los planes de carácter provincial». Dirigir el gobierno y la administración de la provincia (art. 34.1.a), desempeñar la jefatura superior de todo el personal (art. 34.1.h) y nombrar a los Vicepresidentes (art. 34.3) corresponden al Presidente de la Diputación.",
-      "legalReference": "Ley 7/1985, art. 33.2.d)"
+      "legalReference": "Ley 7/1985, art. 33.2.d)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a33"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0009",
@@ -216,7 +224,8 @@
         }
       ],
       "explanation": "El artículo 36.1.b) señala que, en su asistencia y cooperación a los Municipios, la Diputación «en todo caso garantizará en los municipios de menos de 1.000 habitantes la prestación de los servicios de secretaría e intervención». Los tramos de 5.000 y 20.000 habitantes aparecen en el artículo 36.1.c) para el tratamiento de residuos y para la prevención y extinción de incendios, respectivamente, y el de 50.000 habitantes es un tramo del artículo 26.1.d) para servicios mínimos municipales.",
-      "legalReference": "Ley 7/1985, art. 36.1.b)"
+      "legalReference": "Ley 7/1985, art. 36.1.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a36"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0010",
@@ -240,7 +249,8 @@
         }
       ],
       "explanation": "El artículo 35.1 dispone que la Junta de Gobierno «se integra por el Presidente y un número de Diputados no superior al tercio del número legal de los mismos, nombrados y separados libremente por aquél, dando cuenta al Pleno». Por tanto, ni la mitad ni los dos tercios ni un cuarto son el límite legal.",
-      "legalReference": "Ley 7/1985, art. 35.1"
+      "legalReference": "Ley 7/1985, art. 35.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a35"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0011",
@@ -264,7 +274,8 @@
         }
       ],
       "explanation": "El artículo 141.2 dispone que «El gobierno y la administración autónoma de las provincias estarán encomendados a Diputaciones u otras Corporaciones de carácter representativo». Ni los órganos periféricos del Gobierno, ni los Gobiernos autonómicos, ni las Mancomunidades son los órganos a los que el precepto encomienda ese gobierno y administración.",
-      "legalReference": "CE, art. 141.2"
+      "legalReference": "CE, art. 141.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a141"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0012",
@@ -288,7 +299,8 @@
         }
       ],
       "explanation": "El artículo 142 establece que las Haciendas locales «se nutrirán fundamentalmente de tributos propios y de participación en los del Estado y de las Comunidades Autónomas». Las demás opciones sustituyen los tributos propios por otras fuentes, o refieren la participación a tributos de la Unión Europea o a ingresos patrimoniales, que el precepto no menciona.",
-      "legalReference": "CE, art. 142"
+      "legalReference": "CE, art. 142",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a142"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0013",
@@ -312,7 +324,8 @@
         }
       ],
       "explanation": "El artículo 3.2 señala que «Gozan, asimismo, de la condición de Entidades Locales» las Comarcas u otras entidades que agrupen varios Municipios (letra a), «Las Áreas Metropolitanas» (letra b) y las Mancomunidades de Municipios (letra c). Los organismos autónomos, las sociedades mercantiles y las entidades públicas empresariales no figuran en esa enumeración.",
-      "legalReference": "Ley 7/1985, art. 3.2.b)"
+      "legalReference": "Ley 7/1985, art. 3.2.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a3"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0014",
@@ -336,7 +349,8 @@
         }
       ],
       "explanation": "El artículo 7.3 dispone que las competencias delegadas «preverán técnicas de dirección y control de oportunidad y eficiencia». Ninguna de las otras parejas de criterios es la que recoge el precepto.",
-      "legalReference": "Ley 7/1985, art. 7.3"
+      "legalReference": "Ley 7/1985, art. 7.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a7"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0015",
@@ -360,7 +374,8 @@
         }
       ],
       "explanation": "El artículo 13.4 establece que «El nuevo municipio resultante de la fusión no podrá segregarse hasta transcurridos diez años desde la adopción del convenio de fusión». Cualquier otro plazo es incorrecto.",
-      "legalReference": "Ley 7/1985, art. 13.4"
+      "legalReference": "Ley 7/1985, art. 13.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a13"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0016",
@@ -384,7 +399,8 @@
         }
       ],
       "explanation": "El artículo 15 dispone que «La condición de vecino se adquiere en el mismo momento de su inscripción en el Padrón». Ni vivir en el municipio, ni obtener un certificado, ni la notificación de una resolución de alta son el momento que fija el precepto.",
-      "legalReference": "Ley 7/1985, art. 15"
+      "legalReference": "Ley 7/1985, art. 15",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a15"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0017",
@@ -408,7 +424,8 @@
         }
       ],
       "explanation": "El artículo 20.1.d) señala que la Comisión Especial de Sugerencias y Reclamaciones existe en los municipios del título X «y en aquellos otros en que el Pleno así lo acuerde, por el voto favorable de la mayoría absoluta del número legal de sus miembros, o así lo disponga su Reglamento orgánico». Las demás mayorías no son las que exige el precepto.",
-      "legalReference": "Ley 7/1985, art. 20.1.d)"
+      "legalReference": "Ley 7/1985, art. 20.1.d)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a20"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0018",
@@ -432,7 +449,8 @@
         }
       ],
       "explanation": "El artículo 23.3 establece que los Tenientes de Alcalde son «libremente designados y removidos por éste de entre los miembros de la Junta de Gobierno Local y, donde ésta no exista, de entre los Concejales». Los portavoces de los grupos, los miembros de la Comisión Especial de Cuentas y los funcionarios no son el colectivo que fija el precepto.",
-      "legalReference": "Ley 7/1985, art. 23.3"
+      "legalReference": "Ley 7/1985, art. 23.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a23"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0019",
@@ -456,7 +474,8 @@
         }
       ],
       "explanation": "El artículo 46.2.b) dispone que «Las sesiones plenarias han de convocarse, al menos, con dos días hábiles de antelación, salvo las extraordinarias que lo hayan sido con carácter urgente». Por tanto la antelación mínima es de dos días hábiles, no de uno, tres ni cinco.",
-      "legalReference": "Ley 7/1985, art. 46.2.b)"
+      "legalReference": "Ley 7/1985, art. 46.2.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a46"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0020",
@@ -480,7 +499,8 @@
         }
       ],
       "explanation": "El artículo 25.4 establece que la Ley a que se refiere el apartado anterior «deberá ir acompañada de una memoria económica que refleje el impacto sobre los recursos financieros de las Administraciones Públicas afectadas y el cumplimiento de los principios de estabilidad, sostenibilidad financiera y eficiencia del servicio o la actividad». No exige un informe jurídico, un plan de integración del personal ni un estudio de costes efectivos.",
-      "legalReference": "Ley 7/1985, art. 25.4"
+      "legalReference": "Ley 7/1985, art. 25.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a25"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0021",
@@ -504,7 +524,8 @@
         }
       ],
       "explanation": "El artículo 26.3 dispone que la asistencia de las Diputaciones a los Municipios, prevista en el artículo 36, «se dirigirá preferentemente al establecimiento y adecuada prestación de los servicios mínimos». Las demás opciones no son el destino preferente que fija el precepto.",
-      "legalReference": "Ley 7/1985, art. 26.3"
+      "legalReference": "Ley 7/1985, art. 26.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a26"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0022",
@@ -528,7 +549,8 @@
         }
       ],
       "explanation": "El artículo 27.3 enumera, «entre otras», las competencias delegables; la letra n) es la «Gestión de oficinas unificadas de información y tramitación administrativa». La gestión de oficinas de empleo, la inspección de la seguridad y salud en las empresas y la tramitación de los permisos de conducir no figuran en esa enumeración.",
-      "legalReference": "Ley 7/1985, art. 27.3.n)"
+      "legalReference": "Ley 7/1985, art. 27.3.n)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a27"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0023",
@@ -552,7 +574,8 @@
         }
       ],
       "explanation": "El artículo 31.2 señala que «Son fines propios y específicos de la Provincia garantizar los principios de solidaridad y equilibrio intermunicipales, en el marco de la política económica y social». Los demás pares de principios no son los que el precepto enuncia.",
-      "legalReference": "Ley 7/1985, art. 31.2"
+      "legalReference": "Ley 7/1985, art. 31.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a31"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0024",
@@ -576,7 +599,8 @@
         }
       ],
       "explanation": "El artículo 36.1.h) incluye entre las competencias propias de la Diputación «El seguimiento de los costes efectivos de los servicios prestados por los municipios de su provincia». Ese precepto no atribuye a la Diputación el seguimiento de los padrones, de las plantillas ni de los contratos de los municipios.",
-      "legalReference": "Ley 7/1985, art. 36.1.h)"
+      "legalReference": "Ley 7/1985, art. 36.1.h)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a36"
     },
     {
       "key": "malaga-programador-c1/regimen-local/0025",
@@ -600,7 +624,8 @@
         }
       ],
       "explanation": "El artículo 36.2.b) dispone que las Diputaciones «podrán otorgar subvenciones y ayudas con cargo a sus recursos propios para la realización y el mantenimiento de obras y servicios municipales, que se instrumentarán a través de planes especiales u otros instrumentos específicos». Las encomiendas de gestión, las ordenanzas y las resoluciones del Presidente no son los instrumentos que cita el precepto.",
-      "legalReference": "Ley 7/1985, art. 36.2.b)"
+      "legalReference": "Ley 7/1985, art. 36.2.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392#a36"
     }
   ]
 }

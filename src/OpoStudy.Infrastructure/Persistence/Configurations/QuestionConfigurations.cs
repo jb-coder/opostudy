@@ -19,18 +19,27 @@ internal sealed class QuestionConfiguration : IEntityTypeConfiguration<Question>
         builder.Property(q => q.Statement).HasMaxLength(Limits.Statement);
         builder.Property(q => q.Explanation).HasMaxLength(Limits.Explanation);
         builder.Property(q => q.LegalReference).HasMaxLength(Limits.LegalReference);
+        builder.Property(q => q.SourceUrl).HasMaxLength(Limits.SourceUrl);
+        builder.Property(q => q.SourceVerifiedOn).HasColumnType("date");
+        builder.Property(q => q.SourceChangedOn).HasColumnType("date");
         builder.Ignore(q => q.CorrectOption);
 
         builder.Ignore(q => q.IsPracticalCaseQuestion);
+        builder.Ignore(q => q.IsOfficialExamQuestion);
 
         builder.HasOne<Topic>().WithMany().HasForeignKey(q => q.TopicId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<PracticalCase>().WithMany().HasForeignKey(q => q.PracticalCaseId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<OfficialExam>().WithMany().HasForeignKey(q => q.OfficialExamId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(q => q.Key).IsUnique();
         builder.HasIndex(q => q.TopicId);
         builder.HasIndex(q => q.PracticalCaseId);
+        builder.HasIndex(q => q.OfficialExamId);
+        builder.HasIndex(q => q.SourceChangedOn)
+            .HasDatabaseName(DbConstraintNames.QuestionsSourceChangedIndex)
+            .HasFilter("source_changed_on IS NOT NULL");
 
-        // A question belongs to exactly one owner: a topic or a test practical case.
-        builder.ToTable(t => t.HasCheckConstraint("ck_questions_owner", "(topic_id IS NULL) <> (practical_case_id IS NULL)"));
+        // A question belongs to exactly one owner: a topic, a test practical case or an official exam.
+        builder.ToTable(t => t.HasCheckConstraint("ck_questions_owner", "num_nonnulls(topic_id, practical_case_id, official_exam_id) = 1"));
 
         builder.HasMany(q => q.Options).WithOne().HasForeignKey(o => o.QuestionId).OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(q => q.Options).UsePropertyAccessMode(PropertyAccessMode.Field).AutoInclude();

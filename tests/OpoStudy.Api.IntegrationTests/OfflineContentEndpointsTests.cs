@@ -82,6 +82,8 @@ public sealed class OfflineContentEndpointsTests(ApiFactory factory)
 
         var returned = body.Topics.SelectMany(t => t.Questions).ToList();
         returned.Count.ShouldBe(7);
+        returned.ShouldContain(q => q.SourceUrl != null);
+        returned.ShouldContain(q => q.SourceUrl == null);
         returned.Select(q => q.Id).ShouldNotContain(content.InactiveQuestionOf(content.Topic1).Id);
         foreach (var question in returned)
         {
@@ -89,6 +91,7 @@ public sealed class OfflineContentEndpointsTests(ApiFactory factory)
             question.Statement.ShouldBe(seeded.Statement);
             question.Explanation.ShouldBe(seeded.Explanation);
             question.LegalReference.ShouldBe(seeded.LegalReference);
+            question.SourceUrl.ShouldBe(seeded.SourceUrl);
             question.Options.Select(o => o.Order).ShouldBe([0, 1, 2, 3]);
             question.Options.Count(o => o.IsCorrect).ShouldBe(1);
             question.Options.Single(o => o.IsCorrect).Id.ShouldBe(seeded.CorrectOption.Id);

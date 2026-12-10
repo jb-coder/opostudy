@@ -6,6 +6,28 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-10
+
+Escaparate y entrenador diario: README renovado, exámenes oficiales, sesión «Estudiar hoy», enlaces al BOE, avisos de cambios normativos y estrategia con penalización.
+
+### Añadido
+
+- Exámenes oficiales de convocatorias anteriores en Simulacros, con las preguntas, el orden, el tiempo y la penalización del examen real, la plantilla definitiva (anuladas y reservas incluidas) y una nota por partes. Cada pregunta trae su aclaración y su fuente, y un aviso si la norma ha cambiado desde el examen. Primer examen: Ayudantes Técnicos, opción Informática (C1.2003) de la Junta de Andalucía, 22-02-2025 (#189).
+- Enlace «Ver en el BOE» / «Ver en EUR-Lex» en la corrección de cada pregunta (test, resumen, historial, simulacros y exámenes oficiales): abre en el navegador el artículo exacto del texto consolidado. Las preguntas de normas del BOE y de reglamentos de la UE ya llevan su enlace (573); las de fuentes técnicas no lo muestran (#191).
+- Aviso de cambios normativos: cada día el Worker consulta la API de datos abiertos del BOE y marca las preguntas cuyo artículo se ha modificado. La app muestra «Esta norma se modificó el dd/mm/aaaa y la pregunta está en revisión» bajo el enunciado, en el resumen y en los resultados de simulacros y exámenes oficiales, y los simulacros evitan esas preguntas si hay otras suficientes. La marca desaparece al importar la pregunta revisada con `sourceVerifiedOn` (#192).
+- Sesión «Estudiar hoy» en Inicio: un botón arma la sesión del día con los repasos pendientes, después las falladas y, por último, preguntas nuevas de los temas más flojos (o de refuerzo si ya lo has visto todo). Muestra el desglose antes de empezar («12 repasos · 5 falladas · 8 nuevas»). Su tamaño es el objetivo diario, o el sugerido por la fecha del examen si es mayor, así que terminarla cumple el objetivo. Funciona sin conexión con la última sesión preparada y el contenido en caché (#190).
+- Confianza al responder y estrategia con penalización: en el test, el simulacro y el examen oficial puedes marcar, si quieres, «Seguro» o «Dudo» (también sin conexión). Estadísticas compara tu acierto cuando estás seguro y cuando dudas, calcula el punto de equilibrio según la penalización de la oposición (con −1/3 por fallo, arriesgar compensa si aciertas más del 25 %) y, a partir de 20 dudosas, te recomienda responderlas o dejarlas en blanco. El resultado del simulacro muestra los puntos que ganaste o perdiste por arriesgar en las dudosas, y su índice marca las dudosas para repasarlas antes de entregar (#193).
+
+### Cambiado
+
+- La tarjeta «Repaso de hoy» de Inicio deja paso a «Estudiar hoy», que empieza por esos repasos. El repaso espaciado suelto sigue en Test personalizado → «Pendientes de repaso» (#190).
+- README renovado con capturas y GIF de la app; licencia MIT para el código y CC BY-NC 4.0 para el contenido (#188).
+
+### Mantenimiento
+
+- Microsoft.Bcl.Cryptography fijado en 10.0.16 por la CVE-2026-128145, que arrastraba Microsoft.IdentityModel.Tokens (#214).
+- Dependencias actualizadas: paquetes de Microsoft 10.0.16, Aspire 17.0.1, Scalar.AspNetCore 3.4.4 y xunit.v3.mtp-v2 4.0.4 (#206, #207, #209, #210).
+
 ## [0.10.0] - 2026-12-09
 
 Repaso y pulido de la app: historial de tests con el detalle de cada respuesta y selectores con el aspecto del sistema de diseño.
@@ -230,7 +252,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/jb-coder/opostudy/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/jb-coder/opostudy/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/jb-coder/opostudy/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/jb-coder/opostudy/compare/v0.7.0...v0.8.0

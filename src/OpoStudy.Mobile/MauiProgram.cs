@@ -117,6 +117,7 @@ public static class MauiProgram
         services.AddSingleton<OfflineDatabase>();
         services.AddSingleton<LocalQuizStore>();
         services.AddSingleton<KnownMistakeStore>();
+        services.AddSingleton<DailySessionStore>();
         services.AddSingleton<IOfflineContentStore, OfflineContentStore>();
         services.AddSingleton<IOfflineQuizService, OfflineQuizService>();
         services.AddSingleton<IQuizSyncService, QuizSyncService>();
