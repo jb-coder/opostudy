@@ -159,7 +159,7 @@ Skill `maui-ui` (claro, oscuro, 200 %, auditoría y TalkBack).
 - [x] La sincronización acepta tests `DailySession` sin tema.
 - [x] Inicio muestra «Estudiar hoy» con el número de preguntas y su desglose, y ya no muestra «Repaso de hoy».
 - [x] Sin conexión, la sesión se arma con la última copia y el contenido en caché, sin repetir lo ya respondido, y se sincroniza al volver la conexión.
-- [ ] TalkBack, tema claro y oscuro y fuente al 200 % verificados (claro, oscuro, 200 % y auditoría sin hallazgos en el emulador; falta TalkBack).
+- [x] TalkBack, tema claro y oscuro y fuente al 200 % verificados (claro, oscuro, 200 % y auditoría en el emulador; TalkBack verificado por el usuario).
 - [x] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
 
 ## Plan de tests
