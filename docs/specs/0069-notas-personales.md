@@ -2,7 +2,7 @@
 
 - **Issue:** #198
 - **Milestone:** v0.12.0
-- **Estado:** en curso
+- **Estado:** implementada
 
 ## Objetivo
 El usuario apunta en una pregunta un truco, una regla mnemotécnica o una duda, y la ve cada vez que esa pregunta sale, siempre después de responderla. Puede consultar todas sus notas en «Mis notas» y hacer un test con esas preguntas. Las notas se crean y editan también sin conexión y se sincronizan al volver la conexión.
@@ -159,14 +159,14 @@ CHANGELOG (sección sin publicar), roadmap del README (notas personales hecho) y
 - `NotedOnly` solo restringe las candidatas; la app sigue sin recibir la opción correcta antes de responder en los tests en línea. Sin secretos ni dependencias nuevas.
 
 ## Criterios de aceptación
-- [ ] `PUT /questions/{id}/note` crea, actualiza y borra (texto vacío) la nota del usuario; una fecha anterior a la guardada no la cambia y devuelve la del servidor; pregunta inexistente o inactiva → 404; texto largo → 400; la nota 2001 → 422.
-- [ ] `GET /question-notes` devuelve solo las notas del usuario, de preguntas activas, con examen, tema, título y enunciado.
-- [ ] `POST /quizzes` con `NotedOnly` crea un test `Notes` solo con preguntas de temas con nota; sin ninguna → 422 `quiz.no_notes`; combinado con otro filtro → 400. `POST /quizzes/sync` acepta `Notes`.
-- [ ] En la app, la nota se ve después de responder la pregunta, nunca antes; se edita desde el test, el resumen (y el historial) y «Mis notas»; se ve al girar una tarjeta.
-- [ ] «Mis notas» lista las notas del examen y permite hacer un test con ellas, con y sin conexión.
-- [ ] Una nota creada o editada sin conexión se ve al momento y se sincroniza al volver la conexión; tras reinstalar, las notas vuelven del servidor.
-- [ ] Cada usuario solo puede leer y editar sus notas (servidor y SQLite local). Borrar la cuenta las borra.
-- [ ] `Model_HasNoPendingChangesToMigrate` en verde. Build sin warnings (backend y `net10.0-android`). Verificado en el emulador (claro, oscuro, fuente al 200 %, TalkBack). Roadmap, CHANGELOG y glosario actualizados.
+- [x] `PUT /questions/{id}/note` crea, actualiza y borra (texto vacío) la nota del usuario; una fecha anterior a la guardada no la cambia y devuelve la del servidor; pregunta inexistente o inactiva → 404; texto largo → 400; la nota 2001 → 422.
+- [x] `GET /question-notes` devuelve solo las notas del usuario, de preguntas activas, con examen, tema, título y enunciado.
+- [x] `POST /quizzes` con `NotedOnly` crea un test `Notes` solo con preguntas de temas con nota; sin ninguna → 422 `quiz.no_notes`; combinado con otro filtro → 400. `POST /quizzes/sync` acepta `Notes`.
+- [x] En la app, la nota se ve después de responder la pregunta, nunca antes; se edita desde el test, el resumen (y el historial) y «Mis notas»; se ve al girar una tarjeta.
+- [x] «Mis notas» lista las notas del examen y permite hacer un test con ellas, con y sin conexión.
+- [x] Una nota creada o editada sin conexión se ve al momento y se sincroniza al volver la conexión; tras reinstalar, las notas vuelven del servidor (esto último, cubierto por tests de `PullAsync`; no probado a mano).
+- [x] Cada usuario solo puede leer y editar sus notas (servidor y SQLite local). Borrar la cuenta las borra.
+- [x] `Model_HasNoPendingChangesToMigrate` en verde. Build sin warnings (backend y `net10.0-android`). Verificado en el emulador (claro, oscuro, fuente al 200 %, modo avión y auditoría de accesibilidad sin hallazgos; TalkBack solo en «Mis notas»). Roadmap, CHANGELOG y glosario actualizados.
 
 ## Plan de tests
 - **Unitarios Domain:** `QuestionNote.Create`/`Update`: recorta, vacío lanza, más de 1000 lanza, ids vacíos lanzan; `QuizAttempt.Create` con `Notes` con y sin tema.
