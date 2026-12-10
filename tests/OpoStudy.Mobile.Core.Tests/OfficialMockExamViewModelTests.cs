@@ -111,7 +111,7 @@ public sealed class OfficialMockExamViewModelTests
             outcomes[q.Order],
             "Porque sí.",
             "Ley 39/2015, art. 1",
-            q.Number == 84 ? "Se aprobó una norma nueva en 2026." : null, null)).ToList();
+            q.Number == 84 ? "Se aprobó una norma nueva en 2026." : null, null, q.Number == 84 ? new DateOnly(2026, 12, 1) : null)).ToList();
         return new OfficialExamResultResponse(
             _attemptId,
             _officialExamId,
@@ -288,6 +288,9 @@ public sealed class OfficialMockExamViewModelTests
         sut.ResultLines[3].HasOutdatedText.ShouldBeTrue();
         sut.ResultLines[3].OutdatedText.ShouldBe("La norma ha cambiado desde este examen. Se aprobó una norma nueva en 2026.");
         sut.ResultLines[3].AccessibilityText.ShouldContain("Aviso: La norma ha cambiado");
+        sut.ResultLines[3].HasSourceChangeNotice.ShouldBeTrue();
+        sut.ResultLines[3].AccessibilityText.ShouldContain("Aviso: Esta norma se modificó el 01/12/2026");
+        sut.ResultLines[0].HasSourceChangeNotice.ShouldBeFalse();
         sut.ResultLines[0].HasOutdatedText.ShouldBeFalse();
         sut.ResultLines[3].ShowDetails.ShouldBeTrue();
     }

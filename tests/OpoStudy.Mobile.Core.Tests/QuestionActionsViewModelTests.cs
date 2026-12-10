@@ -60,7 +60,8 @@ public sealed class QuizQuestionActionsViewModelTests
             $"Statement {order}",
             [.. Enumerable.Range(1, 3).Select(i => new QuizOptionResponse(Guid.NewGuid(), i, $"Option {i}"))],
             null,
-            bookmarked);
+            bookmarked,
+            null);
 
     private QuizResponse Quiz(params QuizQuestionResponse[] questions) =>
         new(_quizId, Guid.NewGuid(), null, "Random", DateTimeOffset.UtcNow, null, 0, 0, questions);

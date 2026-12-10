@@ -482,7 +482,8 @@ public sealed class QuizViewModelTests
             $"Statement {order}",
             [.. ids.Select((id, i) => new QuizOptionResponse(id, i + 1, $"Option {i + 1}"))],
             feedback,
-            false);
+            false,
+            null);
     }
 
     private static AnswerFeedback Feedback(Guid selected, Guid correct, string? sourceUrl = null) =>
@@ -502,6 +503,53 @@ public sealed class QuizViewModelTests
         await sut.OnAppearingAsync();
         await sut.AnswerCommand.ExecuteAsync(sut.Options[1]);
         return sut;
+    }
+
+    private static readonly DateOnly ChangedOn = new(2026, 12, 1);
+
+    [Fact]
+    public async Task OnAppearingAsync_FlaggedQuestion_ShowsTheNoticeBeforeAnsweringAndHidesItOnTheNextQuestion()
+    {
+        var flagged = Question(1) with { SourceChangedOn = ChangedOn };
+        GivenQuiz(Quiz(0, 0, flagged, Question(2)));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.IsAnswered.ShouldBeFalse();
+        sut.HasSourceChangeNotice.ShouldBeTrue();
+        sut.SourceChangeNotice.ShouldBe("Esta norma se modificó el 01/12/2026 y la pregunta está en revisión.");
+
+        sut.NextCommand.Execute(null);
+
+        sut.HasSourceChangeNotice.ShouldBeFalse();
+        sut.SourceChangeNotice.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_FlaggedAnsweredQuestion_KeepsTheNoticeAndPutsItInTheSummary()
+    {
+        var question = Question(1) with { SourceChangedOn = ChangedOn };
+        var answered = question with { Feedback = Feedback(question.Options[1].Id, question.Options[0].Id) };
+        GivenQuiz(Quiz(0, 1, answered));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.IsFinished.ShouldBeTrue();
+        sut.SummaryItems[0].HasSourceChangeNotice.ShouldBeTrue();
+        sut.SummaryItems[0].SourceChangeNotice.ShouldBe("Esta norma se modificó el 01/12/2026 y la pregunta está en revisión.");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_QuestionNotFlagged_ShowsNoNotice()
+    {
+        GivenQuiz(Quiz(0, 0, Question(1)));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasSourceChangeNotice.ShouldBeFalse();
     }
 
     [Fact]

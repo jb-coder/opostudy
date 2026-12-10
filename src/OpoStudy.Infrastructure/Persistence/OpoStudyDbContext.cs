@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 using OpoStudy.Domain.Exams;
 using OpoStudy.Domain.Gradings;
+using OpoStudy.Domain.LegalNorms;
 using OpoStudy.Domain.PracticalCases;
 using OpoStudy.Domain.Questions;
 using OpoStudy.Domain.Quizzes;
@@ -26,6 +27,7 @@ public sealed class OpoStudyDbContext(DbContextOptions<OpoStudyDbContext> option
     public DbSet<QuestionBookmark> QuestionBookmarks => Set<QuestionBookmark>();
     public DbSet<QuestionReport> QuestionReports => Set<QuestionReport>();
     public DbSet<ExamDate> ExamDates => Set<ExamDate>();
+    public DbSet<LegalNorm> LegalNorms => Set<LegalNorm>();
 
     /// <summary>
     /// Shared conventions (snake_case tables and columns). Applied when registering the context because Aspire

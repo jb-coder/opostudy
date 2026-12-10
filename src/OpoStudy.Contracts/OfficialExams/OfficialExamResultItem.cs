@@ -21,4 +21,5 @@ public sealed record OfficialExamResultItem(
     string Explanation,
     string LegalReference,
     string? OutdatedNote,
-    string? SourceUrl);
+    string? SourceUrl,
+    DateOnly? SourceChangedOn);

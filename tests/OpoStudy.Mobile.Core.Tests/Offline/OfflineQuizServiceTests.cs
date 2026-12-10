@@ -111,6 +111,18 @@ public sealed class OfflineQuizServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task CreateReviewAsync_WithFlaggedQuestion_CarriesSourceChangedOnFromTheCachedContent()
+    {
+        var sut = CreateSut();
+        await sut.SaveMistakesAsync(ExamId, Mistakes((1, 1), (1, 2)), Ct);
+
+        var quiz = await sut.CreateReviewAsync(ExamId, OfflineTestData.TopicId(1), 10, Ct);
+
+        quiz.Questions.Single(q => q.QuestionId == OfflineTestData.QuestionId(1, 1)).SourceChangedOn.ShouldBe(OfflineTestData.FlaggedOn);
+        quiz.Questions.Single(q => q.QuestionId == OfflineTestData.QuestionId(1, 2)).SourceChangedOn.ShouldBeNull();
+    }
+
+    [Fact]
     public async Task CreateReviewAsync_WithoutTopic_UsesEveryMistakeCappedAtTheCount()
     {
         var sut = CreateSut();
@@ -574,5 +586,6 @@ public sealed class OfflineQuizServiceTests : IDisposable
                     $"Aclaración 1.{n}",
                     $"Art. {n} de la ley 1", null)
                 : null,
-            false))]);
+            false,
+            null))]);
 }

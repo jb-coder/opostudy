@@ -43,6 +43,19 @@ internal sealed record SeededContent(
 
 internal static class ContentSeeder
 {
+    /// <summary>Flags the questions as under review (their norm changed on <paramref name="changedOn"/>), as the Worker does.</summary>
+    public static async Task MarkSourceChangedAsync(IServiceProvider services, DateOnly changedOn, params Guid[] questionIds)
+    {
+        using var scope = services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+        foreach (var question in db.Questions.Where(q => questionIds.Contains(q.Id)).ToList())
+        {
+            question.MarkSourceChanged(changedOn);
+        }
+
+        await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+    }
+
     public static async Task<SeededContent> SeedAsync(IServiceProvider services, int activeQuestionsInTopic1 = 4)
     {
         var id = Guid.NewGuid().ToString("N");

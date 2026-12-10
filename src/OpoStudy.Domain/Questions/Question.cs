@@ -35,6 +35,12 @@ public sealed class Question
     /// <summary>Optional link to the text of the legal source (BOE or EUR-Lex); <c>null</c> when the question has none.</summary>
     public string? SourceUrl { get; private set; }
 
+    /// <summary>Date the author last checked the question against the consolidated text of its source (from the content).</summary>
+    public DateOnly? SourceVerifiedOn { get; private set; }
+
+    /// <summary>Date the source was modified after the question was written; set by the Worker, <c>null</c> when not under review.</summary>
+    public DateOnly? SourceChangedOn { get; private set; }
+
     public bool IsActive { get; private set; }
 
     /// <summary>The options sorted by <see cref="AnswerOption.Order"/>, whatever order the persistence loaded them in.</summary>
@@ -53,9 +59,10 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options,
-        string? sourceUrl = null)
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null)
     {
-        return Build(topicId, null, null, key, statement, explanation, legalReference, options, sourceUrl);
+        return Build(topicId, null, null, key, statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
     }
 
     /// <summary>Creates a question of a test practical case (no topic).</summary>
@@ -66,8 +73,9 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options,
-        string? sourceUrl = null) =>
-        Build(null, practicalCaseId, null, key, statement, explanation, legalReference, options, sourceUrl);
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null) =>
+        Build(null, practicalCaseId, null, key, statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
 
     /// <summary>Creates a question of an official exam (no topic, no practical case).</summary>
     public static Question CreateForOfficialExam(
@@ -77,8 +85,9 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options,
-        string? sourceUrl = null) =>
-        Build(null, null, officialExamId, key, statement, explanation, legalReference, options, sourceUrl);
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null) =>
+        Build(null, null, officialExamId, key, statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
 
     private static Question Build(
         Guid? topicId,
@@ -89,7 +98,8 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options,
-        string? sourceUrl)
+        string? sourceUrl,
+        DateOnly? sourceVerifiedOn)
     {
         ArgumentNullException.ThrowIfNull(options);
         ValidateOptions(options);
@@ -103,6 +113,7 @@ public sealed class Question
             Key = Guard.RequiredText(key, Limits.Key, "question.invalid_key"),
             IsActive = true,
             SourceUrl = SourceUrlPolicy.Normalize(sourceUrl),
+            SourceVerifiedOn = sourceVerifiedOn,
         };
         (question.Statement, question.Explanation, question.LegalReference) =
             ValidateTexts(statement, explanation, legalReference);
@@ -124,14 +135,15 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options,
-        string? sourceUrl = null)
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null)
     {
         if (IsPracticalCaseQuestion || IsOfficialExamQuestion)
         {
             throw OwnerKindChanged();
         }
 
-        Apply(statement, explanation, legalReference, options, sourceUrl);
+        Apply(statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
         TopicId = topicId;
     }
 
@@ -142,14 +154,15 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options,
-        string? sourceUrl = null)
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null)
     {
         if (!IsPracticalCaseQuestion)
         {
             throw OwnerKindChanged();
         }
 
-        Apply(statement, explanation, legalReference, options, sourceUrl);
+        Apply(statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
         PracticalCaseId = practicalCaseId;
     }
 
@@ -160,14 +173,15 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options,
-        string? sourceUrl = null)
+        string? sourceUrl = null,
+        DateOnly? sourceVerifiedOn = null)
     {
         if (!IsOfficialExamQuestion)
         {
             throw OwnerKindChanged();
         }
 
-        Apply(statement, explanation, legalReference, options, sourceUrl);
+        Apply(statement, explanation, legalReference, options, sourceUrl, sourceVerifiedOn);
         OfficialExamId = officialExamId;
     }
 
@@ -180,7 +194,8 @@ public sealed class Question
         string explanation,
         string legalReference,
         IReadOnlyList<AnswerOptionData> options,
-        string? sourceUrl)
+        string? sourceUrl,
+        DateOnly? sourceVerifiedOn)
     {
         ArgumentNullException.ThrowIfNull(options);
         ValidateOptions(options);
@@ -198,10 +213,31 @@ public sealed class Question
 
         (Statement, Explanation, LegalReference) = texts;
         SourceUrl = url;
+        SourceVerifiedOn = sourceVerifiedOn;
+        if (SourceVerifiedOn >= SourceChangedOn)
+        {
+            SourceChangedOn = null;
+        }
+
         foreach (var option in _options)
         {
             option.Apply(optionTexts[option.Order], options[option.Order].IsCorrect);
         }
+    }
+
+    /// <summary>
+    /// Flags the question as under review because its source changed on <paramref name="changedOn"/>. Does nothing when the
+    /// author already verified the source on or after that date, or when a more recent change is already flagged.
+    /// </summary>
+    public bool MarkSourceChanged(DateOnly changedOn)
+    {
+        if (SourceVerifiedOn >= changedOn || SourceChangedOn >= changedOn)
+        {
+            return false;
+        }
+
+        SourceChangedOn = changedOn;
+        return true;
     }
 
     public void Activate() => IsActive = true;

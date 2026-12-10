@@ -15,10 +15,10 @@ public sealed class ContentImporterTests(PostgresFixture postgres)
 
     private static string UniqueSlug() => "t" + Guid.NewGuid().ToString("N")[..12];
 
-    private static QuestionContent Question(string slug, int number, string statement = "¿Pregunta?", int optionCount = 3, string? sourceUrl = null)
+    private static QuestionContent Question(string slug, int number, string statement = "¿Pregunta?", int optionCount = 3, string? sourceUrl = null, DateOnly? sourceVerifiedOn = null)
     {
         var options = Enumerable.Range(0, optionCount).Select(i => new AnswerOptionData("Opción " + i, i == 0)).ToList();
-        return new QuestionContent($"{slug}/uno/{number:0000}", statement, "Porque sí.", "CE, art. 1", options, sourceUrl);
+        return new QuestionContent($"{slug}/uno/{number:0000}", statement, "Porque sí.", "CE, art. 1", options, sourceUrl, sourceVerifiedOn);
     }
 
     private static ExamContent Exam(string slug, params QuestionContent[] questions) =>
@@ -54,6 +54,73 @@ public sealed class ContentImporterTests(PostgresFixture postgres)
         report.Questions.ShouldBe(new ImportCounts(0, 1, 0, 0));
         await using var db = postgres.CreateContext();
         (await db.Questions.SingleAsync(q => q.Key == $"{slug}/uno/0001", Ct)).SourceUrl.ShouldBe(Url);
+    }
+
+    private async Task MarkAsync(string key, DateOnly changedOn)
+    {
+        await using var db = postgres.CreateContext();
+        var question = await db.Questions.SingleAsync(q => q.Key == key, Ct);
+        question.MarkSourceChanged(changedOn);
+        await db.SaveChangesAsync(Ct);
+    }
+
+    private async Task<Question> LoadAsync(string key)
+    {
+        await using var db = postgres.CreateContext();
+        return await db.Questions.SingleAsync(q => q.Key == key, Ct);
+    }
+
+    [Fact]
+    public async Task ImportAsync_QuestionWithVerifiedOn_StoresIt()
+    {
+        var slug = UniqueSlug();
+
+        await ImportAsync(Exam(slug, Question(slug, 1, sourceUrl: Url, sourceVerifiedOn: new DateOnly(2026, 12, 1))));
+
+        (await LoadAsync($"{slug}/uno/0001")).SourceVerifiedOn.ShouldBe(new DateOnly(2026, 12, 1));
+    }
+
+    [Fact]
+    public async Task ImportAsync_OnlyVerifiedOnChanges_CountsAsUpdate()
+    {
+        var slug = UniqueSlug();
+        await ImportAsync(Exam(slug, Question(slug, 1, sourceUrl: Url)));
+
+        var report = await ImportAsync(Exam(slug, Question(slug, 1, sourceUrl: Url, sourceVerifiedOn: new DateOnly(2026, 12, 1))));
+
+        report.Questions.ShouldBe(new ImportCounts(0, 1, 0, 0));
+    }
+
+    [Theory]
+    [InlineData(5, 1, true)]
+    [InlineData(1, 1, true)]
+    [InlineData(1, 5, false)]
+    public async Task ImportAsync_FlaggedQuestion_ClearsMarkOnlyWhenVerifiedOnIsNotBeforeTheChange(int verifiedDay, int changedDay, bool cleared)
+    {
+        var slug = UniqueSlug();
+        var key = $"{slug}/uno/0001";
+        await ImportAsync(Exam(slug, Question(slug, 1, sourceUrl: Url)));
+        await MarkAsync(key, new DateOnly(2026, 12, changedDay));
+
+        await ImportAsync(Exam(slug, Question(slug, 1, sourceUrl: Url, sourceVerifiedOn: new DateOnly(2026, 12, verifiedDay))));
+
+        var question = await LoadAsync(key);
+        question.SourceChangedOn.ShouldBe(cleared ? null : new DateOnly(2026, 12, changedDay));
+    }
+
+    [Fact]
+    public async Task ImportAsync_FlaggedQuestionWithoutVerifiedOn_KeepsMarkAndChangesNothing()
+    {
+        var slug = UniqueSlug();
+        var key = $"{slug}/uno/0001";
+        var exam = Exam(slug, Question(slug, 1, sourceUrl: Url));
+        await ImportAsync(exam);
+        await MarkAsync(key, new DateOnly(2026, 12, 1));
+
+        var report = await ImportAsync(exam);
+
+        report.Questions.ShouldBe(new ImportCounts(0, 0, 0, 0));
+        (await LoadAsync(key)).SourceChangedOn.ShouldBe(new DateOnly(2026, 12, 1));
     }
 
     [Fact]

@@ -60,6 +60,10 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         return !current.Where((o, i) => o.Text != content.Options[i].Text.Trim() || o.IsCorrect != content.Options[i].IsCorrect).Any();
     }
 
+    /// <summary>True when the content verifies the source on or after the date it was flagged, so the flag has to be cleared.</summary>
+    private static bool IsSourceMarkCleared(Question question, QuestionContent content) =>
+        content.SourceVerifiedOn >= question.SourceChangedOn;
+
     private static bool SameQuestion(Question question, Guid? topicId, Guid? practicalCaseId, Guid? officialExamId, QuestionContent content) =>
         question.TopicId == topicId
         && question.PracticalCaseId == practicalCaseId
@@ -68,6 +72,8 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         && question.Explanation == content.Explanation.Trim()
         && question.LegalReference == content.LegalReference.Trim()
         && question.SourceUrl == SourceUrlPolicy.Normalize(content.SourceUrl)
+        && question.SourceVerifiedOn == content.SourceVerifiedOn
+        && !IsSourceMarkCleared(question, content)
         && SameOptions(question, content);
 
     private async Task<ImportReport> ApplyAsync(IReadOnlyList<ExamContent> exams, bool dryRun, CancellationToken ct)
@@ -374,10 +380,10 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         if (!dbQuestions.TryGetValue(content.Key, out var question))
         {
             question = officialExamId is { } examId
-                ? Question.CreateForOfficialExam(examId, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl)
+                ? Question.CreateForOfficialExam(examId, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn)
                 : practicalCaseId is { } caseId
-                    ? Question.CreateForPracticalCase(caseId, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl)
-                    : Question.Create(topicId!.Value, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl);
+                    ? Question.CreateForPracticalCase(caseId, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn)
+                    : Question.Create(topicId!.Value, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn);
             db.Questions.Add(question);
             dbQuestions[content.Key] = question;
             counts.Created++;
@@ -390,15 +396,15 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             {
                 if (officialExamId is { } examId)
                 {
-                    question.UpdateForOfficialExam(examId, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl);
+                    question.UpdateForOfficialExam(examId, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn);
                 }
                 else if (practicalCaseId is { } caseId)
                 {
-                    question.UpdateForPracticalCase(caseId, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl);
+                    question.UpdateForPracticalCase(caseId, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn);
                 }
                 else
                 {
-                    question.Update(topicId!.Value, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl);
+                    question.Update(topicId!.Value, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl, content.SourceVerifiedOn);
                 }
             }
             catch (DomainRuleException ex)

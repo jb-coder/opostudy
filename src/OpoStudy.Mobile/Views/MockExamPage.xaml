@@ -337,6 +337,15 @@
                                         <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
                                         <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{Binding OutdatedText}" VerticalOptions="Center" />
                                     </Grid>
+                                    <!-- Norm changed, question under review: icon and text, not only color -->
+                                    <Grid
+                                        ColumnDefinitions="Auto,*"
+                                        ColumnSpacing="{StaticResource SpaceS}"
+                                        IsVisible="{Binding HasSourceChangeNotice}"
+                                        SemanticProperties.Description="{Binding SourceChangeNotice, StringFormat='Aviso: {0}'}">
+                                        <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                                        <Label Grid.Column="1" Style="{StaticResource CaptionLabel}" Text="{Binding SourceChangeNotice}" VerticalOptions="Center" />
+                                    </Grid>
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding ShowDetails}">
                                         <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Explanation}" VerticalOptions="Start" />
                                         <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceS}">

@@ -81,7 +81,7 @@ public sealed class MockExamViewModelTests
         {
             var chosen = selected.TryGetValue(q.QuestionId, out var id) ? id : (Guid?)null;
             var outcome = chosen is null ? "Blank" : chosen == q.Options[0].Id ? "Correct" : "Incorrect";
-            return new MockExamResultItem(q.QuestionId, q.Order, q.Statement, q.Options, chosen, q.Options[0].Id, outcome, "Porque sí.", "CE art. 1", q.Order == 1 ? SourceUrl : null);
+            return new MockExamResultItem(q.QuestionId, q.Order, q.Statement, q.Options, chosen, q.Options[0].Id, outcome, "Porque sí.", "CE art. 1", q.Order == 1 ? SourceUrl : null, q.Order == 1 ? new DateOnly(2026, 12, 1) : null);
         }).ToList();
         return new MockExamResultResponse(
             exam.Id,
@@ -246,6 +246,21 @@ public sealed class MockExamViewModelTests
         sut.ResultLines[1].HasSourceUrl.ShouldBeTrue();
         sut.ResultLines[1].SourceLinkText.ShouldBe("Ver en el BOE");
         sut.ResultLines[2].HasSourceUrl.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Submit_FlaggedQuestion_ResultLineCarriesTheNotice()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        var line = sut.ResultLines[1];
+        line.HasSourceChangeNotice.ShouldBeTrue();
+        line.SourceChangeNotice.ShouldBe("Esta norma se modificó el 01/12/2026 y la pregunta está en revisión.");
+        line.AccessibilityText.ShouldContain("Aviso: Esta norma se modificó el 01/12/2026");
+        sut.ResultLines[0].HasSourceChangeNotice.ShouldBeFalse();
     }
 
     [Fact]

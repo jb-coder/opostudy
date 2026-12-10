@@ -77,6 +77,17 @@ public sealed class DependencyTests
     }
 
     [Fact]
+    public void Api_DoesNotDependOnLegalChanges()
+    {
+        var result = Types.InAssembly(Api)
+            .ShouldNot()
+            .HaveDependencyOn("OpoStudy.Infrastructure.LegalChanges")
+            .GetResult();
+
+        result.IsSuccessful.ShouldBeTrue(FailingTypes(result));
+    }
+
+    [Fact]
     public void LlmCorrector_LivesInInfrastructure()
     {
         var result = Types.InAssembly(Infrastructure)
