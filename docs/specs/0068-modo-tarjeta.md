@@ -2,7 +2,7 @@
 
 - **Issue:** #196
 - **Milestone:** v0.12.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Repasar sin opciones: la tarjeta muestra el enunciado, el usuario intenta recordar la respuesta, la gira y dice si la sabía. Obliga a recordar en lugar de reconocer, que es lo que mejor funciona con plazos, cifras y artículos. Reutiliza las preguntas existentes (sin contenido nuevo) y alimenta el repaso espaciado (FSRS, spec 0067).
@@ -94,7 +94,7 @@ Skill `maui-ui`: claro y oscuro, fuente al 200 %, TalkBack y «Quitar animacione
 **`FlashcardsViewModel`** (Mobile.Core), con los estados siguientes:
 - *Cargando* → `GetFlashcardsAsync`. Si falla, `ErrorMessage` con `ApiErrorMessages.From` y «Reintentar». Si el fallo es de conectividad, «El modo tarjeta necesita conexión.».
 - *Vacío*: «No hay tarjetas para repasar aquí.». Si `ExcludedCount > 0`, añade «{n} preguntas de este filtro no sirven como tarjeta porque dependen de las opciones.» (en singular cuando es 1).
-- *Tarjeta*: `ProgressText` «Tarjeta 3 de 20», `TopicName` y `Statement`. Con `IsAnswerShown = false` se ve el botón «Mostrar respuesta» (`ShowAnswerCommand`, que también se lanza al tocar la tarjeta). Con `IsAnswerShown = true` el enunciado se mantiene, en texto secundario, y debajo aparecen el encabezado «Respuesta», `Answer` en negrita, la explicación, la referencia legal y el enlace «Ver fuente» si hay `SourceUrl` (reutiliza lo que use la pantalla de test). Se ven dos botones: «No lo sabía» (secundario) y «Lo sabía» (principal).
+- *Tarjeta*: `ProgressText` «Tarjeta 3 de 20», `TopicName` y `Statement`. Con `IsAnswerShown = false` se ve el botón «Mostrar respuesta» (`ShowAnswerCommand`, que también se lanza al tocar el enunciado; no toda la tarjeta: si fuera tocable, TalkBack leería el dorso como un único nodo y el foco no podría ir a «Respuesta»). Con `IsAnswerShown = true` el enunciado se mantiene, en texto secundario, y debajo aparecen el encabezado «Respuesta», `Answer` en negrita, la explicación, la referencia legal y el enlace «Ver fuente» si hay `SourceUrl` (reutiliza lo que use la pantalla de test). Se ven dos botones: «No lo sabía» (secundario) y «Lo sabía» (principal).
 - `RateCommand(bool knew)` llama a `ReviewFlashcardAsync`, desactiva los botones mientras envía, suma al resumen y pasa a la siguiente tarjeta por la cara del enunciado. Si falla, `ErrorMessage` («Sin conexión: no se ha guardado. Vuelve a intentarlo.» si es de conectividad), se queda en la misma tarjeta y se puede reintentar. Guarda la última `DailyProgressResponse`.
 - *Resumen* (tras la última tarjeta): «Lo sabías {k} de {n}». Si alguna respuesta devolvió `GoalMet = true`, añade «¡Objetivo diario cumplido!». Botón «Terminar», que vuelve atrás.
 - Salir a mitad no pide confirmación, porque cada valoración ya está guardada.
@@ -129,12 +129,12 @@ CHANGELOG (sección sin publicar), roadmap del README (modo tarjeta hecho) y glo
 - Validación de `count` y de `source`. Sin secretos ni dependencias nuevas.
 
 ## Criterios de aceptación
-- [ ] El modo tarjeta se abre desde Temas (por tema, todo el temario y marcadas) y desde «Estudiar hoy» para los pendientes de repaso.
-- [ ] La tarjeta muestra el enunciado. Al girarla aparecen la respuesta correcta, la explicación, la referencia y la fuente.
-- [ ] «Lo sabía» y «No lo sabía» actualizan FSRS como acierto (`Good`) y fallo (`Again`), suman una respuesta al objetivo diario y dan 2 XP (más el bonus si se cumple el objetivo). No crean tests ni tocan las falladas ni las estadísticas de acierto.
-- [ ] Las preguntas no aptas (respuestas «todas/ninguna de las anteriores», combinaciones de letras, enunciados que piden la falsa o la excepción) no aparecen. La valoración de una no apta devuelve `400`.
-- [ ] El giro respeta «Quitar animaciones» y TalkBack lee el enunciado y la respuesta (verificado en el emulador, claro, oscuro y fuente al 200 %).
-- [ ] Build sin warnings (backend y `net10.0-android`). Roadmap, CHANGELOG y glosario actualizados.
+- [x] El modo tarjeta se abre desde Temas (por tema, todo el temario y marcadas) y desde «Estudiar hoy» para los pendientes de repaso.
+- [x] La tarjeta muestra el enunciado. Al girarla aparecen la respuesta correcta, la explicación, la referencia y la fuente.
+- [x] «Lo sabía» y «No lo sabía» actualizan FSRS como acierto (`Good`) y fallo (`Again`), suman una respuesta al objetivo diario y dan 2 XP (más el bonus si se cumple el objetivo). No crean tests ni tocan las falladas ni las estadísticas de acierto.
+- [x] Las preguntas no aptas (respuestas «todas/ninguna de las anteriores», combinaciones de letras, enunciados que piden la falsa o la excepción) no aparecen. La valoración de una no apta devuelve `400`.
+- [x] El giro respeta «Quitar animaciones» y TalkBack lee el enunciado y la respuesta (verificado en el emulador, claro, oscuro y fuente al 200 %).
+- [x] Build sin warnings (backend y `net10.0-android`). Roadmap, CHANGELOG y glosario actualizados.
 
 ## Plan de tests
 - **Unitarios Domain:** `FlashcardEligibility` con casos `[Theory]`:
