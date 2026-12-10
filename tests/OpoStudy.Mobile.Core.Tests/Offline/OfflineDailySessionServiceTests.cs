@@ -192,7 +192,7 @@ public sealed class OfflineDailySessionServiceTests : IDisposable
         await sut.SaveDailySessionAsync(ExamId, Preview(2, Item(1, 1, "Due"), Item(1, 2, "Due")), Ct);
         var quiz = await sut.CreateDailySessionAsync(ExamId, Ct);
 
-        await sut.AnswerAsync(quiz.Id, OfflineTestData.QuestionId(1, 1), OfflineTestData.CorrectOptionId(1, 1), Ct);
+        await sut.AnswerAsync(quiz.Id, OfflineTestData.QuestionId(1, 1), OfflineTestData.CorrectOptionId(1, 1), null, Ct);
 
         (await _sessions.GetAsync("user-a", ExamId, Ct))!.Items.ShouldBe([Item(1, 2, "Due")]);
     }

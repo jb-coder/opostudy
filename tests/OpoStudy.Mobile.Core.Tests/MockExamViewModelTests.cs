@@ -591,4 +591,114 @@ public sealed class MockExamViewModelTests
 
         sut.TimeText.ShouldBe(expected);
     }
+
+    [Fact]
+    public async Task ToggleConfidence_MarkedBeforeOrAfterAnswering_IsSentOnlyForAnsweredQuestions()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        sut.Questions[0].ToggleConfidenceCommand.Execute(ConfidenceChoice.Unsure);
+        sut.SelectOptionCommand.Execute(sut.Questions[0].Options[0]);
+        sut.GoToQuestionCommand.Execute(sut.Questions[1]);
+        sut.SelectOptionCommand.Execute(sut.Questions[1].Options[0]);
+        sut.Questions[1].ToggleConfidenceCommand.Execute(ConfidenceChoice.Sure);
+        sut.Questions[2].ToggleConfidenceCommand.Execute(ConfidenceChoice.Sure);
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        await _api.Received(1).SubmitMockExamAsync(
+            _mockExamId,
+            Arg.Is<SubmitMockExamRequest>(r => r.Answers.Count == 2
+                && r.Answers.Single(a => a.QuestionId == sut.Questions[0].Id).Confidence == "Unsure"
+                && r.Answers.Single(a => a.QuestionId == sut.Questions[1].Id).Confidence == "Sure"),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task ClearAnswer_WithConfidence_ClearsTheConfidenceToo()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var question = sut.CurrentQuestion!;
+        sut.SelectOptionCommand.Execute(question.Options[0]);
+        question.ToggleConfidenceCommand.Execute(ConfidenceChoice.Unsure);
+
+        sut.ClearAnswerCommand.Execute(null);
+
+        question.Confidence.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task StatusText_AnsweredWithUnsure_IsDoubtfulAndDescribedForTheReader()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var question = sut.CurrentQuestion!;
+        question.ToggleConfidenceCommand.Execute(ConfidenceChoice.Unsure);
+        question.StatusText.ShouldBe("en blanco");
+
+        sut.SelectOptionCommand.Execute(question.Options[0]);
+
+        question.StatusText.ShouldBe("dudosa");
+        question.IndexDescription.ShouldBe("Pregunta 1, dudosa, actual");
+        question.ToggleConfidenceCommand.Execute(ConfidenceChoice.Sure);
+        question.StatusText.ShouldBe("respondida");
+    }
+
+    [Fact]
+    public async Task IndexLabel_UnsureAnswer_AddsQuestionMarkAndRaisesPropertyChanged()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        var question = sut.CurrentQuestion!;
+        var changed = new List<string?>();
+        question.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        question.ToggleConfidenceCommand.Execute(ConfidenceChoice.Unsure);
+        question.IndexLabel.ShouldBe("1");
+
+        sut.SelectOptionCommand.Execute(question.Options[0]);
+
+        question.IndexLabel.ShouldBe("1?");
+        changed.ShouldContain(nameof(MockExamQuestionItem.IndexLabel));
+        question.ToggleConfidenceCommand.Execute(ConfidenceChoice.Sure);
+        question.IndexLabel.ShouldBe("1");
+    }
+
+    [Fact]
+    public void IndexLegend_Always_ExplainsTheQuestionMark()
+    {
+        OpoStudy.Mobile.Core.MockExams.MockExamTexts.IndexLegend.ShouldBe("Rellena: respondida. Con «?»: dudosa. Con marco: pregunta actual.");
+    }
+
+    [Theory]
+    [InlineData(1.23, "Arriesgar en las dudosas te dio +1,23 puntos")]
+    [InlineData(-0.4, "Arriesgar en las dudosas te quitó 0,40 puntos")]
+    [InlineData(0, "Arriesgar en las dudosas no cambió tu nota")]
+    public async Task Submit_ResultWithRiskEffect_ShowsTheRiskLines(double effect, string expected)
+    {
+        var sut = CreateSut();
+        _api.SubmitMockExamAsync(_mockExamId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>())
+            .Returns(call => new SubmitMockExamResponse(
+                BuildResult(_exam, call.Arg<SubmitMockExamRequest>()) with { UnsureCorrectCount = 4, UnsureIncorrectCount = 2, RiskEffect = (decimal)effect },
+                12));
+        await sut.OnAppearingAsync();
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        sut.UnsureText.ShouldBe("Dudosas respondidas: 6 (4 bien, 2 mal)");
+        sut.RiskText.ShouldBe(expected);
+        sut.HasRiskLine.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Submit_ResultWithoutRiskEffect_ShowsNoRiskLine()
+    {
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        sut.HasRiskLine.ShouldBeFalse();
+        sut.RiskText.ShouldBeEmpty();
+    }
 }

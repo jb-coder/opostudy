@@ -54,7 +54,8 @@ internal static class StatsEndpoints
 
         var quizzes = await StatsQueries.GetQuizStatsAsync(db, user.Id, examId.Value, cancellationToken);
         var practicalCases = await StatsQueries.GetPracticalCaseStatsAsync(db, user.Id, examId.Value, cancellationToken);
-        return TypedResults.Ok(new StatsResponse(examId.Value, quizzes, practicalCases));
+        var confidence = await StatsQueries.GetConfidenceStatsAsync(db, user.Id, examId.Value, cancellationToken);
+        return TypedResults.Ok(new StatsResponse(examId.Value, quizzes, practicalCases, confidence));
     }
 
     private static async Task<Results<Ok<ActivityResponse>, ValidationProblem>> GetActivity(

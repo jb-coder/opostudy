@@ -124,6 +124,12 @@
                         <Label Grid.Column="1" Style="{StaticResource CaptionLabel}" Text="{Binding SourceChangeNotice}" VerticalOptions="Center" />
                     </Grid>
 
+                    <!-- Optional confidence, only before answering: tapping an option answers at once -->
+                    <controls:ConfidencePicker
+                        Confidence="{Binding Confidence}"
+                        ToggleCommand="{Binding ToggleConfidenceCommand}"
+                        IsVisible="{Binding CanChooseConfidence}" />
+
                     <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding Options}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:QuizOptionItem">

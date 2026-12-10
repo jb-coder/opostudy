@@ -128,4 +128,50 @@ public sealed class StatsTextsTests
     }
 
     private static PracticalCaseStatsResponse Grading(int completed, decimal? average) => new(completed, average, [], []);
+
+    [Theory]
+    [InlineData(120, 103, "Cuando estás seguro: 86 % de acierto (120)")]
+    [InlineData(0, 0, "Cuando estás seguro: sin datos")]
+    public void SureRow_Counts_ShowsPercentOrNoData(int answered, int correct, string expected) =>
+        StatsTexts.SureRow(Confidence(sureAnswered: answered, sureCorrect: correct)).ShouldBe(expected);
+
+    [Fact]
+    public void UnsureRow_Counts_ShowsPercentAndAnswers() =>
+        StatsTexts.UnsureRow(Confidence(unsureAnswered: 35, unsureCorrect: 14)).ShouldBe("Cuando dudas: 40 % de acierto (35)");
+
+    [Theory]
+    [InlineData(0.33, 24.8, "Cada fallo resta 0,33 aciertos: arriesgar compensa si aciertas más del 25 %.")]
+    [InlineData(0.25, 20, "Cada fallo resta 0,25 aciertos: arriesgar compensa si aciertas más del 20 %.")]
+    public void PenaltyLine_WithPenalty_ShowsRoundedBreakEven(double ratio, double breakEven, string expected) =>
+        StatsTexts.PenaltyLine((decimal)ratio, (decimal)breakEven).ShouldBe(expected);
+
+    [Fact]
+    public void PenaltyLine_NoPenalty_SaysAlwaysAnswer() => StatsTexts.PenaltyLine(0m, 0m).ShouldBe("Los fallos no restan: responde siempre.");
+
+    [Fact]
+    public void PenaltyLine_NoRule_IsEmpty() => StatsTexts.PenaltyLine(null, null).ShouldBeEmpty();
+
+    [Theory]
+    [InlineData("Answer", 2.1, "Te compensa responder las dudosas: de cada 10, ganas 2,1 aciertos netos.")]
+    [InlineData("LeaveBlank", -0.6, "Te compensa dejar en blanco las dudosas: de cada 10 que respondes, pierdes 0,6 aciertos netos.")]
+    public void AdviceLine_WithNet_ShowsGainOrLoss(string advice, double net, string expected) =>
+        StatsTexts.AdviceLine(Confidence(unsureAnswered: 30, advice: advice, net: (decimal)net)).ShouldBe(expected);
+
+    [Fact]
+    public void AdviceLine_NotEnoughData_ShowsHowManyAreMissing() =>
+        StatsTexts.AdviceLine(Confidence(unsureAnswered: 7, advice: "NotEnoughData"))
+            .ShouldBe("Necesitas al menos 20 respuestas marcadas con «Dudo» para recomendarte algo (llevas 7).");
+
+    [Fact]
+    public void AdviceLine_NoPenalty_IsEmpty() => StatsTexts.AdviceLine(Confidence(advice: "NoPenalty", ratio: 0m)).ShouldBeEmpty();
+
+    private static ConfidenceStatsResponse Confidence(
+        int sureAnswered = 0,
+        int sureCorrect = 0,
+        int unsureAnswered = 0,
+        int unsureCorrect = 0,
+        string advice = "NotEnoughData",
+        decimal? net = null,
+        decimal? ratio = 0.33m) =>
+        new(sureAnswered, sureCorrect, unsureAnswered, unsureCorrect, ratio, 24.8m, net, advice);
 }

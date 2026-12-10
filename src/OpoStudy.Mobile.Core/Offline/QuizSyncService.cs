@@ -80,7 +80,7 @@ public sealed partial class QuizSyncService(
             quiz.Mode,
             quiz.StartedAt,
             quiz.QuestionIds,
-            [.. pending.Select(a => new SyncAnswerRequest(a.QuestionId, a.OptionId, a.AnsweredAt))]);
+            [.. pending.Select(a => new SyncAnswerRequest(a.QuestionId, a.OptionId, a.AnsweredAt, a.Confidence))]);
         try
         {
             await api.SyncQuizAsync(request, cancellationToken);

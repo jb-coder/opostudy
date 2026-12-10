@@ -353,7 +353,7 @@ public sealed partial class OfflineQuizService(
         return OfflineQuizBuilder.Build(quiz, await store.GetAnswersAsync(quizId, cancellationToken), offline);
     }
 
-    public async Task<OfflineAnswerResult> AnswerAsync(Guid quizId, Guid questionId, Guid optionId, CancellationToken cancellationToken = default)
+    public async Task<OfflineAnswerResult> AnswerAsync(Guid quizId, Guid questionId, Guid optionId, string? confidence = null, CancellationToken cancellationToken = default)
     {
         var userId = RequireUser();
         var quiz = await store.GetAsync(quizId, userId, cancellationToken)
@@ -377,7 +377,7 @@ public sealed partial class OfflineQuizService(
         var feedback = OfflineQuizBuilder.Feedback(question, optionId);
         var finished = await store.AddAnswerAsync(
             quizId,
-            new LocalAnswer(questionId, optionId, time.GetUtcNow(), feedback.IsCorrect, Synced: false),
+            new LocalAnswer(questionId, optionId, time.GetUtcNow(), feedback.IsCorrect, Synced: false, confidence),
             quiz.QuestionIds.Count,
             cancellationToken);
 

@@ -271,7 +271,18 @@ public sealed partial class QuizViewModel(
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(AnswerCommand))]
+    [NotifyPropertyChangedFor(nameof(CanChooseConfidence))]
     public partial bool IsAnswered { get; set; }
+
+    /// <summary>Optional confidence marked before answering (<see cref="ConfidenceChoice"/>); <c>null</c> when nothing is marked.</summary>
+    [ObservableProperty]
+    public partial string? Confidence { get; set; }
+
+    /// <summary>Whether the confidence picker is shown: only while the question is not answered.</summary>
+    public bool CanChooseConfidence => !IsAnswered;
+
+    [RelayCommand]
+    private void ToggleConfidence(string? choice) => Confidence = ConfidenceChoice.Toggle(Confidence, choice);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsIncorrect))]
@@ -489,7 +500,7 @@ public sealed partial class QuizViewModel(
                 return;
             }
 
-            var response = await api.SubmitAnswerAsync(_quizId, new SubmitAnswerRequest(question.QuestionId, option.Id), cancellationToken);
+            var response = await api.SubmitAnswerAsync(_quizId, new SubmitAnswerRequest(question.QuestionId, option.Id, Confidence), cancellationToken);
             OfflineState.ReportSuccess();
             question.Feedback = response.Feedback;
             question.XpText = LevelCard.AnswerXpText(response.Xp);
@@ -587,7 +598,7 @@ public sealed partial class QuizViewModel(
 
     private async Task AnswerOfflineAsync(QuestionState question, QuizOptionItem option, CancellationToken cancellationToken)
     {
-        var result = await offlineQuizzes.AnswerAsync(_quizId, question.QuestionId, option.Id, cancellationToken);
+        var result = await offlineQuizzes.AnswerAsync(_quizId, question.QuestionId, option.Id, Confidence, cancellationToken);
         IsOffline = true;
         question.Feedback = result.Feedback;
         question.XpText = PendingXpText;
@@ -975,6 +986,7 @@ public sealed partial class QuizViewModel(
 
         IsCurrentBookmarked = question.IsBookmarked;
         IsAnswered = false;
+        Confidence = null;
         IsCorrect = false;
         FeedbackTitle = string.Empty;
         Explanation = string.Empty;
