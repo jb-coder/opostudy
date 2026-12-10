@@ -176,6 +176,33 @@ public sealed class DailySessionsEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task GetDailySession_DueReviewsThatAreAlsoMistakes_CountsThemOnceAndCompletesWithPractice()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var host = WithTime(new FakeTimeProvider(Now));
+        using var client = ApiFactory.CreateClientFor(host, NewUid());
+        await SetGoalAsync(client, 5);
+        var me = await GetMeAsync(client);
+        var all = content.ActiveQuestionsOf(content.Topic1).Concat(content.ActiveQuestionsOf(content.Topic2)).ToList();
+        var wrong = all.Take(3).ToList();
+
+        // 3 wrong and due today (due and mistakes at once: 6 if counted twice, above the size of 5); the rest right and not due.
+        await SeedAttemptAsync(me.Id, content.Exam.Id, [.. all.Select(q => (q, !wrong.Contains(q)))]);
+        foreach (var question in all)
+        {
+            await SeedScheduleAsync(me.Id, question.Id, dueOn: wrong.Contains(question) ? Today : Today.AddDays(3));
+        }
+
+        var session = await GetAsync(client, content.Exam.Id);
+
+        session.DueCount.ShouldBe(3);
+        session.MistakeCount.ShouldBe(0);
+        session.UnseenCount.ShouldBe(0);
+        session.PracticeCount.ShouldBe(2);
+        session.QuestionCount.ShouldBe(5);
+    }
+
+    [Fact]
     public async Task GetDailySession_OtherUsersData_DoesNotInfluence()
     {
         var content = await ContentSeeder.SeedAsync(factory.Services);

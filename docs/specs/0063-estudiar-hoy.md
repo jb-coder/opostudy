@@ -179,3 +179,5 @@ Skill `maui-ui` (claro, oscuro, 200 %, auditoría y TalkBack).
 - El refuerzo sin conexión puede incluir preguntas respondidas hoy: al responder salen de la copia y pasan a ser candidatas de refuerzo.
 - Para TalkBack, el título, la cuenta, el desglose y la línea de objetivo van en un solo bloque con una `SemanticProperties.Description`; el botón va aparte y siempre visible.
 - Revisión en el emulador (AppHost local): tarjeta en claro, oscuro y 200 % sin cortes, `AuditUiDump` sin hallazgos; «Empezar» abre «Estudiar hoy» en línea y en modo avión, y el test hecho sin conexión se sincroniza con sus respuestas al volver la conexión.
+- Para decidir si hace falta refuerzo se cuentan las preguntas distintas: una pendiente que además es fallada cuenta una vez (revisión del PR #216).
+- Limitaciones aceptadas (revisión del PR #216): la copia offline no caduca (una copia de hace días sigue sirviendo sus repasos, que siguen siendo útiles; se renueva cada vez que Inicio carga con conexión), y si el `POST` llega al servidor pero la respuesta se pierde, la app crea la sesión sin conexión y queda en el servidor un test sin empezar.

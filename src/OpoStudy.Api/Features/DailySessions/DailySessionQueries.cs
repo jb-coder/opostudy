@@ -65,7 +65,9 @@ internal static class DailySessionQueries
         var unseenByTopic = GroupByTopic(topicOrder, unseen.Select(u => (u.Id, u.TopicId)));
 
         IReadOnlyList<TopicCandidates> practice = [];
-        if (due.Count + mistakes.Count + unseen.Count < size)
+        // A question can be due and a mistake at the same time: count it once.
+        var reviewCount = due.Select(d => d.Id).Union(mistakes.Select(m => m.Id)).Count();
+        if (reviewCount + unseen.Count < size)
         {
             var seen = await scoped
                 .Where(q => answered.Contains(q.Id))

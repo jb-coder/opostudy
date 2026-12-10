@@ -428,7 +428,7 @@ internal static class QuizzesEndpoints
             {
                 return TypedResults.ValidationProblem(new Dictionary<string, string[]>
                 {
-                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas o la sesi�n de estudiar hoy."],
+                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas o la sesión de estudiar hoy."],
                 });
             }
 
