@@ -41,7 +41,7 @@ public sealed class OfflineCustomQuizServiceTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private OfflineQuizService CreateSut() => new(_store, _known, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, new Random(1));
+    private OfflineQuizService CreateSut() => new(_store, _known, new DailySessionStore(_temp.Database), _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, new Random(1));
 
     private static Guid[] Topics(params int[] numbers) => [.. numbers.Select(OfflineTestData.TopicId)];
 

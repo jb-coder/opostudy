@@ -1,3 +1,4 @@
+using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Gradings;
 using OpoStudy.Contracts.MockExams;
@@ -153,6 +154,14 @@ public interface IOpoStudyApi
 
     [Get("/api/v1/me/exams/{examId}/study-plan")]
     Task<StudyPlanResponse> GetStudyPlanAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    /// <summary>Preview of today's study session ("Estudiar hoy") of the exam.</summary>
+    [Get("/api/v1/me/exams/{examId}/daily-session")]
+    Task<DailySessionResponse> GetDailySessionAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    /// <summary>Creates the quiz of today's study session of the exam.</summary>
+    [Post("/api/v1/me/exams/{examId}/daily-session")]
+    Task<QuizResponse> CreateDailySessionAsync(Guid examId, CancellationToken cancellationToken = default);
 
     [Put("/api/v1/me/exams/{examId}/exam-date")]
     Task<StudyPlanResponse> UpdateExamDateAsync(Guid examId, [Body] UpdateExamDateRequest request, CancellationToken cancellationToken = default);

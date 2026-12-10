@@ -190,12 +190,26 @@ internal static class QuizzesEndpoints
                 : DomainErrors.QuizNoQuestionsAvailable);
         }
 
-        var attempt = QuizAttempt.Create(user.Id, examId, attemptTopicId, mode, questionIds, timeProvider.GetUtcNow());
+        return await PersistNewQuizAsync(db, user.Id, examId, attemptTopicId, mode, questionIds, timeProvider.GetUtcNow(), cancellationToken);
+    }
+
+    /// <summary>Creates and saves a quiz with the questions in the given order and builds its <c>201</c> response.</summary>
+    internal static async Task<Created<QuizResponse>> PersistNewQuizAsync(
+        OpoStudyDbContext db,
+        Guid userId,
+        Guid examId,
+        Guid? topicId,
+        QuizMode mode,
+        List<Guid> questionIds,
+        DateTimeOffset now,
+        CancellationToken cancellationToken)
+    {
+        var attempt = QuizAttempt.Create(userId, examId, topicId, mode, questionIds, now);
         db.QuizAttempts.Add(attempt);
         await db.SaveChangesAsync(cancellationToken);
 
         var questions = await LoadQuestionsAsync(db, questionIds, cancellationToken);
-        var bookmarked = await LoadBookmarkedAsync(db, user.Id, questionIds, cancellationToken);
+        var bookmarked = await LoadBookmarkedAsync(db, userId, questionIds, cancellationToken);
         return TypedResults.Created($"/api/v1/quizzes/{attempt.Id}", BuildQuizResponse(attempt, questions, bookmarked));
     }
 
@@ -407,13 +421,14 @@ internal static class QuizzesEndpoints
         else
         {
             if (!Enum.TryParse<QuizMode>(request.Mode, ignoreCase: true, out var mode)
-                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom)
+                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom or QuizMode.DailySession)
                 || (mode == QuizMode.ByTopic && request.TopicId is null)
-                || (mode == QuizMode.Random && request.TopicId is not null))
+                || (mode == QuizMode.Random && request.TopicId is not null)
+                || (mode == QuizMode.DailySession && request.TopicId is not null))
             {
                 return TypedResults.ValidationProblem(new Dictionary<string, string[]>
                 {
-                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados o repasos de falladas."],
+                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas o la sesión de estudiar hoy."],
                 });
             }
 

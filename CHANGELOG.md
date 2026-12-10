@@ -11,6 +11,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - Exámenes oficiales de convocatorias anteriores en Simulacros, con las preguntas, el orden, el tiempo y la penalización del examen real, la plantilla definitiva (anuladas y reservas incluidas) y una nota por partes. Cada pregunta trae su aclaración y su fuente, y un aviso si la norma ha cambiado desde el examen. Primer examen: Ayudantes Técnicos, opción Informática (C1.2003) de la Junta de Andalucía, 22-02-2025 (#189).
 - Enlace «Ver en el BOE» / «Ver en EUR-Lex» en la corrección de cada pregunta (test, resumen, historial, simulacros y exámenes oficiales): abre en el navegador el artículo exacto del texto consolidado. Las preguntas de normas del BOE y de reglamentos de la UE ya llevan su enlace (573); las de fuentes técnicas no lo muestran (#191).
 - Aviso de cambios normativos: cada día el Worker consulta la API de datos abiertos del BOE y marca las preguntas cuyo artículo se ha modificado. La app muestra «Esta norma se modificó el dd/mm/aaaa y la pregunta está en revisión» bajo el enunciado, en el resumen y en los resultados de simulacros y exámenes oficiales, y los simulacros evitan esas preguntas si hay otras suficientes. La marca desaparece al importar la pregunta revisada con `sourceVerifiedOn` (#192).
+- Sesión «Estudiar hoy» en Inicio: un botón arma la sesión del día con los repasos pendientes, después las falladas y, por último, preguntas nuevas de los temas más flojos (o de refuerzo si ya lo has visto todo). Muestra el desglose antes de empezar («12 repasos · 5 falladas · 8 nuevas»). Su tamaño es el objetivo diario, o el sugerido por la fecha del examen si es mayor, así que terminarla cumple el objetivo. Funciona sin conexión con la última sesión preparada y el contenido en caché (#190).
+
+### Cambiado
+
+- La tarjeta «Repaso de hoy» de Inicio deja paso a «Estudiar hoy», que empieza por esos repasos. El repaso espaciado suelto sigue en Test personalizado → «Pendientes de repaso» (#190).
 
 ## [0.10.0] - 2026-12-09
 

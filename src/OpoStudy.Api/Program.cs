@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 
 using OpoStudy.Api.Authentication;
 using OpoStudy.Api.Errors;
+using OpoStudy.Api.Features.DailySessions;
 using OpoStudy.Api.Features.Exams;
 using OpoStudy.Api.Features.Gradings;
 using OpoStudy.Api.Features.PracticalCases;
@@ -83,6 +84,7 @@ api.MapProgressEndpoints();
 api.MapGradingsEndpoints();
 api.MapStatsEndpoints();
 api.MapStudyPlansEndpoints();
+api.MapDailySessionsEndpoints();
 
 app.Run();
 

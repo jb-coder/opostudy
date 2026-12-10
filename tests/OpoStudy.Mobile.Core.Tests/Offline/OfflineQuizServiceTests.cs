@@ -26,6 +26,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 3, 1, 8, 0, 0, TimeSpan.Zero));
     private readonly LocalQuizStore _store;
     private readonly KnownMistakeStore _mistakes;
+    private readonly DailySessionStore _dailySessions;
     private readonly OfflineContentStore _content;
 
     public OfflineQuizServiceTests()
@@ -33,6 +34,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
         _auth.UserId.Returns("user-a");
         _store = new LocalQuizStore(_temp.Database);
         _mistakes = new KnownMistakeStore(_temp.Database);
+        _dailySessions = new DailySessionStore(_temp.Database);
         var api = Substitute.For<IOpoStudyApi>();
         api.GetOfflineContentAsync(ExamId, Arg.Any<string?>(), Arg.Any<CancellationToken>())
             .Returns(OfflineTestData.ContentResponse(HttpStatusCode.OK, OfflineTestData.Content()));
@@ -44,7 +46,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
+    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _dailySessions, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
 
     private static MistakeSummaryResponse Mistakes(params (int Topic, int Question)[] mistakes)
     {

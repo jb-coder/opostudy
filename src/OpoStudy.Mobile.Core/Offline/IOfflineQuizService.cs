@@ -1,3 +1,4 @@
+using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Quizzes;
 
 namespace OpoStudy.Mobile.Core.Offline;
@@ -41,6 +42,22 @@ public interface IOfflineQuizService
 
     /// <summary>The local copy of the mistakes limited to the cached content, or <c>null</c> without a copy or without content.</summary>
     Task<MistakeSummaryResponse?> GetKnownMistakesAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    /// <summary>Stores the server's preview of today's session ("Estudiar hoy") of the exam as the local copy, replacing the previous one.</summary>
+    Task SaveDailySessionAsync(Guid examId, DailySessionResponse response, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Today's session built from the local copy and the cached content: the questions of the copy not answered yet, completed
+    /// with practice questions up to the copy's size. <c>null</c> without a copy or without content.
+    /// The daily goal fields are not kept in the copy: they come as 0 / false.
+    /// </summary>
+    Task<DailySessionResponse?> GetDailySessionAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Creates a <c>DailySession</c> quiz from <see cref="GetDailySessionAsync"/>. Throws <see cref="OfflineQuizException"/>
+    /// without content, without a copy of the session or without questions.
+    /// </summary>
+    Task<QuizResponse> CreateDailySessionAsync(Guid examId, CancellationToken cancellationToken = default);
 
     /// <summary>Applies an answer given online to the local copy of the mistakes.</summary>
     Task RecordAnswerAsync(Guid examId, Guid questionId, bool isCorrect, CancellationToken cancellationToken = default);

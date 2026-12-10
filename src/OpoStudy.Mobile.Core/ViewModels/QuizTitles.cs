@@ -12,12 +12,15 @@ public static class QuizTitles
     public const string ReviewMode = "Review";
     public const string MockExamMode = "MockExam";
     public const string SpacedReviewMode = "SpacedReview";
+    public const string DailySessionMode = "DailySession";
     public const string BookmarksMode = "Bookmarks";
     public const string PracticalCaseMode = "PracticalCase";
     public const string CustomMode = "Custom";
     public const string Bookmarks = "Preguntas marcadas";
     public const string MockExam = "Simulacro";
     public const string Custom = "Test personalizado";
+    public const string SpacedReview = "Repaso de hoy";
+    public const string DailySession = "Estudiar hoy";
 
     /// <summary>Title of a quiz about one topic; a review of that topic when <paramref name="mistakesOnly"/>.</summary>
     public static string ForTopic(string topicTitle, bool mistakesOnly) =>
@@ -38,7 +41,12 @@ public static class QuizTitles
 
         if (quiz.Mode == SpacedReviewMode)
         {
-            return DueReviewCard.QuizTitle;
+            return SpacedReview;
+        }
+
+        if (quiz.Mode == DailySessionMode)
+        {
+            return DailySession;
         }
 
         if (quiz.Mode == BookmarksMode)

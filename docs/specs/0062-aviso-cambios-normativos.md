@@ -2,7 +2,7 @@
 
 - **Issue:** #192
 - **Milestone:** v0.11.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Las preguntas citan normas que cambian. Cuando el BOE consolida una modificación del artículo que cita una pregunta, esa pregunta tiene que quedar «en revisión» antes de que alguien estudie algo desactualizado. El Worker consulta cada día la API de datos abiertos del BOE, marca las preguntas afectadas y la app muestra un aviso. Al importar el contenido revisado, la marca desaparece.
@@ -119,15 +119,15 @@ Skill `maui-ui` (claro y oscuro, 200 %, TalkBack).
 - Sin secretos nuevos.
 
 ## Criterios de aceptación
-- [ ] La primera consulta de una norma solo guarda la línea base. Un cambio posterior en la fecha de un bloque marca las preguntas que lo citan con ancla, y las de esa norma sin ancla, con la fecha del cambio.
-- [ ] Un cambio con fecha anterior o igual a `sourceVerifiedOn` no marca. Una marca no retrocede a una fecha anterior.
-- [ ] Solo el Worker llama a la API del BOE, como mucho `MaxRequestsPerRun` peticiones por ejecución, con `RequestDelay` entre ellas, sin repetir normas consultadas hace menos de `MinRecheckAge`. El índice solo se pide si cambian los metadatos.
-- [ ] Un error en una norma no corta la ejecución (salvo 429/503) y la norma se reintenta en la siguiente.
-- [ ] Al importar una pregunta con `sourceVerifiedOn >= SourceChangedOn`, la marca desaparece.
-- [ ] Los simulacros solo incluyen preguntas en revisión si no hay bastantes sin marca.
-- [ ] `SourceChangedOn` llega en las preguntas del test, el paquete offline y los resultados de simulacros y exámenes oficiales; en la app se ve el aviso con la fecha en esos sitios.
-- [ ] Test de integración con la API del BOE simulada.
-- [ ] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
+- [x] La primera consulta de una norma solo guarda la línea base. Un cambio posterior en la fecha de un bloque marca las preguntas que lo citan con ancla, y las de esa norma sin ancla, con la fecha del cambio.
+- [x] Un cambio con fecha anterior o igual a `sourceVerifiedOn` no marca. Una marca no retrocede a una fecha anterior.
+- [x] Solo el Worker llama a la API del BOE, como mucho `MaxRequestsPerRun` peticiones por ejecución, con `RequestDelay` entre ellas, sin repetir normas consultadas hace menos de `MinRecheckAge`. El índice solo se pide si cambian los metadatos.
+- [x] Un error en una norma no corta la ejecución (salvo 429/503) y la norma se reintenta en la siguiente.
+- [x] Al importar una pregunta con `sourceVerifiedOn >= SourceChangedOn`, la marca desaparece.
+- [x] Los simulacros solo incluyen preguntas en revisión si no hay bastantes sin marca.
+- [x] `SourceChangedOn` llega en las preguntas del test, el paquete offline y los resultados de simulacros y exámenes oficiales; en la app se ve el aviso con la fecha en esos sitios.
+- [x] Test de integración con la API del BOE simulada.
+- [x] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
 
 ## Plan de tests
 - Unitarios (Domain): `TryParseBoeSource_WithAnchor_ReturnsNormAndBlock`, `TryParseBoeSource_WithoutAnchor_ReturnsNullBlock`, `TryParseBoeSource_WithEurLexUrl_ReturnsFalse`; `MarkSourceChanged_WithoutMark_SetsDate`, `MarkSourceChanged_WithOlderDate_KeepsNewest`, `MarkSourceChanged_VerifiedAfterChange_DoesNothing`; `Update_WithVerifiedOnAfterChange_ClearsMark`, `Update_WithVerifiedOnBeforeChange_KeepsMark`; `ApplyIndex_FirstTime_ReturnsNoChanges`, `ApplyIndex_NewerBlockDate_ReturnsChange`, `ApplyIndex_NewBlock_ReturnsNoChange`.

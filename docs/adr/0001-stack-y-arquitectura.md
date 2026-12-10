@@ -168,6 +168,9 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Test personalizado (varios temas o solo no vistas) | `QuizAttempt` con `Mode = Custom` |
   | Pregunta vista (ya respondida alguna vez por el usuario) | `AnsweredQuestion` |
   | Pregunta no vista | `UnseenQuestion` (filtro `UnseenOnly`) |
+  | Sesión «Estudiar hoy» (la del día, compuesta por prioridad) | `DailySession` (`QuizAttempt` con `Mode = DailySession`) |
+  | Categoría (de una pregunta en la sesión) | `DailySessionSource` (`Due`, `Mistake`, `Unseen`, `Practice`) |
+  | Refuerzo (pregunta ya vista de un tema flojo) | `Practice` |
   | Examen oficial (de una convocatoria anterior) | `OfficialExam` |
   | Parte (de un examen oficial) | `OfficialExamPart` |
   | Supuesto (de un examen oficial) | `OfficialExamCase` |
