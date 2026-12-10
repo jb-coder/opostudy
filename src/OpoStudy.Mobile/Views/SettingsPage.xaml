@@ -76,6 +76,36 @@
                                 Command="{Binding ChangeDailyGoalCommand}"
                                 SemanticProperties.Hint="Cambia el objetivo diario de preguntas" />
                         </Grid>
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            ColumnSpacing="{StaticResource SpaceM}"
+                            MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                            IsVisible="{Binding HasDesiredRetention}">
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                SemanticProperties.Description="{Binding DesiredRetentionDescription}"
+                                SemanticProperties.Hint="Más alta: repasos más frecuentes y recuerdas más.">
+                                <Label
+                                    Text="Retención objetivo"
+                                    FontFamily="AppBold"
+                                    AutomationProperties.IsInAccessibleTree="False" />
+                                <Label
+                                    Style="{StaticResource CaptionLabel}"
+                                    Text="{Binding DesiredRetentionText}"
+                                    AutomationProperties.IsInAccessibleTree="False" />
+                                <Label
+                                    Style="{StaticResource CaptionLabel}"
+                                    Text="Más alta: repasos más frecuentes y recuerdas más."
+                                    AutomationProperties.IsInAccessibleTree="False" />
+                            </VerticalStackLayout>
+                            <Button
+                                Grid.Column="1"
+                                Style="{StaticResource SecondaryButton}"
+                                Text="Cambiar"
+                                VerticalOptions="Center"
+                                Command="{Binding ChangeDesiredRetentionCommand}"
+                                SemanticProperties.Hint="Cambia la retención objetivo del repaso espaciado" />
+                        </Grid>
                     </VerticalStackLayout>
                 </Border>
 

@@ -707,7 +707,7 @@ public sealed class HomeOfflineViewModelTests
     {
         _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
         _api.GetMeAsync(Arg.Any<CancellationToken>())
-            .Returns(new UserProfileResponse(Guid.NewGuid(), Now, null, 10, _time.LocalTimeZone.Id));
+            .Returns(new UserProfileResponse(Guid.NewGuid(), Now, null, 10, _time.LocalTimeZone.Id, 90));
         _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(Streak());
         _api.GetLevelAsync(Arg.Any<CancellationToken>()).Returns(new LevelResponse(1, 0, 0, 100, 0, 0));
         _api.GetQuizzesAsync(0, 1, Arg.Any<CancellationToken>()).Returns([]);

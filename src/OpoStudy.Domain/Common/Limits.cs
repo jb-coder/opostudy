@@ -63,6 +63,9 @@ public static class Limits
     public const int MaxDailyGoal = 100;
     public const int DefaultDailyGoal = 10;
     public const string DefaultTimeZone = "Europe/Madrid";
+    public const int MinDesiredRetentionPercent = 70;
+    public const int MaxDesiredRetentionPercent = 97;
+    public const int DefaultDesiredRetentionPercent = 90;
     public const int StreakHistoryDays = 7;
     public const int MaxStreakFreezes = 2;
 

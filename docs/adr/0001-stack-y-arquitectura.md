@@ -167,7 +167,11 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Motivo del reporte | `QuestionReportReason` |
   | Estado del reporte | `QuestionReportStatus` |
   | Programación de repaso (de una pregunta) | `ReviewSchedule` |
-  | Caja (de Leitner) | `Box` |
+  | Estabilidad (días hasta que la probabilidad de recordar baja al 90 %) | `Stability` |
+  | Dificultad (de una pregunta para el usuario) | `Difficulty` |
+  | Retención objetivo (probabilidad de recordar al repasar) | `DesiredRetention` |
+  | Valoración del repaso | `ReviewRating` (`Again`, `Hard`, `Good`, `Easy`) |
+  | Retrievabilidad (probabilidad actual de recordar) | `Retrievability` |
   | Fecha de repaso | `DueOn` |
   | Ajustes | `Settings` |
   | Oposición elegida (la que se recuerda entre sesiones) | `SelectedExam` |

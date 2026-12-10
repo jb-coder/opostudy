@@ -352,7 +352,7 @@ public sealed class DailySessionsEndpointsTests(ApiFactory factory)
     private async Task SeedScheduleAsync(Guid userId, Guid questionId, DateOnly dueOn)
     {
         // Start() schedules a wrong answer for the next day.
-        var schedule = ReviewSchedule.Start(userId, questionId, isCorrect: false, dueOn.AddDays(-1), Now.AddDays(-1));
+        var schedule = ReviewSchedule.Start(userId, questionId, ReviewRating.Again, dueOn.AddDays(-1), Now.AddDays(-1), 0.9);
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
         db.Add(schedule);

@@ -25,6 +25,12 @@ public sealed class User
     /// <summary>IANA time zone id that defines the user's day.</summary>
     public string TimeZone { get; private set; }
 
+    /// <summary>Target probability (in percent) of remembering a question when it is due for review.</summary>
+    public int DesiredRetentionPercent { get; private set; } = Limits.DefaultDesiredRetentionPercent;
+
+    /// <summary><see cref="DesiredRetentionPercent"/> as a fraction in (0, 1).</summary>
+    public double DesiredRetention => DesiredRetentionPercent / 100.0;
+
     public Streak Streak { get; private set; }
 
     /// <summary>Total experience points. It never decreases.</summary>
@@ -80,6 +86,16 @@ public sealed class User
         }
 
         DailyGoal = dailyGoal;
+    }
+
+    public void SetDesiredRetention(int percent)
+    {
+        if (percent is < Limits.MinDesiredRetentionPercent or > Limits.MaxDesiredRetentionPercent)
+        {
+            throw new DomainRuleException("user.invalid_desired_retention", "La retención objetivo debe estar entre 70 % y 97 %.");
+        }
+
+        DesiredRetentionPercent = percent;
     }
 
     public void SetTimeZone(string timeZone)

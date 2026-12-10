@@ -18,6 +18,8 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(u => u.FirebaseUid).IsUnique();
         builder.Property(u => u.DailyGoal).HasDefaultValue(Limits.DefaultDailyGoal);
         builder.Property(u => u.TimeZone).HasMaxLength(Limits.TimeZone).HasDefaultValue(Limits.DefaultTimeZone);
+        builder.Property(u => u.DesiredRetentionPercent).HasDefaultValue(Limits.DefaultDesiredRetentionPercent);
+        builder.Ignore(u => u.DesiredRetention);
         builder.Property(u => u.Xp).HasDefaultValue(0);
         builder.Property(u => u.XpSpent).HasDefaultValue(0);
         builder.Ignore(u => u.SpendableXp);

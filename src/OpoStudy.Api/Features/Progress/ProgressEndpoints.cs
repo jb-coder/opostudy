@@ -47,6 +47,13 @@ internal static class ProgressEndpoints
             .ProducesValidationProblem()
             .RequireAuthorization();
 
+        api.MapPut("/me/desired-retention", UpdateDesiredRetention)
+            .WithName("UpdateDesiredRetention")
+            .WithTags("Progress")
+            .WithSummary("Cambia la retención objetivo del repaso espaciado (solo afecta a las respuestas siguientes)")
+            .ProducesValidationProblem()
+            .RequireAuthorization();
+
         return api;
     }
 
@@ -111,6 +118,26 @@ internal static class ProgressEndpoints
         var used = await progress.ChangeDailyGoalAsync(user, request.DailyGoal, now, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
         return TypedResults.Ok(await progress.GetStreakAsync(user, now, used, cancellationToken));
+    }
+
+    private static async Task<Results<NoContent, ValidationProblem>> UpdateDesiredRetention(
+        UpdateDesiredRetentionRequest request,
+        CurrentUserService currentUser,
+        OpoStudyDbContext db,
+        CancellationToken cancellationToken)
+    {
+        if (request.DesiredRetentionPercent is < Limits.MinDesiredRetentionPercent or > Limits.MaxDesiredRetentionPercent)
+        {
+            return TypedResults.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["desiredRetentionPercent"] = ["La retención objetivo debe estar entre 70 % y 97 %."],
+            });
+        }
+
+        var user = await currentUser.GetOrCreateAsync(cancellationToken);
+        user.SetDesiredRetention(request.DesiredRetentionPercent);
+        await db.SaveChangesAsync(cancellationToken);
+        return TypedResults.NoContent();
     }
 
     private static async Task<Results<NoContent, ValidationProblem>> UpdateTimeZone(
