@@ -105,14 +105,44 @@ public sealed class OpoStudyApiTests
         response.Pace.Weeks[1].AverageSeconds.ShouldBeNull();
     }
 
+    [Fact]
+    public async Task GetMeAsync_ProfileJson_MapsDesiredRetention()
+    {
+        using var handler = new StubHandler("""{"id":"11111111-1111-1111-1111-111111111111","createdAt":"2026-03-05T10:00:00+00:00","activeExamId":null,"dailyGoal":10,"timeZone":"Europe/Madrid","desiredRetentionPercent":95}""");
+        using var client = new HttpClient(handler) { BaseAddress = new Uri("http://localhost:5054") };
+        var api = RestService.ForGenerated<IOpoStudyApi>(client, ApiJsonContext.Default);
+
+        var me = await api.GetMeAsync(TestContext.Current.CancellationToken);
+
+        me.DesiredRetentionPercent.ShouldBe(95);
+    }
+
+    [Fact]
+    public async Task UpdateDesiredRetentionAsync_Request_PutsCamelCaseBody()
+    {
+        using var handler = new StubHandler("");
+        using var client = new HttpClient(handler) { BaseAddress = new Uri("http://localhost:5054") };
+        var api = RestService.ForGenerated<IOpoStudyApi>(client, ApiJsonContext.Default);
+
+        await api.UpdateDesiredRetentionAsync(new OpoStudy.Contracts.Progress.UpdateDesiredRetentionRequest(85), TestContext.Current.CancellationToken);
+
+        handler.LastMethod.ShouldBe(HttpMethod.Put);
+        handler.LastRequestUri.ShouldBe(new Uri("http://localhost:5054/api/v1/me/desired-retention"));
+        handler.LastBody.ShouldBe("""{"desiredRetentionPercent":85}""");
+    }
+
     private sealed class StubHandler(string json) : HttpMessageHandler
     {
         public Uri? LastRequestUri { get; private set; }
+        public HttpMethod? LastMethod { get; private set; }
+        public string? LastBody { get; private set; }
 
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
             LastRequestUri = request.RequestUri;
+            LastMethod = request.Method;
+            LastBody = request.Content?.ReadAsStringAsync(cancellationToken).GetAwaiter().GetResult();
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent(json, Encoding.UTF8, "application/json"),

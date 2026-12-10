@@ -113,7 +113,8 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
         schedule.ShouldNotBeNull();
         schedule.Stability.ShouldBeLessThan(grown.Stability);
         schedule.Difficulty.ShouldBeGreaterThan(grown.Difficulty);
-        schedule.DueOn.ShouldBe(Day.AddDays(2 + 10));
+        // Same-day review: the short-term formula gives a stability of about 3.3 days.
+        schedule.DueOn.ShouldBe(Day.AddDays(2 + 3));
     }
 
     [Fact]
