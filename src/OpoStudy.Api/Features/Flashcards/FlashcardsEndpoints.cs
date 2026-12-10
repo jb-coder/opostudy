@@ -53,6 +53,14 @@ internal static class FlashcardsEndpoints
             });
         }
 
+        if (!Enum.IsDefined(source))
+        {
+            return TypedResults.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["source"] = ["El origen de las tarjetas no es válido."],
+            });
+        }
+
         var user = await currentUser.GetOrCreateAsync(cancellationToken);
 
         if (!await db.Exams.AnyAsync(e => e.Id == examId && e.IsActive, cancellationToken))

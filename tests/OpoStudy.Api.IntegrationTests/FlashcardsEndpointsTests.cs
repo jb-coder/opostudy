@@ -136,6 +136,48 @@ public sealed class FlashcardsEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task GetFlashcards_UndefinedSource_ReturnsBadRequestOnSource()
+    {
+        var (app, _, content, client, _) = await StartAsync();
+        await using var host = app;
+
+        var response = await client.GetAsync(DeckUri(content.Exam.Id, "?source=7"), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await response.Content.ReadAsStringAsync(Ct)).ShouldContain("source");
+    }
+
+    [Fact]
+    public async Task GetFlashcards_DueWithTopicId_ReturnsOnlyDueQuestionsOfThatTopic()
+    {
+        var (app, time, content, client, _) = await StartAsync();
+        await using var host = app;
+        var inTopic = content.ActiveQuestionsOf(content.Topic1).First();
+        var otherTopic = content.ActiveQuestionsOf(content.Topic2).First();
+        await RateAsync(client, inTopic.Id, knew: false);
+        await RateAsync(client, otherTopic.Id, knew: false);
+        time.Advance(TimeSpan.FromDays(1));
+
+        var deck = await GetDeckAsync(client, DeckUri(content.Exam.Id, $"?source=Due&topicId={content.Topic1.Id}"));
+
+        deck.Cards.Select(c => c.QuestionId).ShouldBe([inTopic.Id]);
+    }
+
+    [Fact]
+    public async Task GetFlashcards_Due_DoesNotIncludeAnotherUsersSchedules()
+    {
+        var (app, time, content, client, _) = await StartAsync();
+        await using var host = app;
+        var other = ApiFactory.CreateClientFor(app, NewUid());
+        await RateAsync(other, content.ActiveQuestionsOf(content.Topic1).First().Id, knew: false);
+        time.Advance(TimeSpan.FromDays(1));
+
+        var deck = await GetDeckAsync(client, DeckUri(content.Exam.Id, "?source=Due"));
+
+        deck.Cards.ShouldBeEmpty();
+    }
+
+    [Fact]
     public async Task GetFlashcards_UnknownOrInactiveExam_ReturnsNotFound()
     {
         var (app, _, content, client, _) = await StartAsync();
@@ -293,6 +335,18 @@ public sealed class FlashcardsEndpointsTests(ApiFactory factory)
 
         await unknown.ShouldBeProblemAsync(HttpStatusCode.NotFound, "question.not_found");
         inactive.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task ReviewFlashcard_EmptyQuestionId_ReturnsBadRequestOnQuestionId()
+    {
+        var (app, _, _, client, _) = await StartAsync();
+        await using var host = app;
+
+        var response = await client.PostAsJsonAsync(ReviewUri, new FlashcardReviewRequest(Guid.Empty, true), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await response.Content.ReadAsStringAsync(Ct)).ShouldContain("questionId");
     }
 
     [Fact]
