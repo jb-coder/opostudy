@@ -483,7 +483,7 @@ public sealed class QuizViewModelTests
     }
 
     private static AnswerFeedback Feedback(Guid selected, Guid correct) =>
-        new(selected, selected == correct, correct, "Explanation", "Art. 1 CE");
+        new(selected, selected == correct, correct, "Explanation", "Art. 1 CE", null);
 
     private QuizResponse Quiz(int correct, int incorrect, params QuizQuestionResponse[] questions) =>
         new(_quizId, Guid.NewGuid(), null, "Random", DateTimeOffset.UtcNow, null, correct, incorrect, questions);

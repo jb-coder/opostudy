@@ -78,7 +78,7 @@ public sealed class MockExamViewModelTests
         {
             var chosen = selected.TryGetValue(q.QuestionId, out var id) ? id : (Guid?)null;
             var outcome = chosen is null ? "Blank" : chosen == q.Options[0].Id ? "Correct" : "Incorrect";
-            return new MockExamResultItem(q.QuestionId, q.Order, q.Statement, q.Options, chosen, q.Options[0].Id, outcome, "Porque sí.", "CE art. 1");
+            return new MockExamResultItem(q.QuestionId, q.Order, q.Statement, q.Options, chosen, q.Options[0].Id, outcome, "Porque sí.", "CE art. 1", null);
         }).ToList();
         return new MockExamResultResponse(
             exam.Id,

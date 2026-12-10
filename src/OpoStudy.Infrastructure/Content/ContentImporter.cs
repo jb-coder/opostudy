@@ -67,6 +67,7 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         && question.Statement == content.Statement.Trim()
         && question.Explanation == content.Explanation.Trim()
         && question.LegalReference == content.LegalReference.Trim()
+        && question.SourceUrl == SourceUrlPolicy.Normalize(content.SourceUrl)
         && SameOptions(question, content);
 
     private async Task<ImportReport> ApplyAsync(IReadOnlyList<ExamContent> exams, bool dryRun, CancellationToken ct)
@@ -373,10 +374,10 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         if (!dbQuestions.TryGetValue(content.Key, out var question))
         {
             question = officialExamId is { } examId
-                ? Question.CreateForOfficialExam(examId, content.Key, content.Statement, content.Explanation, content.LegalReference, options)
+                ? Question.CreateForOfficialExam(examId, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl)
                 : practicalCaseId is { } caseId
-                    ? Question.CreateForPracticalCase(caseId, content.Key, content.Statement, content.Explanation, content.LegalReference, options)
-                    : Question.Create(topicId!.Value, content.Key, content.Statement, content.Explanation, content.LegalReference, options);
+                    ? Question.CreateForPracticalCase(caseId, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl)
+                    : Question.Create(topicId!.Value, content.Key, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl);
             db.Questions.Add(question);
             dbQuestions[content.Key] = question;
             counts.Created++;
@@ -389,15 +390,15 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             {
                 if (officialExamId is { } examId)
                 {
-                    question.UpdateForOfficialExam(examId, content.Statement, content.Explanation, content.LegalReference, options);
+                    question.UpdateForOfficialExam(examId, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl);
                 }
                 else if (practicalCaseId is { } caseId)
                 {
-                    question.UpdateForPracticalCase(caseId, content.Statement, content.Explanation, content.LegalReference, options);
+                    question.UpdateForPracticalCase(caseId, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl);
                 }
                 else
                 {
-                    question.Update(topicId!.Value, content.Statement, content.Explanation, content.LegalReference, options);
+                    question.Update(topicId!.Value, content.Statement, content.Explanation, content.LegalReference, options, content.SourceUrl);
                 }
             }
             catch (DomainRuleException ex)

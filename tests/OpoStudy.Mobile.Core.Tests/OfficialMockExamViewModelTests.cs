@@ -111,7 +111,7 @@ public sealed class OfficialMockExamViewModelTests
             outcomes[q.Order],
             "Porque sí.",
             "Ley 39/2015, art. 1",
-            q.Number == 84 ? "Se aprobó una norma nueva en 2026." : null)).ToList();
+            q.Number == 84 ? "Se aprobó una norma nueva en 2026." : null, null)).ToList();
         return new OfficialExamResultResponse(
             _attemptId,
             _officialExamId,

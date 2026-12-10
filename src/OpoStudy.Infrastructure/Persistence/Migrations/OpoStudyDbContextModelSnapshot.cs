@@ -598,6 +598,11 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("practical_case_id");
 
+                    b.Property<string>("SourceUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("source_url");
+
                     b.Property<string>("Statement")
                         .IsRequired()
                         .HasMaxLength(2000)

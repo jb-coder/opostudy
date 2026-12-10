@@ -69,7 +69,7 @@ public sealed class CustomQuizViewModelTests
             _examId,
             "v1",
             new ExamResponse(_examId, "c1", "Programador C1", "Diputación", "C1"),
-            [.. _topics.Select(t => new OfflineTopicResponse(t.Id, t.Number, t.Title, t.Section, [new OfflineQuestionResponse(Guid.NewGuid(), "S", "E", "A", [])]))]));
+            [.. _topics.Select(t => new OfflineTopicResponse(t.Id, t.Number, t.Title, t.Section, [new OfflineQuestionResponse(Guid.NewGuid(), "S", "E", "A", [], null)]))]));
     }
 
     private static CustomTopicItem Item(CustomQuizViewModel sut, int index) => sut.Groups.SelectMany(g => g).Single(t => t.Topic.Number == index);

@@ -155,17 +155,23 @@ internal sealed class TempContent : IDisposable
         }.ToJsonString();
 
     /// <summary>A valid question with <paramref name="optionCount"/> options, the first <paramref name="correctCount"/> correct.</summary>
-    public static string QuestionJson(string key, string statement = "¿Pregunta?", int optionCount = 3, int correctCount = 1)
+    public static string QuestionJson(string key, string statement = "¿Pregunta?", int optionCount = 3, int correctCount = 1, string? sourceUrl = null)
     {
         var options = Enumerable.Range(0, optionCount)
             .Select(i => (JsonNode)new JsonObject { ["text"] = "Opción " + i, ["isCorrect"] = i < correctCount });
-        return new JsonObject
+        var question = new JsonObject
         {
             ["key"] = key,
             ["statement"] = statement,
             ["options"] = new JsonArray([.. options]),
             ["explanation"] = "Porque sí.",
             ["legalReference"] = "CE, art. 1",
-        }.ToJsonString();
+        };
+        if (sourceUrl is not null)
+        {
+            question["sourceUrl"] = sourceUrl;
+        }
+
+        return question.ToJsonString();
     }
 }

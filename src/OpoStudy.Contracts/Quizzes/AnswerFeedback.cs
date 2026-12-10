@@ -6,4 +6,5 @@ public sealed record AnswerFeedback(
     bool IsCorrect,
     Guid CorrectOptionId,
     string Explanation,
-    string LegalReference);
+    string LegalReference,
+    string? SourceUrl);

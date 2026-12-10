@@ -19,6 +19,7 @@ internal sealed class QuestionConfiguration : IEntityTypeConfiguration<Question>
         builder.Property(q => q.Statement).HasMaxLength(Limits.Statement);
         builder.Property(q => q.Explanation).HasMaxLength(Limits.Explanation);
         builder.Property(q => q.LegalReference).HasMaxLength(Limits.LegalReference);
+        builder.Property(q => q.SourceUrl).HasMaxLength(Limits.SourceUrl);
         builder.Ignore(q => q.CorrectOption);
 
         builder.Ignore(q => q.IsPracticalCaseQuestion);

@@ -86,7 +86,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
         _api.SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.QuestionId == question.QuestionId), Arg.Any<CancellationToken>())
             .Returns(new AnswerFeedbackResponse(
                 question.QuestionId,
-                new AnswerFeedback(selected, true, selected, "Explanation", "PostgreSQL 17, 7.2"),
+                new AnswerFeedback(selected, true, selected, "Explanation", "PostgreSQL 17, 7.2", null),
                 finished,
                 ok,
                 ko,
@@ -225,7 +225,7 @@ public sealed class PracticalCaseTestFormatViewModelTests
     [Fact]
     public async Task OnAppearingAsync_ResumedPracticalCaseQuizWithAnswers_StartsCollapsed()
     {
-        var done = Question(0, new AnswerFeedback(Guid.NewGuid(), false, Guid.NewGuid(), "Explanation", "Art. 1"));
+        var done = Question(0, new AnswerFeedback(Guid.NewGuid(), false, Guid.NewGuid(), "Explanation", "Art. 1", null));
         _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(CaseQuiz(done, Question(1)));
         var sut = CreateQuizSut();
 

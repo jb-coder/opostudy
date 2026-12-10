@@ -103,6 +103,7 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Opción | `AnswerOption` |
   | Aclaración | `Explanation` |
   | Fuente (referencia legal o técnica) | `LegalReference` |
+  | Enlace a la fuente | `SourceUrl` |
   | Usuario | `User` |
   | Test realizado (intento) | `QuizAttempt` (`Quiz`, para no confundirlo con los tests de código) |
   | Respuesta del usuario | `QuizAnswer` |

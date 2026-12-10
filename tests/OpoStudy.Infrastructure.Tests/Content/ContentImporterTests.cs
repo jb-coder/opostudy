@@ -15,10 +15,10 @@ public sealed class ContentImporterTests(PostgresFixture postgres)
 
     private static string UniqueSlug() => "t" + Guid.NewGuid().ToString("N")[..12];
 
-    private static QuestionContent Question(string slug, int number, string statement = "¿Pregunta?", int optionCount = 3)
+    private static QuestionContent Question(string slug, int number, string statement = "¿Pregunta?", int optionCount = 3, string? sourceUrl = null)
     {
         var options = Enumerable.Range(0, optionCount).Select(i => new AnswerOptionData("Opción " + i, i == 0)).ToList();
-        return new QuestionContent($"{slug}/uno/{number:0000}", statement, "Porque sí.", "CE, art. 1", options);
+        return new QuestionContent($"{slug}/uno/{number:0000}", statement, "Porque sí.", "CE, art. 1", options, sourceUrl);
     }
 
     private static ExamContent Exam(string slug, params QuestionContent[] questions) =>
@@ -28,6 +28,44 @@ public sealed class ContentImporterTests(PostgresFixture postgres)
     {
         await using var db = postgres.CreateContext();
         return await new ContentImporter(db).ImportAsync([exam], dryRun, Ct);
+    }
+
+    private const string Url = "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a1";
+
+    [Fact]
+    public async Task ImportAsync_QuestionWithUrl_StoresIt()
+    {
+        var slug = UniqueSlug();
+
+        await ImportAsync(Exam(slug, Question(slug, 1, sourceUrl: Url)));
+
+        await using var db = postgres.CreateContext();
+        (await db.Questions.SingleAsync(q => q.Key == $"{slug}/uno/0001", Ct)).SourceUrl.ShouldBe(Url);
+    }
+
+    [Fact]
+    public async Task ImportAsync_OnlyTheUrlChanges_UpdatesTheQuestion()
+    {
+        var slug = UniqueSlug();
+        await ImportAsync(Exam(slug, Question(slug, 1)));
+
+        var report = await ImportAsync(Exam(slug, Question(slug, 1, sourceUrl: Url)));
+
+        report.Questions.ShouldBe(new ImportCounts(0, 1, 0, 0));
+        await using var db = postgres.CreateContext();
+        (await db.Questions.SingleAsync(q => q.Key == $"{slug}/uno/0001", Ct)).SourceUrl.ShouldBe(Url);
+    }
+
+    [Fact]
+    public async Task ImportAsync_SameUrlTwice_ChangesNothing()
+    {
+        var slug = UniqueSlug();
+        var exam = Exam(slug, Question(slug, 1, sourceUrl: Url));
+        await ImportAsync(exam);
+
+        var report = await ImportAsync(exam);
+
+        report.Questions.ShouldBe(new ImportCounts(0, 0, 0, 0));
     }
 
     [Fact]

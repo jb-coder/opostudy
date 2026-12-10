@@ -38,6 +38,7 @@ public static partial class ContentReader
         ["question.invalid_statement"] = "statement",
         ["question.invalid_explanation"] = "explanation",
         ["question.invalid_legal_reference"] = "legalReference",
+        ["question.invalid_source_url"] = "sourceUrl",
         ["question.invalid_option_count"] = "options",
         ["question.no_correct_option"] = "options",
         ["question.multiple_correct_options"] = "options",
@@ -398,7 +399,7 @@ public static partial class ContentReader
             var q = source[i];
             var path = $"$.questions[{i}]";
             var options = q.Options.Select(o => new AnswerOptionData(o.Text, o.IsCorrect)).ToList();
-            var ok = Guarded(() => Question.Create(Guid.Empty, q.Key, q.Statement, q.Explanation, q.LegalReference, options), file, path, errors);
+            var ok = Guarded(() => Question.Create(Guid.Empty, q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl), file, path, errors);
 
             if (q.Key.Trim() != q.Key)
             {
@@ -436,7 +437,7 @@ public static partial class ContentReader
 
             if (ok)
             {
-                questions.Add(new QuestionContent(q.Key, q.Statement, q.Explanation, q.LegalReference, options));
+                questions.Add(new QuestionContent(q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl));
             }
         }
 
@@ -499,6 +500,7 @@ public static partial class ContentReader
                 Options = q.Options,
                 Explanation = q.Explanation,
                 LegalReference = q.LegalReference,
+                SourceUrl = q.SourceUrl,
             })
             .ToList();
         var questions = ReadQuestions(file, fileQuestions, keys, null, errors);

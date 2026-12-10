@@ -149,7 +149,7 @@ public sealed class QuizQuestionActionsViewModelTests
         _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
             .Returns(new AnswerFeedbackResponse(
                 first.QuestionId,
-                new AnswerFeedback(optionId, true, optionId, "E", "R"),
+                new AnswerFeedback(optionId, true, optionId, "E", "R", null),
                 false,
                 1,
                 0,

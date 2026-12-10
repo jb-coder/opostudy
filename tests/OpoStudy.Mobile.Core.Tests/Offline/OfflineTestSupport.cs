@@ -71,7 +71,7 @@ internal static class OfflineTestData
         $"Pregunta {topic}.{question}",
         $"Aclaración {topic}.{question}",
         $"Art. {question} de la ley {topic}",
-        [.. Enumerable.Range(1, 3).Select(o => new OfflineOptionResponse(OptionId(topic, question, o), o, $"Opción {o}", o == 2))]);
+        [.. Enumerable.Range(1, 3).Select(o => new OfflineOptionResponse(OptionId(topic, question, o), o, $"Opción {o}", o == 2))], null);
 
     public static ApiResponse<OfflineContentResponse> ContentResponse(HttpStatusCode status, OfflineContentResponse? content) =>
         new(

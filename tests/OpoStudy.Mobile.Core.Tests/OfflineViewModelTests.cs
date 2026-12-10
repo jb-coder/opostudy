@@ -107,7 +107,7 @@ public sealed class TopicsOfflineViewModelTests
     private readonly OfflineTopicResponse _topic = new(Guid.NewGuid(), 1, "Tema 1. Constitución", null, [Question(), Question()]);
 
     private static OfflineQuestionResponse Question() =>
-        new(Guid.NewGuid(), "Statement", "Explanation", "Art. 1", [new OfflineOptionResponse(Guid.NewGuid(), 1, "A", true)]);
+        new(Guid.NewGuid(), "Statement", "Explanation", "Art. 1", [new OfflineOptionResponse(Guid.NewGuid(), 1, "A", true)], null);
 
     private TopicsViewModel CreateSut()
     {
@@ -265,7 +265,7 @@ public sealed class QuizOfflineViewModelTests
         new(_quizId, _examId, null, "Random", DateTimeOffset.UtcNow, null, 0, 0, questions);
 
     private static AnswerFeedback Feedback(QuizQuestionResponse question, int selected = 0) =>
-        new(question.Options[selected].Id, selected == 0, question.Options[0].Id, "Explanation", "Art. 1 CE");
+        new(question.Options[selected].Id, selected == 0, question.Options[0].Id, "Explanation", "Art. 1 CE", null);
 
     private void GivenOnlineAnswer(QuizQuestionResponse question) =>
         _api.SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.QuestionId == question.QuestionId), Arg.Any<CancellationToken>())

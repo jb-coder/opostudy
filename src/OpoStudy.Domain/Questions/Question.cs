@@ -31,6 +31,10 @@ public sealed class Question
     public string Statement { get; private set; }
     public string Explanation { get; private set; }
     public string LegalReference { get; private set; }
+
+    /// <summary>Optional link to the text of the legal source (BOE or EUR-Lex); <c>null</c> when the question has none.</summary>
+    public string? SourceUrl { get; private set; }
+
     public bool IsActive { get; private set; }
 
     /// <summary>The options sorted by <see cref="AnswerOption.Order"/>, whatever order the persistence loaded them in.</summary>
@@ -48,9 +52,10 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null)
     {
-        return Build(topicId, null, null, key, statement, explanation, legalReference, options);
+        return Build(topicId, null, null, key, statement, explanation, legalReference, options, sourceUrl);
     }
 
     /// <summary>Creates a question of a test practical case (no topic).</summary>
@@ -60,8 +65,9 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options) =>
-        Build(null, practicalCaseId, null, key, statement, explanation, legalReference, options);
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null) =>
+        Build(null, practicalCaseId, null, key, statement, explanation, legalReference, options, sourceUrl);
 
     /// <summary>Creates a question of an official exam (no topic, no practical case).</summary>
     public static Question CreateForOfficialExam(
@@ -70,8 +76,9 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options) =>
-        Build(null, null, officialExamId, key, statement, explanation, legalReference, options);
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null) =>
+        Build(null, null, officialExamId, key, statement, explanation, legalReference, options, sourceUrl);
 
     private static Question Build(
         Guid? topicId,
@@ -81,7 +88,8 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl)
     {
         ArgumentNullException.ThrowIfNull(options);
         ValidateOptions(options);
@@ -94,6 +102,7 @@ public sealed class Question
             OfficialExamId = officialExamId,
             Key = Guard.RequiredText(key, Limits.Key, "question.invalid_key"),
             IsActive = true,
+            SourceUrl = SourceUrlPolicy.Normalize(sourceUrl),
         };
         (question.Statement, question.Explanation, question.LegalReference) =
             ValidateTexts(statement, explanation, legalReference);
@@ -114,14 +123,15 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null)
     {
         if (IsPracticalCaseQuestion || IsOfficialExamQuestion)
         {
             throw OwnerKindChanged();
         }
 
-        Apply(statement, explanation, legalReference, options);
+        Apply(statement, explanation, legalReference, options, sourceUrl);
         TopicId = topicId;
     }
 
@@ -131,14 +141,15 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null)
     {
         if (!IsPracticalCaseQuestion)
         {
             throw OwnerKindChanged();
         }
 
-        Apply(statement, explanation, legalReference, options);
+        Apply(statement, explanation, legalReference, options, sourceUrl);
         PracticalCaseId = practicalCaseId;
     }
 
@@ -148,14 +159,15 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl = null)
     {
         if (!IsOfficialExamQuestion)
         {
             throw OwnerKindChanged();
         }
 
-        Apply(statement, explanation, legalReference, options);
+        Apply(statement, explanation, legalReference, options, sourceUrl);
         OfficialExamId = officialExamId;
     }
 
@@ -167,7 +179,8 @@ public sealed class Question
         string statement,
         string explanation,
         string legalReference,
-        IReadOnlyList<AnswerOptionData> options)
+        IReadOnlyList<AnswerOptionData> options,
+        string? sourceUrl)
     {
         ArgumentNullException.ThrowIfNull(options);
         ValidateOptions(options);
@@ -181,8 +194,10 @@ public sealed class Question
         // Validate everything first so a failure leaves the question untouched.
         var texts = ValidateTexts(statement, explanation, legalReference);
         var optionTexts = options.Select(AnswerOption.ValidateText).ToArray();
+        var url = SourceUrlPolicy.Normalize(sourceUrl);
 
         (Statement, Explanation, LegalReference) = texts;
+        SourceUrl = url;
         foreach (var option in _options)
         {
             option.Apply(optionTexts[option.Order], options[option.Order].IsCorrect);

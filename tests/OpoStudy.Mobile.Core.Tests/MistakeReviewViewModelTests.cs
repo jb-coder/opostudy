@@ -257,7 +257,7 @@ public sealed class QuizBackAndReviewViewModelTests
     private static QuizQuestionResponse Question(int order, bool answered)
     {
         var options = Enumerable.Range(0, 3).Select(i => new QuizOptionResponse(Guid.NewGuid(), i + 1, $"Option {i + 1}")).ToList();
-        AnswerFeedback? feedback = answered ? new AnswerFeedback(options[0].Id, true, options[0].Id, "Explanation", "Art. 1 CE") : null;
+        AnswerFeedback? feedback = answered ? new AnswerFeedback(options[0].Id, true, options[0].Id, "Explanation", "Art. 1 CE", null) : null;
         return new QuizQuestionResponse(Guid.NewGuid(), order, $"Statement {order}", options, feedback, false);
     }
 
@@ -409,7 +409,7 @@ public sealed class QuizBackAndReviewViewModelTests
         _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
             .Returns(new AnswerFeedbackResponse(
                 pending.QuestionId,
-                new AnswerFeedback(correct, true, correct, "Explanation", "Art. 1 CE"),
+                new AnswerFeedback(correct, true, correct, "Explanation", "Art. 1 CE", null),
                 true,
                 2,
                 0,

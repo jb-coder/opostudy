@@ -216,6 +216,7 @@ public sealed class MockExamsEndpointsTests(ApiFactory factory)
         result.Items[2].SelectedOptionId.ShouldBeNull();
         result.Items[0].CorrectOptionId.ShouldBe(CorrectOption(content, q[0].QuestionId));
         result.Items[1].Explanation.ShouldNotBeNullOrWhiteSpace();
+        result.Items.ShouldAllBe(i => i.SourceUrl == content.Questions[i.QuestionId].SourceUrl);
 
         // Only the two answered questions count for the daily goal; the blank one does not.
         var streak = await client.GetFromJsonAsync<StreakResponse>(new Uri("/api/v1/me/streak", UriKind.Relative), Ct);

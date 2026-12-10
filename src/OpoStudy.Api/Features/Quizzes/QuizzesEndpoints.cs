@@ -362,7 +362,8 @@ internal static class QuizzesEndpoints
             result.IsCorrect,
             result.CorrectOptionId,
             question.Explanation,
-            question.LegalReference);
+            question.LegalReference,
+            question.SourceUrl);
         return TypedResults.Ok(new AnswerFeedbackResponse(
             question.Id,
             feedback,
@@ -577,7 +578,8 @@ internal static class QuizzesEndpoints
                         answer.IsCorrect == true,
                         question.CorrectOption.Id,
                         question.Explanation,
-                        question.LegalReference)
+                        question.LegalReference,
+                        question.SourceUrl)
                     : null;
                 return new QuizQuestionResponse(
                     question.Id,
