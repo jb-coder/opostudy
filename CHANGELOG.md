@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Añadido
+
+- Tiempo por pregunta y ritmo de examen: la app mide sola cuánto tardas en cada pregunta del test (también sin conexión), del simulacro y del examen oficial, sin contar el tiempo con la app en segundo plano ni los tiempos de más de 5 minutos. Estadísticas tiene una tarjeta «Ritmo» con tu tiempo medio por pregunta frente al del examen, un veredicto a partir de 20 respuestas, el ritmo por tema y la evolución de las últimas 8 semanas. El resultado del simulacro compara tu ritmo con el del examen, proyecta cuánto tardarías en hacerlo entero, señala las 3 preguntas en las que más tardaste y muestra el tiempo de cada una en la corrección (#194).
+
 ## [0.11.0] - 2026-12-10
 
 Escaparate y entrenador diario: README renovado, exámenes oficiales, sesión «Estudiar hoy», enlaces al BOE, avisos de cambios normativos y estrategia con penalización.

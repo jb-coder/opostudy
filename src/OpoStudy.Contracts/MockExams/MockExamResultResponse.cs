@@ -4,6 +4,9 @@ namespace OpoStudy.Contracts.MockExams;
 /// <param name="UnsureCorrectCount">Correct answers marked "Unsure".</param>
 /// <param name="UnsureIncorrectCount">Incorrect answers marked "Unsure".</param>
 /// <param name="RiskEffect">Points gained (or lost) by answering the unsure questions; <c>null</c> if there are none.</param>
+/// <param name="TimedAnswerCount">Answered questions that have a time.</param>
+/// <param name="AverageSeconds">Average seconds of the timed answers, 1 decimal; <c>null</c> if there are none.</param>
+/// <param name="ExamSecondsPerQuestion">Seconds per question of the real exam, 1 decimal.</param>
 public sealed record MockExamResultResponse(
     Guid Id,
     int ExerciseNumber,
@@ -23,4 +26,7 @@ public sealed record MockExamResultResponse(
     IReadOnlyList<MockExamResultItem> Items,
     int UnsureCorrectCount = 0,
     int UnsureIncorrectCount = 0,
-    decimal? RiskEffect = null);
+    decimal? RiskEffect = null,
+    int TimedAnswerCount = 0,
+    decimal? AverageSeconds = null,
+    decimal ExamSecondsPerQuestion = 0);

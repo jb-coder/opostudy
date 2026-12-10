@@ -236,6 +236,10 @@ public sealed class QuizOfflineViewModelTests
 
     private readonly Guid _examId = Guid.NewGuid();
 
+    private readonly FakeAppLifecycle _lifecycle = new();
+
+    private readonly FakeTimeProvider _clock = new();
+
     private QuizViewModel CreateSut()
     {
         var sut = new QuizViewModel(
@@ -248,7 +252,7 @@ public sealed class QuizOfflineViewModelTests
             _offline.Synchronizer,
             _offline.State,
             Substitute.For<IExternalLinkOpener>(),
-            NullLogger<QuizViewModel>.Instance);
+            _lifecycle, _clock, NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test aleatorio" });
         return sut;
     }
@@ -285,7 +289,7 @@ public sealed class QuizOfflineViewModelTests
     private void GivenOfflineAnswer(QuizQuestionResponse question, bool finished, int ok, int ko)
     {
         var answered = ok + ko;
-        _offline.Quizzes.AnswerAsync(_quizId, question.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>())
+        _offline.Quizzes.AnswerAsync(_quizId, question.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<int?>(), Arg.Any<CancellationToken>())
             .Returns(new OfflineAnswerResult(Feedback(question), finished, ok, ko, answered, 3));
     }
 
@@ -332,8 +336,8 @@ public sealed class QuizOfflineViewModelTests
             "Test aleatorio",
             Arg.Any<CancellationToken>());
         await _api.Received(2).SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>());
-        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q2.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>());
-        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q3.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>());
+        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q2.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<int?>(), Arg.Any<CancellationToken>());
+        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q3.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<int?>(), Arg.Any<CancellationToken>());
         sut.ShowOfflineBanner.ShouldBeTrue();
     }
 
@@ -414,7 +418,7 @@ public sealed class QuizOfflineViewModelTests
         var q1 = Question(1);
         _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
         _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
-        _offline.Quizzes.AnswerAsync(_quizId, q1.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<CancellationToken>())
+        _offline.Quizzes.AnswerAsync(_quizId, q1.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), Arg.Any<int?>(), Arg.Any<CancellationToken>())
             .ThrowsAsync(new InvalidOperationException("not cached"));
         var sut = CreateSut();
         await sut.OnAppearingAsync();
@@ -561,7 +565,125 @@ public sealed class QuizOfflineViewModelTests
 
         await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
 
-        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q1.QuestionId, Arg.Any<Guid>(), "Unsure", Arg.Any<CancellationToken>());
+        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q1.QuestionId, Arg.Any<Guid>(), "Unsure", Arg.Any<int?>(), Arg.Any<CancellationToken>());
+    }
+
+    private async Task<QuizViewModel> OpenWithOneOnlineQuestionAsync()
+    {
+        var q1 = Question(1);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
+        GivenOnlineAnswer(q1);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        return sut;
+    }
+
+    private async Task AssertSentTimeAsync(int expectedMs) =>
+        await _api.Received(1).SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.TimeSpentMs == expectedMs), Arg.Any<CancellationToken>());
+
+    [Fact]
+    public async Task AnswerCommand_AfterThinking_SendsTheMeasuredTime()
+    {
+        var sut = await OpenWithOneOnlineQuestionAsync();
+        _clock.Advance(TimeSpan.FromSeconds(12));
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await AssertSentTimeAsync(12_000);
+    }
+
+    [Fact]
+    public async Task AnswerCommand_AppWentToBackground_DoesNotCountThatTime()
+    {
+        var sut = await OpenWithOneOnlineQuestionAsync();
+        _clock.Advance(TimeSpan.FromSeconds(5));
+        _lifecycle.Stop();
+        _clock.Advance(TimeSpan.FromSeconds(60));
+        _lifecycle.Resume();
+        _clock.Advance(TimeSpan.FromSeconds(3));
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await AssertSentTimeAsync(8_000);
+    }
+
+    [Fact]
+    public async Task AnswerCommand_PageDisappearedAndCameBack_DoesNotCountTheTimeAway()
+    {
+        var sut = await OpenWithOneOnlineQuestionAsync();
+        _clock.Advance(TimeSpan.FromSeconds(5));
+        sut.OnDisappearing();
+        _clock.Advance(TimeSpan.FromSeconds(60));
+        await sut.OnAppearingAsync();
+        _clock.Advance(TimeSpan.FromSeconds(2));
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await AssertSentTimeAsync(7_000);
+    }
+
+    [Fact]
+    public async Task Resumed_PageNotVisible_DoesNotRestartTheTime()
+    {
+        var sut = await OpenWithOneOnlineQuestionAsync();
+        _clock.Advance(TimeSpan.FromSeconds(5));
+        sut.OnDisappearing();
+
+        _lifecycle.Resume();
+        _clock.Advance(TimeSpan.FromSeconds(60));
+        await sut.OnAppearingAsync();
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+        await AssertSentTimeAsync(5_000);
+    }
+
+    [Fact]
+    public async Task OnDisappearing_UnsubscribesFromTheAppLifecycle()
+    {
+        var sut = await OpenWithOneOnlineQuestionAsync();
+        _lifecycle.HasListeners.ShouldBeTrue();
+
+        sut.OnDisappearing();
+
+        _lifecycle.HasListeners.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task AnswerCommand_NextQuestion_StartsCountingFromZero()
+    {
+        var q1 = Question(1);
+        var q2 = Question(2);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1, q2));
+        GivenOnlineAnswer(q1);
+        GivenOnlineAnswer(q2);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _clock.Advance(TimeSpan.FromSeconds(10));
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+        await sut.NextCommand.ExecuteAsync(null);
+        _clock.Advance(TimeSpan.FromSeconds(4));
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await _api.Received(1).SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.QuestionId == q1.QuestionId && r.TimeSpentMs == 10_000), Arg.Any<CancellationToken>());
+        await _api.Received(1).SubmitAnswerAsync(_quizId, Arg.Is<SubmitAnswerRequest>(r => r.QuestionId == q2.QuestionId && r.TimeSpentMs == 4_000), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task AnswerCommand_Offline_SavesTheMeasuredTimeLocally()
+    {
+        var q1 = Question(1);
+        _api.GetQuizAsync(_quizId, Arg.Any<CancellationToken>()).Returns(Quiz(q1));
+        _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new HttpRequestException());
+        GivenOfflineAnswer(q1, finished: true, ok: 1, ko: 0);
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        _clock.Advance(TimeSpan.FromSeconds(9));
+
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[0]);
+
+        await _offline.Quizzes.Received(1).AnswerAsync(_quizId, q1.QuestionId, Arg.Any<Guid>(), Arg.Any<string?>(), 9_000, Arg.Any<CancellationToken>());
     }
 }
 

@@ -100,13 +100,19 @@ public sealed class StatsViewModelTests
                     new CaseScoreResponse(Guid.NewGuid(), "Caso A", new DateTimeOffset(2026, 11, 1, 10, 0, 0, TimeSpan.Zero), 10m, 25, 40m),
                     new CaseScoreResponse(Guid.NewGuid(), "Caso A", new DateTimeOffset(2026, 11, 9, 10, 0, 0, TimeSpan.Zero), 18.5m, 25, 74m),
                 ]),
-            NoConfidence());
+            NoConfidence(),
+            NoPace());
 
     private static ConfidenceStatsResponse NoConfidence() =>
         new(0, 0, 0, 0, null, null, null, "NotEnoughData");
 
+    private static PaceStatsResponse NoPace() => new(0, null, 60m, 100, 100, []);
+
+    private static PaceWeekResponse Week(int day, int answers, decimal? seconds, int month = 11) =>
+        new(new DateOnly(2026, month, day), answers, seconds);
+
     private static StatsResponse EmptyStats() =>
-        new(ExamA.Id, new QuizStatsResponse(0, 0, 0, 12, []), new PracticalCaseStatsResponse(0, null, [], []), NoConfidence());
+        new(ExamA.Id, new QuizStatsResponse(0, 0, 0, 12, []), new PracticalCaseStatsResponse(0, null, [], []), NoConfidence(), NoPace());
 
     private static ActivityResponse Activity(DateOnly? today = null, params DayActivityResponse[] days) =>
         new(today ?? Today, 10, days);
@@ -1305,5 +1311,122 @@ public sealed class StatsViewModelTests
         sut.PenaltyText.ShouldBe("Cada fallo resta 0,33 aciertos: arriesgar compensa si aciertas más del 25 %.");
         sut.AdviceText.ShouldBe("Te compensa dejar en blanco las dudosas: de cada 10 que respondes, pierdes 0,6 aciertos netos.");
         sut.ConfidenceDescription.ShouldContain("Cuando dudas");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_StatsWithoutTimedAnswers_ShowsThePaceHint()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>()).Returns(FullStats());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasPaceData.ShouldBeFalse();
+        sut.ShowPaceEmpty.ShouldBeTrue();
+        sut.PaceWeeks.ShouldBeEmpty();
+        sut.PaceDescription.ShouldBe("Ritmo. Responde unas cuantas preguntas y aquí verás cuánto tardas en cada una.");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_StatsFromOlderApiWithoutPace_ShowsThePaceHint()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>()).Returns(FullStats() with { Pace = null! });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasPaceData.ShouldBeFalse();
+        sut.ShowPaceEmpty.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_StatsWithTimedAnswers_ShowsAverageVerdictAndWeeks()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        var pace = new PaceStatsResponse(
+            320,
+            48m,
+            60m,
+            100,
+            100,
+            [Week(10, 10, 40m), Week(13, 0, null), Week(17, 20, 80m)]);
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>()).Returns(FullStats() with { Pace = pace });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasPaceData.ShouldBeTrue();
+        sut.PaceAverageText.ShouldBe("Tardas 48\u00A0s por pregunta de media (320 respuestas).");
+        sut.PaceExamText.ShouldBe("En el examen tienes 1\u00A0min por pregunta.");
+        sut.PaceVerdictText.ShouldBe("Vas bien de tiempo: harías el examen en 80\u00A0min de 100.");
+        sut.PaceDescription.ShouldContain("Vas bien de tiempo");
+        sut.PaceWeeks.Count.ShouldBe(3);
+        sut.HasPaceWeeks.ShouldBeTrue();
+        sut.PaceWeeks[0].Fraction.ShouldBe(0.5);
+        sut.PaceWeeks[1].HasData.ShouldBeFalse();
+        sut.PaceWeeks[1].Fraction.ShouldBe(0);
+        sut.PaceWeeks[1].Text.ShouldBe("Semana del 13 nov: sin datos");
+        sut.PaceWeeks[2].Fraction.ShouldBe(1);
+        sut.PaceWeeks[2].Text.ShouldBe("Semana del 17 nov: 1\u00A0min 20\u00A0s");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_LeadingEmptyWeeks_AreSkipped()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        var pace = new PaceStatsResponse(30, 48m, 60m, 100, 100, [Week(3, 0, null), Week(10, 0, null), Week(17, 20, 80m), Week(24, 0, null)]);
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>()).Returns(FullStats() with { Pace = pace });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.PaceWeeks.Count.ShouldBe(2);
+        sut.PaceWeeks[0].HasData.ShouldBeTrue();
+        sut.PaceWeeks[1].HasData.ShouldBeFalse();
+        sut.HasPaceWeeks.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_SingleWeekWithData_HidesTheEvolution()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        var pace = new PaceStatsResponse(30, 48m, 60m, 100, 100, [Week(3, 0, null), Week(10, 30, 48m)]);
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>()).Returns(FullStats() with { Pace = pace });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.PaceWeeks.Count.ShouldBe(1);
+        sut.HasPaceWeeks.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_NoPaceData_HasNoPaceWeeks()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>()).Returns(FullStats() with { Pace = null! });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.PaceWeeks.ShouldBeEmpty();
+        sut.HasPaceWeeks.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_TopicWithAverage_ShowsThePacePerQuestion()
+    {
+        _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA]);
+        var stats = FullStats(topicCount: 1);
+        var topic = stats.Quizzes.Topics[0] with { AverageSeconds = 45m };
+        _api.GetStatsAsync(ExamA.Id, Arg.Any<CancellationToken>()).Returns(stats with { Quizzes = stats.Quizzes with { Topics = [topic] } });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.VisibleTopics[0].SummaryText.ShouldEndWith(" · 45\u00A0s por pregunta");
+        sut.VisibleTopics[0].AccessibilityText.ShouldEndWith(" · 45\u00A0s por pregunta");
     }
 }

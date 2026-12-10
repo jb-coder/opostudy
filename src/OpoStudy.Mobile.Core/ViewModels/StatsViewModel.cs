@@ -195,6 +195,40 @@ public sealed partial class StatsViewModel(
     [ObservableProperty]
     public partial string ConfidenceDescription { get; set; } = string.Empty;
 
+    /// <summary>Whether some answer has a time; without them the card only explains how to start.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowPaceEmpty))]
+    public partial bool HasPaceData { get; set; }
+
+    public bool ShowPaceEmpty => !HasPaceData;
+
+    [ObservableProperty]
+    public partial string PaceAverageText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPaceExamText))]
+    public partial string PaceExamText { get; set; } = string.Empty;
+
+    public bool HasPaceExamText => PaceExamText.Length > 0;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPaceVerdictText))]
+    public partial string PaceVerdictText { get; set; } = string.Empty;
+
+    public bool HasPaceVerdictText => PaceVerdictText.Length > 0;
+
+    /// <summary>The weeks of the chart, oldest first.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPaceWeeks))]
+    public partial IReadOnlyList<PaceWeekItem> PaceWeeks { get; set; } = [];
+
+    /// <summary>A single week says nothing as a chart: the evolution only shows with two or more.</summary>
+    public bool HasPaceWeeks => PaceWeeks.Count > 1;
+
+    /// <summary>Header of the card (title, average, exam pace and verdict) as one sentence group for the screen reader.</summary>
+    [ObservableProperty]
+    public partial string PaceDescription { get; set; } = string.Empty;
+
     [ObservableProperty]
     public partial bool HasScores { get; set; }
 
@@ -621,9 +655,27 @@ public sealed partial class StatsViewModel(
             : $"{StatsTexts.ConfidenceSection}. {StatsTexts.ConfidenceEmpty}";
     }
 
+    private static readonly PaceStatsResponse NoPace = new(0, null, null, null, null, []);
+
+    private void ApplyPace(PaceStatsResponse pace)
+    {
+        HasPaceData = pace.TimedAnswerCount > 0 && pace.AverageSeconds is not null;
+        PaceAverageText = HasPaceData ? StatsTexts.PaceAverageLine(pace.AverageSeconds!.Value, pace.TimedAnswerCount) : string.Empty;
+        PaceExamText = HasPaceData && pace.ExamSecondsPerQuestion is { } exam ? StatsTexts.PaceExamLine(exam) : string.Empty;
+        PaceVerdictText = HasPaceData ? StatsTexts.PaceVerdict(pace) : string.Empty;
+        var weeks = pace.Weeks ?? [];
+        var slowest = weeks.Where(w => w.TimedAnswerCount > 0 && w.AverageSeconds is not null).Select(w => w.AverageSeconds!.Value).DefaultIfEmpty(0m).Max();
+        // The evolution starts at the first week with data; empty weeks after it stay (they read "sin datos").
+        PaceWeeks = HasPaceData ? [.. weeks.SkipWhile(w => w.TimedAnswerCount == 0).Select(w => new PaceWeekItem(w, slowest))] : [];
+        PaceDescription = HasPaceData
+            ? string.Join(' ', new[] { StatsTexts.PaceSection + ".", PaceAverageText, PaceExamText, PaceVerdictText }.Where(t => t.Length > 0))
+            : $"{StatsTexts.PaceSection}. {StatsTexts.PaceEmpty}";
+    }
+
     private void ApplyStats(StatsResponse stats)
     {
-        // An older API does not send the field: JSON leaves it null despite the non-nullable type.
+        // An older API does not send these fields (pace, confidence): JSON leaves them null despite the non-nullable type.
+        ApplyPace(stats.Pace ?? NoPace);
         ApplyConfidence(stats.Confidence ?? new ConfidenceStatsResponse(0, 0, 0, 0, null, null, null, "NotEnoughData"));
         var quizzes = stats.Quizzes;
         var gradings = stats.PracticalCases;
@@ -664,6 +716,7 @@ public sealed partial class StatsViewModel(
         ErrorMessage = null;
         _showAllTopics = false;
         ApplyConfidence(new ConfidenceStatsResponse(0, 0, 0, 0, null, null, null, "NotEnoughData"));
+        ApplyPace(NoPace);
         AnsweredText = string.Empty;
         AccuracyText = string.Empty;
         HasAccuracy = false;

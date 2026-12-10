@@ -95,7 +95,7 @@ public sealed class OfflineCustomQuizServiceTests : IDisposable
         var sut = CreateSut();
         await sut.SaveAnsweredAsync(ExamId, new AnsweredQuestionsResponse([OfflineTestData.QuestionId(1, 1), OfflineTestData.QuestionId(1, 2)]), Ct);
         var local = await sut.CreateCustomAsync(ExamId, Topics(1), 10, CustomQuizFilter.All, Ct);
-        await sut.AnswerAsync(local.Id, OfflineTestData.QuestionId(1, 3), OfflineTestData.CorrectOptionId(1, 3), null, Ct);
+        await sut.AnswerAsync(local.Id, OfflineTestData.QuestionId(1, 3), OfflineTestData.CorrectOptionId(1, 3), null, null, Ct);
 
         var act = () => sut.CreateCustomAsync(ExamId, Topics(1), 10, CustomQuizFilter.Unseen, Ct);
 

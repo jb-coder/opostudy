@@ -116,6 +116,9 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Punto de equilibrio de la penalización | `BreakEven` |
   | Recomendación de estrategia (responder o dejar en blanco) | `GuessingAdvice` (`NoPenalty`, `NotEnoughData`, `Answer`, `LeaveBlank`) |
   | Efecto de arriesgar en un simulacro | `RiskEffect` |
+  | Tiempo de respuesta de una pregunta | `TimeSpent` (`TimeSpentMs` en DTOs y columnas) |
+  | Ritmo (tiempo medio por pregunta) | `Pace` |
+  | Ritmo del examen real (duración / preguntas) | `ExamPace` |
   | Racha | `Streak` |
   | Objetivo diario | `DailyGoal` |
   | Actividad diaria | `DailyActivity` |

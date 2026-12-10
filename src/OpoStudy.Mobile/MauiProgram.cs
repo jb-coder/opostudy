@@ -80,6 +80,8 @@ public static class MauiProgram
         services.AddSingleton<CrashReportingService>();
         services.AddSingleton<IAppInfoProvider, MauiAppInfoProvider>();
         services.AddSingleton<IExternalLinkOpener, MauiExternalLinkOpener>();
+        services.AddSingleton<MauiAppLifecycle>();
+        services.AddSingleton<IAppLifecycle>(sp => sp.GetRequiredService<MauiAppLifecycle>());
         services.AddSingleton<IAppUpdateService, AppUpdateService>();
         services.AddSingleton<IPracticalCaseDraftStore, PreferencesPracticalCaseDraftStore>();
 #if ANDROID

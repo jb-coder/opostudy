@@ -201,4 +201,22 @@ public sealed class MockExamAttemptTests
         attempt.Answers.Single(a => a.QuestionId == _q2.Id).Confidence.ShouldBeNull();
         attempt.Answers.Single(a => a.QuestionId == _q3.Id).Confidence.ShouldBeNull();
     }
+
+    [Fact]
+    public void Submit_WithTimesSpent_StoresThemOnlyOnAnsweredQuestions()
+    {
+        var attempt = NewMockExam();
+        var selections = new Dictionary<Guid, Guid> { [_q1.Id] = Option(_q1, 0), [_q2.Id] = Option(_q2, 0) };
+        var times = new Dictionary<Guid, int>
+        {
+            [_q1.Id] = 45_000,
+            [_q3.Id] = 20_000,
+        };
+
+        attempt.Submit([_q1, _q2, _q3], selections, Now.AddMinutes(1), timesSpentMs: times);
+
+        attempt.Answers.Single(a => a.QuestionId == _q1.Id).TimeSpentMs.ShouldBe(45_000);
+        attempt.Answers.Single(a => a.QuestionId == _q2.Id).TimeSpentMs.ShouldBeNull();
+        attempt.Answers.Single(a => a.QuestionId == _q3.Id).TimeSpentMs.ShouldBeNull();
+    }
 }
