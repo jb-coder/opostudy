@@ -12,6 +12,9 @@ public static class Motion
     /// <summary>Duration of the value change of <c>ProgressRing</c> and <c>ProgressBar</c>.</summary>
     public const uint ProgressMilliseconds = 200;
 
+    /// <summary>Duration of the flip of a flashcard.</summary>
+    public const uint FlipMilliseconds = 200;
+
     /// <summary>False when the user turned animations off in the system settings.</summary>
     public static bool AnimationsEnabled
     {

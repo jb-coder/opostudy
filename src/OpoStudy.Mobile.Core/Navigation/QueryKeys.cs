@@ -5,6 +5,9 @@ public static class QueryKeys
 {
     public const string Email = "email";
     public const string ExamId = "examId";
+    public const string TopicId = "topicId";
+    public const string FlashcardSource = "flashcardSource";
+    public const string FlashcardCount = "flashcardCount";
     public const string ExamName = "examName";
     public const string ExamDate = "examDate";
     public const string Today = "today";

@@ -156,6 +156,8 @@ public static class MauiProgram
         services.AddTransient<CustomQuizPage>();
         services.AddTransient<QuizViewModel>();
         services.AddTransient<QuizPage>();
+        services.AddTransient<FlashcardsViewModel>();
+        services.AddTransient<FlashcardsPage>();
         services.AddTransient<PracticalCasesViewModel>();
         services.AddTransient<PracticalCasesPage>();
         services.AddTransient<PracticalCaseViewModel>();

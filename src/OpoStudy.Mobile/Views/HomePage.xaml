@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    xmlns:flashcards="clr-namespace:OpoStudy.Mobile.Core.Flashcards;assembly=OpoStudy.Mobile.Core"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:daily="clr-namespace:OpoStudy.Mobile.Core.DailySessions;assembly=OpoStudy.Mobile.Core"
     xmlns:plans="clr-namespace:OpoStudy.Mobile.Core.StudyPlans;assembly=OpoStudy.Mobile.Core"
@@ -86,6 +87,12 @@
                             Text="{x:Static daily:DailySessionTexts.StartButton}"
                             Command="{Binding StartDailySessionCommand}"
                             SemanticProperties.Hint="Crea la sesión de hoy y la abre" />
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{Binding FlashcardsButtonText}"
+                            Command="{Binding OpenFlashcardsCommand}"
+                            IsVisible="{Binding ShowFlashcardsButton}"
+                            SemanticProperties.Hint="{x:Static flashcards:FlashcardTexts.DueButtonHint}" />
                         <Label
                             Style="{StaticResource ErrorLabel}"
                             Text="{Binding DailySessionErrorMessage}"
