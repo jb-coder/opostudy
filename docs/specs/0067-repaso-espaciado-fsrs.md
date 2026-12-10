@@ -2,7 +2,7 @@
 
 - **Issue:** #197
 - **Milestone:** v0.12.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Sustituir las cajas de Leitner de la spec 0034 por FSRS, el algoritmo actual de Anki: cada pregunta guarda su estabilidad y su dificultad, y la próxima fecha se calcula para que la probabilidad de recordarla sea la retención objetivo del usuario (90 % por defecto, configurable en Ajustes). Se consigue la misma retención con menos repasos. Para el usuario no cambia nada más: «Repaso de hoy», «Estudiar hoy» y el modo sin conexión funcionan igual que ahora.
@@ -108,13 +108,13 @@ Nada más cambia en la app: el modo sin conexión ya envía la confianza al sinc
 - Sin secretos nuevos ni dependencias nuevas.
 
 ## Criterios de aceptación
-- [ ] Cada respuesta actualiza estabilidad, dificultad y fecha con FSRS-6: fallo → `Again`, acierto con «Dudo» → `Hard`, resto de aciertos → `Good`; una respuesta más antigua que la última no cambia nada.
-- [ ] Los tests de dominio reproducen casos de py-fsrs (misma versión de parámetros, sin pasos ni fuzz) con tolerancia `1e-4` en S y D e intervalos idénticos.
-- [ ] Cambiar la retención objetivo cambia los intervalos de las respuestas siguientes (más alta → más cortos) y no toca las fechas ya programadas.
-- [ ] La migración conserva todas las filas de `review_schedules` con su `DueOn`, con `stability = 2^box` y `due_on − last_reviewed_on = stability`; `Model_HasNoPendingChangesToMigrate` sigue en verde.
-- [ ] `GET /reviews/due`, `DueOnly` y «Estudiar hoy» funcionan igual (sus tests siguen en verde sin cambios de comportamiento).
-- [ ] Ajustes muestra y cambia la retención (verificado en el emulador, claro y oscuro). Build sin warnings (backend y `net10.0-android`).
-- [ ] Glosario, CHANGELOG, roadmap del README y nota en la spec 0034 actualizados.
+- [x] Cada respuesta actualiza estabilidad, dificultad y fecha con FSRS-6: fallo → `Again`, acierto con «Dudo» → `Hard`, resto de aciertos → `Good`; una respuesta más antigua que la última no cambia nada.
+- [x] Los tests de dominio reproducen casos de py-fsrs (misma versión de parámetros, sin pasos ni fuzz) con tolerancia `1e-4` en S y D e intervalos idénticos.
+- [x] Cambiar la retención objetivo cambia los intervalos de las respuestas siguientes (más alta → más cortos) y no toca las fechas ya programadas.
+- [x] La migración conserva todas las filas de `review_schedules` con su `DueOn`, con `stability = 2^box` y `due_on − last_reviewed_on = stability`; `Model_HasNoPendingChangesToMigrate` sigue en verde.
+- [x] `GET /reviews/due`, `DueOnly` y «Estudiar hoy» funcionan igual (sus tests siguen en verde sin cambios de comportamiento).
+- [ ] Ajustes muestra y cambia la retención (pendiente de verificar en el emulador, claro y oscuro). Build sin warnings (backend y `net10.0-android`).
+- [x] Glosario, CHANGELOG, roadmap del README y nota en la spec 0034 actualizados.
 
 ## Plan de tests
 - **Casos de referencia:** genera los valores esperados con py-fsrs en un entorno virtual del scratchpad (`pip install fsrs==6.*`, `Scheduler(learning_steps=(), relearning_steps=(), enable_fuzzing=False, maximum_interval=365, desired_retention=…)`), con revisiones a medianoche UTC para que los días cuadren. El script no se versiona; los tests llevan los valores literales y un comentario con la versión de py-fsrs.

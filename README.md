@@ -36,7 +36,7 @@
 | | |
 |---|---|
 | 📝 **Tests con aclaración**<br>Cada respuesta incluye su explicación y la fuente legal. | ⏱️ **Simulacros**<br>Con tiempo y penalización por error, como en el examen. |
-| 🔁 **Repaso espaciado**<br>Vuelven las preguntas que has fallado. | 🤖 **Supuestos con IA**<br>Supuestos prácticos corregidos por IA con rúbrica. |
+| 🔁 **Repaso espaciado**<br>Algoritmo FSRS: cada pregunta vuelve justo cuando ibas a olvidarla. | 🤖 **Supuestos con IA**<br>Supuestos prácticos corregidos por IA con rúbrica. |
 | 🔥 **Racha y XP**<br>Racha, XP y protectores de racha. | 📶 **Modo sin conexión**<br>Tests offline que se sincronizan después. |
 | ♿ **Accesible**<br>WCAG 2.2 AA, tema claro y oscuro. | |
 
@@ -81,7 +81,7 @@ Decisiones y glosario en [`docs/adr/0001-stack-y-arquitectura.md`](docs/adr/0001
 |---|---|---|
 | ✅ Hecho | [`v0.10.0`](https://github.com/jb-coder/opostudy/milestone/10?closed=1) ([releases](https://github.com/jb-coder/opostudy/releases)) | Selectores rediseñados e historial de tests |
 | 🚧 En curso | [`v0.11.0`](https://github.com/jb-coder/opostudy/milestone/14) | README renovado, exámenes oficiales, sesión «Estudiar hoy», enlaces al BOE, avisos de cambios normativos y estrategia con penalización |
-| ⏭️ Siguiente | [`v0.12.0`](https://github.com/jb-coder/opostudy/milestone/15) | Tiempo por pregunta, rehacer tests, modo tarjeta, FSRS, notas y buscador |
+| ⏭️ Siguiente | [`v0.12.0`](https://github.com/jb-coder/opostudy/milestone/15) | Tiempo por pregunta, rehacer tests, repaso espaciado con FSRS, modo tarjeta, notas y buscador |
 | ⏭️ Siguiente | [`v0.13.0`](https://github.com/jb-coder/opostudy/milestone/16) | Cuenta atrás y segundo intento en supuestos, widget de Android, fichas del Bloque I |
 | 🎯 Meta | [`v1.0.0`](https://github.com/jb-coder/opostudy/milestone/7) | Publicación en Google Play |
 

@@ -4,6 +4,8 @@
 - **Milestone:** v0.5.0
 - **Estado:** implementada
 
+> Las cajas de Leitner se sustituyeron por FSRS en la spec 0067.
+
 ## Objetivo
 Consolidar también lo que ya se sabe: cada pregunta respondida tiene una próxima fecha de repaso que se aleja con cada acierto y vuelve a mañana con un fallo (cajas de Leitner). El inicio dice cuántas preguntas tocan hoy y permite repasarlas en un test. Convive con el repaso de falladas de la spec 0012, que no cambia.
 
