@@ -355,16 +355,16 @@
                         Style="{StaticResource SubtitleLabel}"
                         Text="{x:Static texts:OfficialExamTexts.SourcesTitle}"
                         SemanticProperties.HeadingLevel="Level2" />
-                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Sources}">
+                    <!-- ListRow keeps the links aligned however long the label is (a wrapped Button centres its text) -->
+                    <VerticalStackLayout Spacing="{StaticResource SpaceS}" BindableLayout.ItemsSource="{Binding Sources}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:ExamSourceLink">
-                                <Button
-                                    Style="{StaticResource TextButton}"
-                                    HorizontalOptions="Start"
-                                    Text="{Binding Label}"
+                                <controls:ListRow
+                                    Icon="{x:Static res:Icons.PracticalCase}"
+                                    Title="{Binding Label}"
+                                    Detail="{x:Static texts:OfficialExamTexts.SourceOpensInBrowser}"
                                     Command="{Binding OpenSourceCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamViewModel}}}"
-                                    CommandParameter="{Binding .}"
-                                    SemanticProperties.Description="{Binding Description}" />
+                                    CommandParameter="{Binding .}" />
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>

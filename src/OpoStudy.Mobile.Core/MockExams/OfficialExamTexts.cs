@@ -25,6 +25,8 @@ public static class OfficialExamTexts
 
     public const string SourceOpenFailed = "No se ha podido abrir el enlace.";
 
+    public const string SourceOpensInBrowser = "Se abre en el navegador";
+
     private static CultureInfo Culture => MockExamTexts.Culture;
 
     /// <summary>A score with always two decimals ("69,60"): the exam grades to hundredths.</summary>
@@ -168,7 +170,8 @@ public static class OfficialExamTexts
             reasons.Add($"No llegas a la nota para aprobar ({MockExamTexts.Number(result.PassScore)})");
         }
 
-        return string.Join("; ", reasons);
+        // One reason per line: several sentences joined with "; " read as run-on text.
+        return string.Join(Environment.NewLine, reasons);
     }
 
     public static string PartName(int number) => number switch
