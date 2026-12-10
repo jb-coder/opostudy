@@ -201,6 +201,28 @@ public sealed class QuizzesEndpointsTests(ApiFactory factory)
     // ---- Answer ----
 
     [Fact]
+    public async Task SubmitAnswer_QuestionsWithAndWithoutSourceUrl_ReturnTheUrlOrNull()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var quiz = await CreateQuizAsync(client, content.Exam.Id, content.Topic2.Id, 3);
+        var urls = new List<string?>();
+
+        foreach (var item in quiz.Questions)
+        {
+            var seeded = content.Questions[item.QuestionId];
+            var response = await AnswerAsync(client, quiz.Id, item.QuestionId, seeded.CorrectOption.Id);
+            var body = await response.Content.ReadFromJsonAsync<AnswerFeedbackResponse>(Ct);
+            body.ShouldNotBeNull();
+            body.Feedback.SourceUrl.ShouldBe(seeded.SourceUrl);
+            urls.Add(body.Feedback.SourceUrl);
+        }
+
+        urls.Count(u => u is not null).ShouldBe(1);
+        urls.Count(u => u is null).ShouldBe(2);
+    }
+
+    [Fact]
     public async Task SubmitAnswer_WithCorrectAndWrongOptions_ReturnsFeedbackAndFinishesOnLastAnswer()
     {
         var content = await ContentSeeder.SeedAsync(factory.Services);
@@ -221,6 +243,7 @@ public sealed class QuizzesEndpointsTests(ApiFactory factory)
         correctBody.Feedback.SelectedOptionId.ShouldBe(firstQuestion.CorrectOption.Id);
         correctBody.Feedback.Explanation.ShouldBe(firstQuestion.Explanation);
         correctBody.Feedback.LegalReference.ShouldBe(firstQuestion.LegalReference);
+        correctBody.Feedback.SourceUrl.ShouldBe(firstQuestion.SourceUrl);
         correctBody.QuizFinished.ShouldBeFalse();
         (correctBody.CorrectCount, correctBody.IncorrectCount, correctBody.AnsweredCount, correctBody.QuestionCount).ShouldBe((1, 0, 1, 3));
 

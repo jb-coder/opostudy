@@ -65,7 +65,8 @@ public sealed record QuestionContent(
     string Statement,
     string Explanation,
     string LegalReference,
-    IReadOnlyList<AnswerOptionData> Options);
+    IReadOnlyList<AnswerOptionData> Options,
+    string? SourceUrl = null);
 
 /// <summary>A problem found in a content file. <see cref="Message"/> is meant for people, hence in Spanish.</summary>
 /// <param name="File">Path of the file relative to the content root, with forward slashes.</param>

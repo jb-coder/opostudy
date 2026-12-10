@@ -291,7 +291,8 @@ internal static class MockExamsEndpoints
                     question.CorrectOption.Id,
                     outcome,
                     question.Explanation,
-                    question.LegalReference);
+                    question.LegalReference,
+                    question.SourceUrl);
             })
             .ToList();
 

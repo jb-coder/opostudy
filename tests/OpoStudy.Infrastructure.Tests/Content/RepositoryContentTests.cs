@@ -98,6 +98,50 @@ public sealed class RepositoryContentTests
         problems.ShouldBeEmpty(string.Join(Environment.NewLine, problems));
     }
 
+    [Theory]
+    [InlineData("https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9", true)]
+    [InlineData("https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679", true)]
+    [InlineData("http://www.boe.es/buscar/act.php?id=BOE-A-2015-10565", false)]
+    [InlineData("https://example.com/x", false)]
+    [InlineData("javascript:alert(1)", false)]
+    public void JsonSchema_QuestionSourceUrl_OnlyAllowsHttpsOnAllowedHosts(string url, bool valid)
+    {
+        var schema = LoadSchema("topic.schema.json");
+        using var document = JsonDocument.Parse(TempContent.TopicJson("tema-uno", TempContent.QuestionJson("a/tema-uno/0001", sourceUrl: url)));
+
+        schema.Evaluate(document.RootElement).IsValid.ShouldBe(valid);
+    }
+
+    [Fact]
+    public void Read_RepositoryQuestions_LinkToTheirNormWhenItIsInTheNormsTable()
+    {
+        var norms = JsonSerializer.Deserialize<List<Norm>>(
+            File.ReadAllText(Path.Combine(FindRepositoryRoot(), "tools", "source-links", "norms.json")),
+            JsonSerializerOptions.Web)!;
+        var problems = new List<string>();
+
+        foreach (var exam in ContentReader.Read(ContentRoot).Exams)
+        {
+            var questions = exam.Topics.SelectMany(t => t.Questions)
+                .Concat(exam.PracticalCases.SelectMany(c => c.TestQuestions))
+                .Concat(exam.OfficialExamItems.SelectMany(o => o.Questions.Select(q => q.Question)));
+            foreach (var question in questions)
+            {
+                var prefix = question.LegalReference.Split(',')[0].Trim();
+                var norm = norms.FirstOrDefault(n => n.Prefix == prefix);
+                if (norm is not null && question.LegalReference.Contains(',', StringComparison.Ordinal)
+                    && question.SourceUrl?.StartsWith(norm.Url, StringComparison.Ordinal) != true)
+                {
+                    problems.Add($"{question.Key}: '{question.LegalReference}' should link to {norm.Url} but has '{question.SourceUrl}'");
+                }
+            }
+        }
+
+        problems.ShouldBeEmpty(string.Join(Environment.NewLine, problems));
+    }
+
+    private sealed record Norm(string Prefix, string Url);
+
     [Fact]
     public void JsonSchema_InvalidExam_IsRejected()
     {

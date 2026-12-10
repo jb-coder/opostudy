@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El punto 24 del artículo 3 define al creador de un sello como «una persona jurídica que crea un sello electrónico». La persona que crea una firma electrónica es el firmante, que según el punto 9 es «una persona física». Quien presta servicios de confianza es el prestador de servicios de confianza (punto 19), que puede ser una persona física o jurídica, y el prestador cualificado (punto 20) es el que presta servicios cualificados y ha obtenido la cualificación del organismo de supervisión; ninguno de los dos es el creador de un sello.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 3, punto 24"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 3, punto 24",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 25.2 dispone que «Una firma electrónica cualificada tendrá un efecto jurídico equivalente al de una firma manuscrita.», sin limitarlo a un tipo de destinatario ni equipararla a un documento público. La admisibilidad como prueba en procedimientos judiciales no es lo que distingue a la cualificada: el artículo 25.1 la reconoce a toda firma electrónica, al disponer que «No se denegarán efectos jurídicos ni admisibilidad como prueba en procedimientos judiciales a una firma electrónica por el mero hecho de ser una firma electrónica o porque no cumpla los requisitos de la firma electrónica cualificada».",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 25.2"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 25.2",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 41.2 establece que «Los sellos cualificados de tiempo electrónicos disfrutarán de una presunción de exactitud de la fecha y hora que indican y de la integridad de los datos a los que la fecha y hora estén vinculadas.» No prevé una presunción sobre la identidad del firmante ni sobre la validez del certificado del prestador. La equivalencia con las declaraciones lícitamente expedidas en papel es el efecto que el artículo 45 ter.2 atribuye a las declaraciones electrónicas cualificadas de atributos, no a los sellos de tiempo.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 41.2"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 41.2",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 45 duodecies.2 dispone que «Los registros de datos contenidos en un libro mayor electrónico cualificado gozarán de la presunción de unicidad y exactitud de su orden cronológico secuencial y de su integridad.» El apartado 1 solo impide denegar efectos jurídicos y admisibilidad como prueba al libro mayor electrónico por estar en formato electrónico o por no ser cualificado. Las presunciones sobre el origen de los datos son de otros servicios (sello electrónico, art. 35.2, y archivo electrónico, art. 45 decies.2), y la del envío y la recepción, de la entrega electrónica certificada (art. 43.2). El precepto no equipara el libro mayor a un registro público.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 45 duodecies, apartado 2"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 45 duodecies, apartado 2",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El artículo 12 establece que estos prestadores «deberán comunicar su actividad al […] en el plazo de tres meses desde que la inicien», y que en el mismo plazo deben comunicar la modificación de los datos transmitidos y el cese. El destinatario es el que el artículo 14.1 designa «como órgano de supervisión». No es una comunicación previa, y los seis meses son el plazo máximo para resolver el procedimiento de verificación previa de cumplimiento de los requisitos que se aplica a los prestadores cualificados (art. 16.2), no el plazo de comunicación de los no cualificados.",
-      "legalReference": "Ley 6/2020, art. 12"
+      "legalReference": "Ley 6/2020, art. 12",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046#a1-4"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0006",
@@ -144,7 +149,8 @@
         }
       ],
       "explanation": "El artículo 10 dispone que los prestadores «asumirán toda la responsabilidad frente a terceros por la actuación de las personas u otros prestadores en los que deleguen la ejecución de alguna o algunas de las funciones necesarias para la prestación de servicios electrónicos de confianza, incluyendo las actuaciones de comprobación de identidad previas a la expedición de un certificado cualificado». La responsabilidad no se reparte ni es subsidiaria, y las limitaciones de responsabilidad del artículo 11 (conductas del titular o del destinatario, o datos acreditados en documento público) no incluyen la delegación en otro prestador.",
-      "legalReference": "Ley 6/2020, art. 10"
+      "legalReference": "Ley 6/2020, art. 10",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046#a1-2"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0007",
@@ -168,7 +174,8 @@
         }
       ],
       "explanation": "El artículo 10.5 señala que, cuando los interesados utilicen un sistema de firma de los previstos en el artículo, «su identidad se entenderá ya acreditada mediante el propio acto de la firma». No exige una comprobación posterior, presencial o del órgano instructor, y no se limita a la firma cualificada: el apartado 2 admite también la firma avanzada, los sellos y otros sistemas que las Administraciones consideren válidos con registro previo como usuario.",
-      "legalReference": "Ley 39/2015, art. 10.5"
+      "legalReference": "Ley 39/2015, art. 10.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a10"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0008",
@@ -192,7 +199,8 @@
         }
       ],
       "explanation": "El artículo 20.3 dispone que las plataformas «Potenciarán la armonización técnica y la utilización común de formatos, estándares y políticas de firma electrónica y de certificados para las firmas electrónicas entre las aplicaciones usuarias». El artículo 20 les atribuye servicios de validación de los certificados y firmas (apartado 1), proporcionar en un único punto de llamada los elementos de confianza e interoperabilidad (apartado 2) e incorporar listas de confianza (apartado 4); no les atribuye imponer un formato propio, expedir certificados ni archivar documentos.",
-      "legalReference": "RD 4/2010 (ENI), art. 20.3"
+      "legalReference": "RD 4/2010 (ENI), art. 20.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a20"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0009",
@@ -264,7 +272,8 @@
         }
       ],
       "explanation": "El punto 16 del artículo 3 define el servicio de confianza como un «servicio electrónico prestado habitualmente a cambio de una remuneración», consistente en alguna de las actividades que enumera. No exige autorización previa: la cualificación solo la concede el organismo de supervisión a los prestadores que prestan servicios cualificados (punto 20). Tampoco depende de la cartera europea de identidad digital ni de que lo preste un organismo del sector público, pues el punto 19 admite como prestador a cualquier «persona física o jurídica».",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 3, punto 16"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 3, punto 16",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0012",
@@ -288,7 +297,8 @@
         }
       ],
       "explanation": "El punto 12 del artículo 3 define la firma electrónica cualificada como «una firma electrónica avanzada que se crea mediante un dispositivo cualificado de creación de firmas electrónicas y que se basa en un certificado cualificado de firma electrónica». Si el certificado no es cualificado, la firma no pasa de avanzada. El dispositivo cualificado es el que cumple los requisitos del anexo II (punto 23), no los del anexo I, que son los de los certificados cualificados de firma electrónica (art. 28.1). Y la conformidad de esos dispositivos la certifican organismos designados por los Estados miembros (art. 30.1), no el organismo de supervisión.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 3, punto 12"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 3, punto 12",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0013",
@@ -312,7 +322,8 @@
         }
       ],
       "explanation": "El artículo 26 exige que la firma electrónica avanzada esté «vinculada con los datos firmados por la misma de modo tal que cualquier modificación ulterior de los mismos sea detectable». Lo que exige es poder detectar la alteración, no impedirla ni condicionarla a una autorización, ni permitir recuperar los datos originales ni registrar los accesos. Los otros requisitos del artículo son estar vinculada al firmante de manera única, permitir su identificación y haberse creado con datos de creación bajo su control exclusivo con un alto nivel de confianza.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 26, letra d)"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 26, letra d)",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0014",
@@ -336,7 +347,8 @@
         }
       ],
       "explanation": "El artículo 20.1 dispone que los prestadores cualificados «enviarán el informe de evaluación de la conformidad correspondiente al organismo de supervisión en el plazo de tres días hábiles tras su recepción». El mismo apartado fija la periodicidad de la auditoría («al menos cada veinticuatro meses»), y el apartado 1 bis, el aviso previo al organismo de supervisión «al menos un mes antes de cualquier auditoría prevista»; ninguno de ellos es el plazo de envío del informe.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 20.1"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 20.1",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0015",
@@ -360,7 +372,8 @@
         }
       ],
       "explanation": "El artículo 21.3 establece que podrán comenzar a prestar el servicio «una vez que la cualificación haya sido indicada en las listas de confianza a que se refiere el artículo 22, apartado 1». La notificación con el informe de evaluación de la conformidad (art. 21.1) y la verificación del organismo de supervisión (art. 21.2) son pasos previos que no bastan por sí solos, y el transcurso del plazo de verificación solo obliga al organismo a informar al prestador de los motivos de la dilación. Las listas las establece, mantiene y publica cada Estado miembro (art. 22.1), no la Comisión en el Diario Oficial.",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 21.3"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 21.3",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0016",
@@ -384,7 +397,8 @@
         }
       ],
       "explanation": "El artículo 45 nonies.1 dispone que se abstendrán de «combinar datos personales relacionados con la prestación de dichos servicios con datos personales obtenidos a través de otros servicios que ofrezcan ellos o sus socios comerciales». El precepto no les prohíbe conservar datos, subcontratar ni prestar otros servicios a los mismos usuarios. Lo que añade son otras exigencias de separación: lógica de los datos (apartado 2) y funcional de los servicios cualificados (apartado 3).",
-      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 45 nonies, apartado 1"
+      "legalReference": "Reglamento (UE) 910/2014 (eIDAS), art. 45 nonies, apartado 1",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0017",
@@ -408,7 +422,8 @@
         }
       ],
       "explanation": "El artículo 4.2 establece que «El período de vigencia de los certificados cualificados no será superior a cinco años», y que se fijará «en atención a las características y tecnología empleada para generar los datos de creación de firma, sello, o autenticación de sitio web». Por eso el máximo es de cinco años, y no tres, cuatro ni diez.",
-      "legalReference": "Ley 6/2020, art. 4.2"
+      "legalReference": "Ley 6/2020, art. 4.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046#a4"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0018",
@@ -432,7 +447,8 @@
         }
       ],
       "explanation": "El artículo 8.2 impone a estos prestadores «constatar la verdadera identidad del titular del certificado y conservar la documentación que la acredite». La identidad solo debe revelarse cuando la soliciten «los órganos judiciales y otras autoridades públicas en el ejercicio de funciones legalmente atribuidas» (art. 8.3); no hay que comunicarla de oficio al órgano de supervisión, ni incluirla en el certificado, ni renovar anualmente su comprobación.",
-      "legalReference": "Ley 6/2020, art. 8.2"
+      "legalReference": "Ley 6/2020, art. 8.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046#a8"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0019",
@@ -456,7 +472,8 @@
         }
       ],
       "explanation": "El artículo 7.1 dispone que «Podrá prescindirse de la personación de la persona física que solicite un certificado cualificado si su firma en la solicitud de expedición de un certificado cualificado ha sido legitimada en presencia notarial». La copia del documento de identidad, el representante o la verificación del correo no sustituyen la personación. Las otras vías que contempla la Ley son la identificación a distancia con seguridad equivalente a la presencia física (apartado 2) y la relación preexistente con el prestador (apartado 6).",
-      "legalReference": "Ley 6/2020, art. 7.1"
+      "legalReference": "Ley 6/2020, art. 7.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046#a7"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0020",
@@ -480,7 +497,8 @@
         }
       ],
       "explanation": "El artículo 43.2 establece que cada Administración determinará los sistemas de firma electrónica de su personal, «los cuales podrán identificar de forma conjunta al titular del puesto de trabajo o cargo y a la Administración u órgano en la que presta sus servicios». El precepto no prevé identificar al prestador que expide el certificado, al superior jerárquico ni al interesado.",
-      "legalReference": "Ley 40/2015, art. 43.2"
+      "legalReference": "Ley 40/2015, art. 43.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566#a43"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0021",
@@ -504,7 +522,8 @@
         }
       ],
       "explanation": "El artículo 45.2 permite a la Administración «superponer un sello electrónico basado en un certificado electrónico reconocido o cualificado» a la documentación firmada con sistemas que no se basan en certificado, con el fin de favorecer la interoperabilidad y posibilitar la verificación automática. La fuente conserva la expresión «reconocido», anterior a la actual de certificado cualificado. El precepto no prevé añadir un sello de tiempo, sustituir la firma original por otra ni usar un servicio de entrega electrónica certificada.",
-      "legalReference": "Ley 40/2015, art. 45.2"
+      "legalReference": "Ley 40/2015, art. 45.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566#a45"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0022",
@@ -528,7 +547,8 @@
         }
       ],
       "explanation": "El artículo 16.3 dispone que deberán «facilitar a esta plataforma el acceso electrónico y gratuito para la verificación de la vigencia de los certificados electrónicos emitidos por aquellos». La declaración de prácticas de validación es la que elabora la propia plataforma: según el artículo 16.2, «dispondrá de una declaración de prácticas de validación» con las obligaciones de la plataforma y de sus usuarios. Los prestadores no tienen que remitir listados de titulares ni constituir garantías ante la plataforma.",
-      "legalReference": "RD 203/2021, art. 16.3"
+      "legalReference": "RD 203/2021, art. 16.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a1-8"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0023",
@@ -552,7 +572,8 @@
         }
       ],
       "explanation": "El artículo 23.1 permite consignar el número de identificación profesional «si dicho certificado se va a utilizar en actuaciones que afecten a información clasificada, a la seguridad pública, a la defensa nacional o a otras actuaciones para cuya realización esté legalmente justificado el anonimato». La gestión de personal, la contratación o el registro no están entre los supuestos.",
-      "legalReference": "RD 203/2021, art. 23.1"
+      "legalReference": "RD 203/2021, art. 23.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a2-5"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0024",
@@ -576,7 +597,8 @@
         }
       ],
       "explanation": "El artículo 18.3 exige que las políticas de firma electrónica que aprueben las Administraciones sean interoperables «con la política marco de firma electrónica mencionada en el apartado 1, en particular, con sus ficheros de implementación». Las demás Administraciones no tienen que aprobar política propia: el apartado 2 dice que «podrán acogerse» a la política marco de la Administración General del Estado.",
-      "legalReference": "RD 4/2010 (ENI), art. 18.3"
+      "legalReference": "RD 4/2010 (ENI), art. 18.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331#a18"
     },
     {
       "key": "malaga-programador-c1/firma-electronica/0025",

@@ -24,7 +24,8 @@
         }
       ],
       "explanation": "El artículo 6.7 dispone que, en ese caso, «el proveedor tendrá derecho a presentar su factura en el Punto general de entrada de facturas electrónicas de la Administración General del Estado, quien depositará automáticamente la factura en un repositorio donde la Administración competente será responsable de su acceso, y de la gestión y tramitación de la factura». La adhesión al punto de la Diputación, de la Comunidad Autónoma o del Estado es la posibilidad que prevé el artículo 6.1 para las Entidades Locales y precisamente no se da en este supuesto. El precepto no atribuye al proveedor la elección de la Administración ni lo remite a su domicilio fiscal.",
-      "legalReference": "Ley 25/2013, art. 6.7"
+      "legalReference": "Ley 25/2013, art. 6.7",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#a6"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0002",
@@ -48,7 +49,8 @@
         }
       ],
       "explanation": "El artículo 7.1 establece que «La responsabilidad del archivo y custodia de las facturas electrónicas corresponde al órgano administrativo destinatario de la misma, sin perjuicio de que pueda optar por la utilización del correspondiente punto general de entrada de facturas electrónicas como medio de archivo y custodia de dichas facturas si se adhiere al mismo». Por tanto no recae en el proveedor ni en el punto general de entrada en todo caso, que solo es una opción del órgano destinatario si se adhiere. El acceso a la información del registro contable de facturas es una facultad del órgano de control interno (art. 12.1), no una responsabilidad de archivo y custodia.",
-      "legalReference": "Ley 25/2013, art. 7.1"
+      "legalReference": "Ley 25/2013, art. 7.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#a7"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0003",
@@ -72,7 +74,8 @@
         }
       ],
       "explanation": "El artículo 9.2 dispone que, anotada la factura, el código de identificación se asigna y comunica automáticamente a los puntos generales de entrada, «pudiendo rechazarse la factura en esta fase solamente cuando no se cumplan los requisitos previstos en esta Ley y su normativa básica de desarrollo». La conformidad con la entrega del bien o la prestación del servicio es una actuación posterior, que corresponde al órgano competente para tramitarla (art. 9.3), y la auditoría anual del artículo 12.3 sirve para verificar el funcionamiento de los registros, no para rechazar facturas.",
-      "legalReference": "Ley 25/2013, art. 9.2"
+      "legalReference": "Ley 25/2013, art. 9.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#a9"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0004",
@@ -96,7 +99,8 @@
         }
       ],
       "explanation": "El artículo 10.2 impone elaborar «un informe trimestral con la relación de las facturas con respecto a los cuales hayan transcurrido más de tres meses desde que fueron anotadas y no se haya efectuado el reconocimiento de la obligación por los órganos competentes», que se remite «dentro de los quince días siguientes a cada trimestre natural del año al órgano de control interno». Ni las facturas rechazadas, ni las pendientes de pago, ni las de anulación pendiente son el criterio del informe: este atiende al tiempo transcurrido desde la anotación sin reconocimiento de la obligación.",
-      "legalReference": "Ley 25/2013, art. 10.2"
+      "legalReference": "Ley 25/2013, art. 10.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#a10"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0005",
@@ -120,7 +124,8 @@
         }
       ],
       "explanation": "El artículo 8.4 establece que toda factura presentada por esa vía «producirá una entrada automática en el correspondiente registro electrónico de la Administración Autonómica o de la Entidad local de que se trate, proporcionando un acuse de recibo electrónico con acreditación de la fecha y hora de presentación». La entrada en el registro electrónico común corresponde a las facturas presentadas en el punto de la Administración General del Estado (disposición adicional primera, apartado 1.c)), y la anotación en el registro contable es una fase posterior, que corresponde a la oficina contable competente (art. 4.1).",
-      "legalReference": "Orden HAP/1074/2014, art. 8.4"
+      "legalReference": "Orden HAP/1074/2014, art. 8.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a8"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0006",
@@ -144,7 +149,8 @@
         }
       ],
       "explanation": "El artículo 8.3 dispone que quienes creen su propio punto deberán «justificar ante […], previamente a la realización de cualquier inversión dirigida al establecimiento de su propio punto de entrada, su no adhesión al Punto General de Entrada de Facturas Electrónicas de la Administración General del Estado, en términos de eficiencia conforme al artículo 7 de la Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad Financiera». La adhesión al punto estatal es una posibilidad (art. 8.2), y la justificación que exige el apartado 3 es de eficiencia: no impone acreditar un volumen de facturas superior a la capacidad del punto estatal, una imposibilidad técnica de conexión ni una aprobación previa por el órgano de control interno.",
-      "legalReference": "Orden HAP/1074/2014, art. 8.3"
+      "legalReference": "Orden HAP/1074/2014, art. 8.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a8"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0007",
@@ -168,7 +174,8 @@
         }
       ],
       "explanation": "El artículo 12.4 dispone que «Los usuarios de los órganos competentes para la tramitación de las facturas sólo podrán acceder a aquéllas que tuvieran asignadas», y que la acreditación de los usuarios se hace según los procedimientos que establezca el órgano o unidad con la función de contabilidad. El precepto no limita el acceso por ejercicio presupuestario, por situación de la factura ni por su devolución.",
-      "legalReference": "Orden HAP/492/2014, art. 12.4"
+      "legalReference": "Orden HAP/492/2014, art. 12.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-3373#a12"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0008",
@@ -264,7 +271,8 @@
         }
       ],
       "explanation": "El artículo 2.2 añade a los entes, organismos y entidades que enumera por remisión «las mutuas de accidentes de trabajo y enfermedades profesionales de la Seguridad Social, en el ejercicio de su función colaboradora en la gestión de la Seguridad Social». Ni las concesionarias de servicios públicos, ni las universidades privadas, ni las entidades colaboradoras en la gestión de subvenciones figuran en ese apartado.",
-      "legalReference": "Ley 25/2013, art. 2.2"
+      "legalReference": "Ley 25/2013, art. 2.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#a2"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0012",
@@ -288,7 +296,8 @@
         }
       ],
       "explanation": "El artículo 11 limita el alcance de ambos actos: la recepción en el punto general y la anotación en el registro contable tienen únicamente los efectos que «se deriven de su presentación en un registro administrativo». No equivalen a la conformidad con la entrega o el servicio, ni a la intervención, ni al reconocimiento de la obligación, que son actuaciones posteriores del procedimiento de tramitación.",
-      "legalReference": "Ley 25/2013, art. 11"
+      "legalReference": "Ley 25/2013, art. 11",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#a11"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0013",
@@ -312,7 +321,8 @@
         }
       ],
       "explanation": "El artículo 12.2 dispone: «Anualmente, el órgano de control interno elaborará un informe en el que evaluará el cumplimiento de la normativa en materia de morosidad. En el caso de las Entidades Locales, este informe será elevado al Pleno». Los demás órganos de la Corporación no son el destinatario que fija el precepto.",
-      "legalReference": "Ley 25/2013, art. 12.2"
+      "legalReference": "Ley 25/2013, art. 12.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#a12"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0014",
@@ -336,7 +346,8 @@
         }
       ],
       "explanation": "La disposición adicional cuarta prevé ese intercambio de información «con el objeto de realizar las actuaciones de embargo o compensación que procedan». Además, la Agencia Estatal de Administración Tributaria crea y administra la plataforma informática para esos intercambios. El aplazamiento, la devolución y la revisión no son la finalidad que señala la disposición.",
-      "legalReference": "Ley 25/2013, disposición adicional cuarta"
+      "legalReference": "Ley 25/2013, disposición adicional cuarta",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#dacuaa"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0015",
@@ -360,7 +371,8 @@
         }
       ],
       "explanation": "El apartado 3 de la disposición adicional sexta establece que esas entidades «ofrecerán a los municipios con población inferior a 20.000 habitantes la colaboración y los medios técnicos necesarios» para aplicar la disposición, que regula la publicidad de los puntos generales de entrada y de los registros contables y el directorio de puntos de entrada.",
-      "legalReference": "Ley 25/2013, disposición adicional sexta.3"
+      "legalReference": "Ley 25/2013, disposición adicional sexta.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13722#dasexta"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0016",
@@ -384,7 +396,8 @@
         }
       ],
       "explanation": "El artículo 3.4 exige que esas comunicaciones estén firmadas por un certificado «propiedad del proveedor o propiedad de un tercero diferente del proveedor con el que tenga contratado el servicio de facturación electrónica». El certificado no pertenece a la Administración destinataria, al prestador que lo emite ni a la entidad gestora del punto.",
-      "legalReference": "Orden HAP/1074/2014, art. 3.4"
+      "legalReference": "Orden HAP/1074/2014, art. 3.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a3"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0017",
@@ -408,7 +421,8 @@
         }
       ],
       "explanation": "El artículo 4.2 señala que la información a poner a disposición o remitir por cada factura es «la propia factura electrónica, el número de asiento registral asignado en el registro asociado al punto general de entrada de facturas electrónicas y la fecha y hora de dicho asiento registral». El código de identificación lo asigna después el registro contable y se comunica al punto (art. 4.3); el estado de tramitación y los datos del presentador no forman parte de esa información.",
-      "legalReference": "Orden HAP/1074/2014, art. 4.2"
+      "legalReference": "Orden HAP/1074/2014, art. 4.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a4"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0018",
@@ -432,7 +446,8 @@
         }
       ],
       "explanation": "El artículo 8 bis.3.b) dispone que la dirección del punto propio «no podrá ser una página genérica sino que enlazará con la dirección en la que el proveedor podrá presentar las facturas a través de una página web». Las otras opciones describen funciones que el precepto no atribuye a esa dirección.",
-      "legalReference": "Orden HAP/1074/2014, art. 8 bis.3.b)"
+      "legalReference": "Orden HAP/1074/2014, art. 8 bis.3.b)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#a8bis"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0019",
@@ -456,7 +471,8 @@
         }
       ],
       "explanation": "El apartado 1 de la disposición adicional primera, para las entidades adheridas a FACe, establece que «estarán obligadas a mantener permanentemente actualizado el catálogo de unidades administrativas implicadas en la gestión de las facturas electrónicas de sus respectivos ámbitos». FACe no admite facturas dirigidas a unidades que no estén reflejadas en esos catálogos. Los catálogos de proveedores, los censos de representantes y los listados de certificados no figuran en la disposición.",
-      "legalReference": "Orden HAP/1074/2014, disposición adicional primera.1"
+      "legalReference": "Orden HAP/1074/2014, disposición adicional primera.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6662#daprimera"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0020",
@@ -480,7 +496,8 @@
         }
       ],
       "explanation": "El artículo 7 dispone que se anotará en el registro contable de facturas, «en caso de aprobación de la conformidad y reconocimiento de la obligación, la fecha de contabilización de la obligación reconocida correspondiente». La remisión de la propuesta de pago, la toma de razón y la firma del contrato no son fechas que el precepto exija anotar; el mismo artículo sí manda anotar, además, la fecha de aceptación o rechazo de cada factura.",
-      "legalReference": "Orden HAP/492/2014, art. 7"
+      "legalReference": "Orden HAP/492/2014, art. 7",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-3373#a7"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0021",
@@ -504,7 +521,8 @@
         }
       ],
       "explanation": "El artículo 5.4 establece que no se anotarán en el registro contable de facturas las que correspondan a otras Administraciones Públicas, «las cuales serán devueltas al registro administrativo de procedencia con expresión de la causa de dicho rechazo». La devolución se hace al registro de procedencia, no al proveedor, y la oficina contable no las reenvía a la Administración competente ni las remite al órgano de control interno.",
-      "legalReference": "Orden HAP/492/2014, art. 5.4"
+      "legalReference": "Orden HAP/492/2014, art. 5.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-3373#a5"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0022",
@@ -528,7 +546,8 @@
         }
       ],
       "explanation": "El artículo 11.2 dispone que esos órganos «deberán disponer de sistemas o medios para la tramitación de aquellos expedientes de gasto que incorporen facturas electrónicas». La anotación en el registro de facturas y la interconexión con el punto de entrada corresponden al registro contable, no a los órganos de tramitación, y el precepto no menciona la firma de la conformidad.",
-      "legalReference": "Orden HAP/492/2014, art. 11.2"
+      "legalReference": "Orden HAP/492/2014, art. 11.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-3373#a11"
     },
     {
       "key": "malaga-programador-c1/factura-electronica/0023",

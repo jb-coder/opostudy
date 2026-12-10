@@ -7,6 +7,7 @@
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:texts="clr-namespace:OpoStudy.Mobile.Core.MockExams;assembly=OpoStudy.Mobile.Core"
+    xmlns:content="clr-namespace:OpoStudy.Mobile.Core.Content;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:MockExamViewModel"
     Shell.NavBarIsVisible="False"
@@ -341,6 +342,16 @@
                                         <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource SpaceS}">
                                             <Label Style="{StaticResource BodyLabel}" Text="{Binding Explanation}" />
                                             <Label Style="{StaticResource CaptionLabel}" Text="{Binding ReferenceText}" />
+                                            <Button
+                                                Style="{StaticResource TextButton}"
+                                                HorizontalOptions="Start"
+                                                Padding="0,8"
+                                                Text="{Binding SourceLinkText}"
+                                                Command="{Binding OpenSourceUrlCommand, Source={RelativeSource AncestorType={x:Type vm:MockExamViewModel}}}"
+                                                CommandParameter="{Binding SourceUrl}"
+                                                IsVisible="{Binding HasSourceUrl}"
+                                                SemanticProperties.Description="{Binding SourceLinkDescription}"
+                                                SemanticProperties.Hint="{x:Static content:SourceLinkTexts.Hint}" />
                                         </VerticalStackLayout>
                                     </Grid>
                                 </VerticalStackLayout>

@@ -186,7 +186,8 @@ internal static class ContentSeeder
                 $"Official statement {q.Number}?",
                 $"SECRET-EXPLANATION {q.Number}",
                 $"SECRET-LEGAL-REFERENCE {q.Number}",
-                [.. Enumerable.Range(0, 4).Select(o => new AnswerOptionData($"Official option {o}", o == q.Number % 4))]));
+                [.. Enumerable.Range(0, 4).Select(o => new AnswerOptionData($"Official option {o}", o == q.Number % 4))],
+                q.Number == 2 ? "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9" : null));
         official.SetQuestions([.. layout.Select(q => new OfficialExamQuestionData(
             questions[q.Number].Id,
             q.Number,
@@ -211,7 +212,8 @@ internal static class ContentSeeder
             $"Statement {prefix} {index}?",
             $"Explanation {prefix} {index}",
             $"CE art. {index + 1}",
-            [.. Enumerable.Range(0, 4).Select(o => new AnswerOptionData($"Option {o}", o == correctIndex))]);
+            [.. Enumerable.Range(0, 4).Select(o => new AnswerOptionData($"Option {o}", o == correctIndex))],
+            index == 0 ? $"https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a{index + 1}" : null);
 
     private static PracticalCase NewCase(Exam exam, string id, string suffix, int partCount) =>
         PracticalCase.Create(

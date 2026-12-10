@@ -249,7 +249,7 @@ public sealed class QuizBackAndReviewViewModelTests
 
     private QuizViewModel CreateSut()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Repaso de falladas" });
         return sut;
     }
@@ -257,7 +257,7 @@ public sealed class QuizBackAndReviewViewModelTests
     private static QuizQuestionResponse Question(int order, bool answered)
     {
         var options = Enumerable.Range(0, 3).Select(i => new QuizOptionResponse(Guid.NewGuid(), i + 1, $"Option {i + 1}")).ToList();
-        AnswerFeedback? feedback = answered ? new AnswerFeedback(options[0].Id, true, options[0].Id, "Explanation", "Art. 1 CE") : null;
+        AnswerFeedback? feedback = answered ? new AnswerFeedback(options[0].Id, true, options[0].Id, "Explanation", "Art. 1 CE", null) : null;
         return new QuizQuestionResponse(Guid.NewGuid(), order, $"Statement {order}", options, feedback, false);
     }
 
@@ -409,7 +409,7 @@ public sealed class QuizBackAndReviewViewModelTests
         _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
             .Returns(new AnswerFeedbackResponse(
                 pending.QuestionId,
-                new AnswerFeedback(correct, true, correct, "Explanation", "Art. 1 CE"),
+                new AnswerFeedback(correct, true, correct, "Explanation", "Art. 1 CE", null),
                 true,
                 2,
                 0,

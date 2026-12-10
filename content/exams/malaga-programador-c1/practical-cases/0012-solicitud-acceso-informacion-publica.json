@@ -28,7 +28,8 @@
         }
       ],
       "explanation": "El art. 20.1 de la Ley 19/2013 fija el plazo máximo en «un mes desde la recepción de la solicitud por el órgano competente para resolver». La Ley 1/2014 de Andalucía sí obliga a los ayuntamientos andaluces (art. 3.1.d), pero su art. 32 solo concreta los «20 días hábiles» «en el ámbito de la Administración de la Junta de Andalucía y sus entidades instrumentales»; para el resto de entidades, el propio art. 32 se limita a decir que las solicitudes «deberán resolverse y notificarse en el menor plazo posible», y el art. 28.1 remite a la legislación básica, de modo que un ayuntamiento aplica el mes de la Ley 19/2013. Los tres meses de la Ley 39/2015 (art. 21.3) son el plazo supletorio cuando la norma del procedimiento no fija otro, y aquí sí lo fija.",
-      "legalReference": "Ley 19/2013, art. 20.1; Ley 1/2014 de Andalucía, art. 32"
+      "legalReference": "Ley 19/2013, art. 20.1; Ley 1/2014 de Andalucía, art. 32",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a20"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/02",
@@ -52,7 +53,8 @@
         }
       ],
       "explanation": "El plazo es de un mes «desde la recepción de la solicitud por el órgano competente para resolver» (Ley 19/2013, art. 20.1), es decir, desde el 25 de febrero, y no desde el 15 de febrero en que se registró en la sede. Un plazo en meses «concluirá el mismo día» del mes de vencimiento (Ley 39/2015, art. 30.4): el 25 de marzo, jueves. Ese día y el siguiente (26 de marzo) son festivos, y el 27 y el 28 son sábado y domingo, así que el plazo «se entenderá prorrogado al primer día hábil siguiente» (art. 30.5): el lunes 29 de marzo. El jueves 25 es el vencimiento sin prórroga; el 31 de marzo sale de contar 20 días hábiles (plazo de la Ley 1/2014 que no se aplica a un ayuntamiento); el 15 de marzo cuenta el mes desde el registro de la sede.",
-      "legalReference": "Ley 19/2013, art. 20.1; Ley 39/2015, art. 30.4 y 30.5"
+      "legalReference": "Ley 19/2013, art. 20.1; Ley 39/2015, art. 30.4 y 30.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a20"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/03",
@@ -76,7 +78,8 @@
         }
       ],
       "explanation": "El art. 20.1 de la Ley 19/2013 dice que el plazo «podrá ampliarse por otro mes en el caso de que el volumen o la complejidad de la información que se solicita así lo hagan necesario y previa notificación al solicitante». No hace falta autorización de ningún órgano ni notificar a los terceros. La prórroga «por igual período» de 20 días hábiles es la del art. 32 de la Ley 1/2014, que solo rige para la Administración de la Junta de Andalucía y sus entidades instrumentales.",
-      "legalReference": "Ley 19/2013, art. 20.1"
+      "legalReference": "Ley 19/2013, art. 20.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a20"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/04",
@@ -100,7 +103,8 @@
         }
       ],
       "explanation": "Según el art. 19.4 de la Ley 19/2013, cuando la información, «aun obrando en poder del sujeto al que se dirige, haya sido elaborada o generada en su integridad o parte principal por otro, se le remitirá la solicitud a éste para que decida sobre el acceso». La inadmisión del art. 18.1.d) es para el caso de un órgano «en cuyo poder no obre la información cuando se desconozca el competente», y aquí la información sí obra en poder del Ayuntamiento y el órgano que debe decidir es conocido. Pedir una nueva solicitud no está previsto en la ley.",
-      "legalReference": "Ley 19/2013, art. 19.4"
+      "legalReference": "Ley 19/2013, art. 19.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a19"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/05",
@@ -124,7 +128,8 @@
         }
       ],
       "explanation": "El art. 18.1.c) de la Ley 19/2013 permite inadmitir las solicitudes «relativas a información para cuya divulgación sea necesaria una acción previa de reelaboración». Pero para las entidades locales andaluzas (Ley 1/2014, art. 3.1.d) el art. 30.c) añade que «no se estimará como reelaboración que justifique la inadmisión la información que pueda obtenerse mediante un tratamiento informatizado de uso corriente», y el listado sale de una consulta ordinaria del programa de gestión. La falta de motivación no es causa de inadmisión por sí sola (Ley 19/2013, art. 17.3), y las causas de inadmisión no dependen del medio de presentación.",
-      "legalReference": "Ley 1/2014 de Andalucía, art. 30.c); Ley 19/2013, art. 18.1.c)"
+      "legalReference": "Ley 1/2014 de Andalucía, art. 30.c); Ley 19/2013, art. 18.1.c)",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-7534#a30"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/06",
@@ -148,7 +153,8 @@
         }
       ],
       "explanation": "El art. 19.3 de la Ley 19/2013 concede «un plazo de quince días» para alegar y prevé «la suspensión del plazo para dictar resolución hasta que se hayan recibido las alegaciones o haya transcurrido el plazo para su presentación», de lo que hay que informar al solicitante. Como la ley no dice que sean naturales, son hábiles (Ley 39/2015, art. 30.2), y se cuentan desde el día siguiente a la notificación (art. 30.3): el 27 y el 28 de febrero son fin de semana, el 1 de marzo es festivo, y los quince días hábiles van del 2 de marzo al 23 de marzo (excluidos el 19 de marzo y los fines de semana). El 19 de marzo sale de contar solo sin sábados ni domingos; el 15 de marzo, de contar quince días naturales; y no se trata de una interrupción que reinicie el plazo, sino de una suspensión.",
-      "legalReference": "Ley 19/2013, art. 19.3; Ley 39/2015, art. 30.2 y 30.3"
+      "legalReference": "Ley 19/2013, art. 19.3; Ley 39/2015, art. 30.2 y 30.3",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a19"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/07",
@@ -172,7 +178,8 @@
         }
       ],
       "explanation": "Según el art. 15.1, segundo párrafo, de la Ley 19/2013, si la información incluyese datos personales que hagan referencia a la salud, «el acceso solo se podrá autorizar en caso de que se cuente con el consentimiento expreso del afectado o si aquel estuviera amparado por una norma con rango de ley». La exigencia de consentimiento «expreso y por escrito», con la excepción de los datos manifiestamente públicos, es la del primer párrafo y se refiere a la ideología, la afiliación sindical, la religión y las creencias. La ponderación razonada es la regla del art. 15.3 para la información que «no contuviera datos especialmente protegidos». La ley no exige autorización de la Agencia.",
-      "legalReference": "Ley 19/2013, art. 15.1"
+      "legalReference": "Ley 19/2013, art. 15.1",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a15"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/08",
@@ -196,7 +203,8 @@
         }
       ],
       "explanation": "El art. 15.2 de la Ley 19/2013 dice que «con carácter general, y salvo que en el caso concreto prevalezca la protección de datos personales u otros derechos constitucionalmente protegidos sobre el interés público en la divulgación que lo impida, se concederá el acceso a información que contenga datos meramente identificativos relacionados con la organización, funcionamiento o actividad pública del órgano». El nombre y el cargo de quien firma un informe son datos de ese tipo, no de los especialmente protegidos del art. 15.1. La justificación del solicitante es solo uno de los criterios de ponderación del art. 15.3.b), y el art. 17.3 no obliga a motivar la solicitud.",
-      "legalReference": "Ley 19/2013, art. 15.2"
+      "legalReference": "Ley 19/2013, art. 15.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a15"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/09",
@@ -220,7 +228,8 @@
         }
       ],
       "explanation": "El art. 14.1.h) de la Ley 19/2013 limita el acceso cuando supone un perjuicio para «los intereses económicos y comerciales». Pero si el límite no afecta a la totalidad, el art. 16 manda conceder «el acceso parcial previa omisión de la información afectada por el límite salvo que de ello resulte una información distorsionada o que carezca de sentido», y añade que «deberá indicarse al solicitante que parte de la información ha sido omitida». Los límites del art. 14 no excluyen la contratación pública, y la ley no permite denegar toda la información si solo una parte está afectada.",
-      "legalReference": "Ley 19/2013, art. 16"
+      "legalReference": "Ley 19/2013, art. 16",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a16"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/10",
@@ -244,7 +253,8 @@
         }
       ],
       "explanation": "El art. 20.4 de la Ley 19/2013 establece que, «transcurrido el plazo máximo para resolver sin que se haya dictado y notificado resolución expresa se entenderá que la solicitud ha sido desestimada». Es una norma con rango de ley que fija un silencio negativo, así que no rige la regla general del silencio positivo del art. 24.1 de la Ley 39/2015, que admite excepciones de ese tipo. La inadmisión exige una resolución motivada (Ley 19/2013, art. 18.1), y el desistimiento solo está previsto para quien no concreta la solicitud.",
-      "legalReference": "Ley 19/2013, art. 20.4"
+      "legalReference": "Ley 19/2013, art. 20.4",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a20"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/11",
@@ -268,7 +278,8 @@
         }
       ],
       "explanation": "La reclamación ante el Consejo andaluz (Ley 1/2014, art. 33.1, que remite a la legislación básica) «se interpondrá en el plazo de un mes a contar desde el día siguiente al de la notificación del acto impugnado» (Ley 19/2013, art. 24.2). Un plazo en meses concluye «el mismo día en que se produjo la notificación» del mes de vencimiento (Ley 39/2015, art. 30.4): el domingo 18 de abril. Como es inhábil, «se entenderá prorrogado al primer día hábil siguiente» (art. 30.5): el lunes 19 de abril. El 16 y el 20 de abril no corresponden a ningún modo de contar ese mes.",
-      "legalReference": "Ley 19/2013, art. 24.2; Ley 1/2014 de Andalucía, art. 33.1; Ley 39/2015, art. 30.4 y 30.5"
+      "legalReference": "Ley 19/2013, art. 24.2; Ley 1/2014 de Andalucía, art. 33.1; Ley 39/2015, art. 30.4 y 30.5",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a24"
     },
     {
       "key": "malaga-programador-c1/practical-cases/0012/12",
@@ -292,7 +303,8 @@
         }
       ],
       "explanation": "El art. 22.2 de la Ley 19/2013 dispone: «Si ha existido oposición de tercero, el acceso sólo tendrá lugar cuando, habiéndose concedido dicho acceso, haya transcurrido el plazo para interponer recurso contencioso administrativo sin que se haya formalizado o haya sido resuelto confirmando el derecho a recibir la información». La reclamación ante el Consejo es potestativa y no figura como condición, y la preferencia por la vía electrónica del art. 22.1 no permite adelantar el acceso. La ley no pide la conformidad de los terceros.",
-      "legalReference": "Ley 19/2013, art. 22.2"
+      "legalReference": "Ley 19/2013, art. 22.2",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a22"
     }
   ]
 }

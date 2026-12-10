@@ -319,7 +319,8 @@ internal static class OfficialExamsEndpoints
                 outcome,
                 question.Explanation,
                 question.LegalReference,
-                placement.OutdatedNote));
+                placement.OutdatedNote,
+                question.SourceUrl));
         }
 
         return new OfficialExamResultResponse(

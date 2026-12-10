@@ -15,6 +15,81 @@ public sealed class QuestionTests
     internal static Question NewQuestion(int optionCount = 4, int correct = 0) =>
         Question.Create(TopicId, "test/t01/0001", "Statement?", "Explanation", "CE art. 1", Options(optionCount, correct));
 
+    private const string BoeUrl = "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9";
+
+    private static Question NewQuestionWithUrl(string? url) =>
+        Question.Create(TopicId, "test/t01/0001", "Statement?", "Explanation", "CE art. 1", Options(), url);
+
+    [Fact]
+    public void Create_WithBoeUrl_StoresUrl()
+    {
+        NewQuestionWithUrl(BoeUrl).SourceUrl.ShouldBe(BoeUrl);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void Create_WithBlankUrl_StoresNull(string? url)
+    {
+        NewQuestionWithUrl(url).SourceUrl.ShouldBeNull();
+    }
+
+    [Theory]
+    [InlineData("http://www.boe.es/buscar/act.php?id=BOE-A-2015-10565")]
+    [InlineData("javascript:alert(1)")]
+    [InlineData("not a url")]
+    [InlineData("https://user:pass@www.boe.es/x")]
+    public void Create_WithInvalidUrl_Throws(string url)
+    {
+        var ex = Should.Throw<DomainRuleException>(() => NewQuestionWithUrl(url));
+
+        ex.Code.ShouldBe("question.invalid_source_url");
+    }
+
+    [Theory]
+    [InlineData("https://example.com/x")]
+    [InlineData("https://www.boe.es.evil.com/x")]
+    [InlineData("https://boe.es/x")]
+    public void Create_WithDisallowedHost_Throws(string url)
+    {
+        var ex = Should.Throw<DomainRuleException>(() => NewQuestionWithUrl(url));
+
+        ex.Code.ShouldBe("question.invalid_source_url");
+    }
+
+    [Fact]
+    public void Create_WithTooLongUrl_Throws()
+    {
+        var url = "https://www.boe.es/" + new string('a', Limits.SourceUrl);
+
+        var ex = Should.Throw<DomainRuleException>(() => NewQuestionWithUrl(url));
+
+        ex.Code.ShouldBe("question.invalid_source_url");
+    }
+
+    [Fact]
+    public void Update_WithNewUrl_ReplacesUrl()
+    {
+        var question = NewQuestionWithUrl(null);
+
+        question.Update(TopicId, "Statement?", "Explanation", "CE art. 1", Options(), BoeUrl);
+
+        question.SourceUrl.ShouldBe(BoeUrl);
+    }
+
+    [Fact]
+    public void Update_WithInvalidUrl_LeavesQuestionUntouched()
+    {
+        var question = NewQuestionWithUrl(BoeUrl);
+
+        Should.Throw<DomainRuleException>(
+            () => question.Update(TopicId, "Other?", "Explanation", "CE art. 1", Options(), "http://www.boe.es/x"));
+
+        question.SourceUrl.ShouldBe(BoeUrl);
+        question.Statement.ShouldBe("Statement?");
+    }
+
     [Fact]
     public void Create_WithOneCorrectOption_CreatesOrderedOptions()
     {

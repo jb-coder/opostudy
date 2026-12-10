@@ -27,6 +27,34 @@ public sealed class ContentReaderTests
     }
 
     [Fact]
+    public void Read_QuestionWithBoeUrl_KeepsTheUrl()
+    {
+        using var content = new TempContent();
+        content.WriteExam(Exam, ("uno", 1));
+        content.WriteTopic(Exam, "uno", TempContent.QuestionJson("exam-a/uno/0001", sourceUrl: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9"));
+
+        var result = ContentReader.Read(content.Root);
+
+        result.Errors.ShouldBeEmpty();
+        result.Exams.Single().Topics[0].Questions[0].SourceUrl.ShouldBe("https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9");
+    }
+
+    [Theory]
+    [InlineData("http://www.boe.es/x")]
+    [InlineData("https://example.com/x")]
+    public void Read_QuestionWithDisallowedUrl_ReportsFileAndPath(string url)
+    {
+        using var content = new TempContent();
+        content.WriteExam(Exam, ("uno", 1));
+        content.WriteTopic(Exam, "uno", TempContent.QuestionJson("exam-a/uno/0001", sourceUrl: url));
+
+        var error = ContentReader.Read(content.Root).Errors.ShouldHaveSingleItem();
+
+        error.File.ShouldBe($"exams/{Exam}/topics/uno.json");
+        error.Path.ShouldBe("$.questions[0].sourceUrl");
+    }
+
+    [Fact]
     public void Read_MissingDirectory_ReturnsError()
     {
         var result = ContentReader.Read(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N")));

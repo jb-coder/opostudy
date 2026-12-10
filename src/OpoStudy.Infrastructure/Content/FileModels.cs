@@ -52,6 +52,7 @@ internal sealed class TopicFileQuestion
     public required IReadOnlyList<TopicFileOption> Options { get; init; }
     public required string Explanation { get; init; }
     public required string LegalReference { get; init; }
+    public string? SourceUrl { get; init; }
 }
 
 internal sealed class TopicFileOption
@@ -112,6 +113,7 @@ internal sealed class OfficialExamFileQuestion
     public required IReadOnlyList<TopicFileOption> Options { get; init; }
     public required string Explanation { get; init; }
     public required string LegalReference { get; init; }
+    public string? SourceUrl { get; init; }
     public string? OutdatedNote { get; init; }
 }
 

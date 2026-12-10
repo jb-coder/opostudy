@@ -11,6 +11,7 @@ using OpoStudy.Contracts.Exams;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Reminders;
@@ -463,9 +464,11 @@ public sealed class QuizViewModelTests
 
     private readonly FakeReminderStore _reminderStore = new();
 
+    private readonly IExternalLinkOpener _linkOpener = Substitute.For<IExternalLinkOpener>();
+
     private QuizViewModel CreateSut()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, _announcer, ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, _announcer, ReminderTestSupport.CreateService(_reminderStore), _offline.Quizzes, _offline.Synchronizer, _offline.State, _linkOpener, NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test aleatorio" });
         return sut;
     }
@@ -482,8 +485,107 @@ public sealed class QuizViewModelTests
             false);
     }
 
-    private static AnswerFeedback Feedback(Guid selected, Guid correct) =>
-        new(selected, selected == correct, correct, "Explanation", "Art. 1 CE");
+    private static AnswerFeedback Feedback(Guid selected, Guid correct, string? sourceUrl = null) =>
+        new(selected, selected == correct, correct, "Explanation", "Art. 1 CE", sourceUrl);
+
+    private const string BoeUrl = "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9";
+
+    private async Task<QuizViewModel> AnsweredWrongAsync(string? sourceUrl)
+    {
+        var question = Question(1);
+        var correct = question.Options[0].Id;
+        var wrong = question.Options[1].Id;
+        GivenQuiz(Quiz(0, 0, question));
+        _api.SubmitAnswerAsync(_quizId, Arg.Any<SubmitAnswerRequest>(), Arg.Any<CancellationToken>())
+            .Returns(new AnswerFeedbackResponse(question.QuestionId, Feedback(wrong, correct, sourceUrl), true, 0, 1, 1, 1, new OpoStudy.Contracts.Progress.DailyProgressResponse(1, 10, false, 0), new OpoStudy.Contracts.Progress.XpGainResponse(0, 0, 0, 1, false)));
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+        await sut.AnswerCommand.ExecuteAsync(sut.Options[1]);
+        return sut;
+    }
+
+    [Fact]
+    public async Task AnswerCommand_QuestionWithBoeUrl_ShowsTheSourceLink()
+    {
+        var sut = await AnsweredWrongAsync(BoeUrl);
+
+        sut.SourceUrl.ShouldBe(BoeUrl);
+        sut.HasSourceUrl.ShouldBeTrue();
+        sut.SourceLinkText.ShouldBe("Ver en el BOE");
+        sut.SourceLinkDescription.ShouldBe("Ver en el BOE, enlace externo");
+    }
+
+    [Fact]
+    public async Task AnswerCommand_QuestionWithoutUrl_ShowsNoSourceLink()
+    {
+        var sut = await AnsweredWrongAsync(null);
+
+        sut.HasSourceUrl.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task AnswerCommand_Finished_SummaryItemCarriesTheUrl()
+    {
+        var sut = await AnsweredWrongAsync(BoeUrl);
+        await sut.NextCommand.ExecuteAsync(null);
+
+        sut.IsFinished.ShouldBeTrue();
+        sut.SummaryItems[0].SourceUrl.ShouldBe(BoeUrl);
+        sut.SummaryItems[0].HasSourceUrl.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_FinishedQuizFromHistoryWithUrl_SummaryCarriesTheLink()
+    {
+        var question = Question(1);
+        var correct = question.Options[0].Id;
+        var answered = question with { Feedback = Feedback(question.Options[1].Id, correct, BoeUrl) };
+        GivenQuiz(Quiz(0, 1, answered));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.IsFinished.ShouldBeTrue();
+        sut.SummaryItems[0].HasSourceUrl.ShouldBeTrue();
+        sut.SummaryItems[0].SourceUrl.ShouldBe(BoeUrl);
+    }
+
+    [Fact]
+    public async Task OpenSourceUrlCommand_AllowedUrl_OpensItInTheBrowser()
+    {
+        var sut = CreateSut();
+
+        await sut.OpenSourceUrlCommand.ExecuteAsync(BoeUrl);
+
+        await _linkOpener.Received(1).OpenAsync(new Uri(BoeUrl));
+    }
+
+    [Theory]
+    [InlineData("http://www.boe.es/buscar/act.php?id=BOE-A-2015-10565")]
+    [InlineData("https://example.org/x")]
+    [InlineData("javascript:alert(1)")]
+    [InlineData("not a url")]
+    [InlineData(null)]
+    public async Task OpenSourceUrlCommand_InvalidUrl_DoesNotOpenAndShowsError(string? url)
+    {
+        var sut = CreateSut();
+
+        await sut.OpenSourceUrlCommand.ExecuteAsync(url);
+
+        await _linkOpener.DidNotReceiveWithAnyArgs().OpenAsync(default!);
+        await _dialogs.Received(1).AlertAsync(Arg.Any<string>(), SourceLinkTexts.OpenFailed);
+    }
+
+    [Fact]
+    public async Task OpenSourceUrlCommand_BrowserFails_ShowsError()
+    {
+        var sut = CreateSut();
+        _linkOpener.OpenAsync(Arg.Any<Uri>()).ThrowsAsync(new InvalidOperationException("no browser"));
+
+        await sut.OpenSourceUrlCommand.ExecuteAsync(BoeUrl);
+
+        await _dialogs.Received(1).AlertAsync(Arg.Any<string>(), SourceLinkTexts.OpenFailed);
+    }
 
     private QuizResponse Quiz(int correct, int incorrect, params QuizQuestionResponse[] questions) =>
         new(_quizId, Guid.NewGuid(), null, "Random", DateTimeOffset.UtcNow, null, correct, incorrect, questions);
@@ -1054,7 +1156,7 @@ public sealed class QuizViewModelTests
     [Fact]
     public async Task OnAppearingAsync_MissingQuizId_SetsErrorWithoutCallingApi()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), NullLogger<QuizViewModel>.Instance);
 
         await sut.OnAppearingAsync();
 

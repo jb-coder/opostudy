@@ -313,6 +313,8 @@ public sealed class OfficialExamsEndpointsTests(ApiFactory factory)
         result.Items[3].SelectedOptionId.ShouldBeNull();
         result.Items[1].Explanation.ShouldBe("SECRET-EXPLANATION 2");
         result.Items[1].LegalReference.ShouldBe("SECRET-LEGAL-REFERENCE 2");
+        result.Items[1].SourceUrl.ShouldBe("https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a9");
+        result.Items[0].SourceUrl.ShouldBeNull();
         result.Items[1].OutdatedNote.ShouldBe("SECRET-OUTDATED-NOTE");
         result.Items[0].OutdatedNote.ShouldBeNull();
         result.Items[5].CaseCode.ShouldBe("A");
