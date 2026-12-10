@@ -56,6 +56,11 @@ public static partial class FlashcardEligibility
         return ReferringAnswers.Contains(normalized) || OptionLettersOnly().IsMatch(normalized);
     }
 
+    /// <summary>
+    /// The statement asks for the false option or the exception: a false-option phrase, a negation in a choice among
+    /// "los siguientes" (an emphasised "NO" alone is not enough: "NO podrán ser objeto de…" has a true answer), or an
+    /// uppercase exception marker such as "EXCEPTO".
+    /// </summary>
     private static bool StatementAsksForFalse(string statement)
     {
         if (UppercaseMarkers().IsMatch(statement))
@@ -64,7 +69,8 @@ public static partial class FlashcardEligibility
         }
 
         var normalized = Normalize(statement);
-        return FalseStatementPhrases.Any(phrase => normalized.Contains(phrase, StringComparison.Ordinal));
+        return FalseStatementPhrases.Any(phrase => normalized.Contains(phrase, StringComparison.Ordinal))
+            || (ChoiceAmongFollowing().IsMatch(normalized) && Negation().IsMatch(normalized));
     }
 
     /// <summary>Lowercase, without accents, with collapsed spaces and without trailing spaces, <c>.</c>, <c>:</c> or <c>;</c>.</summary>
@@ -87,8 +93,14 @@ public static partial class FlashcardEligibility
     [GeneratedRegex(@"^(las (respuestas|opciones) )?(ni )?[a-d]\)?(, [a-d]\)?)* (y|e|ni|o) [a-d]\)?( son (correctas|incorrectas|ciertas|falsas))?$", RegexOptions.CultureInvariant)]
     private static partial Regex OptionLettersOnly();
 
-    [GeneratedRegex(@"\b(NO|EXCEPTO|SALVO|INCORRECTA|INCORRECTO|FALSA|FALSO)\b", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\b(EXCEPTO|SALVO|INCORRECTA|INCORRECTO|FALSA|FALSO)\b", RegexOptions.CultureInvariant)]
     private static partial Regex UppercaseMarkers();
+
+    [GeneratedRegex(@"\b(de|entre) (los|las) siguientes\b", RegexOptions.CultureInvariant)]
+    private static partial Regex ChoiceAmongFollowing();
+
+    [GeneratedRegex(@"\b(no|excepto|salvo|incorrecta|incorrecto|falsa|falso)\b", RegexOptions.CultureInvariant)]
+    private static partial Regex Negation();
 
     [GeneratedRegex(@"\s+")]
     private static partial Regex Whitespace();

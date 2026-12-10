@@ -42,11 +42,15 @@ En `docs/adr/0001-stack-y-arquitectura.md`: Tarjeta (modo tarjeta) → `Flashcar
    - o solo combina letras de opción: regex `^(las (respuestas|opciones) )?(ni )?[a-d]\)?(, [a-d]\)?)* (y|e|ni|o) [a-d]\)?( son (correctas|incorrectas|ciertas|falsas))?$` (p. ej. «a y b», «Ni A ni B son correctas», «Las respuestas a) y c) son correctas»).
    - Deben **seguir siendo aptas** (hay preguntas reales así): «Todas las normas nacionales anteriores sobre esa materia», «Las actividades A y B», «a y b son NULL, porque cualquier comparación…», «Tres años inmediatamente anteriores».
 2. **El enunciado pide la opción falsa o la excepción**, porque la respuesta sola sería una afirmación falsa:
-   - con mayúsculas sobre el texto original, contiene como palabra completa `NO`, `EXCEPTO`, `SALVO`, `INCORRECTA`, `INCORRECTO`, `FALSA` o `FALSO`;
-   - o, sin distinguir mayúsculas ni tildes, contiene «es falsa», «es incorrecta», «son falsas», «son incorrectas», «respuesta incorrecta», «afirmacion incorrecta» u «opcion incorrecta».
-   - Deben **seguir siendo aptas**: un enunciado con «no» en minúsculas («…para el texto que no es de gran tamaño?») y uno con «salvo» en minúsculas («salvo acuerdo en contrario de las partes…»).
+   - con mayúsculas sobre el texto original, contiene como palabra completa `EXCEPTO`, `SALVO`, `INCORRECTA`, `INCORRECTO`, `FALSA` o `FALSO`;
+   - o, sin distinguir mayúsculas ni tildes, contiene «es falsa», «es incorrecta», «son falsas», «son incorrectas», «respuesta incorrecta», «afirmacion incorrecta» u «opcion incorrecta»;
+   - o elige entre opciones («de/entre los/las siguientes») y además contiene como palabra completa «no», «excepto», «salvo», «incorrecta/o» o «falsa/o» («¿Cuál de los siguientes NO es…?»).
+   - Deben **seguir siendo aptas**:
+     - un enunciado con «no» en minúsculas («…para el texto que no es de gran tamaño?») y uno con «salvo» en minúsculas («salvo acuerdo en contrario de las partes…»);
+     - un «NO» enfático fuera de una elección entre opciones, porque su respuesta es cierta: «NO podrán ser objeto de los contratos de servicios:»;
+     - un «NO» dentro de un literal: «FAVORABLE CON NO CONFORMIDADES» o `WITH NO DATA`.
 
-El contenido actual tiene unas 1.100 preguntas y la regla excluye unas 20. Comentario XML: es una heurística; si una pregunta concreta falla, se corrige el contenido o la regla, con su test.
+Contrastada con el contenido actual: excluye 3 de las 1.000 preguntas de temas. Ninguna respuesta de temas es del tipo «todas/ninguna», que sí aparecen en los exámenes oficiales (fuera del modo tarjeta). La primera versión, con `NO` en mayúsculas a secas, excluía 12, la mayoría por error. Comentario XML: es una heurística; si una pregunta concreta falla, se corrige el contenido o la regla, con su test.
 
 **`Users/XpRules`**: `public const int Flashcard = 2;` con comentario «fijo: la autoevaluación no es verificable».
 
@@ -136,8 +140,8 @@ CHANGELOG (sección sin publicar), roadmap del README (modo tarjeta hecho) y glo
 - **Unitarios Domain:** `FlashcardEligibility` con casos `[Theory]`:
   - no aptas por la respuesta: «Todas las anteriores.», «NINGUNA ES CORRECTA», «Ni A ni B son correctas», «Las respuestas a) y c) son correctas», «a, b y c», «Ambas son correctas»;
   - aptas aunque se parezcan: los cuatro ejemplos de *Dominio*;
-  - no aptas por el enunciado: «¿cuál … NO permite…?», «EXCEPTO», «¿Cuál … es falsa?:», «señale la respuesta incorrecta»;
-  - aptas: «no» y «salvo» en minúsculas en un enunciado normal.
+  - no aptas por el enunciado: «¿cuál … NO permite…?», «¿Cuál de los siguientes términos no corresponde…?», «EXCEPTO», «¿Cuál … es falsa?:», «señale la respuesta incorrecta»;
+  - aptas: «no» y «salvo» en minúsculas en un enunciado normal, «NO podrán ser objeto de…», «CON NO CONFORMIDADES» y `WITH NO DATA`.
   - `XpRules.Flashcard == 2`.
 - **Integración:**
   - `GET` con `All` por tema y por examen: solo preguntas del filtro, aptas, sin repetir, como mucho `count`. Una pregunta no apta sembrada no aparece y suma en `ExcludedCount`.

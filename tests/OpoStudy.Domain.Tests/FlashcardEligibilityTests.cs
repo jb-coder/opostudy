@@ -36,6 +36,7 @@ public sealed class FlashcardEligibilityTests
     [InlineData("Señale la respuesta incorrecta")]
     [InlineData("Indique la opción INCORRECTA")]
     [InlineData("Todas son derechos SALVO una")]
+    [InlineData("¿Cuál de los siguientes términos no corresponde a una distribución de Linux?")]
     public void IsEligible_StatementAskingForFalseOrException_ReturnsFalse(string statement) =>
         FlashcardEligibility.IsEligible(statement, NormalAnswer).ShouldBeFalse();
 
@@ -43,6 +44,9 @@ public sealed class FlashcardEligibilityTests
     [InlineData("¿Qué índice se usa para el texto que no es de gran tamaño?")]
     [InlineData("Salvo acuerdo en contrario de las partes, ¿cuál es el plazo?")]
     [InlineData(NormalStatement)]
-    public void IsEligible_LowercaseNoOrSalvo_ReturnsTrue(string statement) =>
+    [InlineData("Según el artículo 17 de la Ley 9/2017, NO podrán ser objeto de los contratos de servicios:")]
+    [InlineData("Cuando el dictamen final es «FAVORABLE CON NO CONFORMIDADES», ¿en qué plazo se presenta el plan?")]
+    [InlineData("En PostgreSQL, se crea una vista materializada con WITH NO DATA. Al consultarla:")]
+    public void IsEligible_NegationOutsideChoiceAmongOptions_ReturnsTrue(string statement) =>
         FlashcardEligibility.IsEligible(statement, NormalAnswer).ShouldBeTrue();
 }
