@@ -1,11 +1,16 @@
 using System.Net;
 using System.Net.Http.Json;
 
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Time.Testing;
 
 using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.OfficialExams;
+using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.Stats;
 using OpoStudy.Contracts.Users;
@@ -23,6 +28,7 @@ public sealed class TimeSpentEndpointsTests(ApiFactory factory)
     private static readonly Uri SyncUri = new("/api/v1/quizzes/sync", UriKind.Relative);
     private static readonly Uri MockExamsUri = new("/api/v1/mock-exams", UriKind.Relative);
     private static readonly Uri MeUri = new("/api/v1/me", UriKind.Relative);
+    private static readonly Uri ZoneUri = new("/api/v1/me/time-zone", UriKind.Relative);
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
@@ -275,6 +281,91 @@ public sealed class TimeSpentEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task GetStats_AnswersAroundSundayMidnightInTheUserTimeZone_FallInTheirLocalWeeks()
+    {
+        // Wednesday 2026-11-11, outside any DST change. Madrid is UTC+1: Monday 2026-11-09 starts at 2026-11-08 23:00 UTC.
+        var time = new FakeTimeProvider(new DateTimeOffset(2026, 11, 11, 10, 0, 0, TimeSpan.Zero));
+        await using var app = WithTime(time);
+        var content = await ContentSeeder.SeedAsync(app.Services);
+        using var client = ApiFactory.CreateClientFor(app, NewUid());
+        (await client.PutAsJsonAsync(ZoneUri, new UpdateTimeZoneRequest("Europe/Madrid"), Ct)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        var me = await GetMeAsync(client);
+        var question = content.ActiveQuestionsOf(content.Topic1).First();
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 11, 8, 23, 59, 0, TimeSpan.FromHours(1)), [(question, 10_000)]); // Sunday 23:59 Madrid
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 11, 9, 0, 0, 30, TimeSpan.FromHours(1)), [(question, 30_000)]); // Monday 00:00:30 Madrid
+
+        var weeks = (await GetStatsAsync(client, content.Exam.Id)).Pace.Weeks;
+
+        weeks[6].WeekStart.ShouldBe(new DateOnly(2026, 11, 2));
+        weeks[6].TimedAnswerCount.ShouldBe(1);
+        weeks[6].AverageSeconds.ShouldBe(10m);
+        weeks[7].WeekStart.ShouldBe(new DateOnly(2026, 11, 9));
+        weeks[7].TimedAnswerCount.ShouldBe(1);
+        weeks[7].AverageSeconds.ShouldBe(30m);
+    }
+
+    [Fact]
+    public async Task GetStats_WeeksAcrossTheAutumnDstChange_BucketByLocalMondays()
+    {
+        // Madrid goes from CEST (UTC+2) to CET (UTC+1) on Sunday 2026-10-25, so the week of Monday 2026-10-19 lasts 169 hours.
+        var time = new FakeTimeProvider(new DateTimeOffset(2026, 10, 28, 10, 0, 0, TimeSpan.Zero));
+        await using var app = WithTime(time);
+        var content = await ContentSeeder.SeedAsync(app.Services);
+        using var client = ApiFactory.CreateClientFor(app, NewUid());
+        (await client.PutAsJsonAsync(ZoneUri, new UpdateTimeZoneRequest("Europe/Madrid"), Ct)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        var me = await GetMeAsync(client);
+        var question = content.ActiveQuestionsOf(content.Topic1).First();
+        var cest = TimeSpan.FromHours(2);
+        var cet = TimeSpan.FromHours(1);
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 10, 18, 23, 59, 0, cest), [(question, 10_000)]); // Sunday, week of 12th
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 10, 19, 0, 0, 30, cest), [(question, 20_000)]); // Monday, week of 19th
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 10, 25, 23, 59, 0, cet), [(question, 30_000)]); // Sunday after the change, week of 19th
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 10, 26, 0, 0, 30, cet), [(question, 40_000)]); // Monday, week of 26th
+
+        var weeks = (await GetStatsAsync(client, content.Exam.Id)).Pace.Weeks;
+
+        weeks.ShouldAllBe(w => w.WeekStart.DayOfWeek == DayOfWeek.Monday);
+        weeks[5].WeekStart.ShouldBe(new DateOnly(2026, 10, 12));
+        weeks[5].TimedAnswerCount.ShouldBe(1);
+        weeks[5].AverageSeconds.ShouldBe(10m);
+        weeks[6].WeekStart.ShouldBe(new DateOnly(2026, 10, 19));
+        weeks[6].TimedAnswerCount.ShouldBe(2);
+        weeks[6].AverageSeconds.ShouldBe(25m);
+        weeks[7].WeekStart.ShouldBe(new DateOnly(2026, 10, 26));
+        weeks[7].TimedAnswerCount.ShouldBe(1);
+        weeks[7].AverageSeconds.ShouldBe(40m);
+    }
+
+    [Fact]
+    public async Task GetStats_WeeksAcrossTheSpringDstChange_BucketByLocalMondays()
+    {
+        // Madrid goes from CET (UTC+1) to CEST (UTC+2) on Sunday 2026-03-29, so the week of Monday 2026-03-23 lasts 167 hours.
+        var time = new FakeTimeProvider(new DateTimeOffset(2026, 4, 1, 10, 0, 0, TimeSpan.Zero));
+        await using var app = WithTime(time);
+        var content = await ContentSeeder.SeedAsync(app.Services);
+        using var client = ApiFactory.CreateClientFor(app, NewUid());
+        (await client.PutAsJsonAsync(ZoneUri, new UpdateTimeZoneRequest("Europe/Madrid"), Ct)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        var me = await GetMeAsync(client);
+        var question = content.ActiveQuestionsOf(content.Topic1).First();
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 3, 22, 23, 59, 0, TimeSpan.FromHours(1)), [(question, 10_000)]); // Sunday, week of 16th
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 3, 23, 0, 0, 30, TimeSpan.FromHours(1)), [(question, 20_000)]); // Monday, week of 23rd
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 3, 29, 23, 59, 0, TimeSpan.FromHours(2)), [(question, 30_000)]); // Sunday after the change, week of 23rd
+        await SeedAttemptAsync(me.Id, content.Exam.Id, new DateTimeOffset(2026, 3, 30, 0, 0, 30, TimeSpan.FromHours(2)), [(question, 40_000)]); // Monday, week of 30th
+
+        var weeks = (await GetStatsAsync(client, content.Exam.Id)).Pace.Weeks;
+
+        weeks.ShouldAllBe(w => w.WeekStart.DayOfWeek == DayOfWeek.Monday);
+        weeks[5].WeekStart.ShouldBe(new DateOnly(2026, 3, 16));
+        weeks[5].TimedAnswerCount.ShouldBe(1);
+        weeks[6].WeekStart.ShouldBe(new DateOnly(2026, 3, 23));
+        weeks[6].TimedAnswerCount.ShouldBe(2);
+        weeks[6].AverageSeconds.ShouldBe(25m);
+        weeks[7].WeekStart.ShouldBe(new DateOnly(2026, 3, 30));
+        weeks[7].TimedAnswerCount.ShouldBe(1);
+        weeks[7].AverageSeconds.ShouldBe(40m);
+    }
+
+    [Fact]
     public async Task GetStats_DoesNotCountTimesOfOtherUsers()
     {
         var content = await ContentSeeder.SeedAsync(factory.Services);
@@ -319,6 +410,13 @@ public sealed class TimeSpentEndpointsTests(ApiFactory factory)
         response.StatusCode.ShouldBe(HttpStatusCode.Created);
         return (await response.Content.ReadFromJsonAsync<MockExamResponse>(Ct)).ShouldNotBeNull();
     }
+
+    private WebApplicationFactory<Program> WithTime(FakeTimeProvider time) =>
+        factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<TimeProvider>();
+            services.AddSingleton<TimeProvider>(time);
+        }));
 
     private static async Task<UserProfileResponse> GetMeAsync(HttpClient client) =>
         (await client.GetFromJsonAsync<UserProfileResponse>(MeUri, Ct)).ShouldNotBeNull();

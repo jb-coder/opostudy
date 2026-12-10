@@ -674,9 +674,8 @@ public sealed partial class StatsViewModel(
 
     private void ApplyStats(StatsResponse stats)
     {
-        // An older API does not send the field: JSON leaves it null despite the non-nullable type.
+        // An older API does not send these fields (pace, confidence): JSON leaves them null despite the non-nullable type.
         ApplyPace(stats.Pace ?? NoPace);
-        // An older API does not send the field: JSON leaves it null despite the non-nullable type.
         ApplyConfidence(stats.Confidence ?? new ConfidenceStatsResponse(0, 0, 0, 0, null, null, null, "NotEnoughData"));
         var quizzes = stats.Quizzes;
         var gradings = stats.PracticalCases;
