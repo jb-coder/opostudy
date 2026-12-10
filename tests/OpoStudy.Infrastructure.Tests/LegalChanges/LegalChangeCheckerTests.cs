@@ -1,6 +1,7 @@
 using System.Net;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Time.Testing;
@@ -91,15 +92,28 @@ public sealed class LegalChangeCheckerTests(PostgresFixture postgres) : IAsyncLi
     private static string BoeUrl(string normId, string? anchor = null) =>
         $"https://www.boe.es/buscar/act.php?id={normId}{(anchor is null ? string.Empty : "#" + anchor)}";
 
-    private async Task<LegalChangeRunResult> RunAsync(Action<LegalChangesOptions>? configure = null)
+    private async Task<LegalChangeRunResult> RunAsync(Action<LegalChangesOptions>? configure = null, ILogger<LegalChangeChecker>? logger = null)
     {
         var options = new LegalChangesOptions { RequestDelay = TimeSpan.Zero };
         configure?.Invoke(options);
         await using var db = CreateContext();
         using var http = new HttpClient(_boe) { BaseAddress = BoeLegislationClient.BaseAddress };
         var checker = new LegalChangeChecker(
-            db, new BoeLegislationClient(http), _time, Options.Create(options), NullLogger<LegalChangeChecker>.Instance);
+            db, new BoeLegislationClient(http), _time, Options.Create(options), logger ?? NullLogger<LegalChangeChecker>.Instance);
         return await checker.RunAsync(Ct);
+    }
+
+    private sealed class CollectingLogger : ILogger<LegalChangeChecker>
+    {
+        public List<(LogLevel Level, string Message)> Entries { get; } = [];
+
+        public IDisposable? BeginScope<TState>(TState state)
+            where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
+            Entries.Add((logLevel, formatter(state, exception)));
     }
 
     private async Task<DateOnly?> ChangedOnAsync(Guid questionId)
@@ -310,6 +324,44 @@ public sealed class LegalChangeCheckerTests(PostgresFixture postgres) : IAsyncLi
 
         result.ShouldBe(new LegalChangeRunResult(0, 0, 0));
         _boe.Requests.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task RunAsync_OverLongBlockIdInOneNorm_StillChecksAndSavesTheNextNorm()
+    {
+        const string bad = "BOE-A-2015-1";
+        const string good = "BOE-A-2015-2";
+        await SeedQuestionAsync(BoeUrl(bad, "a1"));
+        await SeedQuestionAsync(BoeUrl(good, "a1"));
+        _boe.SetNorm(bad, BoeUpdate, (new string('x', 51), OldDate));
+        Norm(good, BoeUpdate, OldDate, OldDate);
+        var logger = new CollectingLogger();
+
+        var result = await RunAsync(logger: logger);
+
+        result.NormsChecked.ShouldBe(1);
+        (await CheckedAtAsync(bad)).ShouldBeNull();
+        (await CheckedAtAsync(good)).ShouldBe(Start);
+        logger.Entries.ShouldContain(e => e.Level == LogLevel.Warning && e.Message.Contains(bad, StringComparison.Ordinal));
+        await using var db = CreateContext();
+        (await db.LegalNorms.AnyAsync(n => n.Id == bad, Ct)).ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RunAsync_CitedBlocksMissingFromIndex_LogsOneWarningWithThem()
+    {
+        const string norm = "BOE-A-2015-10565";
+        await SeedQuestionAsync(BoeUrl(norm, "a1"));
+        await SeedQuestionAsync(BoeUrl(norm, "a99"));
+        await SeedQuestionAsync(BoeUrl(norm, "a99"));
+        await SeedQuestionAsync(BoeUrl(norm));
+        Norm(norm, BoeUpdate, OldDate, OldDate);
+        var logger = new CollectingLogger();
+
+        await RunAsync(logger: logger);
+
+        var warning = logger.Entries.Where(e => e.Level == LogLevel.Warning).ShouldHaveSingleItem();
+        warning.Message.ShouldBe($"Legal norm {norm}: cited blocks not found in the BOE index: a99");
     }
 
     [Fact]

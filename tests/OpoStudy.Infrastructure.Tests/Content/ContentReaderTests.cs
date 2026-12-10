@@ -68,11 +68,22 @@ public sealed class ContentReaderTests
     }
 
     [Fact]
+    public void Read_QuestionWithSourceVerifiedOnTomorrowInUtc_IsAccepted()
+    {
+        using var content = new TempContent();
+        content.WriteExam(Exam, ("uno", 1));
+        var tomorrow = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        content.WriteTopic(Exam, "uno", TempContent.QuestionJson("exam-a/uno/0001", sourceVerifiedOn: tomorrow));
+
+        ContentReader.Read(content.Root).Errors.ShouldBeEmpty();
+    }
+
+    [Fact]
     public void Read_QuestionWithFutureSourceVerifiedOn_ReportsFileAndPath()
     {
         using var content = new TempContent();
         content.WriteExam(Exam, ("uno", 1));
-        var future = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(30).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        var future = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(2).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
         content.WriteTopic(Exam, "uno", TempContent.QuestionJson("exam-a/uno/0001", sourceVerifiedOn: future));
 
         var error = ContentReader.Read(content.Root).Errors.ShouldHaveSingleItem();

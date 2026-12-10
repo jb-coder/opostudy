@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+
 using OpoStudy.Domain.Common;
 
 namespace OpoStudy.Domain.Questions;
@@ -79,6 +80,6 @@ public static partial class SourceUrlPolicy
     public static bool IsBoeNormId(string? value) =>
         value is { Length: <= Limits.LegalNormId } && BoeNormIdRegex().IsMatch(value);
 
-    [GeneratedRegex(@"^BOE-A-\d{4}-\d+$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\ABOE-A-\d{4}-\d+\z", RegexOptions.CultureInvariant)]
     private static partial Regex BoeNormIdRegex();
 }

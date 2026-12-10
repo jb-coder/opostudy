@@ -401,7 +401,8 @@ public static partial class ContentReader
             var options = q.Options.Select(o => new AnswerOptionData(o.Text, o.IsCorrect)).ToList();
             var ok = Guarded(() => Question.Create(Guid.Empty, q.Key, q.Statement, q.Explanation, q.LegalReference, options, q.SourceUrl, q.SourceVerifiedOn), file, path, errors);
 
-            if (q.SourceVerifiedOn > DateOnly.FromDateTime(DateTime.UtcNow))
+            // One day of margin so that a date that is already "today" in Spain (UTC+1/+2) is not rejected after UTC midnight.
+            if (q.SourceVerifiedOn > DateOnly.FromDateTime(DateTime.UtcNow).AddDays(1))
             {
                 errors.Add(new ContentError(file, $"{path}.sourceVerifiedOn", $"La fecha de verificación '{q.SourceVerifiedOn:yyyy-MM-dd}' es futura."));
                 ok = false;

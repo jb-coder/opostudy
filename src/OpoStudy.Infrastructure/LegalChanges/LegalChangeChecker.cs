@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
+using OpoStudy.Domain.Common;
 using OpoStudy.Domain.LegalNorms;
 using OpoStudy.Domain.Questions;
 using OpoStudy.Infrastructure.Persistence;
@@ -28,10 +29,7 @@ public sealed partial class LegalChangeChecker(
     {
         var settings = options.Value;
         var cited = await LoadCitedQuestionsAsync(cancellationToken);
-        var norms = await db.LegalNorms
-            .Include(n => n.Blocks)
-            .Where(n => cited.Keys.Contains(n.Id))
-            .ToDictionaryAsync(n => n.Id, cancellationToken);
+        var norms = await LoadNormsAsync(cited.Keys, cancellationToken);
 
         var now = time.GetUtcNow();
         var recheckLimit = now - settings.MinRecheckAge;
@@ -93,6 +91,19 @@ public sealed partial class LegalChangeChecker(
                 await db.SaveChangesAsync(cancellationToken);
                 checkedNorms++;
                 marked += normMarked;
+
+                var indexed = blocks.Select(b => b.BlockId).ToHashSet(StringComparer.Ordinal);
+                var missing = cited[normId]
+                    .Select(c => c.BlockId)
+                    .Where(b => b is not null && !indexed.Contains(b))
+                    .Distinct(StringComparer.Ordinal)
+                    .Order(StringComparer.Ordinal)
+                    .ToList();
+                if (missing.Count > 0)
+                {
+                    LogBlocksNotFound(logger, normId, string.Join(", ", missing));
+                }
+
                 if (changes.Count > 0)
                 {
                     var blockIds = string.Join(", ", changes.Select(c => c.BlockId));
@@ -109,14 +120,29 @@ public sealed partial class LegalChangeChecker(
                 LogThrottled(logger, normId, ex.StatusCode);
                 break;
             }
-            catch (BoeApiException ex)
+            catch (Exception ex) when (ex is BoeApiException or DomainRuleException or DbUpdateException)
             {
                 LogNormFailed(logger, ex, normId);
+                if (ex is not BoeApiException)
+                {
+                    // Discard the half-applied changes of this norm and reload the others, which the clear detaches.
+                    db.ChangeTracker.Clear();
+                    norms = await LoadNormsAsync(cited.Keys, cancellationToken);
+                }
             }
         }
 
         LogRunFinished(logger, checkedNorms, requests, marked);
         return new LegalChangeRunResult(checkedNorms, requests, marked);
+    }
+
+    private Task<Dictionary<string, LegalNorm>> LoadNormsAsync(IEnumerable<string> normIds, CancellationToken cancellationToken)
+    {
+        var ids = normIds.ToList();
+        return db.LegalNorms
+            .Include(n => n.Blocks)
+            .Where(n => ids.Contains(n.Id))
+            .ToDictionaryAsync(n => n.Id, cancellationToken);
     }
 
     private async Task<Dictionary<string, List<CitedQuestion>>> LoadCitedQuestionsAsync(CancellationToken cancellationToken)
@@ -183,6 +209,9 @@ public sealed partial class LegalChangeChecker(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Checking legal norm {NormId} failed; it will be retried in the next run")]
     private static partial void LogNormFailed(ILogger logger, Exception exception, string normId);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Legal norm {NormId}: cited blocks not found in the BOE index: {Blocks}")]
+    private static partial void LogBlocksNotFound(ILogger logger, string normId, string blocks);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "The BOE answered {StatusCode} for {NormId}; stopping this run")]
     private static partial void LogThrottled(ILogger logger, string normId, System.Net.HttpStatusCode? statusCode);
