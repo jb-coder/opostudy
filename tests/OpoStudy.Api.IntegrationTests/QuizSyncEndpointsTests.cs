@@ -410,6 +410,44 @@ public sealed class QuizSyncEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task SyncQuiz_NewDailySessionQuiz_IsCreatedWithoutTopic()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var questions = content.ActiveQuestionsOf(content.Topic1).Concat(content.ActiveQuestionsOf(content.Topic2)).ToList();
+        var request = NewRequest(
+            Guid.CreateVersion7(),
+            content.Exam.Id,
+            null,
+            "DailySession",
+            [.. questions.Select(q => q.Id)],
+            [Wrong(questions[0], DateTimeOffset.UtcNow.AddSeconds(-5))]);
+
+        var response = await client.PostAsJsonAsync(SyncUri, request, Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var quiz = await client.GetFromJsonAsync<QuizResponse>(QuizUri(request.Id), Ct);
+        quiz.ShouldNotBeNull();
+        quiz.Mode.ShouldBe("DailySession");
+        quiz.TopicId.ShouldBeNull();
+        quiz.Questions.Select(q => q.QuestionId).ShouldBe(questions.Select(q => q.Id));
+    }
+
+    [Fact]
+    public async Task SyncQuiz_DailySessionWithTopic_Returns400OnMode()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+        var questions = content.ActiveQuestionsOf(content.Topic1).ToList();
+        var request = NewRequest(Guid.CreateVersion7(), content.Exam.Id, content.Topic1.Id, "DailySession", [.. questions.Select(q => q.Id)], []);
+
+        var response = await client.PostAsJsonAsync(SyncUri, request, Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await response.Content.ReadAsStringAsync(Ct)).ShouldContain("mode");
+    }
+
+    [Fact]
     public async Task SyncQuiz_ReviewQuiz_ChangesTheMistakes()
     {
         var content = await ContentSeeder.SeedAsync(factory.Services);
