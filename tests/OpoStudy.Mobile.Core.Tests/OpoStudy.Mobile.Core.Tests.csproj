@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
+    <Using Include="OpoStudy.Mobile.Core.Notes" />
   </ItemGroup>
 
   <ItemGroup>

@@ -24,6 +24,7 @@ public sealed partial class OfflineQuizService(
     private const string ByTopicMode = "ByTopic";
     private const string ReviewMode = QuizTitles.ReviewMode;
     private const string PracticeSource = "Practice";
+    private const int NotesQuizMaxQuestions = 100; // Limits.MaxQuestionsPerQuiz
 
     private readonly Random _random = random ?? Random.Shared;
 
@@ -251,6 +252,36 @@ public sealed partial class OfflineQuizService(
             QuizTitles.Retake,
             time.GetUtcNow(),
             pool,
+            Finished: false);
+        await store.InsertAsync(quiz, [], cancellationToken);
+        return OfflineQuizBuilder.Build(quiz, [], offline)
+            ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
+    }
+
+    public async Task<QuizResponse> CreateNotesAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(questionIds);
+        var userId = RequireUser();
+        var offline = await content.GetAsync(examId, cancellationToken)
+            ?? throw new OfflineQuizException(OfflineQuizException.NoContentDownloaded);
+
+        var cached = OfflineQuizBuilder.IndexQuestions(offline);
+        var pool = questionIds.Distinct().Where(cached.ContainsKey).ToArray();
+        if (pool.Length == 0)
+        {
+            throw new OfflineQuizException(OfflineQuizException.NoNotesAvailable);
+        }
+
+        _random.Shuffle(pool);
+        var quiz = new LocalQuiz(
+            Guid.CreateVersion7(),
+            userId,
+            examId,
+            null,
+            QuizTitles.NotesMode,
+            QuizTitles.Notes,
+            time.GetUtcNow(),
+            [.. pool.Take(NotesQuizMaxQuestions)],
             Finished: false);
         await store.InsertAsync(quiz, [], cancellationToken);
         return OfflineQuizBuilder.Build(quiz, [], offline)

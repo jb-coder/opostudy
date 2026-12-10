@@ -45,6 +45,7 @@ public sealed class FlashcardsViewModelTests
             ReminderTestSupport.CreateService(new FakeReminderStore()),
             _offline.State,
             _linkOpener,
+            Substitute.For<IQuestionNoteStore>(),
             NullLogger<FlashcardsViewModel>.Instance);
         var query = new Dictionary<string, object>
         {

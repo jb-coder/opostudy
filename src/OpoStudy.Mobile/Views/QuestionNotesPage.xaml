@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:ViewModelPage
+    x:Class="OpoStudy.Mobile.Views.QuestionNotesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    xmlns:notes="clr-namespace:OpoStudy.Mobile.Core.Notes;assembly=OpoStudy.Mobile.Core"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="vm:QuestionNotesViewModel"
+    Title="{x:Static notes:QuestionNoteTexts.ListTitle}">
+
+    <CollectionView
+        ItemsSource="{Binding Notes}"
+        Margin="{StaticResource PagePadding}">
+        <CollectionView.Header>
+            <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="{StaticResource ListHeaderPadding}">
+                <Label
+                    Style="{StaticResource TitleLabel}"
+                    Text="{x:Static notes:QuestionNoteTexts.ListTitle}"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+                <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
+
+                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
+
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{x:Static notes:QuestionNoteTexts.Empty}"
+                    IsVisible="{Binding IsEmpty}" />
+
+                <Button
+                    Style="{StaticResource PrimaryButton}"
+                    Text="{x:Static notes:QuestionNoteTexts.StartQuiz}"
+                    Command="{Binding StartQuizCommand}"
+                    IsVisible="{Binding CanStartQuiz}"
+                    SemanticProperties.Hint="{x:Static notes:QuestionNoteTexts.StartQuizHint}" />
+
+                <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsBusy}">
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" />
+                    <Label Text="{x:Static notes:QuestionNoteTexts.Loading}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="{StaticResource SpaceM}" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="vm:QuestionNoteItem">
+                <!-- ListRow is the whole touch target; the reader gets one element: "Context. Statement. Tu nota: ...". -->
+                <controls:ListRow
+                    Icon="{x:Static res:Icons.Explanation}"
+                    Context="{Binding ContextTitle}"
+                    Title="{Binding Statement}"
+                    TitleMaxLines="3"
+                    Detail="{Binding DetailText}"
+                    DetailMaxLines="4"
+                    Command="{Binding OpenNoteCommand, Source={RelativeSource AncestorType={x:Type vm:QuestionNotesViewModel}}}"
+                    CommandParameter="{Binding .}" />
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <VerticalStackLayout Spacing="{StaticResource SpaceXs}" Margin="{StaticResource ListFooterPadding}">
+                <Label Style="{StaticResource CaptionLabel}" Text="{Binding CountText}" IsVisible="{Binding HasNotes}" />
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{x:Static notes:QuestionNoteTexts.NotesWithoutTopic}"
+                    IsVisible="{Binding HasNotesWithoutTopic}" />
+            </VerticalStackLayout>
+        </CollectionView.Footer>
+    </CollectionView>
+</views:ViewModelPage>

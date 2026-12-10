@@ -33,6 +33,18 @@ public partial class ListRow : ContentView
     public static readonly BindableProperty HasDetailProperty =
         BindableProperty.Create(nameof(HasDetail), typeof(bool), typeof(ListRow), false);
 
+    public static readonly BindableProperty ContextProperty =
+        BindableProperty.Create(nameof(Context), typeof(string), typeof(ListRow), string.Empty, propertyChanged: (b, _, _) => ((ListRow)b).UpdateDescription());
+
+    public static readonly BindableProperty HasContextProperty =
+        BindableProperty.Create(nameof(HasContext), typeof(bool), typeof(ListRow), false);
+
+    public static readonly BindableProperty TitleMaxLinesProperty =
+        BindableProperty.Create(nameof(TitleMaxLines), typeof(int), typeof(ListRow), -1);
+
+    public static readonly BindableProperty DetailMaxLinesProperty =
+        BindableProperty.Create(nameof(DetailMaxLines), typeof(int), typeof(ListRow), -1);
+
     public ListRow()
     {
         _watcher = new CommandWatcher(() => Dispatcher, UpdateEnabled);
@@ -76,15 +88,46 @@ public partial class ListRow : ContentView
 
     public bool HasDetail => (bool)GetValue(HasDetailProperty);
 
+    /// <summary>Optional small line above the title (e.g. the topic a note belongs to); read first by the screen reader.</summary>
+    public string Context
+    {
+        get => (string)GetValue(ContextProperty);
+        set => SetValue(ContextProperty, value);
+    }
+
+    public bool HasContext => (bool)GetValue(HasContextProperty);
+
+    /// <summary>Most lines of the title; -1 (default) for no limit. The text is cut with an ellipsis.</summary>
+    public int TitleMaxLines
+    {
+        get => (int)GetValue(TitleMaxLinesProperty);
+        set => SetValue(TitleMaxLinesProperty, value);
+    }
+
+    /// <summary>Most lines of the detail; -1 (default) for no limit. The text is cut with an ellipsis.</summary>
+    public int DetailMaxLines
+    {
+        get => (int)GetValue(DetailMaxLinesProperty);
+        set => SetValue(DetailMaxLinesProperty, value);
+    }
+
     private readonly CommandWatcher _watcher;
 
     private void UpdateDescription()
     {
         SetValue(HasDetailProperty, !string.IsNullOrWhiteSpace(Detail));
+        SetValue(HasContextProperty, !string.IsNullOrWhiteSpace(Context));
 
         // The description goes on the row itself: it is the native, clickable view that TalkBack focuses.
-        SemanticProperties.SetDescription(this, ListRowText.Description(Title, Detail));
+        SemanticProperties.SetDescription(this, FullDescription());
         _button?.Refresh();
+    }
+
+    /// <summary>"Context. Title. Detail": what the reader says for the row.</summary>
+    private string FullDescription()
+    {
+        var description = ListRowText.Description(Title, Detail);
+        return string.IsNullOrWhiteSpace(Context) ? description : ListRowText.Description(Context, description);
     }
 
     private void OnCommandChanged(ICommand? newCommand)
@@ -113,7 +156,7 @@ public partial class ListRow : ContentView
     protected override void OnHandlerChanged()
     {
         base.OnHandlerChanged();
-        _button ??= new NativeButton(() => ListRowText.Description(Title, Detail), Run);
+        _button ??= new NativeButton(() => FullDescription(), Run);
         _button.Attach(Handler);
     }
 }

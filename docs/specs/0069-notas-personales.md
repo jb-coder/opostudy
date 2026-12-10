@@ -64,7 +64,7 @@ Rutas bajo `/api/v1`, con usuario autenticado y la política `per-user` del grup
 
 **`PUT /questions/{questionId}/note`** (`WithName("SaveQuestionNote")`, `ProducesValidationProblem`):
 - Validación (`ValidationProblem`): `UpdatedAt` no puede ser `default` (`updatedAt`: «Falta la fecha de la nota.»); texto recortado de más de 1000 caracteres (`text`: «La nota no puede superar los 1000 caracteres.»).
-- La pregunta debe existir, estar activa y pertenecer a una oposición activa, con la misma comprobación que el marcado (reutilízala). Si no → `404 question.not_found`. Aplica también al borrar.
+- La pregunta debe existir, estar activa y pertenecer a una oposición activa (`IsAvailableAsync`, incluyendo supuestos y exámenes oficiales, para que el `PUT` acepte lo mismo que devuelve el `GET`). Si no → `404 question.not_found`. Aplica también al borrar.
 - `at = min(request.UpdatedAt, now)`.
 - **Texto no vacío:**
   - Sin nota previa: si el usuario ya tiene 2000 → `422 question_note.limit_reached`, «Has llegado al máximo de 2000 notas.». Si no, `QuestionNote.Create`.
@@ -108,12 +108,12 @@ Sube `CurrentVersion` a 8 y aplica `SchemaV8` como `SchemaV7` (idempotente).
   - `GetAsync(questionId)` → `string?` y `GetManyAsync(questionIds)` → diccionario `questionId → texto`. Las filas con `text` `NULL` no existen para la lectura.
   - `ListAsync(examId)` → `IReadOnlyList<LocalQuestionNote>` (`QuestionId`, `TopicId`, `ContextTitle`, `Statement`, `Text`, `UpdatedAt`), por `updated_at` descendente.
   - `SaveAsync(QuestionNoteDraft draft, string? text)`. `QuestionNoteDraft(Guid QuestionId, Guid ExamId, Guid? TopicId, string? ContextTitle, string Statement)`. Recorta el texto; vacío = borrar (la fila queda con `text = NULL` hasta que el envío la elimina). Guarda con `updated_at` del `TimeProvider` y `dirty = 1`. Si es una nota nueva y el usuario ya tiene 2000, lanza una excepción con el texto «Has llegado al máximo de 2000 notas.». Si `TopicId`/`ContextTitle` vienen `null`, intenta completarlos con la copia offline del examen (`IOfflineContentStore`). Al terminar, lanza el evento `Changed(questionId)` y pide un envío en segundo plano (`IQuestionNoteSync.FlushAsync`, sin esperar ni mostrar errores).
-  - `PendingCountAsync()` y `DeleteAllForCurrentUserAsync()` (lo llama el borrado de cuenta, junto al de los tests locales).
+  - `CountAsync(examId)` (para la fila de Temas), `PendingCountAsync()` y `DeleteUserDataAsync(userId)` (lo llama el borrado de cuenta, junto al de los tests locales; recibe el id porque la sesión ya no existe).
 - `IQuestionNoteSync`, con un `SemaphoreSlim` (uno a la vez):
   - `FlushAsync(ct)`: envía cada fila `dirty = 1` del usuario, por `updated_at`, con `SaveQuestionNoteAsync`.
     - `200` → guarda en la fila lo que devuelve el servidor (texto, fecha, tema, título, enunciado) y `dirty = 0`.
     - `204` → borra la fila.
-    - `404` o `422` → borra la fila y lo registra en el log (sin ids de usuario).
+    - Un 4xx que no sea 401, 408 ni 429 (400, 404, 422…) → borra la fila, como `QuizSyncService`, y lo registra en el log (sin ids de usuario).
     - Error de conectividad, 401, 408, 429 o 5xx → la deja pendiente y para el bucle.
     - Si durante el envío la fila ha cambiado (otro `SaveAsync`), no la sobrescribe: compara `updated_at` antes de aplicar la respuesta.
     - Devuelve si quedan pendientes.

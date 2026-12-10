@@ -14,6 +14,7 @@ using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Flashcards;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Services;
 
@@ -77,6 +78,7 @@ public sealed partial class TopicsViewModel(
     IOfflineQuizService offlineQuizzes,
     OfflineState offlineState,
     IScreenReaderAnnouncer announcer,
+    IQuestionNoteStore notes,
     ILogger<TopicsViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
     public const string EmptyText = "Esta oposición aún no tiene temas.";
@@ -106,6 +108,10 @@ public sealed partial class TopicsViewModel(
 
     [ObservableProperty]
     public partial string ExamName { get; set; } = string.Empty;
+
+    /// <summary>Detail of the "Mis notas" row: how many notes the user has in the exam.</summary>
+    [ObservableProperty]
+    public partial string NotesText { get; set; } = QuestionNoteTexts.NoNotesYet;
 
     [ObservableProperty]
     public partial bool IsEmpty { get; set; }
@@ -208,6 +214,7 @@ public sealed partial class TopicsViewModel(
     public override async Task OnAppearingAsync()
     {
         ListenToOfflineState();
+        await LoadNoteCountAsync();
         if (!_loaded)
         {
             if (RefreshCommand.CanExecute(null))
@@ -602,6 +609,13 @@ public sealed partial class TopicsViewModel(
             Routes.CustomQuiz,
             new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
 
+    /// <summary>Opens the list of the user's notes of the exam. Always available: it reads the local database.</summary>
+    [RelayCommand]
+    private Task OpenNotesAsync() =>
+        navigation.GoToAsync(
+            Routes.QuestionNotes,
+            new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
+
     /// <summary>Opens the practical cases of the exam. Always available: the list handles the empty and offline states.</summary>
     [RelayCommand]
     private Task OpenPracticalCasesAsync() =>
@@ -638,6 +652,31 @@ public sealed partial class TopicsViewModel(
             ErrorMessage = ApiErrorMessages.From(ex);
         }
     }
+
+    /// <summary>Counts the notes of the exam in the local database. A failure keeps the text it had.</summary>
+    private async Task LoadNoteCountAsync()
+    {
+        if (_examId == Guid.Empty)
+        {
+            return;
+        }
+
+        try
+        {
+            NotesText = QuestionNoteTexts.CountRowText(await notes.CountAsync(_examId, PageToken));
+        }
+        catch (OperationCanceledException)
+        {
+            // The page went away before the count arrived.
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogNotesFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not count the notes ({ExceptionType})")]
+    private partial void LogNotesFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not refresh the offline content ({ExceptionType})")]
     private partial void LogDownloadFailed(Exception exception, string? exceptionType);

@@ -12,6 +12,7 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Diagnostics;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
@@ -28,6 +29,7 @@ public sealed partial class SettingsViewModel(
     CrashReportingService crashReporting,
     ISelectedExamStore selectedExams,
     IOfflineQuizService offlineQuizzes,
+    IQuestionNoteStore questionNotes,
     IAppInfoProvider appInfo,
     TimeProvider time,
     IScreenReaderAnnouncer announcer,
@@ -538,7 +540,7 @@ public sealed partial class SettingsViewModel(
         }
     }
 
-    /// <summary>Deletes the offline queue of the deleted account. A failure is only logged: the account is already gone.</summary>
+    /// <summary>Deletes the offline queue and the notes of the deleted account. A failure is only logged: the account is already gone.</summary>
     private async Task DeleteLocalDataAsync(string? userId)
     {
         if (userId is null)
@@ -549,6 +551,15 @@ public sealed partial class SettingsViewModel(
         try
         {
             await offlineQuizzes.DeleteUserDataAsync(userId);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogLocalDataFailed(ex, ex.GetType().FullName);
+        }
+
+        try
+        {
+            await questionNotes.DeleteUserDataAsync(userId);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {

@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Logging;
 
+using OpoStudy.Mobile.Core.Notes;
+
 namespace OpoStudy.Mobile.Core.Offline;
 
 /// <summary>Flushes the queue when asked or when the connection comes back, showing the progress in <see cref="OfflineState"/>.</summary>
@@ -8,6 +10,8 @@ public sealed partial class OfflineSynchronizer : IOfflineSynchronizer, IDisposa
     private readonly IOfflineQuizService _quizzes;
 
     private readonly IQuizSyncService _sync;
+
+    private readonly IQuestionNoteSync _notes;
 
     private readonly OfflineState _state;
 
@@ -20,12 +24,14 @@ public sealed partial class OfflineSynchronizer : IOfflineSynchronizer, IDisposa
     public OfflineSynchronizer(
         IOfflineQuizService quizzes,
         IQuizSyncService sync,
+        IQuestionNoteSync notes,
         OfflineState state,
         INetworkStatus network,
         ILogger<OfflineSynchronizer> logger)
     {
         _quizzes = quizzes;
         _sync = sync;
+        _notes = notes;
         _state = state;
         _network = network;
         _logger = logger;
@@ -55,6 +61,27 @@ public sealed partial class OfflineSynchronizer : IOfflineSynchronizer, IDisposa
     }
 
     public async Task<int> SyncAsync(CancellationToken cancellationToken = default)
+    {
+        var synced = await SyncQuizzesAsync(cancellationToken);
+        await SyncNotesAsync(cancellationToken);
+        return synced;
+    }
+
+    /// <summary>Sends the pending notes and then brings the server's. Independent of the quizzes: a failure in one never stops the other.</summary>
+    private async Task SyncNotesAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _notes.FlushAsync(cancellationToken);
+            await _notes.PullAsync(cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogNotesSyncFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    private async Task<int> SyncQuizzesAsync(CancellationToken cancellationToken)
     {
         var syncing = false;
         try
@@ -129,6 +156,9 @@ public sealed partial class OfflineSynchronizer : IOfflineSynchronizer, IDisposa
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Reconnect handling failed ({ExceptionType})")]
     private partial void LogReconnectFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not sync the notes ({ExceptionType})")]
+    private partial void LogNotesSyncFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not sync the pending answers ({ExceptionType})")]
     private partial void LogSyncFailed(Exception exception, string? exceptionType);

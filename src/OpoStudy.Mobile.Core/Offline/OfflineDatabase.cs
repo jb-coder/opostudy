@@ -10,7 +10,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 /// </summary>
 public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposable
 {
-    private const int CurrentVersion = 7;
+    private const int CurrentVersion = 8;
 
     // pending_answers.synced = 1 marks answers the server already has (adopted from an online quiz, or sent already);
     // they are kept only to know what was answered and are never sent again.
@@ -104,6 +104,22 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
         CREATE INDEX IF NOT EXISTS ix_saved_quiz_setups_user_exam ON saved_quiz_setups (user_id, exam_id);
         """;
 
+    // Personal notes (spec 0069). text NULL = deletion pending to be sent; dirty = 1 = not on the server yet.
+    private const string SchemaV8 = """
+        CREATE TABLE IF NOT EXISTS question_notes (
+            user_id TEXT NOT NULL,
+            question_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            topic_id TEXT NULL,
+            context_title TEXT NULL,
+            statement TEXT NOT NULL,
+            text TEXT NULL,               -- NULL = deletion pending to be sent
+            updated_at TEXT NOT NULL,
+            dirty INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY (user_id, question_id));
+        CREATE INDEX IF NOT EXISTS ix_question_notes_user_exam ON question_notes (user_id, exam_id);
+        """;
+
     private readonly string _connectionString = new SqliteConnectionStringBuilder
     {
         DataSource = options.DatabasePath,
@@ -174,6 +190,7 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
                 }
 
                 await ExecuteAsync(connection, SchemaV7, cancellationToken, transaction);
+                await ExecuteAsync(connection, SchemaV8, cancellationToken, transaction);
                 await ExecuteAsync(connection, $"PRAGMA user_version = {CurrentVersion};", cancellationToken, transaction);
                 await transaction.CommitAsync(cancellationToken);
             }

@@ -7,6 +7,7 @@
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:flashcards="clr-namespace:OpoStudy.Mobile.Core.Flashcards;assembly=OpoStudy.Mobile.Core"
+    xmlns:notes="clr-namespace:OpoStudy.Mobile.Core.Notes;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:TopicsViewModel"
     Title="{Binding ExamName}">
@@ -112,6 +113,12 @@
                         Title="Supuestos prácticos"
                         Detail="Redacta y recibe una corrección"
                         Command="{Binding OpenPracticalCasesCommand}" />
+
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Explanation}"
+                        Title="{x:Static notes:QuestionNoteTexts.MyNotesRow}"
+                        Detail="{Binding NotesText}"
+                        Command="{Binding OpenNotesCommand}" />
 
                     <Label
                         Style="{StaticResource CaptionLabel}"

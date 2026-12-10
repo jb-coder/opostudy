@@ -50,11 +50,19 @@
 
             <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False">
                 <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{Binding Context, Source={x:Reference Root}}"
+                    MaxLines="1"
+                    LineBreakMode="TailTruncation"
+                    IsVisible="{Binding HasContext, Source={x:Reference Root}}" />
+                <Label
                     FontFamily="AppBold"
-                    Text="{Binding Title, Source={x:Reference Root}}" />
+                    Text="{Binding Title, Source={x:Reference Root}}"
+                    MaxLines="{Binding TitleMaxLines, Source={x:Reference Root}}" />
                 <Label
                     Style="{StaticResource CaptionLabel}"
                     Text="{Binding Detail, Source={x:Reference Root}}"
+                    MaxLines="{Binding DetailMaxLines, Source={x:Reference Root}}"
                     IsVisible="{Binding HasDetail, Source={x:Reference Root}}" />
             </VerticalStackLayout>
 
