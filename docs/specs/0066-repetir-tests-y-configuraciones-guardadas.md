@@ -2,7 +2,7 @@
 
 - **Issue:** #195
 - **Milestone:** v0.12.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Desde el resumen de un test (spec 0058) se puede repasar, pero no repetir. Hay dos formas de ahorrar pasos. La primera es rehacer un test con las mismas preguntas en otro orden. La segunda es guardar con nombre una configuración habitual del test personalizado (spec 0055) y lanzarla con un toque. Las dos funcionan sin conexión.
@@ -111,15 +111,15 @@ CREATE INDEX IF NOT EXISTS ix_saved_quiz_setups_user_exam ON saved_quiz_setups (
 - No hacen falta secretos.
 
 ## Criterios de aceptación
-- [ ] `POST /quizzes/{id}/retake` crea un test `Retake` nuevo, con las mismas preguntas activas del original y el mismo `ExamId` y `TopicId`, y no modifica el original (ni sus respuestas ni `FinishedAt`).
-- [ ] Repetir un test ajeno o inexistente → 404. Repetir un simulacro, un examen oficial o un supuesto → 422 `quiz.retake_not_allowed`. Si ninguna pregunta sigue activa → 422 `quiz.no_questions_available`.
-- [ ] La sincronización acepta tests `Retake`, con tema y sin tema.
-- [ ] «Repetir test» aparece en el resumen al terminar un test y al abrirlo desde el historial, y abre el test nuevo con el título «Test repetido».
-- [ ] Sin conexión, repetir un test crea un test local con las preguntas en caché, que se sincroniza al volver la conexión.
-- [ ] Las configuraciones guardadas se pueden guardar, lanzar, renombrar y borrar, con y sin conexión, y respetan los límites de nombre y número.
-- [ ] Lanzar una configuración crea el mismo test que crearía «Empezar» con esos valores.
-- [ ] TalkBack, tema claro, tema oscuro y fuente al 200 % verificados en el resumen y en Test personalizado.
-- [ ] Roadmap del ADR y CHANGELOG (`[Unreleased]`) actualizados.
+- [x] `POST /quizzes/{id}/retake` crea un test `Retake` nuevo, con las mismas preguntas activas del original y el mismo `ExamId` y `TopicId`, y no modifica el original (ni sus respuestas ni `FinishedAt`).
+- [x] Repetir un test ajeno o inexistente → 404. Repetir un simulacro, un examen oficial o un supuesto → 422 `quiz.retake_not_allowed`. Si ninguna pregunta sigue activa → 422 `quiz.no_questions_available`.
+- [x] La sincronización acepta tests `Retake`, con tema y sin tema.
+- [x] «Repetir test» aparece en el resumen al terminar un test y al abrirlo desde el historial, y abre el test nuevo con el título «Test repetido».
+- [x] Sin conexión, repetir un test crea un test local con las preguntas en caché, que se sincroniza al volver la conexión.
+- [x] Las configuraciones guardadas se pueden guardar, lanzar, renombrar y borrar, con y sin conexión, y respetan los límites de nombre y número.
+- [x] Lanzar una configuración crea el mismo test que crearía «Empezar» con esos valores.
+- [ ] TalkBack, tema claro, tema oscuro y fuente al 200 % verificados en el resumen y en Test personalizado. (Claro, oscuro, 200 % y auditoría `AuditUiDump` hechos en el emulador; falta TalkBack.)
+- [x] Roadmap del ADR y CHANGELOG (`[Unreleased]`) actualizados.
 
 ## Plan de tests
 - **Integración** (`QuizzesEndpointsTests` o un `QuizRetakeEndpointsTests` nuevo, y `QuizSyncEndpointsTests`):
@@ -137,3 +137,10 @@ CREATE INDEX IF NOT EXISTS ix_saved_quiz_setups_user_exam ON saved_quiz_setups (
   - `CustomQuizViewModel`: guardar con todos los temas guarda `TopicIds = null`; lanzar aplica la configuración, crea el test y marca como usada; temas inexistentes ignorados y, sin ninguno, error; renombrar y borrar (con confirmación cancelada no borra).
   - `QuizTitles.For` con `Retake`.
 - **Manual** (emulador, skill `maui-ui`): repetir un test desde el historial y al terminar uno; repetir en modo avión y sincronizar; guardar, lanzar, renombrar y borrar configuraciones en modo avión; capturas en claro, oscuro y 200 %; TalkBack en las filas de configuraciones y en el botón del resumen.
+
+## Decisiones de implementación
+- **Navegación al repetir:** primero `..` y después `quiz` (dos llamadas). Con `../quiz` desde una página de test, Shell ve la misma pila de rutas, reutiliza la página y solo le aplica la query nueva: se veía el título «Test repetido» con el resumen anterior.
+- **Botones de la tarjeta fija:** «Guardar» va al lado de «Empezar» (TalkBack lo lee como «Guardar configuración»). Con un botón más debajo, la tarjeta ocupaba media pantalla al 200 % y tapaba la lista.
+- **Más opciones de una configuración:** `IconButton` con el icono nuevo `MoreOptions` (`more_vert`, `U+E5D4`), añadido a la fuente y al sistema de diseño. El botón de texto «Más» quitaba sitio al nombre al 200 %.
+- **Renombrar:** `IDialogService.PromptAsync` gana `initialValue` (opcional), así que el campo empieza con el nombre actual.
+- **Unicidad del nombre:** se comprueba en C# con `OrdinalIgnoreCase` dentro de la transacción, porque el `lower()` de SQLite solo cubre ASCII.
