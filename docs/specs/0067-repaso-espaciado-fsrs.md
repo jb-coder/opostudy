@@ -113,7 +113,7 @@ Nada más cambia en la app: el modo sin conexión ya envía la confianza al sinc
 - [x] Cambiar la retención objetivo cambia los intervalos de las respuestas siguientes (más alta → más cortos) y no toca las fechas ya programadas.
 - [x] La migración conserva todas las filas de `review_schedules` con su `DueOn`, con `stability = 2^box` y `due_on − last_reviewed_on = stability`; `Model_HasNoPendingChangesToMigrate` sigue en verde.
 - [x] `GET /reviews/due`, `DueOnly` y «Estudiar hoy» funcionan igual (sus tests siguen en verde sin cambios de comportamiento).
-- [ ] Ajustes muestra y cambia la retención (pendiente de verificar en el emulador, claro y oscuro). Build sin warnings (backend y `net10.0-android`).
+- [x] Ajustes muestra y cambia la retención (verificado en el emulador, claro, oscuro y fuente al 200 %; la migración sobre datos locales conserva la cuenta de «Repaso de hoy»). Build sin warnings (backend y `net10.0-android`).
 - [x] Glosario, CHANGELOG, roadmap del README y nota en la spec 0034 actualizados.
 
 ## Plan de tests
