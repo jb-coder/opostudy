@@ -20,16 +20,6 @@ using Refit;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
-/// <summary>Which questions the custom quiz uses. Exclusive: filters cannot be combined.</summary>
-public enum CustomQuizFilterChoice
-{
-    All,
-    Unseen,
-    Mistakes,
-    DueReview,
-    Bookmarked,
-}
-
 /// <summary>A topic of the custom quiz screen, with its selection state.</summary>
 public sealed partial class CustomTopicItem(TopicResponse topic) : ObservableObject
 {
@@ -121,6 +111,20 @@ public sealed partial class CustomFilterOption(CustomQuizFilterChoice choice, st
     public partial bool IsEnabled { get; set; } = true;
 }
 
+/// <summary>A saved configuration as a list row. TalkBack reads <see cref="AccessibleText"/> as one unit.</summary>
+public sealed class SavedSetupItem(SavedQuizSetup setup, string filterLabel)
+{
+    public SavedQuizSetup Setup { get; } = setup;
+
+    public string Name => Setup.Name;
+
+    public string Detail => SavedQuizSetupTexts.Detail(Setup, filterLabel);
+
+    public string AccessibleText => $"{Name}. {Detail}";
+
+    public string MoreOptionsDescription => SavedQuizSetupTexts.MoreOptionsOf(Name);
+}
+
 /// <summary>Configuration of a custom quiz: topics (alone or by section), filter and number of questions.</summary>
 public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryReceiver
 {
@@ -140,6 +144,10 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
 
     private readonly IOfflineQuizService _offlineQuizzes;
 
+    private readonly ISavedQuizSetupStore _savedSetups;
+
+    private readonly IDialogService _dialogs;
+
     private readonly ILogger<CustomQuizViewModel> _logger;
 
     private Guid _examId;
@@ -150,6 +158,8 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         ISelectedExamStore selectedExams,
         IOfflineContentStore offlineContent,
         IOfflineQuizService offlineQuizzes,
+        ISavedQuizSetupStore savedSetups,
+        IDialogService dialogs,
         OfflineState offlineState,
         IScreenReaderAnnouncer announcer,
         ILogger<CustomQuizViewModel> logger)
@@ -160,6 +170,8 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         _selectedExams = selectedExams;
         _offlineContent = offlineContent;
         _offlineQuizzes = offlineQuizzes;
+        _savedSetups = savedSetups;
+        _dialogs = dialogs;
         _logger = logger;
 
         Filters =
@@ -183,6 +195,11 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
     public IReadOnlyList<CustomFilterOption> Filters { get; }
 
     public ObservableCollection<CustomTopicGroup> Groups { get; } = [];
+
+    /// <summary>The saved configurations of the exam, most recently used first.</summary>
+    public ObservableCollection<SavedSetupItem> SavedSetups { get; } = [];
+
+    public bool HasSavedSetups => SavedSetups.Count > 0;
 
     [ObservableProperty]
     public partial string ExamName { get; set; } = string.Empty;
@@ -253,6 +270,9 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
     {
         RefreshCommand.NotifyCanExecuteChanged();
         StartCommand.NotifyCanExecuteChanged();
+        SaveSetupCommand.NotifyCanExecuteChanged();
+        LaunchSetupCommand.NotifyCanExecuteChanged();
+        ShowSetupOptionsCommand.NotifyCanExecuteChanged();
     }
 
     [RelayCommand]
@@ -317,6 +337,7 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         OnPropertyChanged(nameof(AvailableQuestionCount));
         OnPropertyChanged(nameof(AvailableQuestionsText));
         StartCommand.NotifyCanExecuteChanged();
+        SaveSetupCommand.NotifyCanExecuteChanged();
     }
 
     [RelayCommand(CanExecute = nameof(IsNotBusy))]
@@ -359,6 +380,8 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         {
             IsBusy = false;
         }
+
+        await LoadSavedSetupsAsync(cancellationToken);
 
         // After IsBusy, so the screen is usable while the copy downloads.
         if (online)
@@ -439,7 +462,10 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
     }
 
     [RelayCommand(CanExecute = nameof(CanStart))]
-    private async Task StartAsync(CancellationToken cancellationToken)
+    private async Task StartAsync(CancellationToken cancellationToken) => await StartCoreAsync(cancellationToken);
+
+    /// <summary>Creates the quiz with the current form. <c>true</c> when the quiz was created and opened.</summary>
+    private async Task<bool> StartCoreAsync(CancellationToken cancellationToken)
     {
         IsBusy = true;
         ErrorMessage = null;
@@ -451,8 +477,7 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
         {
             if (OfflineState.IsOffline && !NeedsServer(filter))
             {
-                await StartOfflineAsync(topicIds, filter, cancellationToken);
-                return;
+                return await StartOfflineAsync(topicIds, filter, cancellationToken);
             }
 
             var request = new CreateQuizRequest(
@@ -467,17 +492,19 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
             var quiz = await _api.CreateQuizAsync(request, cancellationToken);
             OfflineState.ReportSuccess();
             await OpenQuizAsync(quiz.Id);
+            return true;
         }
         catch (Exception ex) when (!NeedsServer(filter) && ConnectivityErrors.IsConnectivityError(ex, cancellationToken))
         {
             LogCreateFailed(ex, ex.GetType().FullName);
             OfflineState.ReportConnectivityFailure();
-            await StartOfflineAsync(topicIds, filter, cancellationToken);
+            return await StartOfflineAsync(topicIds, filter, cancellationToken);
         }
         catch (Exception ex)
         {
             LogCreateFailed(ex, ex.GetType().FullName);
             ErrorMessage = ApiErrorMessages.From(ex);
+            return false;
         }
         finally
         {
@@ -490,7 +517,7 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
     private static bool NeedsServer(CustomQuizFilterChoice filter) =>
         filter is CustomQuizFilterChoice.DueReview or CustomQuizFilterChoice.Bookmarked;
 
-    private async Task StartOfflineAsync(IReadOnlyList<Guid>? topicIds, CustomQuizFilterChoice filter, CancellationToken cancellationToken)
+    private async Task<bool> StartOfflineAsync(IReadOnlyList<Guid>? topicIds, CustomQuizFilterChoice filter, CancellationToken cancellationToken)
     {
         try
         {
@@ -502,22 +529,205 @@ public sealed partial class CustomQuizViewModel : OfflineAwareViewModel, IQueryR
             };
             var quiz = await _offlineQuizzes.CreateCustomAsync(_examId, topicIds, SelectedQuestionCount, offlineFilter, cancellationToken);
             await OpenQuizAsync(quiz.Id);
+            return true;
         }
         catch (OfflineQuizException ex)
         {
             ErrorMessage = ex.Message;
+            return false;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             LogCreateFailed(ex, ex.GetType().FullName);
             ErrorMessage = ApiErrorMessages.From(ex);
+            return false;
         }
+    }
+
+    private async Task LoadSavedSetupsAsync(CancellationToken cancellationToken)
+    {
+        IReadOnlyList<SavedQuizSetup> setups;
+        try
+        {
+            setups = await _savedSetups.ListAsync(_examId, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogSavedSetupsFailed(ex, ex.GetType().FullName);
+            return;
+        }
+
+        SavedSetups.Clear();
+        foreach (var setup in setups)
+        {
+            SavedSetups.Add(new SavedSetupItem(setup, FilterLabel(setup.Filter)));
+        }
+
+        OnPropertyChanged(nameof(HasSavedSetups));
+    }
+
+    private string FilterLabel(CustomQuizFilterChoice filter) => Filters.First(f => f.Choice == filter).Label;
+
+    [RelayCommand(CanExecute = nameof(CanStart))]
+    private async Task SaveSetupAsync(CancellationToken cancellationToken)
+    {
+        ErrorMessage = null;
+        var name = await _dialogs.PromptAsync(
+            SavedQuizSetupTexts.SaveTitle,
+            SavedQuizSetupTexts.SaveMessage,
+            SavedQuizSetupTexts.Save,
+            SavedQuizSetupTexts.Cancel,
+            SavedQuizSetupTexts.NamePlaceholder,
+            SavedQuizSetupException.MaxNameLength);
+        if (name is null)
+        {
+            return;
+        }
+
+        var topicIds = SelectedTopicCount == TotalTopicCount
+            ? null
+            : (IReadOnlyList<Guid>)[.. Groups.SelectMany(g => g).Where(t => t.IsSelected).Select(t => t.Id)];
+        var setup = new SavedQuizSetup(
+            Guid.CreateVersion7(),
+            _examId,
+            name,
+            topicIds,
+            SelectedFilter,
+            SelectedQuestionCount,
+            DateTimeOffset.UtcNow,
+            null);
+        try
+        {
+            await _savedSetups.AddAsync(setup, cancellationToken);
+        }
+        catch (SavedQuizSetupException ex)
+        {
+            ErrorMessage = ex.Message;
+            return;
+        }
+
+        await LoadSavedSetupsAsync(cancellationToken);
+        Announce(SavedQuizSetupTexts.Saved);
+    }
+
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task LaunchSetupAsync(SavedSetupItem? item, CancellationToken cancellationToken)
+    {
+        if (item is null)
+        {
+            return;
+        }
+
+        ErrorMessage = null;
+        var setup = item.Setup;
+        if (OfflineState.IsOffline && NeedsServer(setup.Filter))
+        {
+            ErrorMessage = NeedsConnectionHint;
+            return;
+        }
+
+        var known = Groups.SelectMany(g => g).ToList();
+        var chosen = setup.TopicIds is null
+            ? known
+            : known.Where(t => setup.TopicIds.Contains(t.Id)).ToList();
+        if (chosen.Count == 0)
+        {
+            ErrorMessage = SavedQuizSetupTexts.TopicsGone;
+            return;
+        }
+
+        foreach (var topic in known)
+        {
+            topic.IsSelected = chosen.Contains(topic);
+        }
+
+        SelectedFilter = setup.Filter;
+        SelectedQuestionCount = setup.QuestionCount;
+        if (await StartCoreAsync(cancellationToken))
+        {
+            await MarkUsedAsync(setup.Id, cancellationToken);
+        }
+    }
+
+    private async Task MarkUsedAsync(Guid id, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _savedSetups.MarkUsedAsync(id, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogSavedSetupsFailed(ex, ex.GetType().FullName);
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task ShowSetupOptionsAsync(SavedSetupItem? item, CancellationToken cancellationToken)
+    {
+        if (item is null)
+        {
+            return;
+        }
+
+        ErrorMessage = null;
+        var choice = await _dialogs.ChooseAsync(
+            item.Name,
+            SavedQuizSetupTexts.Cancel,
+            [SavedQuizSetupTexts.Rename, SavedQuizSetupTexts.Delete]);
+        try
+        {
+            if (choice == SavedQuizSetupTexts.Rename)
+            {
+                // The dialog has no initial value, so the current name goes as the placeholder.
+                var name = await _dialogs.PromptAsync(
+                    SavedQuizSetupTexts.RenameTitle,
+                    SavedQuizSetupTexts.RenameMessage,
+                    SavedQuizSetupTexts.Save,
+                    SavedQuizSetupTexts.Cancel,
+                    item.Name,
+                    SavedQuizSetupException.MaxNameLength);
+                if (name is null)
+                {
+                    return;
+                }
+
+                await _savedSetups.RenameAsync(item.Setup.Id, name, cancellationToken);
+            }
+            else if (choice == SavedQuizSetupTexts.Delete)
+            {
+                var confirmed = await _dialogs.ConfirmAsync(
+                    SavedQuizSetupTexts.DeleteTitle,
+                    SavedQuizSetupTexts.DeleteMessage(item.Name),
+                    SavedQuizSetupTexts.Delete,
+                    SavedQuizSetupTexts.Cancel);
+                if (!confirmed)
+                {
+                    return;
+                }
+
+                await _savedSetups.DeleteAsync(item.Setup.Id, cancellationToken);
+            }
+            else
+            {
+                return;
+            }
+        }
+        catch (SavedQuizSetupException ex)
+        {
+            ErrorMessage = ex.Message;
+            return;
+        }
+
+        await LoadSavedSetupsAsync(cancellationToken);
     }
 
     private Task OpenQuizAsync(Guid quizId) =>
         _navigation.GoToAsync(
             Routes.Quiz,
             new Dictionary<string, object> { [QueryKeys.QuizId] = quizId, [QueryKeys.QuizTitle] = QuizTitles.Custom });
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not use the saved quiz setups ({ExceptionType})")]
+    private partial void LogSavedSetupsFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the topics ({ExceptionType})")]
     private partial void LogLoadFailed(Exception exception, string? exceptionType);

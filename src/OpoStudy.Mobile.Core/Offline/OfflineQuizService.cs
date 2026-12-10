@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+
 using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Offline;
 using OpoStudy.Contracts.Quizzes;
@@ -12,6 +13,7 @@ public sealed partial class OfflineQuizService(
     LocalQuizStore store,
     KnownMistakeStore mistakes,
     DailySessionStore dailySessions,
+    ISavedQuizSetupStore savedSetups,
     IOfflineContentStore content,
     IAuthService auth,
     TimeProvider time,
@@ -447,6 +449,7 @@ public sealed partial class OfflineQuizService(
         await store.DeleteUserDataAsync(userId, cancellationToken);
         await mistakes.DeleteUserDataAsync(userId, cancellationToken);
         await dailySessions.DeleteUserDataAsync(userId, cancellationToken);
+        await savedSetups.DeleteUserDataAsync(userId, cancellationToken);
     }
 
     private string RequireUser() =>

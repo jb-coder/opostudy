@@ -10,7 +10,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 /// </summary>
 public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposable
 {
-    private const int CurrentVersion = 6;
+    private const int CurrentVersion = 7;
 
     // pending_answers.synced = 1 marks answers the server already has (adopted from an online quiz, or sent already);
     // they are kept only to know what was answered and are never sent again.
@@ -90,6 +90,20 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
     // Same rule as V5: only in the migration, never in SchemaV1.
     private const string SchemaV6 = "ALTER TABLE pending_answers ADD COLUMN time_spent_ms INTEGER NULL;";
 
+    private const string SchemaV7 = """
+        CREATE TABLE IF NOT EXISTS saved_quiz_setups (
+            id TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            name TEXT NOT NULL,
+            topic_ids TEXT NULL,          -- JSON array of Guid; NULL = whole exam
+            filter TEXT NOT NULL,         -- CustomQuizFilterChoice name
+            question_count INTEGER NOT NULL,
+            created_at TEXT NOT NULL,
+            last_used_at TEXT NULL);
+        CREATE INDEX IF NOT EXISTS ix_saved_quiz_setups_user_exam ON saved_quiz_setups (user_id, exam_id);
+        """;
+
     private readonly string _connectionString = new SqliteConnectionStringBuilder
     {
         DataSource = options.DatabasePath,
@@ -159,6 +173,7 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
                     await ExecuteAsync(connection, SchemaV6, cancellationToken, transaction);
                 }
 
+                await ExecuteAsync(connection, SchemaV7, cancellationToken, transaction);
                 await ExecuteAsync(connection, $"PRAGMA user_version = {CurrentVersion};", cancellationToken, transaction);
                 await transaction.CommitAsync(cancellationToken);
             }

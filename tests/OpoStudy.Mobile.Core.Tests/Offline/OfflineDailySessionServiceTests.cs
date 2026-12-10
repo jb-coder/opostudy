@@ -45,6 +45,7 @@ public sealed class OfflineDailySessionServiceTests : IDisposable
         _store,
         new KnownMistakeStore(_temp.Database),
         _sessions,
+        Substitute.For<ISavedQuizSetupStore>(),
         _content,
         _auth,
         _time,

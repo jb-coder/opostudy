@@ -46,7 +46,7 @@ public sealed class OfflineQuizServiceTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _dailySessions, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
+    private OfflineQuizService CreateSut(Random? random = null) => new(_store, _mistakes, _dailySessions, Substitute.For<ISavedQuizSetupStore>(), _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, random ?? new Random(1));
 
     private static MistakeSummaryResponse Mistakes(params (int Topic, int Question)[] mistakes)
     {
@@ -244,6 +244,18 @@ public sealed class OfflineQuizServiceTests : IDisposable
         await sut.DeleteUserDataAsync("user-a", Ct);
 
         (await sut.GetKnownMistakesAsync(ExamId, Ct)).ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task DeleteUserDataAsync_AlsoDeletesTheSavedSetups()
+    {
+        var setups = new SavedQuizSetupStore(_temp.Database, _auth, _time, NullLogger<SavedQuizSetupStore>.Instance);
+        var sut = new OfflineQuizService(_store, _mistakes, _dailySessions, setups, _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, new Random(1));
+        await setups.AddAsync(new SavedQuizSetup(Guid.NewGuid(), ExamId, "Mi test", null, ViewModels.CustomQuizFilterChoice.All, 10, _time.GetUtcNow(), null), Ct);
+
+        await sut.DeleteUserDataAsync("user-a", Ct);
+
+        (await setups.ListAsync(ExamId, Ct)).ShouldBeEmpty();
     }
 
     [Fact]

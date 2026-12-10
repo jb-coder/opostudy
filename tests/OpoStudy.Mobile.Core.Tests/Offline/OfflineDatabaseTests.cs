@@ -15,9 +15,9 @@ public sealed class OfflineDatabaseTests
 
         await using var connection = await temp.Database.OpenAsync(TestContext.Current.CancellationToken);
 
-        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(6L);
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(7L);
         var tables = await ColumnAsync(connection, "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name");
-        tables.ShouldBe(["daily_session_items", "daily_session_snapshots", "known_answered", "known_answered_snapshots", "known_mistake_snapshots", "known_mistakes", "local_quizzes", "offline_content", "pending_answers"]);
+        tables.ShouldBe(["daily_session_items", "daily_session_snapshots", "known_answered", "known_answered_snapshots", "known_mistake_snapshots", "known_mistakes", "local_quizzes", "offline_content", "pending_answers", "saved_quiz_setups"]);
     }
 
     [Fact]
@@ -38,7 +38,7 @@ public sealed class OfflineDatabaseTests
         SqliteConnection.ClearAllPools();
         await using var connection = await temp.Database.OpenAsync(TestContext.Current.CancellationToken);
 
-        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(6L);
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(7L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM offline_content")).ShouldBe(1L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM local_quizzes")).ShouldBe(1L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM known_mistakes")).ShouldBe(0L);
@@ -67,7 +67,7 @@ public sealed class OfflineDatabaseTests
         SqliteConnection.ClearAllPools();
         await using var connection = await temp.Database.OpenAsync(TestContext.Current.CancellationToken);
 
-        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(6L);
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(7L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM offline_content")).ShouldBe(1L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM known_mistakes")).ShouldBe(1L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM known_answered")).ShouldBe(1L);
@@ -99,7 +99,7 @@ public sealed class OfflineDatabaseTests
         using var reopened = new OfflineDatabase(new OfflineDatabaseOptions(temp.Path));
         await using var connection = await reopened.OpenAsync(TestContext.Current.CancellationToken);
 
-        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(6L);
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(7L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM offline_content")).ShouldBe(1L);
     }
 
@@ -161,7 +161,7 @@ public sealed class OfflineDatabaseTests
         SqliteConnection.ClearAllPools();
         await using var connection = await temp.Database.OpenAsync(TestContext.Current.CancellationToken);
 
-        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(6L);
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(7L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM pending_answers WHERE confidence IS NULL AND time_spent_ms IS NULL")).ShouldBe(1L);
     }
 
@@ -182,7 +182,7 @@ public sealed class OfflineDatabaseTests
         SqliteConnection.ClearAllPools();
         await using var connection = await temp.Database.OpenAsync(TestContext.Current.CancellationToken);
 
-        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(6L);
+        (await ScalarAsync(connection, "PRAGMA user_version")).ShouldBe(7L);
         (await ScalarAsync(connection, "SELECT COUNT(*) FROM pending_answers WHERE confidence = 'Sure' AND time_spent_ms IS NULL")).ShouldBe(1L);
     }
 }
