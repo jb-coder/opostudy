@@ -330,12 +330,35 @@ public sealed partial class GradingViewModel(
     [RelayCommand]
     private Task GoBackAsync() => navigation.GoToAsync(Routes.Back);
 
-    /// <summary>Opens the editor of the same case, on top of this page (a saved draft is recovered as usual).</summary>
+    /// <summary>
+    /// «Empezar de cero»: opens the editor of the same case, on top of this page, with no draft and the clock at zero.
+    /// A stored draft with text (for example, from an unsent «Reintentar») is only discarded after confirmation.
+    /// </summary>
     [RelayCommand]
-    private Task RepeatCaseAsync() =>
-        _grading is { } grading
-            ? navigation.GoToAsync(Routes.PracticalCase, new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = grading.PracticalCaseId })
-            : Task.CompletedTask;
+    private async Task RepeatCaseAsync()
+    {
+        if (_grading is not { } grading)
+        {
+            return;
+        }
+
+        if (drafts.Find(grading.PracticalCaseId) is { } existing
+            && existing.Answers.Any(a => !string.IsNullOrWhiteSpace(a)))
+        {
+            if (!await dialogs.ConfirmAsync(
+                PracticalCaseTexts.StartOverTitle,
+                PracticalCaseTexts.StartOverMessage,
+                PracticalCaseTexts.StartOverAccept,
+                PracticalCaseTexts.StartOverCancel))
+            {
+                return;
+            }
+        }
+
+        drafts.Delete(grading.PracticalCaseId);
+        clocks.Delete(grading.PracticalCaseId);
+        await navigation.GoToAsync(Routes.PracticalCase, new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = grading.PracticalCaseId });
+    }
 
     private bool CanRecoverAnswers() => IsFailed && _grading is { Answers.Count: > 0 };
 

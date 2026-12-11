@@ -138,6 +138,48 @@ public sealed class GradingRetryTests
     }
 
     [Fact]
+    public async Task RepeatCaseCommand_NoDraft_DeletesClockAndOpensEditorWithoutAsking()
+    {
+        var sut = await LoadedAsync(Completed());
+
+        await sut.RepeatCaseCommand.ExecuteAsync(null);
+
+        await _dialogs.DidNotReceiveWithAnyArgs().ConfirmAsync(default!, default!, default!, default!);
+        _drafts.Drafts.ContainsKey(PracticalCaseTestData.CaseId).ShouldBeFalse();
+        _clocks.Received(1).Delete(PracticalCaseTestData.CaseId);
+        await _navigation.Received(1).GoToAsync("practical-case", Arg.Any<IReadOnlyDictionary<string, object>>());
+    }
+
+    [Fact]
+    public async Task RepeatCaseCommand_DraftWithText_KeepsItWhenDeclined()
+    {
+        _drafts.Drafts[PracticalCaseTestData.CaseId] = new PracticalCaseDraft(["reintento sin enviar", string.Empty], DateTimeOffset.UtcNow);
+        _dialogs.ConfirmAsync(default!, default!, default!, default!).ReturnsForAnyArgs(false);
+        var sut = await LoadedAsync(Completed());
+
+        await sut.RepeatCaseCommand.ExecuteAsync(null);
+
+        await _dialogs.Received(1).ConfirmAsync(PracticalCaseTexts.StartOverTitle, Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>());
+        _drafts.Drafts[PracticalCaseTestData.CaseId].Answers[0].ShouldBe("reintento sin enviar");
+        _clocks.DidNotReceiveWithAnyArgs().Delete(default);
+        await _navigation.DidNotReceiveWithAnyArgs().GoToAsync(default!, default);
+    }
+
+    [Fact]
+    public async Task RepeatCaseCommand_DraftWithText_DiscardsItWhenConfirmed()
+    {
+        _drafts.Drafts[PracticalCaseTestData.CaseId] = new PracticalCaseDraft(["reintento sin enviar", string.Empty], DateTimeOffset.UtcNow);
+        _dialogs.ConfirmAsync(default!, default!, default!, default!).ReturnsForAnyArgs(true);
+        var sut = await LoadedAsync(Completed());
+
+        await sut.RepeatCaseCommand.ExecuteAsync(null);
+
+        _drafts.Drafts.ContainsKey(PracticalCaseTestData.CaseId).ShouldBeFalse();
+        _clocks.Received(1).Delete(PracticalCaseTestData.CaseId);
+        await _navigation.Received(1).GoToAsync("practical-case", Arg.Any<IReadOnlyDictionary<string, object>>());
+    }
+
+    [Fact]
     public async Task RetryCommand_BlankDraft_DoesNotAsk()
     {
         _drafts.Drafts[PracticalCaseTestData.CaseId] = new PracticalCaseDraft([" ", string.Empty], DateTimeOffset.UtcNow);
@@ -222,7 +264,7 @@ public sealed class GradingRetryTests
         first.Criteria[0].Change!.Description.ShouldBe("sube 1 punto");
         first.Criteria[1].Change!.Text.ShouldBe("−0,5");
         first.Criteria[1].Change!.Description.ShouldBe("baja 0,5 puntos");
-        first.Criteria[2].Change!.Text.ShouldBe("=");
+        first.Criteria[2].Change!.Text.ShouldBe("Igual");
         first.Criteria[2].Change!.Description.ShouldBe("igual");
         first.Criteria[3].HasChange.ShouldBeFalse();
         sut.Parts[1].HasChange.ShouldBeFalse();

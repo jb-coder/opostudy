@@ -50,6 +50,17 @@ public static class PracticalCaseTexts
 
     public const string ChangeCaption = "frente al intento anterior";
 
+    public const string StartOverTitle = "¿Empezar de cero?";
+
+    public const string StartOverMessage = "Tienes un borrador de este supuesto. Si empiezas de cero, se borrará.";
+
+    public const string StartOverAccept = "Empezar de cero";
+
+    public const string StartOverCancel = "Cancelar";
+
+    /// <summary>Text of a difference of zero next to the "=" sign (the sign alone would read "= =").</summary>
+    public const string Same = "Igual";
+
     public const string Retry = "Reintentar";
 
     public const string RetryHint = "Abre el editor con las respuestas de esta corrección para mejorarlas";

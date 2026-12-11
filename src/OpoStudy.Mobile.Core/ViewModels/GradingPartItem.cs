@@ -24,7 +24,7 @@ public sealed record ScoreChange(string Text, string Description, int Sign)
     public static ScoreChange? From(decimal now, decimal? before) =>
         before is { } previous
             ? new ScoreChange(
-                PracticalCaseTexts.SignedPoints(now - previous),
+                now == previous ? PracticalCaseTexts.Same : PracticalCaseTexts.SignedPoints(now - previous),
                 PracticalCaseTexts.DifferenceDescription(now - previous),
                 Math.Sign(now - previous))
             : null;

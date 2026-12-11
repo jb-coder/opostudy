@@ -141,8 +141,10 @@
                                     SemanticProperties.HeadingLevel="Level2" />
                                 <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{StaticResource SpaceXs}" IsVisible="{Binding HasChange}">
                                     <!-- The direction is icon (the arrow is rotated) plus signed text plus a spoken description, never only colour. -->
-                                    <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="-90" IsVisible="{Binding Change.IsUp}" />
-                                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="90" IsVisible="{Binding Change.IsDown}" />
+                                    <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="-90" MinimumWidthRequest="{StaticResource FontSizeIcon}" IsVisible="{Binding Change.IsUp}" />
+                                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="90" IsVisible="{Binding Change.IsDown}" MinimumWidthRequest="{StaticResource FontSizeIcon}" />
+                                    <!-- No icon for "equal": the sign takes the icon's place so the text stays aligned. -->
+                                    <Label Style="{StaticResource IconLabel}" FontFamily="AppBold" Text="=" MinimumWidthRequest="{StaticResource FontSizeIcon}" IsVisible="{Binding Change.IsSame}" />
                                     <Label
                                         Grid.Column="1"
                                         FontFamily="AppBold"
@@ -190,19 +192,17 @@
                                                 </Grid>
                                                 <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{StaticResource SpaceXs}" IsVisible="{Binding HasChange}">
                                                     <!-- The direction is icon (the arrow is rotated) plus signed text plus a spoken description, never only colour. -->
-                                                    <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="-90" IsVisible="{Binding Change.IsUp}" />
-                                                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="90" IsVisible="{Binding Change.IsDown}" />
+                                                    <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="-90" MinimumWidthRequest="{StaticResource FontSizeIcon}" IsVisible="{Binding Change.IsUp}" />
+                                                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="90" IsVisible="{Binding Change.IsDown}" MinimumWidthRequest="{StaticResource FontSizeIcon}" />
+                                                    <!-- No icon for "equal": the sign takes the icon's place so the text stays aligned. -->
+                                                    <Label Style="{StaticResource IconLabel}" FontFamily="AppBold" Text="=" MinimumWidthRequest="{StaticResource FontSizeIcon}" IsVisible="{Binding Change.IsSame}" />
                                                     <Label
                                                         Grid.Column="1"
                                                         FontFamily="AppBold"
                                                         Text="{Binding Change.Text}"
                                                         VerticalOptions="Center"
                                                         SemanticProperties.Description="{Binding Change.Description}" />
-                                                    <Label
-                                                        Grid.Column="2"
-                                                        Style="{StaticResource CaptionLabel}"
-                                                        Text="{x:Static texts:PracticalCaseTexts.ChangeCaption}"
-                                                        VerticalOptions="Center" />
+                                                    <!-- No "frente al intento anterior" caption per criterion: the part row above already says it. -->
                                                 </Grid>
                                             </VerticalStackLayout>
                                         </DataTemplate>
