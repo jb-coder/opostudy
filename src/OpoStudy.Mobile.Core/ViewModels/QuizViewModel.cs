@@ -17,6 +17,7 @@ using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
+using OpoStudy.Mobile.Core.Widgets;
 
 using Refit;
 
@@ -138,6 +139,7 @@ public sealed partial class QuizViewModel(
     IDialogService dialogs,
     IScreenReaderAnnouncer announcer,
     ReminderService reminders,
+    StudyWidgetService widget,
     IOfflineQuizService offlineQuizzes,
     IOfflineSynchronizer synchronizer,
     OfflineState offlineState,
@@ -1278,6 +1280,21 @@ public sealed partial class QuizViewModel(
         }
 
         IsFinished = true;
+        _ = RefreshDueReviewsAsync();
+    }
+
+    /// <summary>Updates the due reviews of the home screen widget. Fire-and-forget: it never throws and needs network.</summary>
+    private async Task RefreshDueReviewsAsync()
+    {
+        try
+        {
+            var summary = await api.GetDueReviewsAsync();
+            widget.UpdateDueReviews(summary);
+        }
+        catch (Exception ex)
+        {
+            LogDueReviewsFailed(ex, ex.GetType().FullName);
+        }
     }
 
     private IReadOnlyList<SummaryItem> BuildSummaryItems() =>
@@ -1389,6 +1406,9 @@ public sealed partial class QuizViewModel(
         var draft = new QuestionNoteDraft(question.QuestionId, _examId, _topicId, contextTitle, question.Statement);
         return navigation.GoToAsync(Routes.NoteEditor, new Dictionary<string, object> { [QueryKeys.NoteDraft] = draft });
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not update the widget reviews ({ExceptionType})")]
+    private partial void LogDueReviewsFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not read the notes ({ExceptionType})")]
     private partial void LogNotesFailed(Exception exception, string? exceptionType);

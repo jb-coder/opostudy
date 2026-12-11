@@ -3,6 +3,7 @@ using Microsoft.Extensions.Time.Testing;
 using NSubstitute;
 
 using OpoStudy.Mobile.Core.Reminders;
+using OpoStudy.Mobile.Core.Widgets;
 
 namespace OpoStudy.Mobile.Core.Tests;
 
@@ -61,6 +62,14 @@ internal static class ReminderTestSupport
     public static ReminderService CreateService(
         IReminderStore? store = null,
         IReminderScheduler? scheduler = null,
-        FakeTimeProvider? time = null) =>
-        new(store ?? new FakeReminderStore(), scheduler ?? SupportedScheduler(), time ?? new FakeTimeProvider());
+        FakeTimeProvider? time = null,
+        StudyWidgetService? widget = null) =>
+        new(store ?? new FakeReminderStore(), scheduler ?? SupportedScheduler(), time ?? new FakeTimeProvider(), widget ?? CreateWidget());
+
+    public static StudyWidgetService CreateWidget(
+        IReminderStore? store = null,
+        IPreferencesStore? preferences = null,
+        IStudyWidgetUpdater? updater = null,
+        TimeProvider? time = null) =>
+        new(store ?? new FakeReminderStore(), preferences ?? new FakePreferencesStore(), updater ?? Substitute.For<IStudyWidgetUpdater>(), time ?? new FakeTimeProvider());
 }

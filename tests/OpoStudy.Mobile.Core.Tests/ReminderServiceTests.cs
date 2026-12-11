@@ -4,6 +4,7 @@ using NSubstitute;
 
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Mobile.Core.Reminders;
+using OpoStudy.Mobile.Core.Widgets;
 
 using Shouldly;
 
@@ -21,7 +22,10 @@ public sealed class ReminderServiceTests
 
     public ReminderServiceTests() => _time.SetLocalTimeZone(TimeZoneInfo.Utc);
 
-    private ReminderService CreateSut() => new(_store, _scheduler, _time);
+    private readonly IStudyWidgetUpdater _widgetUpdater = Substitute.For<IStudyWidgetUpdater>();
+
+    private ReminderService CreateSut() =>
+        new(_store, _scheduler, _time, ReminderTestSupport.CreateWidget(_store, updater: _widgetUpdater, time: _time));
 
     [Fact]
     public async Task EnableAsync_PermissionGranted_SavesAndSchedules()
@@ -279,6 +283,30 @@ public sealed class ReminderServiceTests
         sut.UpdateFromProgress(new DailyProgressResponse(12, 10, false, 4));
 
         _store.Snapshot.ShouldNotBeNull().GoalMetToday.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void UpdateFromStreak_Called_RequestsWidgetUpdate()
+    {
+        CreateSut().UpdateFromStreak(new StreakResponse(10, new DateOnly(2026, 11, 20), 4, false, 3, 8, [], 1, 2, 200, 0));
+
+        _widgetUpdater.Received(1).RequestUpdate();
+    }
+
+    [Fact]
+    public void UpdateFromProgress_Called_RequestsWidgetUpdate()
+    {
+        CreateSut().UpdateFromProgress(new DailyProgressResponse(3, 10, false, 1));
+
+        _widgetUpdater.Received(1).RequestUpdate();
+    }
+
+    [Fact]
+    public void OnSignedOut_Called_RequestsWidgetUpdate()
+    {
+        CreateSut().OnSignedOut();
+
+        _widgetUpdater.Received(1).RequestUpdate();
     }
 }
 

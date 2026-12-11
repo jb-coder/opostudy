@@ -234,6 +234,7 @@ public sealed class QuizOfflineMistakesViewModelTests
             Substitute.For<IDialogService>(),
             Substitute.For<IScreenReaderAnnouncer>(),
             ReminderTestSupport.CreateService(),
+ReminderTestSupport.CreateWidget(),
             _offline.Quizzes,
             _offline.Synchronizer,
             _offline.State,

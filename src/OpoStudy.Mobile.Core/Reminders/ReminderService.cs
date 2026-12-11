@@ -1,9 +1,11 @@
 using OpoStudy.Contracts.Progress;
 
+using OpoStudy.Mobile.Core.Widgets;
+
 namespace OpoStudy.Mobile.Core.Reminders;
 
 /// <summary>Orchestrates the reminder settings, the progress snapshot and the platform alarm.</summary>
-public sealed class ReminderService(IReminderStore store, IReminderScheduler scheduler, TimeProvider time)
+public sealed class ReminderService(IReminderStore store, IReminderScheduler scheduler, TimeProvider time, StudyWidgetService widget)
 {
     public bool IsSupported => scheduler.IsSupported;
 
@@ -15,6 +17,7 @@ public sealed class ReminderService(IReminderStore store, IReminderScheduler sch
     {
         ArgumentNullException.ThrowIfNull(streak);
         store.SaveSnapshot(new ReminderSnapshot(Today, streak.AnsweredToday, streak.DailyGoal, streak.GoalMetToday, streak.CurrentStreak));
+        widget.Refresh();
     }
 
     public void UpdateFromProgress(DailyProgressResponse progress)
@@ -25,6 +28,7 @@ public sealed class ReminderService(IReminderStore store, IReminderScheduler sch
         var alreadyMet = previous is { GoalMetToday: true } && previous.Date == today;
         var met = progress.GoalMetNow || progress.AnsweredToday >= progress.DailyGoal || alreadyMet;
         store.SaveSnapshot(new ReminderSnapshot(today, progress.AnsweredToday, progress.DailyGoal, met, progress.CurrentStreak));
+        widget.Refresh();
     }
 
     /// <summary>Asks for the permission and, if granted, turns the reminder on. Nothing is saved when denied.</summary>
@@ -77,6 +81,7 @@ public sealed class ReminderService(IReminderStore store, IReminderScheduler sch
         scheduler.Cancel();
         store.ClearSnapshot();
         store.SetSuspended(true);
+        widget.OnSignedOut();
     }
 
     /// <summary>Lifts the suspension and re-programs the alarm when the reminder is on.</summary>

@@ -26,7 +26,7 @@ public sealed class SessionExpiredHandlerTests
             _auth,
             _navigation,
             _dialogs,
-            new ReminderService(_reminderStore, _scheduler, new FakeTimeProvider()),
+            ReminderTestSupport.CreateService(_reminderStore, _scheduler),
             NullLogger<SessionExpiredHandler>.Instance);
 
     [Fact]
