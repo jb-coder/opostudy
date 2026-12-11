@@ -296,6 +296,22 @@ public sealed class PracticalCaseViewModelTests
     }
 
     [Fact]
+    public async Task SubmitCommand_AnswersUnchanged_ShowsDetailKeepsDraftAndDoesNotNavigate()
+    {
+        _api.SubmitGradingAsync(default, default!, Arg.Any<CancellationToken>()).ReturnsForAnyArgs(
+            Task.FromException<GradingResponse>(await PracticalCaseTestData.ApiExceptionAsync(HttpStatusCode.UnprocessableEntity, "grading.answers_unchanged", "Sin cambios")));
+        var sut = await LoadedAsync();
+        sut.Parts[0].Answer = "algo";
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        sut.ErrorMessage.ShouldBe("Sin cambios");
+        sut.SubmitCommand.CanExecute(null).ShouldBeTrue();
+        _drafts.Drafts.ShouldContainKey(PracticalCaseTestData.CaseId);
+        await _navigation.DidNotReceiveWithAnyArgs().GoToAsync(default!, default);
+    }
+
+    [Fact]
     public async Task SubmitCommand_QuotaExceeded_ShowsDetailAndReloadsQuota()
     {
         _api.SubmitGradingAsync(default, default!, Arg.Any<CancellationToken>()).ReturnsForAnyArgs(

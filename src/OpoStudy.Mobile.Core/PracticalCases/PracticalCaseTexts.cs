@@ -45,7 +45,24 @@ public static class PracticalCaseTexts
 
     public const string ModelAnswerBlock = "Respuesta modelo";
 
-    public const string RepeatCase = "Repetir supuesto";
+    /// <summary>Opens the editor of the case empty (the "Reintentar" button is the one that fills it with the previous answers).</summary>
+    public const string RepeatCase = "Empezar de cero";
+
+    public const string ChangeCaption = "frente al intento anterior";
+
+    public const string Retry = "Reintentar";
+
+    public const string RetryHint = "Abre el editor con las respuestas de esta corrección para mejorarlas";
+
+    public const string RetryReplaceTitle = "¿Sustituir el borrador?";
+
+    public const string RetryReplaceMessage = "Ya tienes un borrador de este supuesto. ¿Sustituirlo por las respuestas de esta corrección?";
+
+    public const string RetryReplaceAccept = "Sustituir";
+
+    public const string RetryReplaceCancel = "Conservar borrador";
+
+    public const string NoXpForScore = "Sin XP por la nota: el XP solo premia superar tu mejor nota en este supuesto";
 
     public const string MyGradings = "Mis correcciones";
 
@@ -147,6 +164,39 @@ public static class PracticalCaseTexts
 
     /// <summary>Points over their maximum, e.g. <c>18,5 / 25</c>.</summary>
     public static string Ratio(decimal value, int max) => $"{Points(value)} / {max}";
+
+    /// <summary>
+    /// "Antes: 14,5 / 25 · Ahora: 18 / 25 (+3,5)"; without the difference when the maximum points changed.
+    /// <c>null</c> when the previous grading has no score.
+    /// </summary>
+    public static string? Comparison(decimal? previousScore, int previousMaxPoints, decimal? score, int maxPoints)
+    {
+        if (previousScore is not { } before)
+        {
+            return null;
+        }
+
+        var now = score ?? 0;
+        var line = $"Antes: {Ratio(before, previousMaxPoints)} · Ahora: {Ratio(now, maxPoints)}";
+        return previousMaxPoints == maxPoints ? $"{line} ({SignedPoints(now - before)})" : line;
+    }
+
+    /// <summary>A signed difference with the Spanish decimal comma: <c>+3,5</c>, <c>−0,5</c> (real minus sign) or <c>=</c> when there is none.</summary>
+    public static string SignedPoints(decimal difference) =>
+        difference > 0 ? "+" + Points(difference) : difference < 0 ? "\u2212" + Points(-difference) : "=";
+
+    /// <summary>What the screen reader says about a difference: <c>sube 1 punto</c>, <c>baja 0,5 puntos</c>, <c>igual</c>.</summary>
+    public static string DifferenceDescription(decimal difference)
+    {
+        var amount = Math.Abs(difference);
+        var unit = amount == 1 ? "punto" : "puntos";
+        return difference switch
+        {
+            > 0 => $"sube {Points(amount)}\u00A0{unit}",
+            < 0 => $"baja {Points(amount)}\u00A0{unit}",
+            _ => "igual",
+        };
+    }
 
     public static string Xp(int xp) => $"+{xp} XP";
 
