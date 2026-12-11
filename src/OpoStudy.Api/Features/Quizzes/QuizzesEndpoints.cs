@@ -647,7 +647,7 @@ internal static class QuizzesEndpoints
         return await db.PracticalCases
             .AsNoTracking()
             .Where(c => c.Id == caseId)
-            .Select(c => new QuizPracticalCaseResponse(c.Id, c.Title, c.Statement))
+            .Select(c => new QuizPracticalCaseResponse(c.Id, c.Title, c.Statement, c.EstimatedMinutes))
             .FirstOrDefaultAsync(cancellationToken);
     }
 
