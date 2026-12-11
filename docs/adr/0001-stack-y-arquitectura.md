@@ -150,6 +150,9 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Supuesto tipo test | `PracticalCase` con `Format = Test`; sus preguntas son `Question` con `PracticalCaseId` |
   | Test de un supuesto | `QuizAttempt` con `Mode = PracticalCase` |
   | Apartado (de un supuesto) | `PracticalCasePart` |
+  | Ficha de repaso | `ReviewSheet` |
+  | Sección de ficha | `ReviewSheetSection` |
+  | Fila de ficha | `ReviewSheetRow` |
   | Criterio de corrección (de la rúbrica de un apartado) | `GradingCriterion` |
   | Respuesta modelo (de un apartado) | `ModelAnswer` |
   | Borrador (de un supuesto) | `PracticalCaseDraft` |

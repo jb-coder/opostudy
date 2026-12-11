@@ -232,6 +232,59 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("official_exam_questions", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Exams.ReviewSheet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("exam_id");
+
+                    b.Property<string>("Sections")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("sections");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("slug");
+
+                    b.Property<DateOnly>("SourceVerifiedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("source_verified_on");
+
+                    b.PrimitiveCollection<string[]>("Sources")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("sources");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("title");
+
+                    b.Property<Guid>("TopicId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("topic_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_review_sheets");
+
+                    b.HasIndex("TopicId")
+                        .HasDatabaseName("ix_review_sheets_topic_id");
+
+                    b.HasIndex("ExamId", "Slug")
+                        .IsUnique()
+                        .HasDatabaseName("ix_review_sheets_exam_id_slug");
+
+                    b.ToTable("review_sheets", (string)null);
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Exams.Topic", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1360,6 +1413,23 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_official_exam_questions_questions_question_id");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Exams.ReviewSheet", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Exams.Exam", null)
+                        .WithMany()
+                        .HasForeignKey("ExamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_review_sheets_exams_exam_id");
+
+                    b.HasOne("OpoStudy.Domain.Exams.Topic", null)
+                        .WithMany()
+                        .HasForeignKey("TopicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_review_sheets_topics_topic_id");
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Exams.Topic", b =>

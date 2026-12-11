@@ -12,7 +12,8 @@ public sealed record ImportReport(
     IReadOnlyList<string> Warnings,
     bool DryRun,
     ImportCounts? Exercises = null,
-    ImportCounts? OfficialExams = null);
+    ImportCounts? OfficialExams = null,
+    ImportCounts? ReviewSheets = null);
 
 /// <summary>The import cannot be applied (e.g. a question changes its number of options). Nothing is saved.</summary>
 public sealed class ContentImportException : Exception

@@ -1,4 +1,7 @@
+using System.Text.Json;
+
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 using OpoStudy.Domain.Common;
@@ -53,5 +56,35 @@ internal sealed class TopicConfiguration : IEntityTypeConfiguration<Topic>
         builder.HasOne<Exam>().WithMany().HasForeignKey(t => t.ExamId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(t => new { t.ExamId, t.Slug }).IsUnique();
         builder.HasIndex(t => new { t.ExamId, t.Number }).IsUnique();
+    }
+}
+
+internal sealed class ReviewSheetConfiguration : IEntityTypeConfiguration<ReviewSheet>
+{
+    public void Configure(EntityTypeBuilder<ReviewSheet> builder)
+    {
+        builder.ToTable("review_sheets");
+        builder.HasKey(s => s.Id);
+        builder.Property(s => s.Id).ValueGeneratedNever();
+        builder.Property(s => s.Slug).HasMaxLength(ReviewSheet.MaxSlugLength);
+        builder.Property(s => s.Title).HasMaxLength(ReviewSheet.MaxTitleLength);
+        builder.Property(s => s.Sources).HasColumnType("text[]");
+        builder.Property(s => s.SourceVerifiedOn).HasColumnType("date");
+
+        // The sections, with their rows, live in a single jsonb column: they are only ever read and written as a whole.
+        builder.Property(s => s.Sections)
+            .HasColumnType("jsonb")
+            .HasConversion(
+                sections => ReviewSheetSectionsJson.Serialize(sections),
+                json => ReviewSheetSectionsJson.Deserialize(json),
+                new ValueComparer<IReadOnlyList<ReviewSheetSection>>(
+                    (a, b) => ReviewSheetSectionsJson.Serialize(a!) == ReviewSheetSectionsJson.Serialize(b!),
+                    sections => ReviewSheetSectionsJson.Serialize(sections).GetHashCode(StringComparison.Ordinal),
+                    sections => ReviewSheetSectionsJson.Deserialize(ReviewSheetSectionsJson.Serialize(sections))));
+
+        builder.HasOne<Exam>().WithMany().HasForeignKey(s => s.ExamId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<Topic>().WithMany().HasForeignKey(s => s.TopicId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(s => new { s.ExamId, s.Slug }).IsUnique();
+        builder.HasIndex(s => s.TopicId);
     }
 }

@@ -116,6 +116,12 @@
                         Command="{Binding OpenPracticalCasesCommand}" />
 
                     <controls:ListRow
+                        Icon="{x:Static res:Icons.Explanation}"
+                        Title="Fichas de repaso"
+                        Detail="Plazos, órganos y mayorías de consulta rápida"
+                        Command="{Binding OpenReviewSheetsCommand}" />
+
+                    <controls:ListRow
                         Icon="{x:Static res:Icons.Search}"
                         Title="{x:Static search:QuestionSearchTexts.RowTitle}"
                         Detail="{x:Static search:QuestionSearchTexts.RowDetail}"

@@ -92,13 +92,15 @@ public sealed class RepositoryContentTests
         var topicSchema = LoadSchema("topic.schema.json");
         var caseSchema = LoadSchema("practical-case.schema.json");
         var officialExamSchema = LoadSchema("official-exam.schema.json");
+        var reviewSheetSchema = LoadSchema("review-sheet.schema.json");
         var problems = new List<string>();
 
         foreach (var file in Directory.EnumerateFiles(Path.Combine(ContentRoot, "exams"), "*.json", SearchOption.AllDirectories))
         {
             var schema = Path.GetFileName(file) == "exam.json" ? examSchema
                 : Path.GetFileName(Path.GetDirectoryName(file)) == "practical-cases" ? caseSchema
-                : Path.GetFileName(Path.GetDirectoryName(file)) == "official-exams" ? officialExamSchema : topicSchema;
+                : Path.GetFileName(Path.GetDirectoryName(file)) == "official-exams" ? officialExamSchema
+                : Path.GetFileName(Path.GetDirectoryName(file)) == "review-sheets" ? reviewSheetSchema : topicSchema;
             using var document = JsonDocument.Parse(File.ReadAllText(file));
             var result = schema.Evaluate(document.RootElement, new EvaluationOptions { OutputFormat = OutputFormat.List });
             if (!result.IsValid)
@@ -326,6 +328,72 @@ public sealed class RepositoryContentTests
 
         schema.Evaluate(first.RootElement).IsValid.ShouldBeFalse();
         schema.Evaluate(second.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    private static JsonDocument ReviewSheetDocument(Action<JsonObject>? mutate = null)
+    {
+        var sheet = JsonNode.Parse("""
+            {
+              "$schema": "../../../schema/review-sheet.schema.json",
+              "slug": "lpac-plazos-procedimiento",
+              "topic": "lpac-fases-procedimiento",
+              "title": "Plazos del procedimiento",
+              "sources": ["https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"],
+              "sourceVerifiedOn": "2026-12-11",
+              "sections": [
+                {
+                  "title": "Iniciación",
+                  "columns": ["Trámite", "Plazo", "Cómputo"],
+                  "rows": [{ "cells": ["Subsanar la solicitud", "10 días", "Hábiles"], "reference": "Art. 68.1 LPAC" }],
+                  "note": "Texto opcional bajo la tabla."
+                }
+              ]
+            }
+            """)!.AsObject();
+        mutate?.Invoke(sheet);
+        return JsonDocument.Parse(sheet.ToJsonString());
+    }
+
+    [Fact]
+    public void JsonSchema_ValidReviewSheet_IsAccepted()
+    {
+        using var document = ReviewSheetDocument();
+
+        LoadSchema("review-sheet.schema.json").Evaluate(document.RootElement).IsValid.ShouldBeTrue();
+    }
+
+    [Theory]
+    [InlineData("NotKebab")]
+    [InlineData("ab")]
+    public void JsonSchema_ReviewSheetWithInvalidSlug_IsRejected(string slug)
+    {
+        using var document = ReviewSheetDocument(s => s["slug"] = slug);
+
+        LoadSchema("review-sheet.schema.json").Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_ReviewSheetWithSourceNotFromBoe_IsRejected()
+    {
+        using var document = ReviewSheetDocument(s => s["sources"] = new JsonArray("https://example.org/x"));
+
+        LoadSchema("review-sheet.schema.json").Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_ReviewSheetWithSingleColumn_IsRejected()
+    {
+        using var document = ReviewSheetDocument(s => s["sections"]![0]!["columns"] = new JsonArray("Trámite"));
+
+        LoadSchema("review-sheet.schema.json").Evaluate(document.RootElement).IsValid.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void JsonSchema_ReviewSheetWithUnknownProperty_IsRejected()
+    {
+        using var document = ReviewSheetDocument(s => s["extra"] = 1);
+
+        LoadSchema("review-sheet.schema.json").Evaluate(document.RootElement).IsValid.ShouldBeFalse();
     }
 
     private static JsonSchema LoadSchema(string name) =>

@@ -13,10 +13,14 @@ public sealed record ExamContent(
     IReadOnlyList<TopicContent> Topics,
     IReadOnlyList<PracticalCaseContent> PracticalCases,
     IReadOnlyList<ExerciseContent>? Exercises = null,
-    IReadOnlyList<OfficialExamContent>? OfficialExams = null)
+    IReadOnlyList<OfficialExamContent>? OfficialExams = null,
+    IReadOnlyList<ReviewSheetContent>? ReviewSheets = null)
 {
     /// <summary>The official exams of the exam; empty when the content has none.</summary>
     public IReadOnlyList<OfficialExamContent> OfficialExamItems => OfficialExams ?? [];
+
+    /// <summary>The review sheets of the exam; empty when the content has none.</summary>
+    public IReadOnlyList<ReviewSheetContent> ReviewSheetItems => ReviewSheets ?? [];
 }
 
 /// <summary>An official exam (exam of a past call) with its questions, as read from <c>official-exams/&lt;slug&gt;.json</c>.</summary>
@@ -94,3 +98,12 @@ public sealed record PracticalCaseContent(
     /// <summary>The questions of a test case, in file (and key) order; empty for a developed case.</summary>
     public IReadOnlyList<QuestionContent> TestQuestions => Questions ?? [];
 }
+
+/// <summary>A review sheet (ficha de repaso) as read from <c>review-sheets/&lt;slug&gt;.json</c>; <see cref="TopicSlug"/> is the slug of its topic.</summary>
+public sealed record ReviewSheetContent(
+    string Slug,
+    string TopicSlug,
+    string Title,
+    IReadOnlyList<string> Sources,
+    DateOnly SourceVerifiedOn,
+    IReadOnlyList<ReviewSheetSection> Sections);

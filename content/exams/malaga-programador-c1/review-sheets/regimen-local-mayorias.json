@@ -1,0 +1,445 @@
+{
+  "$schema": "../../../schema/review-sheet.schema.json",
+  "slug": "regimen-local-mayorias",
+  "topic": "regimen-local",
+  "title": "Mayorías, quórum y umbrales de población en el régimen local",
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672"
+  ],
+  "sourceVerifiedOn": "2026-12-11",
+  "sections": [
+    {
+      "title": "Adopción de acuerdos",
+      "columns": [
+        "Regla",
+        "Contenido"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Mayoría simple (regla general)",
+            "Mayoría simple de los miembros presentes: hay mayoría simple cuando los votos afirmativos son más que los negativos"
+          ],
+          "reference": "Art. 47.1 LBRL"
+        },
+        {
+          "cells": [
+            "Mayoría absoluta",
+            "Voto favorable de la mayoría absoluta del número legal de miembros de la corporación, en las materias enumeradas en el art. 47.2"
+          ],
+          "reference": "Art. 47.2 LBRL"
+        },
+        {
+          "cells": [
+            "Forma de votación",
+            "Ordinaria, salvo que el Pleno acuerde votación nominal para un caso concreto; se puede votar a favor o en contra o abstenerse"
+          ],
+          "reference": "Art. 46.2.d LBRL"
+        },
+        {
+          "cells": [
+            "Ausencia una vez iniciada la deliberación",
+            "Equivale a la abstención a efectos de la votación correspondiente"
+          ],
+          "reference": "Art. 46.2.d LBRL"
+        },
+        {
+          "cells": [
+            "Empate",
+            "Se efectúa una nueva votación y, si persiste, decide el voto de calidad del Presidente"
+          ],
+          "reference": "Art. 46.2.d LBRL"
+        }
+      ]
+    },
+    {
+      "title": "Materias que exigen mayoría absoluta del número legal",
+      "columns": [
+        "Materia",
+        "Acuerdos"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Municipios y términos",
+            "Creación y supresión de municipios y alteración de términos municipales; aprobación de la delimitación del término municipal; alteración del nombre y de la capitalidad"
+          ],
+          "reference": "Art. 47.2.a, c y d LBRL"
+        },
+        {
+          "cells": [
+            "Entidades del art. 45",
+            "Creación, modificación y supresión de las entidades a que se refiere el artículo 45 de la Ley"
+          ],
+          "reference": "Art. 47.2.b LBRL"
+        },
+        {
+          "cells": [
+            "Símbolos y reglamento orgánico",
+            "Adopción o modificación de bandera, enseña o escudo; aprobación y modificación del reglamento orgánico propio de la corporación"
+          ],
+          "reference": "Art. 47.2.e y f LBRL"
+        },
+        {
+          "cells": [
+            "Mancomunidades",
+            "Creación, modificación o disolución de mancomunidades u otras organizaciones asociativas, adhesión a ellas y aprobación y modificación de sus estatutos"
+          ],
+          "reference": "Art. 47.2.g LBRL"
+        },
+        {
+          "cells": [
+            "Transferencias y delegaciones",
+            "Transferencia de funciones o actividades a otras Administraciones y aceptación de delegaciones o encomiendas de gestión de otras, salvo que se impongan obligatoriamente por ley"
+          ],
+          "reference": "Art. 47.2.h LBRL"
+        },
+        {
+          "cells": [
+            "Bienes comunales, demaniales y cesión gratuita",
+            "Cesión por cualquier título del aprovechamiento de bienes comunales; alteración de la calificación jurídica de bienes demaniales o comunales; cesión gratuita de bienes a otras Administraciones o instituciones públicas"
+          ],
+          "reference": "Art. 47.2.i, n y ñ LBRL"
+        },
+        {
+          "cells": [
+            "Enajenación de bienes",
+            "Cuando su cuantía exceda del 20 por ciento de los recursos ordinarios del presupuesto"
+          ],
+          "reference": "Art. 47.2.m LBRL"
+        },
+        {
+          "cells": [
+            "Concesión de bienes o servicios",
+            "Por más de cinco años, siempre que su cuantía exceda del 20 por ciento de los recursos ordinarios del presupuesto"
+          ],
+          "reference": "Art. 47.2.j LBRL"
+        },
+        {
+          "cells": [
+            "Monopolio",
+            "Municipalización o provincialización de actividades en régimen de monopolio y aprobación de la forma concreta de gestión del servicio correspondiente"
+          ],
+          "reference": "Art. 47.2.k LBRL"
+        },
+        {
+          "cells": [
+            "Operaciones financieras o de crédito",
+            "Aprobación de operaciones financieras o de crédito y concesión de quitas o esperas cuando su importe supere el 10 por ciento de los recursos ordinarios del presupuesto, y las operaciones de crédito del art. 158.5 de la Ley 39/1988"
+          ],
+          "reference": "Art. 47.2.l LBRL"
+        },
+        {
+          "cells": [
+            "Planeamiento general",
+            "Acuerdos que corresponda adoptar a la corporación en la tramitación de los instrumentos de planeamiento general previstos en la legislación urbanística"
+          ],
+          "reference": "Art. 47.2.ll LBRL"
+        },
+        {
+          "cells": [
+            "Otras materias",
+            "Las restantes determinadas por la ley"
+          ],
+          "reference": "Art. 47.2.o LBRL"
+        }
+      ],
+      "note": "El art. 47.3 LBRL remite a su art. 123.2 las normas de adopción de acuerdos de los municipios de gran población."
+    },
+    {
+      "title": "Periodicidad de las sesiones ordinarias del Pleno",
+      "columns": [
+        "Población",
+        "Periodicidad mínima"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Más de 20.000 habitantes y Diputaciones Provinciales",
+            "Cada mes"
+          ],
+          "reference": "Art. 46.2.a LBRL"
+        },
+        {
+          "cells": [
+            "De 5.001 a 20.000 habitantes",
+            "Cada dos meses"
+          ],
+          "reference": "Art. 46.2.a LBRL"
+        },
+        {
+          "cells": [
+            "Hasta 5.000 habitantes",
+            "Cada tres meses"
+          ],
+          "reference": "Art. 46.2.a LBRL"
+        }
+      ]
+    },
+    {
+      "title": "Sesiones extraordinarias, convocatoria y quórum",
+      "columns": [
+        "Cuestión",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Sesión extraordinaria",
+            "La celebra el Pleno cuando lo decida el Presidente o lo solicite al menos la cuarta parte del número legal de miembros; ningún concejal puede solicitar más de tres al año"
+          ],
+          "reference": "Art. 46.2.a LBRL"
+        },
+        {
+          "cells": [
+            "Plazo para celebrar la solicitada",
+            "No puede demorarse más de quince días hábiles desde que fue solicitada"
+          ],
+          "reference": "Art. 46.2.a LBRL"
+        },
+        {
+          "cells": [
+            "Presidente que no convoca",
+            "Queda automáticamente convocado para el décimo día hábil siguiente al fin de ese plazo, a las doce horas"
+          ],
+          "reference": "Art. 46.2.a LBRL"
+        },
+        {
+          "cells": [
+            "Antelación de la convocatoria",
+            "Al menos dos días hábiles, salvo las extraordinarias urgentes, cuya urgencia debe ratificar el Pleno"
+          ],
+          "reference": "Art. 46.2.b LBRL"
+        },
+        {
+          "cells": [
+            "Quórum de constitución del Pleno",
+            "Un tercio del mínimo legal de miembros, nunca inferior a tres; se mantiene durante toda la sesión y se requiere siempre al Presidente y al Secretario o a quienes les sustituyan"
+          ],
+          "reference": "Art. 46.2.c LBRL"
+        },
+        {
+          "cells": [
+            "Quórum en municipios de hasta 100 residentes",
+            "Si no funcionan en régimen de Concejo Abierto, asistencia del número legal de miembros, que nunca debe ser inferior a dos"
+          ],
+          "reference": "Art. 46.2.c LBRL"
+        }
+      ]
+    },
+    {
+      "title": "Órganos municipales según población",
+      "columns": [
+        "Umbral de población",
+        "Órgano"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Todos los ayuntamientos",
+            "Alcalde, Tenientes de Alcalde, Pleno y Comisión Especial de Cuentas"
+          ],
+          "reference": "Art. 20.1.a y 20.1.e LBRL"
+        },
+        {
+          "cells": [
+            "Más de 5.000 habitantes",
+            "Junta de Gobierno Local (en los de menos, si lo dispone su reglamento orgánico o lo acuerda el Pleno)"
+          ],
+          "reference": "Art. 20.1.b LBRL"
+        },
+        {
+          "cells": [
+            "Más de 5.000 habitantes (estudio e informe)",
+            "Órganos de estudio, informe o consulta de los asuntos del Pleno y de seguimiento de la gestión, si la legislación autonómica no prevé otra forma organizativa (en los de menos, si lo dispone el reglamento orgánico o lo acuerda el Pleno)"
+          ],
+          "reference": "Art. 20.1.c LBRL"
+        },
+        {
+          "cells": [
+            "Municipios del título X",
+            "Comisión Especial de Sugerencias y Reclamaciones (en otros, si el Pleno lo acuerda por mayoría absoluta del número legal o lo dispone su reglamento orgánico)"
+          ],
+          "reference": "Art. 20.1.d LBRL"
+        }
+      ]
+    },
+    {
+      "title": "Servicios mínimos según población",
+      "columns": [
+        "Umbral de población",
+        "Servicios obligatorios"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Todos los municipios",
+            "Alumbrado público, cementerio, recogida de residuos, limpieza viaria, abastecimiento domiciliario de agua potable, alcantarillado, acceso a los núcleos de población y pavimentación de las vías públicas"
+          ],
+          "reference": "Art. 26.1.a LBRL"
+        },
+        {
+          "cells": [
+            "Más de 5.000 habitantes (además)",
+            "Parque público, biblioteca pública y tratamiento de residuos"
+          ],
+          "reference": "Art. 26.1.b LBRL"
+        },
+        {
+          "cells": [
+            "Más de 20.000 habitantes (además)",
+            "Protección civil, evaluación e información de situaciones de necesidad social y atención inmediata a personas en situación o riesgo de exclusión social, prevención y extinción de incendios e instalaciones deportivas de uso público"
+          ],
+          "reference": "Art. 26.1.c LBRL"
+        },
+        {
+          "cells": [
+            "Más de 50.000 habitantes (además)",
+            "Transporte colectivo urbano de viajeros y medio ambiente urbano"
+          ],
+          "reference": "Art. 26.1.d LBRL"
+        },
+        {
+          "cells": [
+            "Menos de 20.000 habitantes",
+            "La Diputación provincial coordina la recogida y tratamiento de residuos, el agua potable y las aguas residuales, la limpieza viaria, el acceso a los núcleos, la pavimentación de vías urbanas y el alumbrado público"
+          ],
+          "reference": "Art. 26.2 LBRL"
+        }
+      ],
+      "note": "La STC 111/2016 declaró inconstitucionales y nulos los incisos del art. 26.2 LBRL que atribuían al Ministerio de Hacienda y Administraciones Públicas la decisión sobre la forma de prestación propuesta por la Diputación."
+    },
+    {
+      "title": "Moción de censura al Alcalde",
+      "columns": [
+        "Aspecto",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Proponentes y candidato",
+            "Al menos la mayoría absoluta del número legal de miembros de la Corporación; debe incluir un candidato a la Alcaldía, cualquier concejal cuya aceptación expresa conste en el escrito"
+          ],
+          "reference": "Art. 197.1.a LOREG"
+        },
+        {
+          "cells": [
+            "Firmas y presentación del escrito",
+            "Firmas autenticadas por Notario o por el Secretario general; se presenta ante este por cualquiera de los firmantes, que comprueba los requisitos y extiende la diligencia"
+          ],
+          "reference": "Art. 197.1.b LOREG"
+        },
+        {
+          "cells": [
+            "Convocatoria del Pleno",
+            "Registrado el documento, el Pleno queda automáticamente convocado a las doce horas del décimo día hábil siguiente al del registro; el Secretario lo notifica a todos los miembros en un día como máximo"
+          ],
+          "reference": "Art. 197.1.c LOREG"
+        },
+        {
+          "cells": [
+            "Presidencia de la sesión",
+            "Mesa de edad integrada por los concejales de mayor y menor edad de los presentes, excluidos el Alcalde y el candidato; actúa de Secretario el de la Corporación"
+          ],
+          "reference": "Art. 197.1.d LOREG"
+        },
+        {
+          "cells": [
+            "Límite por concejal",
+            "Ningún concejal puede firmar más de una moción de censura durante su mandato"
+          ],
+          "reference": "Art. 197.2 LOREG"
+        },
+        {
+          "cells": [
+            "Dimisión del Alcalde",
+            "La dimisión sobrevenida del Alcalde no suspende la tramitación y votación de la moción"
+          ],
+          "reference": "Art. 197.3 LOREG"
+        }
+      ],
+      "note": "Los párrafos segundo y tercero del art. 197.1.a LOREG (aumento de la mayoría si los proponentes son o fueron del grupo del Alcalde) figuran en el BOE consolidado como declarados inconstitucionales y nulos (SSTC 134/2025 y 151/2017); no se recogen aquí."
+    },
+    {
+      "title": "Cuestión de confianza",
+      "columns": [
+        "Aspecto",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Asuntos a los que puede vincularse",
+            "Aprobación o modificación de los presupuestos anuales, el reglamento orgánico, las ordenanzas fiscales o la aprobación que ponga fin a la tramitación de los instrumentos de planeamiento general de ámbito municipal"
+          ],
+          "reference": "Art. 197 bis.1 LOREG"
+        },
+        {
+          "cells": [
+            "Votación",
+            "Figura expresamente en el orden del día; se exige el quórum de votación de la LBRL para cada asunto y la votación es nominal por llamamiento público"
+          ],
+          "reference": "Art. 197 bis.2 LOREG"
+        },
+        {
+          "cells": [
+            "Requisito previo",
+            "El acuerdo debe haber sido debatido en el Pleno sin obtener la mayoría necesaria para su aprobación"
+          ],
+          "reference": "Art. 197 bis.3 LOREG"
+        },
+        {
+          "cells": [
+            "Si no obtiene los votos necesarios",
+            "El Alcalde cesa automáticamente y queda en funciones; el nuevo Alcalde se elige en sesión convocada automáticamente a las doce horas del décimo día hábil siguiente a la votación"
+          ],
+          "reference": "Art. 197 bis.4 LOREG"
+        },
+        {
+          "cells": [
+            "Alcalde cesante en municipios de más de 250 habitantes",
+            "Queda excluido de la cabeza de lista y ocupa su lugar el segundo de la lista"
+          ],
+          "reference": "Art. 197 bis.4.a LOREG"
+        },
+        {
+          "cells": [
+            "Alcalde cesante en municipios de 100 a 250 habitantes",
+            "No puede ser candidato ni proclamado Alcalde en defecto de un candidato con mayoría absoluta del número legal"
+          ],
+          "reference": "Art. 197 bis.4.b LOREG"
+        },
+        {
+          "cells": [
+            "Cuestión de confianza sobre presupuestos",
+            "Se entiende otorgada la confianza y aprobado el proyecto si en un mes desde la votación del rechazo no se presenta una moción de censura con candidato alternativo o esta no prospera"
+          ],
+          "reference": "Art. 197 bis.5 LOREG"
+        },
+        {
+          "cells": [
+            "Límites de número y de momento",
+            "No más de una por año contado desde el inicio del mandato, ni más de dos en total; no puede plantearse en el último año de mandato"
+          ],
+          "reference": "Art. 197 bis.6 LOREG"
+        },
+        {
+          "cells": [
+            "Concurrencia con una moción de censura",
+            "No puede plantearse desde la presentación de una moción de censura hasta su votación"
+          ],
+          "reference": "Art. 197 bis.7 LOREG"
+        },
+        {
+          "cells": [
+            "Concejales que votaron a favor del asunto",
+            "Durante seis meses desde la votación no pueden firmar una moción de censura contra el Alcalde; un voto contrario en los mismos términos se considera nulo"
+          ],
+          "reference": "Art. 197 bis.8 LOREG"
+        }
+      ]
+    }
+  ]
+}

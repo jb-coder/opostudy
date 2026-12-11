@@ -178,6 +178,10 @@ public static class MauiProgram
         services.AddTransient<PracticalCasesPage>();
         services.AddTransient<PracticalCaseViewModel>();
         services.AddTransient<PracticalCasePage>();
+        services.AddTransient<ReviewSheetsViewModel>();
+        services.AddTransient<ReviewSheetsPage>();
+        services.AddTransient<ReviewSheetViewModel>();
+        services.AddTransient<ReviewSheetPage>();
         services.AddTransient<GradingViewModel>();
         services.AddTransient<GradingPage>();
         services.AddTransient<GradingsViewModel>();

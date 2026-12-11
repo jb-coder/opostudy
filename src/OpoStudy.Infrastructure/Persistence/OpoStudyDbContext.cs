@@ -16,6 +16,7 @@ public sealed class OpoStudyDbContext(DbContextOptions<OpoStudyDbContext> option
     public DbSet<Exam> Exams => Set<Exam>();
     public DbSet<Topic> Topics => Set<Topic>();
     public DbSet<ExamExercise> ExamExercises => Set<ExamExercise>();
+    public DbSet<ReviewSheet> ReviewSheets => Set<ReviewSheet>();
     public DbSet<Question> Questions => Set<Question>();
     public DbSet<PracticalCase> PracticalCases => Set<PracticalCase>();
     public DbSet<OfficialExam> OfficialExams => Set<OfficialExam>();

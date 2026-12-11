@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../schema/review-sheet.schema.json",
+  "slug": "lpac-plazos-acto",
+  "topic": "lpac-acto-administrativo",
+  "title": "Eficacia y notificación de los actos administrativos",
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+  ],
+  "sourceVerifiedOn": "2026-12-11",
+  "sections": [
+    {
+      "title": "Eficacia de los actos",
+      "columns": [
+        "Regla",
+        "Contenido"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Regla general",
+            "Los actos sujetos al Derecho Administrativo se presumen válidos y producen efectos desde la fecha en que se dictan, salvo que en ellos se disponga otra cosa"
+          ],
+          "reference": "Art. 39.1 LPAC"
+        },
+        {
+          "cells": [
+            "Eficacia demorada",
+            "Cuando lo exija el contenido del acto o esté supeditada a su notificación, publicación o aprobación superior"
+          ],
+          "reference": "Art. 39.2 LPAC"
+        },
+        {
+          "cells": [
+            "Eficacia retroactiva",
+            "Excepcional: actos que sustituyen a actos anulados o producen efectos favorables al interesado, si los supuestos de hecho ya existían y no se lesionan derechos o intereses legítimos de otras personas"
+          ],
+          "reference": "Art. 39.3 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Notificación: plazo y contenido",
+      "columns": [
+        "Cuestión",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Plazo para cursar la notificación",
+            "Dentro de diez días a partir de la fecha en que el acto haya sido dictado"
+          ],
+          "reference": "Art. 40.2 LPAC"
+        },
+        {
+          "cells": [
+            "Contenido de la notificación",
+            "Texto íntegro de la resolución, si pone fin o no a la vía administrativa, recursos que procedan, órgano ante el que presentarlos y plazo para interponerlos"
+          ],
+          "reference": "Art. 40.2 LPAC"
+        },
+        {
+          "cells": [
+            "Notificación con texto íntegro pero sin los demás requisitos",
+            "Surte efecto desde que el interesado realiza actuaciones que suponen conocimiento del contenido y alcance del acto, o interpone cualquier recurso procedente"
+          ],
+          "reference": "Art. 40.3 LPAC"
+        },
+        {
+          "cells": [
+            "Cumplimiento del plazo máximo del procedimiento",
+            "Basta la notificación con el texto íntegro de la resolución y un intento de notificación debidamente acreditado"
+          ],
+          "reference": "Art. 40.4 LPAC"
+        },
+        {
+          "cells": [
+            "Puesta a disposición en medios electrónicos",
+            "Cumple la obligación de notificar dentro del plazo máximo la puesta a disposición en la sede electrónica o en la dirección electrónica habilitada única"
+          ],
+          "reference": "Art. 43.3 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Notificación electrónica",
+      "columns": [
+        "Cuestión",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Medio preferente",
+            "Las notificaciones se practican preferentemente por medios electrónicos y, en todo caso, cuando el interesado esté obligado a recibirlas por esta vía"
+          ],
+          "reference": "Art. 41.1 LPAC"
+        },
+        {
+          "cells": [
+            "Notificaciones que nunca se efectúan por medios electrónicos",
+            "Las que acompañan elementos no convertibles a formato electrónico y las que contienen medios de pago a favor de los obligados, como cheques"
+          ],
+          "reference": "Art. 41.2 LPAC"
+        },
+        {
+          "cells": [
+            "Forma de practicarlas",
+            "Por comparecencia en la sede electrónica, a través de la dirección electrónica habilitada única o de ambos sistemas, según disponga cada Administración"
+          ],
+          "reference": "Art. 43.1 LPAC"
+        },
+        {
+          "cells": [
+            "Momento en que se entienden practicadas",
+            "Cuando se produce el acceso a su contenido"
+          ],
+          "reference": "Art. 43.2 LPAC"
+        },
+        {
+          "cells": [
+            "Rechazo de la notificación electrónica",
+            "Si es obligatoria o elegida por el interesado, se entiende rechazada cuando pasan diez días naturales desde la puesta a disposición sin acceder a su contenido"
+          ],
+          "reference": "Art. 43.2 LPAC"
+        },
+        {
+          "cells": [
+            "Aviso de puesta a disposición",
+            "Se envía al dispositivo o correo que el interesado haya comunicado; su falta no impide que la notificación sea plenamente válida"
+          ],
+          "reference": "Art. 41.6 LPAC"
+        },
+        {
+          "cells": [
+            "Notificación por distintos cauces",
+            "Se toma como fecha de notificación la de la que se hubiera producido en primer lugar"
+          ],
+          "reference": "Art. 41.7 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Notificación en papel",
+      "columns": [
+        "Cuestión",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Puesta a disposición en sede electrónica",
+            "Todas las notificaciones en papel deben ponerse también a disposición del interesado en la sede electrónica de la Administración actuante"
+          ],
+          "reference": "Art. 42.1 LPAC"
+        },
+        {
+          "cells": [
+            "Entrega en el domicilio",
+            "Si el interesado no está, puede recibirla cualquier persona mayor de catorce años que se encuentre en el domicilio y haga constar su identidad"
+          ],
+          "reference": "Art. 42.2 LPAC"
+        },
+        {
+          "cells": [
+            "Segundo intento de notificación",
+            "Se repite una sola vez, en hora distinta, dentro de los tres días siguientes; si el primero fue antes de las 15 horas el segundo va después, y viceversa, con al menos tres horas de diferencia"
+          ],
+          "reference": "Art. 42.2 LPAC"
+        },
+        {
+          "cells": [
+            "Rechazo de la notificación",
+            "Se hace constar en el expediente con las circunstancias del intento y el medio; se da por efectuado el trámite y el procedimiento sigue"
+          ],
+          "reference": "Art. 41.5 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Notificación infructuosa y publicación",
+      "columns": [
+        "Cuestión",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Interesados desconocidos, lugar de notificación ignorado o intento fallido",
+            "Anuncio publicado en el «Boletín Oficial del Estado»"
+          ],
+          "reference": "Art. 44 LPAC"
+        },
+        {
+          "cells": [
+            "Anuncio previo facultativo",
+            "En el boletín oficial de la Comunidad Autónoma o de la Provincia, en el tablón de edictos del Ayuntamiento del último domicilio o en el Consulado o Sección Consular de la Embajada"
+          ],
+          "reference": "Art. 44 LPAC"
+        },
+        {
+          "cells": [
+            "Publicación con efectos de notificación (siempre)",
+            "Actos con destinatarios indeterminados o cuando notificar a un solo interesado no basta (adicional a la notificación individual), y actos de procedimientos selectivos o de concurrencia competitiva"
+          ],
+          "reference": "Art. 45.1.a-b LPAC"
+        },
+        {
+          "cells": [
+            "Dónde se publican",
+            "En el diario oficial que corresponda a la Administración de la que proceda el acto"
+          ],
+          "reference": "Art. 45.3 LPAC"
+        },
+        {
+          "cells": [
+            "Notificación o publicación que lesiona derechos o intereses legítimos",
+            "Solo se publica una somera indicación del contenido y del lugar donde los interesados pueden comparecer, en el plazo que se establezca, para conocer el contenido íntegro"
+          ],
+          "reference": "Art. 46 LPAC"
+        }
+      ]
+    }
+  ]
+}

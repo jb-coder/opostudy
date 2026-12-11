@@ -149,3 +149,31 @@ internal sealed class PracticalCaseFileCriterion
     public required string Description { get; init; }
     public required int Points { get; init; }
 }
+
+
+internal sealed class ReviewSheetFile
+{
+    [JsonPropertyName("$schema")]
+    public string? Schema { get; init; }
+
+    public required string Slug { get; init; }
+    public required string Topic { get; init; }
+    public required string Title { get; init; }
+    public required IReadOnlyList<string> Sources { get; init; }
+    public required DateOnly SourceVerifiedOn { get; init; }
+    public required IReadOnlyList<ReviewSheetFileSection> Sections { get; init; }
+}
+
+internal sealed class ReviewSheetFileSection
+{
+    public required string Title { get; init; }
+    public required IReadOnlyList<string> Columns { get; init; }
+    public required IReadOnlyList<ReviewSheetFileRow> Rows { get; init; }
+    public string? Note { get; init; }
+}
+
+internal sealed class ReviewSheetFileRow
+{
+    public required IReadOnlyList<string> Cells { get; init; }
+    public required string Reference { get; init; }
+}
