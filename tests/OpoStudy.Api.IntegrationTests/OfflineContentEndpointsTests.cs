@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 using OpoStudy.Contracts.Offline;
+using OpoStudy.Domain.Exams;
 using OpoStudy.Domain.Questions;
 using OpoStudy.Infrastructure.Persistence;
 
@@ -126,6 +127,130 @@ public sealed class OfflineContentEndpointsTests(ApiFactory factory)
         var response = await client.SendAsync(request, Ct);
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
+    }
+
+    private const string BoeSource = "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565";
+
+    private static ReviewSheet NewSheet(Guid examId, Guid topicId, string slug, string title, string cell = "10 días") =>
+        ReviewSheet.Create(
+            examId,
+            topicId,
+            slug,
+            title,
+            [BoeSource],
+            new DateOnly(2026, 12, 11),
+            [
+                new ReviewSheetSection("Iniciación", ["Trámite", "Plazo"], [new ReviewSheetRow(["Subsanar", cell], "Art. 68.1 LPAC"), new ReviewSheetRow(["Resolver", "3 meses"], "Art. 21.3 LPAC")], "Nota"),
+                new ReviewSheetSection("Instrucción", ["Trámite", "Plazo", "Cómputo"], [new ReviewSheetRow(["Alegaciones", "10 días", "Hábiles"], "Art. 82 LPAC")], null),
+            ]);
+
+    private async Task<string> AddSheetsAsync(SeededContent content)
+    {
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+        db.ReviewSheets.AddRange(
+            NewSheet(content.Exam.Id, content.Topic2.Id, "ficha-b-tema-dos", "Zeta"),
+            NewSheet(content.Exam.Id, content.Topic1.Id, "ficha-c-tema-uno", "beta"),
+            NewSheet(content.Exam.Id, content.Topic1.Id, "ficha-a-tema-uno", "Alfa"));
+        await db.SaveChangesAsync(Ct);
+        return "ficha-a-tema-uno";
+    }
+
+    [Fact]
+    public async Task GetOfflineContent_WithoutSheets_ReturnsEmptyList()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+
+        var body = await client.GetFromJsonAsync<OfflineContentResponse>(ContentUri(content.Exam.Id), Ct);
+
+        body.ShouldNotBeNull().ReviewSheets.ShouldNotBeNull().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task GetOfflineContent_WithSheets_ReturnsThemOrderedByTopicNumberAndOrdinalTitle()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        await AddSheetsAsync(content);
+        using var client = factory.CreateClientFor(NewUid());
+
+        var body = await client.GetFromJsonAsync<OfflineContentResponse>(ContentUri(content.Exam.Id), Ct);
+
+        var sheets = body.ShouldNotBeNull().ReviewSheets.ShouldNotBeNull();
+        sheets.Select(s => s.Slug).ShouldBe(["ficha-a-tema-uno", "ficha-c-tema-uno", "ficha-b-tema-dos"]);
+        sheets.Select(s => s.TopicNumber).ShouldBe([1, 1, 2]);
+        var first = sheets[0];
+        first.TopicId.ShouldBe(content.Topic1.Id);
+        first.Title.ShouldBe("Alfa");
+        first.Sources.ShouldBe([BoeSource]);
+        first.SourceVerifiedOn.ShouldBe(new DateOnly(2026, 12, 11));
+        first.Sections.Count.ShouldBe(2);
+        first.Sections[0].Columns.ShouldBe(["Trámite", "Plazo"]);
+        first.Sections[0].Note.ShouldBe("Nota");
+        first.Sections[0].Rows.Select(r => r.Reference).ShouldBe(["Art. 68.1 LPAC", "Art. 21.3 LPAC"]);
+        first.Sections[0].Rows[0].Cells.ShouldBe(["Subsanar", "10 días"]);
+        first.Sections[1].Note.ShouldBeNull();
+        first.Sections[1].Rows.ShouldHaveSingleItem().Cells.ShouldBe(["Alegaciones", "10 días", "Hábiles"]);
+    }
+
+    [Fact]
+    public async Task GetOfflineContent_WithSheets_DoesNotReturnTheSheetsOfOtherExams()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+            db.ReviewSheets.Add(NewSheet(content.OtherExam.Id, content.OtherExamTopic.Id, "ficha-otra", "Otra"));
+            await db.SaveChangesAsync(Ct);
+        }
+
+        using var client = factory.CreateClientFor(NewUid());
+        var body = await client.GetFromJsonAsync<OfflineContentResponse>(ContentUri(content.Exam.Id), Ct);
+
+        body.ShouldNotBeNull().ReviewSheets.ShouldNotBeNull().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task GetOfflineContent_AfterChangingASheetCell_ChangesTheETag()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var slug = await AddSheetsAsync(content);
+        using var client = factory.CreateClientFor(NewUid());
+        var before = await client.GetFromJsonAsync<OfflineContentResponse>(ContentUri(content.Exam.Id), Ct);
+        before.ShouldNotBeNull();
+
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+            var sheet = await db.ReviewSheets.FirstAsync(s => s.ExamId == content.Exam.Id && s.Slug == slug, Ct);
+            var changed = NewSheet(content.Exam.Id, sheet.TopicId, slug, sheet.Title, cell: "15 días");
+            sheet.Update(sheet.TopicId, sheet.Title, sheet.Sources, sheet.SourceVerifiedOn, changed.Sections);
+            await db.SaveChangesAsync(Ct);
+        }
+
+        using var request = ConditionalRequest(content.Exam.Id, $"\"{before.Version}\"");
+        var response = await client.SendAsync(request, Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var after = await response.Content.ReadFromJsonAsync<OfflineContentResponse>(Ct);
+        after.ShouldNotBeNull();
+        after.Version.ShouldNotBe(before.Version);
+        after.ReviewSheets.ShouldNotBeNull()[0].Sections[0].Rows[0].Cells[1].ShouldBe("15 días");
+    }
+
+    [Fact]
+    public async Task GetOfflineContent_WithSheetsAndMatchingIfNoneMatch_Returns304()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        await AddSheetsAsync(content);
+        using var client = factory.CreateClientFor(NewUid());
+        var first = await client.GetFromJsonAsync<OfflineContentResponse>(ContentUri(content.Exam.Id), Ct);
+        first.ShouldNotBeNull();
+
+        using var request = ConditionalRequest(content.Exam.Id, $"\"{first.Version}\"");
+        var response = await client.SendAsync(request, Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.NotModified);
     }
 
     [Fact]

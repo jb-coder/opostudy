@@ -37,6 +37,8 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.NoteEditor, typeof(NoteEditorPage));
         Routing.RegisterRoute(Routes.QuestionNotes, typeof(QuestionNotesPage));
         Routing.RegisterRoute(Routes.QuestionSearch, typeof(QuestionSearchPage));
+        Routing.RegisterRoute(Routes.ReviewSheets, typeof(ReviewSheetsPage));
+        Routing.RegisterRoute(Routes.ReviewSheet, typeof(ReviewSheetPage));
 #if DEBUG
         Routing.RegisterRoute(Routes.StyleGuide, typeof(StyleGuidePage));
 #endif

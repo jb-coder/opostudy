@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:ViewModelPage
+    x:Class="OpoStudy.Mobile.Views.ReviewSheetPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:content="clr-namespace:OpoStudy.Mobile.Core.Content;assembly=OpoStudy.Mobile.Core"
+    xmlns:sheets="clr-namespace:OpoStudy.Mobile.Core.ReviewSheets;assembly=OpoStudy.Mobile.Core"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="vm:ReviewSheetViewModel"
+    Title="Ficha de repaso">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceL}">
+
+            <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasError}">
+                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
+                <Button
+                    Style="{StaticResource SecondaryButton}"
+                    Text="Reintentar"
+                    Command="{Binding LoadCommand}"
+                    SemanticProperties.Hint="Vuelve a leer la ficha" />
+            </VerticalStackLayout>
+
+            <!-- The sheet is not in the local copy (e.g. it was removed in the last download). -->
+            <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding NotFound}">
+                <Label Text="{Binding NotFoundText}" />
+                <Button
+                    Style="{StaticResource SecondaryButton}"
+                    Text="Volver a las fichas"
+                    Command="{Binding GoBackCommand}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                <Label
+                    Style="{StaticResource TitleLabel}"
+                    Text="{Binding Title}"
+                    SemanticProperties.HeadingLevel="Level1" />
+                <Label Style="{StaticResource CaptionLabel}" Text="{Binding VerifiedText}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Sources}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ReviewSheetSourceItem">
+                            <Button
+                                Style="{StaticResource TextButton}"
+                                HorizontalOptions="Start"
+                                Padding="0,8"
+                                Text="{Binding Text}"
+                                Command="{Binding OpenSourceCommand, Source={RelativeSource AncestorType={x:Type vm:ReviewSheetViewModel}}}"
+                                CommandParameter="{Binding Url}"
+                                SemanticProperties.Description="{Binding Description}"
+                                SemanticProperties.Hint="{x:Static content:SourceLinkTexts.Hint}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- A handful of tables, so BindableLayout is fine (at most 10 sections of 40 rows). -->
+            <VerticalStackLayout Spacing="{StaticResource SpaceXl}" BindableLayout.ItemsSource="{Binding Sections}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="sheets:ReviewSheetSectionItem">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                            <Label
+                                Style="{StaticResource SubtitleLabel}"
+                                Text="{Binding Title}"
+                                SemanticProperties.HeadingLevel="Level2" />
+
+                            <!-- Each row is a card, not a grid cell: it fits a phone and stays readable at 200 % font. TalkBack reads it as one node: "column: value" for every cell, then the source. -->
+                            <VerticalStackLayout Spacing="{StaticResource SpaceM}" BindableLayout.ItemsSource="{Binding Rows}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="sheets:ReviewSheetRowItem">
+                                        <Border SemanticProperties.Description="{Binding Description}">
+                                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}" AutomationProperties.IsInAccessibleTree="False">
+                                                <Label
+                                                    FontFamily="AppBold"
+                                                    Text="{Binding Heading}"
+                                                    AutomationProperties.IsInAccessibleTree="False" />
+                                                <VerticalStackLayout
+                                                    Spacing="{StaticResource SpaceXs}"
+                                                    BindableLayout.ItemsSource="{Binding Details}"
+                                                    AutomationProperties.IsInAccessibleTree="False">
+                                                    <BindableLayout.ItemTemplate>
+                                                        <DataTemplate x:DataType="sheets:ReviewSheetDetail">
+                                                            <Label Text="{Binding Text}" AutomationProperties.IsInAccessibleTree="False" />
+                                                        </DataTemplate>
+                                                    </BindableLayout.ItemTemplate>
+                                                </VerticalStackLayout>
+                                                <Label
+                                                    Style="{StaticResource CaptionLabel}"
+                                                    Text="{Binding Reference}"
+                                                    AutomationProperties.IsInAccessibleTree="False" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+
+                            <controls:SelectableLabel
+                                Style="{StaticResource CaptionLabel}"
+                                Text="{Binding Note}"
+                                IsVisible="{Binding HasNote}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</views:ViewModelPage>

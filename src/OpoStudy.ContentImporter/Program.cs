@@ -67,7 +67,8 @@ try
     var questionCount = read.Exams.Sum(e => e.Topics.Sum(t => t.Questions.Count));
     var caseCount = read.Exams.Sum(e => e.PracticalCases.Count);
     var officialExamCount = read.Exams.Sum(e => e.OfficialExamItems.Count);
-    Console.WriteLine($"Contenido válido: {read.Exams.Count} oposición(es), {topicCount} tema(s), {questionCount} pregunta(s), {caseCount} supuesto(s), {officialExamCount} examen(es) oficial(es).");
+    var reviewSheetCount = read.Exams.Sum(e => e.ReviewSheetItems.Count);
+    Console.WriteLine($"Contenido válido: {read.Exams.Count} oposición(es), {topicCount} tema(s), {questionCount} pregunta(s), {caseCount} supuesto(s), {officialExamCount} examen(es) oficial(es), {reviewSheetCount} ficha(s) de repaso.");
     if (validateOnly)
     {
         return Ok;
@@ -98,6 +99,11 @@ try
     if (report.OfficialExams is not null)
     {
         PrintCounts("Exámenes oficiales", report.OfficialExams);
+    }
+
+    if (report.ReviewSheets is not null)
+    {
+        PrintCounts("Fichas de repaso", report.ReviewSheets);
     }
 
     foreach (var warning in report.Warnings)

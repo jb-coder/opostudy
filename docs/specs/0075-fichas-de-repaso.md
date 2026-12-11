@@ -78,7 +78,7 @@ Los textos se guardan tal cual, sin `Trim` silencioso: un espacio al principio o
 ### Importador
 - `ContentReader.CheckStructure` admite la carpeta `review-sheets/`, que lee igual que `practical-cases/`: symlinks ignorados y límite de 5 MB. JSON con `UnmappedMemberHandling.Disallow`.
 - Los códigos `review_sheet.*` se añaden a `CodeProperties` para que el error apunte a la propiedad JSON (`$.sections[1].rows[3].cells`).
-- `ContentImporter.UpsertReviewSheets` sigue el patrón de `UpsertExercises`: upsert por `(ExamId, Slug)`, actualiza si algo cambió y borra las fichas que ya no están en el contenido. Ningún dato de usuario apunta a una ficha, así que el borrado es seguro. Los contadores `Created/Updated/Deleted` salen en el informe de consola.
+- `ContentImporter.UpsertReviewSheets` sigue el patrón de `UpsertExercises`: upsert por `(ExamId, Slug)`, actualiza si algo cambió y borra las fichas que ya no están en el contenido. Ningún dato de usuario apunta a una ficha, así que el borrado es seguro. Los contadores salen en el informe de consola; las fichas borradas cuentan como `Deactivated`, igual que en los ejercicios.
 
 ### Datos
 Migración `AddReviewSheets`, tabla `review_sheets`:
@@ -95,7 +95,7 @@ Usa la skill `new-ef-migration`.
 | GET | `/api/v1/exams/{examId}/offline-content` (existe) | La de hoy | → `OfflineContentResponse` con `ReviewSheets` |
 
 En Contracts (`Offline/`):
-- `OfflineContentResponse` gana un último parámetro: `IReadOnlyList<ReviewSheetResponse>? ReviewSheets`. Es anulable porque las copias guardadas por versiones anteriores de la app no lo tienen, y la app trata `null` como lista vacía. Hay que actualizar el comentario de `Version`: el hash cubre temas y fichas.
+- `OfflineContentResponse` gana un último parámetro: `IReadOnlyList<ReviewSheetResponse>? ReviewSheets`. Es anulable porque las copias guardadas por versiones anteriores de la app no lo tienen. La app trata `null` como una copia sin descargar todavía. Hay que actualizar el comentario de `Version`: el hash cubre temas y fichas.
 - `ReviewSheetResponse(Guid Id, Guid TopicId, int TopicNumber, string Slug, string Title, IReadOnlyList<string> Sources, DateOnly SourceVerifiedOn, IReadOnlyList<ReviewSheetSectionResponse> Sections)`.
 - `ReviewSheetSectionResponse(string Title, IReadOnlyList<string> Columns, IReadOnlyList<ReviewSheetRowResponse> Rows, string? Note)`.
 - `ReviewSheetRowResponse(IReadOnlyList<string> Cells, string Reference)`.
@@ -108,7 +108,7 @@ El orden es por `TopicNumber` y luego por `Title` (ordinal). Como el payload ent
 - `ReviewSheetsViewModel` (`OfflineAwareViewModel`, `IQueryReceiver` con `QueryKeys.ExamId`). Al aparecer:
   1. Si hay conexión, llama a `IOfflineContentStore.RefreshAsync(examId)`. Si la copia no cambió, la respuesta es un 304 barato, y los errores ya se ignoran.
   2. Lee `GetAsync(examId)` y agrupa las fichas por tema: cabecera «Tema N» y una fila por ficha con su título y su número de secciones.
-  3. Sin copia local y sin conexión, muestra «Conéctate una vez para descargar las fichas y poder verlas sin conexión».
+  3. Sin copia local, o con una copia anterior sin `ReviewSheets`, y sin conexión, muestra «Conéctate una vez para descargar las fichas y poder verlas sin conexión».
   4. Con copia pero sin fichas, muestra «Todavía no hay fichas para esta oposición».
   5. Al tocar una ficha, navega a `Routes.ReviewSheet` con `ExamId` y `ReviewSheetId`.
 - `ReviewSheetViewModel`: lee la ficha de la copia local, nunca de la red, y expone:
@@ -158,7 +158,7 @@ El flujo del contenido es el de las tandas anteriores:
 - [ ] Reimportar el mismo contenido no cambia nada. Cambiar una celda actualiza la ficha y quitar un fichero la borra, y el informe lo refleja.
 - [ ] `offline-content` incluye las fichas en orden, y cambiar una ficha cambia el ETag.
 - [ ] Desde Temas se abre la lista de fichas y cada ficha. Las dos pantallas funcionan en modo avión con la copia descargada.
-- [ ] Una copia local guardada antes de esta versión (sin `ReviewSheets`) no rompe la app: muestra la lista vacía hasta la siguiente descarga.
+- [ ] Una copia local guardada antes de esta versión (sin `ReviewSheets`) no rompe la app: muestra el aviso de conectarse hasta la siguiente descarga.
 - [ ] Cada fila de las 4 fichas cita su artículo y se ha comprobado contra el BOE (segunda pasada documentada en el PR).
 - [ ] TalkBack lee el título de sección como encabezado y cada fila como «columna: valor» con su fuente.
 - [ ] Tema claro y oscuro y fuente al 200 % sin texto cortado.
@@ -170,7 +170,7 @@ El flujo del contenido es el de las tandas anteriores:
 - Integración (importador, Testcontainers): crear, reimportar sin cambios, actualizar y borrar, con sus contadores.
 - Integración (API): `offline-content` devuelve las fichas con secciones y filas en orden; el ETag cambia al cambiar una ficha; 304 si no cambia.
 - Unitarios (Mobile.Core):
-  - `ReviewSheetsViewModel`: con conexión refresca y lista; sin conexión lee la copia; sin copia muestra el mensaje; con `ReviewSheets` nulo muestra la lista vacía.
+  - `ReviewSheetsViewModel`: con conexión refresca y lista; sin conexión lee la copia; sin copia muestra el mensaje; con `ReviewSheets` nulo muestra el aviso de conectarse.
   - `ReviewSheetViewModel`: ficha encontrada y no encontrada.
   - Construcción de `ReviewSheetRowItem` y de su `Description`.
   - `TopicsViewModel.OpenReviewSheetsCommand` con y sin conexión.
