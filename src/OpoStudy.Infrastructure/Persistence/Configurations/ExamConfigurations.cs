@@ -61,8 +61,6 @@ internal sealed class TopicConfiguration : IEntityTypeConfiguration<Topic>
 
 internal sealed class ReviewSheetConfiguration : IEntityTypeConfiguration<ReviewSheet>
 {
-    private static readonly JsonSerializerOptions SectionsJson = new(JsonSerializerDefaults.Web);
-
     public void Configure(EntityTypeBuilder<ReviewSheet> builder)
     {
         builder.ToTable("review_sheets");
@@ -77,12 +75,12 @@ internal sealed class ReviewSheetConfiguration : IEntityTypeConfiguration<Review
         builder.Property(s => s.Sections)
             .HasColumnType("jsonb")
             .HasConversion(
-                sections => JsonSerializer.Serialize(sections, SectionsJson),
-                json => JsonSerializer.Deserialize<List<ReviewSheetSection>>(json, SectionsJson)!,
+                sections => ReviewSheetSectionsJson.Serialize(sections),
+                json => ReviewSheetSectionsJson.Deserialize(json),
                 new ValueComparer<IReadOnlyList<ReviewSheetSection>>(
-                    (a, b) => JsonSerializer.Serialize(a, SectionsJson) == JsonSerializer.Serialize(b, SectionsJson),
-                    sections => JsonSerializer.Serialize(sections, SectionsJson).GetHashCode(StringComparison.Ordinal),
-                    sections => JsonSerializer.Deserialize<List<ReviewSheetSection>>(JsonSerializer.Serialize(sections, SectionsJson), SectionsJson)!));
+                    (a, b) => ReviewSheetSectionsJson.Serialize(a!) == ReviewSheetSectionsJson.Serialize(b!),
+                    sections => ReviewSheetSectionsJson.Serialize(sections).GetHashCode(StringComparison.Ordinal),
+                    sections => ReviewSheetSectionsJson.Deserialize(ReviewSheetSectionsJson.Serialize(sections))));
 
         builder.HasOne<Exam>().WithMany().HasForeignKey(s => s.ExamId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Topic>().WithMany().HasForeignKey(s => s.TopicId).OnDelete(DeleteBehavior.Restrict);
