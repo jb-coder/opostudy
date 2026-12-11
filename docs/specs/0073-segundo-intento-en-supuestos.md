@@ -2,7 +2,7 @@
 
 - **Issue:** #201
 - **Milestone:** v0.13.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 Después de leer la corrección y la respuesta modelo de un supuesto de desarrollo, poder reescribir la respuesta partiendo de la anterior y volver a enviarla. El resultado compara el intento nuevo con el anterior, criterio a criterio, para ver qué se ha aprendido. El XP de la nota solo premia superar la mejor nota que ya se tenía en ese supuesto, para que reenviar no sea una forma de sumar XP.
@@ -105,13 +105,13 @@ Al enviar, `PreviousGradingId` se busca así: la corrección `Completed` del usu
 - No hacen falta secretos nuevos.
 
 ## Criterios de aceptación
-- [ ] En una corrección completada, «Reintentar» abre el editor con el borrador relleno con sus respuestas y el reloj en cero. Si hay otro borrador con texto, pide confirmación.
-- [ ] Una corrección nueva de un supuesto ya corregido queda enlazada a la última completada (`PreviousGradingId`).
-- [ ] El resultado muestra la nota anterior y la nueva, y la diferencia por apartado y por criterio (con texto para TalkBack). Si la rúbrica cambió, la parte afectada sale sin diferencia.
-- [ ] Enviar las mismas respuestas que una corrección completada de ese caso → 422 `grading.answers_unchanged`, sin gastar cuota y sin crear la corrección.
-- [ ] El XP de la nota es `max(0, XP(nueva) − XP(mejor anterior))`; sin mejora, 0. El objetivo diario, la racha y su bonus funcionan como antes.
-- [ ] Glosario, roadmap (ADR, README si lo menciona) y CHANGELOG actualizados.
-- [ ] Tema claro y oscuro y texto al 200 % revisados en el emulador; auditoría de accesibilidad sin hallazgos nuevos.
+- [x] En una corrección completada, «Reintentar» abre el editor con el borrador relleno con sus respuestas y el reloj en cero. Si hay otro borrador con texto, pide confirmación.
+- [x] Una corrección nueva de un supuesto ya corregido queda enlazada a la última completada (`PreviousGradingId`).
+- [x] El resultado muestra la nota anterior y la nueva, y la diferencia por apartado y por criterio (con texto para TalkBack). Si la rúbrica cambió, la parte afectada sale sin diferencia.
+- [x] Enviar las mismas respuestas que una corrección completada de ese caso → 422 `grading.answers_unchanged`, sin gastar cuota y sin crear la corrección.
+- [x] El XP de la nota es `max(0, XP(nueva) − XP(mejor anterior))`; sin mejora, 0. El objetivo diario, la racha y su bonus funcionan como antes.
+- [x] Glosario, roadmap (ADR, README si lo menciona) y CHANGELOG actualizados.
+- [x] Tema claro y oscuro y texto al 200 % revisados en el emulador; auditoría de accesibilidad sin hallazgos nuevos.
 
 ## Plan de tests
 - Unitarios (Domain):
