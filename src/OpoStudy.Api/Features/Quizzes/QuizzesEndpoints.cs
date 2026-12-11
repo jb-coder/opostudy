@@ -110,10 +110,25 @@ internal static class QuizzesEndpoints
             (request.BookmarkedOnly, "bookmarkedOnly"),
             (request.UnseenOnly, "unseenOnly"),
             (request.NotedOnly, "notedOnly"),
+            (request.QuestionIds is not null, "questionIds"),
         }.Where(f => f.Enabled).ToList();
         if (filters.Count > 1)
         {
             errors[filters[^1].Key] = ["Elige solo un tipo de repaso."];
+        }
+        else if (request.QuestionIds is { } searchIds)
+        {
+            if (request.TopicId is not null || topicIds is not null)
+            {
+                errors["questionIds"] = ["Las preguntas elegidas no se pueden combinar con un tema."];
+            }
+            else if (searchIds.Count == 0
+                || searchIds.Count > Limits.MaxQuestionsPerQuiz
+                || searchIds.Contains(Guid.Empty)
+                || searchIds.Distinct().Count() != searchIds.Count)
+            {
+                errors["questionIds"] = [$"Las preguntas no son válidas (entre 1 y {Limits.MaxQuestionsPerQuiz}, sin repetir)."];
+            }
         }
 
         if (errors.Count > 0)
@@ -169,6 +184,11 @@ internal static class QuizzesEndpoints
             candidates = scoped
                 .Where(q => db.QuestionNotes.Any(n => n.UserId == noteUserId && n.QuestionId == q.Id))
                 .Select(q => q.Id);
+        }
+        else if (request.QuestionIds is { } searchIds)
+        {
+            mode = QuizMode.Search;
+            candidates = scoped.Where(q => searchIds.Contains(q.Id)).Select(q => q.Id);
         }
         else if (request.DueOnly)
         {
@@ -490,14 +510,14 @@ internal static class QuizzesEndpoints
         else
         {
             if (!Enum.TryParse<QuizMode>(request.Mode, ignoreCase: true, out var mode)
-                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom or QuizMode.DailySession or QuizMode.Retake or QuizMode.Notes)
+                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom or QuizMode.DailySession or QuizMode.Retake or QuizMode.Notes or QuizMode.Search)
                 || (mode == QuizMode.ByTopic && request.TopicId is null)
                 || (mode == QuizMode.Random && request.TopicId is not null)
                 || (mode == QuizMode.DailySession && request.TopicId is not null))
             {
                 return TypedResults.ValidationProblem(new Dictionary<string, string[]>
                 {
-                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas, tests de notas o la sesión de estudiar hoy."],
+                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas, tests de notas, tests de resultados de búsqueda o la sesión de estudiar hoy."],
                 });
             }
 

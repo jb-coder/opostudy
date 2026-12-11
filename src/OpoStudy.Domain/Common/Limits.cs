@@ -59,6 +59,12 @@ public static class Limits
     /// <summary>Most questions of an official exam (ordinary plus reserve); an official exam attempt is not limited by <see cref="MaxQuestionsPerQuiz"/>.</summary>
     public const int MaxOfficialExamQuestions = 200;
 
+    /// <summary>Most results of a question search.</summary>
+    public const int MaxSearchResults = 50;
+
+    public const int MinSearchLength = 2;
+    public const int MaxSearchLength = 100;
+
     public const int TimeZone = 64;
     public const int MinDailyGoal = 5;
     public const int MaxDailyGoal = 100;

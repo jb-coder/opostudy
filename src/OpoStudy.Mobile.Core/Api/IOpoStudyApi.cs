@@ -66,6 +66,10 @@ public interface IOpoStudyApi
     [Put("/api/v1/questions/{questionId}/note")]
     Task<IApiResponse<QuestionNoteResponse>> SaveQuestionNoteAsync(Guid questionId, [Body] SaveQuestionNoteRequest request, CancellationToken cancellationToken = default);
 
+    /// <summary>Full-text search of the active topic questions of an exam (spec 0071).</summary>
+    [Get("/api/v1/exams/{examId}/questions/search")]
+    Task<QuestionSearchResponse> SearchQuestionsAsync(Guid examId, [Query] string q, CancellationToken cancellationToken = default);
+
     [Post("/api/v1/questions/{questionId}/reports")]
     Task ReportQuestionAsync(Guid questionId, [Body] CreateQuestionReportRequest request, CancellationToken cancellationToken = default);
 

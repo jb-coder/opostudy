@@ -168,6 +168,8 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Repaso espaciado | `SpacedReview` |
   | Pregunta marcada (para repasar después) | `QuestionBookmark` (modo de test `Bookmarks`) |
   | Nota personal (del usuario en una pregunta) | `QuestionNote` (modo de test `Notes`) |
+  | Búsqueda de preguntas | `QuestionSearch` |
+  | Test con resultados de búsqueda | modo de test `Search` |
   | Reporte (de una pregunta que el usuario cree errónea) | `QuestionReport` |
   | Motivo del reporte | `QuestionReportReason` |
   | Estado del reporte | `QuestionReportStatus` |
