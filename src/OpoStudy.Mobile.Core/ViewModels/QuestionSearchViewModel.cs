@@ -64,7 +64,8 @@ public sealed partial class QuestionSearchItem : ObservableObject
     public partial bool IsExpanded { get; set; }
 
     /// <summary>The statement shows at most 3 lines while collapsed and in full once expanded.</summary>
-    public int CollapsedStatementLines => IsExpanded ? -1 : 3;
+    // int.MaxValue rather than -1: on Android, -1 with TailTruncation turns the label into a single line.
+    public int CollapsedStatementLines => IsExpanded ? int.MaxValue : 3;
 
     /// <summary>Description for the screen reader: the statement and "desplegado" / "plegado".</summary>
     public string Description => QuestionSearchTexts.ItemDescription(Statement, IsExpanded);
@@ -79,7 +80,8 @@ public sealed class QuestionSearchGroup : List<QuestionSearchItem>
         : base(items)
     {
         TopicNumber = topicNumber;
-        Title = QuestionSearchTexts.GroupTitle(topicNumber, topicTitle);
+        // The content titles already start with "Tema N.", as in the topic list.
+        Title = topicTitle;
         CountText = QuestionSearchTexts.QuestionCount(Count);
     }
 

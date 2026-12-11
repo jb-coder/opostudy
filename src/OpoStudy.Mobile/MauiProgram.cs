@@ -48,6 +48,7 @@ public static class MauiProgram
         SelectFieldPlatform.Register();
         CollectionItemFocus.Register();
         PasswordEntrySemantics.Register();
+        SearchBarTouchTargets.Register();
         SelectableLabelSupport.Register();
 #endif
 

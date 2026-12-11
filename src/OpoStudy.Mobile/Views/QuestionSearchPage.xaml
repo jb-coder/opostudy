@@ -30,8 +30,7 @@
                     Text="{Binding SearchText}"
                     SearchCommand="{Binding SearchCommand}"
                     Placeholder="{x:Static search:QuestionSearchTexts.Placeholder}"
-                    MaxLength="{x:Static search:QuestionSearchTexts.MaxLength}"
-                    SemanticProperties.Description="{x:Static search:QuestionSearchTexts.SearchDescription}" />
+                    MaxLength="{x:Static search:QuestionSearchTexts.MaxLength}" />
 
                 <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
 
@@ -75,7 +74,7 @@
         </CollectionView.ItemsLayout>
         <CollectionView.GroupHeaderTemplate>
             <DataTemplate x:DataType="vm:QuestionSearchGroup">
-                <!-- One element for the reader: "Tema 3. Título, 2 preguntas", as a heading. -->
+                <!-- One element for the reader: the topic title and "2 preguntas", as a heading. -->
                 <VerticalStackLayout Padding="{StaticResource GroupHeaderPadding}">
                     <Label
                         Style="{StaticResource SubtitleLabel}"

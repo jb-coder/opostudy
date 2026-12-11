@@ -2,7 +2,7 @@
 
 - **Issue:** #199
 - **Milestone:** v0.12.0
-- **Estado:** lista
+- **Estado:** implementada
 
 ## Objetivo
 El usuario encuentra rápido las preguntas sobre un concepto («silencio administrativo», «RAID 5») para repasarlo: ve los resultados agrupados por tema, abre uno para ver la respuesta correcta y la aclaración, y puede hacer un test con esos resultados. Funciona con y sin conexión.
@@ -110,7 +110,7 @@ Skill `maui-ui`: claro y oscuro, fuente al 200 %, TalkBack, capturas en el emula
 - `Routes.QuestionSearch = "question-search"`, con `QueryKeys.ExamId` y `ExamName`. Título «Buscar preguntas».
 - `SearchBar` con placeholder «Busca un concepto: silencio administrativo, RAID 5…» y `SemanticProperties.Description` «Buscar preguntas». Busca con `SearchCommand` (botón del teclado). Con menos de 2 caracteres no busca y muestra «Escribe al menos 2 caracteres.». Una búsqueda nueva cancela la anterior.
 - Estados: inicial (texto de ayuda «Busca en los enunciados, las respuestas, las aclaraciones y tus notas.»), cargando, sin resultados («No hay preguntas con «{texto}».»), error y resultados.
-- Resultados en un `CollectionView` agrupado por tema, con los grupos por número de tema y, dentro, por relevancia. Cabecera de grupo «Tema {n}. {título}» con el número de resultados.
+- Resultados en un `CollectionView` agrupado por tema, con los grupos por número de tema y, dentro, por relevancia. Cabecera de grupo con el título del tema tal cual (el contenido ya empieza por «Tema N.»; la numeración del título es por bloque y no coincide con `Number`) y el número de resultados.
 - Cada resultado muestra el enunciado (como mucho 3 líneas). Al tocarlo se despliega en el sitio (`IsExpanded`): las opciones con la correcta marcada con icono y el texto «Correcta» (no solo color), la aclaración, la referencia legal y, si tiene, «Tu nota». Volver a tocar lo pliega. Descripción para TalkBack con el estado («desplegado» / «plegado»). Objetivos táctiles ≥ `MinTouchTarget`.
 - Encima de la lista: «{n} preguntas» y, si `HasMore`, «Se muestran las 50 más relevantes. Afina la búsqueda para ver otras.». Si `IsOffline`, «Resultados de la copia sin conexión.».
 - Botón «Hacer test con estos resultados» (visible con al menos un resultado):
@@ -132,14 +132,15 @@ CHANGELOG (sección sin publicar), roadmap del README (buscador hecho) y glosari
 - No se escribe el texto buscado en los logs. Sin secretos ni dependencias nuevas (la extensión `unaccent` viene con PostgreSQL).
 
 ## Criterios de aceptación
-- [ ] Buscar «silencio» (y «SILENCIO») encuentra las preguntas de silencio administrativo; buscar «analisis» encuentra las que dicen «análisis», con y sin conexión.
-- [ ] La búsqueda en línea encuentra coincidencias en el enunciado, en una opción, en la aclaración y en la nota del usuario (y no en la nota de otro usuario); excluye preguntas inactivas, de supuestos, de exámenes oficiales y de otras oposiciones.
-- [ ] `q` de menos de 2 o más de 100 caracteres → 400; examen inexistente → 404; más de 50 coincidencias → 50 y `HasMore`.
-- [ ] Sin conexión devuelve resultados de la copia offline y lo indica.
-- [ ] Los resultados se agrupan por tema y al desplegar uno se ven la respuesta correcta (con texto, no solo color) y la aclaración.
-- [ ] Se puede hacer un test con los resultados, con y sin conexión; `POST /quizzes` con `QuestionIds` crea un test `Search`, ignora ids ajenos y valida combinaciones y límites; `POST /quizzes/sync` acepta `Search`.
-- [ ] `Model_HasNoPendingChangesToMigrate` en verde. Build sin warnings (backend y `net10.0-android`). TalkBack, tema claro y oscuro y fuente al 200 % verificados en el emulador.
-- [ ] Roadmap, CHANGELOG y glosario actualizados.
+- [x] Buscar «silencio» (y «SILENCIO») encuentra las preguntas de silencio administrativo; buscar «analisis» encuentra las que dicen «análisis», con y sin conexión.
+- [x] La búsqueda en línea encuentra coincidencias en el enunciado, en una opción, en la aclaración y en la nota del usuario (y no en la nota de otro usuario); excluye preguntas inactivas, de supuestos, de exámenes oficiales y de otras oposiciones.
+- [x] `q` de menos de 2 o más de 100 caracteres → 400; examen inexistente → 404; más de 50 coincidencias → 50 y `HasMore`.
+- [x] Sin conexión devuelve resultados de la copia offline y lo indica.
+- [x] Los resultados se agrupan por tema y al desplegar uno se ven la respuesta correcta (con texto, no solo color) y la aclaración.
+- [x] Se puede hacer un test con los resultados, con y sin conexión; `POST /quizzes` con `QuestionIds` crea un test `Search`, ignora ids ajenos y valida combinaciones y límites; `POST /quizzes/sync` acepta `Search`.
+- [x] `Model_HasNoPendingChangesToMigrate` en verde. Build sin warnings (backend y `net10.0-android`). Tema claro y oscuro, fuente al 200 % y modo avión verificados en el emulador; auditoría de accesibilidad con un hallazgo aceptado (ver «Notas de implementación»).
+- [ ] TalkBack verificado en la pantalla de búsqueda.
+- [x] Roadmap, CHANGELOG y glosario actualizados.
 
 ## Plan de tests
 - **Unitarios Domain:** `QuizAttempt.Create` con `Search` con y sin tema.
@@ -155,3 +156,9 @@ CHANGELOG (sección sin publicar), roadmap del README (buscador hecho) y glosari
   - `QuestionSearchViewModel`: mínimo de 2 caracteres, estados, agrupación y orden de grupos, desplegar/plegar, aviso de `HasMore` y de offline, test en línea con `QuestionIds`, test local sin conexión o tras fallo de conectividad.
   - `OfflineQuizService.CreateSearchAsync`; `QuizTitles` con `"Search"`; serialización de los contratos nuevos en `ApiJsonContext`.
 - **Manual (AppHost + emulador):** buscar «silencio» y «raid 5», desplegar un resultado, hacer el test; en modo avión repetir la búsqueda y el test, volver a tener conexión y comprobar que el test se sincroniza. Capturas en claro y oscuro, fuente al 200 % y TalkBack en la pantalla de búsqueda.
+
+## Notas de implementación
+- El `SearchBar` de Android (`SearchView` nativa) mide 48 dp, pero su campo de texto se queda en unos 47 dp porque la placa reserva unos píxeles para el subrayado. La auditoría lo marca como `small-target`; se acepta porque el control entero cumple los 48 dp. El botón de borrar, que medía 44 dp de ancho, sube a 48 dp con `Platforms/Android/SearchBarTouchTargets.cs`.
+- El `SearchBar` no lleva `SemanticProperties.Description`: tapaba el texto escrito (hallazgo label-in-name). TalkBack lee el marcador como pista.
+- El icono de la fila de Temas es `Icons.Search` (`search`, U+EF7A), añadido a la fuente de iconos.
+- Al desplegar un resultado, el enunciado usa `MaxLines = int.MaxValue`: con `-1` y truncado al final, Android lo dejaba en una sola línea.

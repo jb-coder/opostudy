@@ -115,7 +115,7 @@ public sealed class QuestionSearchViewModelTests
         await SearchAsync(sut, "  silencio ");
 
         await _search.Received(1).SearchAsync(_examId, "silencio", Arg.Any<CancellationToken>());
-        sut.Groups.Select(g => g.Title).ShouldBe(["Tema 2. Título 2", "Tema 5. Título 5"]);
+        sut.Groups.Select(g => g.Title).ShouldBe(["Título 2", "Título 5"]);
         sut.Groups[0].Select(i => i.Statement).ShouldBe(["B", "D"]);
         sut.Groups[1].Select(i => i.Statement).ShouldBe(["A", "C"]);
         sut.Groups[0].CountText.ShouldBe("2 preguntas");
@@ -266,7 +266,7 @@ public sealed class QuestionSearchViewModelTests
 
         item.IsExpanded.ShouldBeTrue();
         item.Description.ShouldBe("¿Qué es?. desplegado");
-        item.CollapsedStatementLines.ShouldBe(-1);
+        item.CollapsedStatementLines.ShouldBe(int.MaxValue);
 
         sut.ToggleItemCommand.Execute(item);
 

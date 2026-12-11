@@ -27,8 +27,6 @@ public static class QuestionSearchTexts
 
     public const string Placeholder = "Busca un concepto: silencio administrativo, RAID 5…";
 
-    public const string SearchDescription = "Buscar preguntas";
-
     public const string Help = "Busca en los enunciados, las respuestas, las aclaraciones y tus notas.";
 
     public const string TooShort = "Escribe al menos 2 caracteres.";
@@ -67,8 +65,6 @@ public static class QuestionSearchTexts
         ? "1 pregunta"
         : string.Create(CultureInfo.InvariantCulture, $"{count} preguntas");
 
-    /// <summary>"Tema {n}. {title}".</summary>
-    public static string GroupTitle(int number, string title) => string.Create(CultureInfo.InvariantCulture, $"Tema {number}. {title}");
 
     /// <summary>What the screen reader says for a result: the statement and whether it is expanded.</summary>
     public static string ItemDescription(string statement, bool isExpanded) =>
