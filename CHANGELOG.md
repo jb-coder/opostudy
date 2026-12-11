@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-11
+
+Estudio más eficaz: tiempo por pregunta y ritmo, repetir tests y configuraciones guardadas, repaso espaciado con FSRS, modo tarjeta, notas personales y buscador de preguntas.
+
 ### Añadido
 
 - Tiempo por pregunta y ritmo de examen: la app mide sola cuánto tardas en cada pregunta del test (también sin conexión), del simulacro y del examen oficial, sin contar el tiempo con la app en segundo plano ni los tiempos de más de 5 minutos. Estadísticas tiene una tarjeta «Ritmo» con tu tiempo medio por pregunta frente al del examen, un veredicto a partir de 20 respuestas, el ritmo por tema y la evolución de las últimas 8 semanas. El resultado del simulacro compara tu ritmo con el del examen, proyecta cuánto tardarías en hacerlo entero, señala las 3 preguntas en las que más tardaste y muestra el tiempo de cada una en la corrección (#194).
@@ -14,6 +18,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - Modo tarjeta: repasa sin opciones. La tarjeta muestra el enunciado, la giras para ver la respuesta, la explicación, la referencia y el enlace a la fuente, y dices si la sabías. Se abre desde Temas (interruptor «Modo tarjeta», por tema, todo el temario o solo marcadas) y desde «Estudiar hoy» con los repasos pendientes. Cada tarjeta cuenta como una respuesta para el objetivo diario y la racha, da 2 XP fijos y actualiza el repaso espaciado (FSRS) como acierto o fallo, pero no crea tests ni toca falladas ni estadísticas. Las preguntas que dependen de las opciones («todas las anteriores», «la falsa»…) no salen como tarjeta. Necesita conexión (#196).
 - Notas personales: tras responder una pregunta puedes apuntar un truco, una regla o una duda (hasta 1000 caracteres, máximo 2000 notas) con «Añadir nota» / «Editar nota». La nota aparece siempre después de responder: con el feedback en el test, en todas las preguntas del resumen y del historial, y al girar la tarjeta en el modo tarjeta. «Mis notas», accesible desde Temas, lista las de la oposición y permite hacer un test con sus preguntas (modo «Preguntas con nota», que cuenta para el objetivo diario, la racha y el XP). Las notas se crean y editan también sin conexión y se sincronizan al volver la conexión (gana la última edición); tras reinstalar vuelven del servidor, y al borrar la cuenta se borran (#198).
 - Buscador de preguntas: «Buscar preguntas», en Temas, encuentra las preguntas de la oposición por un concepto («silencio administrativo», «RAID 5»…) buscando en los enunciados, las respuestas, las aclaraciones y tus notas, sin distinguir mayúsculas ni acentos. Los resultados salen agrupados por tema y cada uno se despliega en el sitio con la respuesta correcta, la aclaración, la referencia legal y tu nota. Con «Hacer test con estos resultados» creas un test (modo «Resultados de búsqueda», que cuenta para el objetivo diario, la racha y el XP). Con conexión busca el servidor (con variantes como singular y plural, frases entre comillas y «-palabra» para excluir); sin conexión, o si falla, busca en la copia descargada, que exige que cada palabra empiece como alguna de la pregunta. Muestra las 50 más relevantes (#199).
+
+### Cambiado
+
+- Icono propio de la app y pantalla de inicio animada en Android 12 o posterior (#226).
 
 ## [0.11.0] - 2026-12-10
 
@@ -261,7 +269,8 @@ Primera versión: test de la oposición de Programador/a C1 (Diputación de Mál
 - Versionado SemVer sin sufijo `-alpha` (#34).
 - Actualización de dependencias: GitHub Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-java`, `github/codeql-action`) y paquetes de Microsoft y OpenTelemetry (#3, #4, #5, #6, #8, #11).
 
-[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/jb-coder/opostudy/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/jb-coder/opostudy/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/jb-coder/opostudy/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/jb-coder/opostudy/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/jb-coder/opostudy/compare/v0.8.0...v0.9.0
