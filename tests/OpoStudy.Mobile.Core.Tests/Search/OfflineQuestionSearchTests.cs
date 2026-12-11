@@ -100,6 +100,17 @@ public sealed class OfflineQuestionSearchTests
     }
 
     [Fact]
+    public async Task SearchAsync_OneDigitNumber_IsKeptAndMatchesOnlyThatNumber()
+    {
+        var raid5 = Question("¿Qué nivel de RAID 5 usa paridad distribuida?");
+        GivenContent("v1", Topic(1, raid5, Question("El RAID 1 duplica los discos"), Question("RAID 50 combina niveles")));
+
+        var result = await _sut.SearchAsync(_examId, "RAID 5", Ct);
+
+        result!.Results.ShouldHaveSingleItem().QuestionId.ShouldBe(raid5.Id);
+    }
+
+    [Fact]
     public async Task SearchAsync_OnlyStopWords_ReturnsNoResults()
     {
         GivenContent("v1", Topic(1, Question("de la el los")));

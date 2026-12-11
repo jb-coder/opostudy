@@ -30,7 +30,7 @@ public sealed class OfflineQuestionSearch(IOfflineContentStore content, IQuestio
         }
 
         var queryWords = SearchTextNormalizer.Words(text)
-            .Where(w => w.Length >= QuestionSearchTexts.MinLength && !StopWords.Contains(w))
+            .Where(w => (w.Length >= QuestionSearchTexts.MinLength || IsNumber(w)) && !StopWords.Contains(w))
             .Distinct()
             .ToArray();
         if (queryWords.Length == 0)
@@ -60,11 +60,16 @@ public sealed class OfflineQuestionSearch(IOfflineContentStore content, IQuestio
         return new QuestionSearchResponse(results, ordered.Count > QuestionSearchTexts.MaxResults);
     }
 
+    /// <summary>
+    /// A query word matches a word it is a prefix of; a number (e.g. the "5" of "RAID 5", which is kept even with one digit)
+    /// only matches the same number, so "5" does not find "50" or "2015".
+    /// </summary>
     private static bool HasPrefix(string[] words, string prefix)
     {
+        var number = IsNumber(prefix);
         foreach (var word in words)
         {
-            if (word.StartsWith(prefix, StringComparison.Ordinal))
+            if (number ? word == prefix : word.StartsWith(prefix, StringComparison.Ordinal))
             {
                 return true;
             }
@@ -72,6 +77,8 @@ public sealed class OfflineQuestionSearch(IOfflineContentStore content, IQuestio
 
         return false;
     }
+
+    private static bool IsNumber(string word) => word.Length > 0 && word.All(char.IsAsciiDigit);
 
     private static QuestionSearchResultResponse ToResult(IndexedQuestion indexed)
     {

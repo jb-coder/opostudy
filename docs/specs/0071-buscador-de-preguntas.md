@@ -97,8 +97,8 @@ Skill `maui-ui`: claro y oscuro, fuente al 200 %, TalkBack, capturas en el emula
 **`Mobile.Core/Search`** (interfaces para testear, singletons en DI):
 - `IOfflineQuestionSearch.SearchAsync(Guid examId, string text, CancellationToken)` → `QuestionSearchResponse` (mismo contrato que la API) o `null` si no hay copia offline del examen.
   - Normalización (`SearchTextNormalizer`, pública y testeada): `FormD`, quitar `NonSpacingMark`, `ToLowerInvariant`, separar por lo que no sea letra o dígito.
-  - Palabras de la consulta: las normalizadas de 2 o más caracteres salvo una lista corta de palabras vacías en español (`de, la, el, los, las, y, o, en, a, un, una, del, al, por, para, con, que, se`). Si no queda ninguna, sin resultados.
-  - Una pregunta coincide si **cada** palabra de la consulta es prefijo de alguna palabra de su enunciado, opciones, aclaración o nota local del usuario (`IQuestionNoteStore`).
+  - Palabras de la consulta: las normalizadas de 2 o más caracteres, y los números de cualquier longitud (el «5» de «RAID 5»), salvo una lista corta de palabras vacías en español (`de, la, el, los, las, y, o, en, a, un, una, del, al, por, para, con, que, se`). Si no queda ninguna, sin resultados.
+  - Una pregunta coincide si **cada** palabra de la consulta es prefijo de alguna palabra (un número debe coincidir entero: «5» no encuentra «50») de su enunciado, opciones, aclaración o nota local del usuario (`IQuestionNoteStore`).
   - Puntuación: número de palabras de la consulta que aparecen en el enunciado; desempate por número de tema y orden en la copia. Hasta 50 y `HasMore`.
   - Cachea en memoria el índice normalizado por examen y versión de la copia; lo rehace si cambia la versión.
 - `IQuestionSearchService.SearchAsync(examId, text, ct)` → `QuestionSearchResult(QuestionSearchResponse Response, bool IsOffline)`:
