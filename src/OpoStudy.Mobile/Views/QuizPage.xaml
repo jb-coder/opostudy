@@ -91,6 +91,9 @@
                         SemanticProperties.Hint="Vuelve a cargar el test" />
                 </VerticalStackLayout>
 
+                <!-- Countdown of a practical case test (only when the case has a duration; it goes away when the test finishes) -->
+                <controls:PracticalCaseClockCard BindingContext="{Binding Clock}" IsVisible="{Binding Clock.IsAvailable}" />
+
                 <!-- Common statement of a practical case: expanded until the first answer, then collapsed -->
                 <Border IsVisible="{Binding IsPracticalCase}">
                     <VerticalStackLayout BindingContext="{Binding CaseStatement}" Spacing="{StaticResource SpaceXs}">
@@ -246,6 +249,10 @@
                             <Label Style="{StaticResource DisplayLabel}" Text="{Binding ResultText}" TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
                             <Label Style="{StaticResource HeroLabel}" FontFamily="AppBold" Text="{Binding PercentageText}" />
                             <Label Style="{StaticResource HeroLabel}" Text="{Binding ScoreText}" />
+                            <Label
+                                Style="{StaticResource HeroLabel}"
+                                Text="{Binding TimeSpentText}"
+                                IsVisible="{Binding HasTimeSpent}" />
                             <Label
                                 Style="{StaticResource HeroLabel}"
                                 Text="{Binding QuizXpText}"

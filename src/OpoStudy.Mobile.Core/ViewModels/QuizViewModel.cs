@@ -14,6 +14,7 @@ using OpoStudy.Mobile.Core.Content;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
+using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
 
@@ -143,6 +144,7 @@ public sealed partial class QuizViewModel(
     IExternalLinkOpener linkOpener,
     IAppLifecycle lifecycle,
     TimeProvider timeProvider,
+    IPracticalCaseClockStore clocks,
     IQuestionNoteStore notes,
     ILogger<QuizViewModel> logger) : OfflineAwareViewModel(offlineState, announcer), IQueryReceiver
 {
@@ -166,9 +168,14 @@ public sealed partial class QuizViewModel(
     // or another page is on top, so the time away is not counted.
     private readonly QuestionStopwatch _stopwatch = new(timeProvider);
 
+    /// <summary>The time of the whole test of a practical case (countdown included); independent of the per-question stopwatch.</summary>
+    public PracticalCaseClockViewModel Clock { get; } = new(clocks, timeProvider, dialogs, PracticalCaseTexts.TimeUpNoticeTest);
+
     private bool _questionInProgress;
 
     private bool _pageVisible = true;
+
+    private bool _appStopped;
 
     private Guid _quizId;
 
@@ -233,6 +240,13 @@ public sealed partial class QuizViewModel(
     [NotifyPropertyChangedFor(nameof(CanBookmark))]
     [NotifyPropertyChangedFor(nameof(ShowReportOnly))]
     public partial bool IsPracticalCase { get; set; }
+
+    /// <summary>The time spent on the test of a practical case, shown in the summary; <c>null</c> when it was not measured.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasTimeSpent))]
+    public partial string? TimeSpentText { get; set; }
+
+    public bool HasTimeSpent => !string.IsNullOrEmpty(TimeSpentText);
 
     /// <summary>
     /// Collapsible common statement of a practical case; <c>null</c> in any other quiz.
@@ -455,7 +469,9 @@ public sealed partial class QuizViewModel(
         notes.Changed -= OnNoteChanged;
         notes.Changed += OnNoteChanged;
         _pageVisible = true;
+        _appStopped = false;
         ResumeTimer();
+        ResumeClock();
         if (IsLoaded)
         {
             await ReloadNotesAsync(PageToken);
@@ -475,12 +491,34 @@ public sealed partial class QuizViewModel(
         lifecycle.Resumed -= OnAppResumed;
         _pageVisible = false;
         _stopwatch.Pause();
+        Clock.Pause();
+        Clock.Save();
         base.OnDisappearing();
     }
 
-    private void OnAppStopped(object? sender, EventArgs e) => _stopwatch.Pause();
+    private void OnAppStopped(object? sender, EventArgs e)
+    {
+        _appStopped = true;
+        _stopwatch.Pause();
+        Clock.Pause();
+        Clock.Save();
+    }
 
-    private void OnAppResumed(object? sender, EventArgs e) => ResumeTimer();
+    private void OnAppResumed(object? sender, EventArgs e)
+    {
+        _appStopped = false;
+        ResumeTimer();
+        ResumeClock();
+    }
+
+    /// <summary>Measures the practical case time only with the page on screen and the app in the foreground (loading may finish in the background).</summary>
+    private void ResumeClock()
+    {
+        if (_pageVisible && !_appStopped)
+        {
+            Clock.Resume();
+        }
+    }
 
     /// <summary>Continues the time of the question in progress, if the page is on screen.</summary>
     private void ResumeTimer()
@@ -539,6 +577,7 @@ public sealed partial class QuizViewModel(
 
             await LoadNotesAsync(cancellationToken);
             ShowFirstPending();
+            StartClock();
             IsLoaded = true;
             if (IsFinished)
             {
@@ -1010,6 +1049,18 @@ public sealed partial class QuizViewModel(
         }
     }
 
+    /// <summary>Starts the time of a practical case test, unless it is already finished (nothing to measure then).</summary>
+    private void StartClock()
+    {
+        if (IsFinished || _quiz?.PracticalCase is not { EstimatedMinutes: > 0 } practicalCase)
+        {
+            return;
+        }
+
+        Clock.Start(_quizId, practicalCase.EstimatedMinutes, () => _questions.Any(q => q.Feedback is not null), Announce);
+        ResumeClock();
+    }
+
     private void ApplyQuiz(QuizResponse quiz)
     {
         var firstLoad = _quiz is null;
@@ -1220,6 +1271,12 @@ public sealed partial class QuizViewModel(
         QuizXpText = IsOffline ? PendingSyncText : _quizXp > 0 ? LevelCard.QuizTotalText(_quizXp) : string.Empty;
         Progress = 1;
         ScoreText = FormatScore(_correctCount, _incorrectCount);
+        if (Clock.IsAvailable && _quiz?.PracticalCase is { } practicalCase)
+        {
+            TimeSpentText = PracticalCaseTexts.TimeSpentLine(Clock.Elapsed, practicalCase.EstimatedMinutes);
+            Clock.Close();
+        }
+
         IsFinished = true;
     }
 

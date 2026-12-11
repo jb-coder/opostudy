@@ -117,7 +117,7 @@ public sealed class PracticalCaseQuizzesEndpointsTests(ApiFactory factory)
         quiz.Mode.ShouldBe("PracticalCase");
         quiz.ExamId.ShouldBe(content.Exam.Id);
         quiz.TopicId.ShouldBeNull();
-        quiz.PracticalCase.ShouldBe(new QuizPracticalCaseResponse(testCase.Case.Id, "Test case", "COMMON-STATEMENT of the test case"));
+        quiz.PracticalCase.ShouldBe(new QuizPracticalCaseResponse(testCase.Case.Id, "Test case", "COMMON-STATEMENT of the test case", 25));
         quiz.Questions.Select(q => q.QuestionId).ShouldBe(testCase.Questions.Select(q => q.Id));
         quiz.Questions.Select(q => q.Order).ShouldBe([0, 1, 2, 3, 4]);
         quiz.Questions.ShouldAllBe(q => q.Feedback == null && !q.IsBookmarked && q.Options.Count == 4);
@@ -231,6 +231,7 @@ public sealed class PracticalCaseQuizzesEndpointsTests(ApiFactory factory)
         reloaded.ShouldNotBeNull();
         reloaded.FinishedAt.ShouldNotBeNull();
         reloaded.PracticalCase!.Statement.ShouldBe("COMMON-STATEMENT of the test case");
+        reloaded.PracticalCase.EstimatedMinutes.ShouldBe(25);
         reloaded.Questions.ShouldAllBe(q => q.Feedback != null);
     }
 

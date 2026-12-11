@@ -129,7 +129,7 @@ internal static class PracticalCasesEndpoints
         var practicalCase = await db.PracticalCases
             .AsNoTracking()
             .Where(c => c.Id == id && c.IsActive && db.Exams.Any(e => e.Id == c.ExamId && e.IsActive))
-            .Select(c => new { c.Id, c.ExamId, c.Title, c.Statement, c.Format })
+            .Select(c => new { c.Id, c.ExamId, c.Title, c.Statement, c.Format, c.EstimatedMinutes })
             .FirstOrDefaultAsync(cancellationToken);
         if (practicalCase is null)
         {
@@ -162,7 +162,7 @@ internal static class PracticalCasesEndpoints
             attempt,
             questions,
             [],
-            new QuizPracticalCaseResponse(practicalCase.Id, practicalCase.Title, practicalCase.Statement));
+            new QuizPracticalCaseResponse(practicalCase.Id, practicalCase.Title, practicalCase.Statement, practicalCase.EstimatedMinutes));
         return TypedResults.Created($"/api/v1/quizzes/{attempt.Id}", response);
     }
 }

@@ -62,6 +62,10 @@ public sealed partial class GradingViewModel(
     [ObservableProperty]
     public partial string? ScoreText { get; set; }
 
+    /// <summary>"Tiempo empleado: 1 h 12 min de 90 min"; <c>null</c> when the time was not reported.</summary>
+    [ObservableProperty]
+    public partial string? TimeSpentText { get; set; }
+
     /// <summary>General comment of the corrector.</summary>
     [ObservableProperty]
     public partial string? FeedbackText { get; set; }
@@ -98,6 +102,8 @@ public sealed partial class GradingViewModel(
     public bool HasXp => !string.IsNullOrEmpty(XpText);
 
     public bool HasScore => !string.IsNullOrEmpty(ScoreText);
+
+    public bool HasTimeSpent => !string.IsNullOrEmpty(TimeSpentText);
 
     public bool HasConnectionNotice => !string.IsNullOrEmpty(ConnectionNotice);
 
@@ -263,6 +269,9 @@ public sealed partial class GradingViewModel(
         OnPropertyChanged(nameof(ScoreProgress));
 
         ScoreText = IsCompleted ? PracticalCaseTexts.Score(grading.Score, grading.MaxPoints) : null;
+        TimeSpentText = IsCompleted && grading.TimeSpentSeconds is { } seconds
+            ? PracticalCaseTexts.TimeSpentLine(TimeSpan.FromSeconds(seconds), grading.EstimatedMinutes)
+            : null;
         FeedbackText = IsCompleted ? grading.Feedback : null;
         XpText = IsCompleted && grading.XpEarned is { } xp ? PracticalCaseTexts.Xp(xp) : null;
         MetDailyGoal = IsCompleted && grading.MetDailyGoal;
@@ -296,6 +305,8 @@ public sealed partial class GradingViewModel(
     partial void OnXpTextChanged(string? value) => OnPropertyChanged(nameof(HasXp));
 
     partial void OnScoreTextChanged(string? value) => OnPropertyChanged(nameof(HasScore));
+
+    partial void OnTimeSpentTextChanged(string? value) => OnPropertyChanged(nameof(HasTimeSpent));
 
     partial void OnConnectionNoticeChanged(string? value) => OnPropertyChanged(nameof(HasConnectionNotice));
 

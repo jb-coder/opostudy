@@ -44,7 +44,7 @@ public sealed class PracticalCaseViewModelTests
     private PracticalCaseViewModel CreateSut()
     {
         var sut = new PracticalCaseViewModel(
-            _api, _navigation, _dialogs, _drafts, _offline.State, _time, _announcer, NullLogger<PracticalCaseViewModel>.Instance);
+            _api, _navigation, _dialogs, _drafts, Substitute.For<IPracticalCaseClockStore>(), new FakeAppLifecycle(), _offline.State, _time, _announcer, NullLogger<PracticalCaseViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = PracticalCaseTestData.CaseId });
         return sut;
     }

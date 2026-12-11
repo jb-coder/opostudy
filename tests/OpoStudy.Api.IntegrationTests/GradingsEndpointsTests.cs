@@ -127,6 +127,66 @@ public sealed class GradingsEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task SubmitGrading_WithTimeSpent_StoresItAndReturnsItInTheResponseAndOnGet()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+
+        var submitted = await SubmitOkAsync(client, content.PracticalCases.CaseA.Id, new SubmitGradingRequest(["a", "b"], 4320));
+
+        submitted.TimeSpentSeconds.ShouldBe(4320);
+        var detail = await client.GetFromJsonAsync<GradingResponse>(DetailUri(submitted.Id), Ct);
+        detail!.TimeSpentSeconds.ShouldBe(4320);
+    }
+
+    [Fact]
+    public async Task SubmitGrading_WithoutTimeSpent_StoresNull()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+
+        var submitted = await SubmitOkAsync(client, content.PracticalCases.CaseA.Id);
+
+        submitted.TimeSpentSeconds.ShouldBeNull();
+        (await client.GetFromJsonAsync<GradingResponse>(DetailUri(submitted.Id), Ct))!.TimeSpentSeconds.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task SubmitGrading_WithTimeSpentAboveTheCap_StoresNull()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+
+        var submitted = await SubmitOkAsync(client, content.PracticalCases.CaseA.Id, new SubmitGradingRequest(["a", "b"], 24 * 3600 + 1));
+
+        submitted.TimeSpentSeconds.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task SubmitGrading_WithNegativeTimeSpent_Returns400OnTimeSpentSeconds()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+
+        var response = await client.PostAsJsonAsync(SubmitUri(content.PracticalCases.CaseA.Id), new SubmitGradingRequest(["a", "b"], -1), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await response.Content.ReadAsStringAsync(Ct)).ShouldContain("timeSpentSeconds");
+    }
+
+    [Fact]
+    public async Task SubmitGrading_ReturnsTheEstimatedMinutesOfTheCase()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        using var client = factory.CreateClientFor(NewUid());
+
+        var submitted = await SubmitOkAsync(client, content.PracticalCases.CaseA.Id);
+
+        submitted.EstimatedMinutes.ShouldBe(30);
+        (await client.GetFromJsonAsync<GradingResponse>(DetailUri(submitted.Id), Ct))!.EstimatedMinutes.ShouldBe(30);
+    }
+
+    [Fact]
     public async Task SubmitGrading_StoresACopyOfTheRubric()
     {
         var content = await ContentSeeder.SeedAsync(factory.Services);

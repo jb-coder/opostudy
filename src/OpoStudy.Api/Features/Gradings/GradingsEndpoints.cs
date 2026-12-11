@@ -49,7 +49,9 @@ internal static class GradingsEndpoints
         return api;
     }
 
-    private static async Task<Results<Accepted<GradingResponse>, ProblemHttpResult>> SubmitGrading(
+    /// <param name="id">Id of the practical case.</param>
+    /// <param name="request">The answers and, optionally, <c>TimeSpentSeconds</c> (negative is a 400; above 24 h it is stored as null).</param>
+    private static async Task<Results<Accepted<GradingResponse>, ProblemHttpResult, ValidationProblem>> SubmitGrading(
         Guid id,
         SubmitGradingRequest request,
         CurrentUserService currentUser,
@@ -61,6 +63,14 @@ internal static class GradingsEndpoints
         if (request.Answers is null || request.Answers.Count > Limits.MaxCaseParts)
         {
             return DomainErrors.Problem(DomainErrors.GradingInvalidAnswerCount);
+        }
+
+        if (request.TimeSpentSeconds is < 0)
+        {
+            return TypedResults.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["timeSpentSeconds"] = ["El tiempo empleado no puede ser negativo."],
+            });
         }
 
         var user = await currentUser.GetOrCreateAsync(cancellationToken);
@@ -95,7 +105,7 @@ internal static class GradingsEndpoints
 
         // The domain validates the answers. If another request created a grading in progress meanwhile, the partial
         // unique index rejects this insert and the exception handler answers 409.
-        var grading = Grading.Submit(userId, practicalCase, request.Answers, now);
+        var grading = Grading.Submit(userId, practicalCase, request.Answers, now, request.TimeSpentSeconds);
         db.Gradings.Add(grading);
         await db.SaveChangesAsync(cancellationToken);
 
@@ -243,6 +253,8 @@ internal static class GradingsEndpoints
             grading.FailureCode,
             answers,
             completed ? grading.XpEarned : null,
-            completed && grading.MetDailyGoal);
+            completed && grading.MetDailyGoal,
+            grading.TimeSpentSeconds,
+            practicalCase.EstimatedMinutes);
     }
 }
