@@ -55,7 +55,7 @@ Sin cambios.
 **Animación de entrada (Android 12+, ≤ 1000 ms):**
 1. El anillo se dibuja de 0 a su longitud final (`trimPathEnd`), ~500 ms, `fast_out_slow_in`.
 2. La ✓ se dibuja después (`trimPathEnd`), ~300 ms, con un leve rebote de escala (1,0 → 1,08 → 1,0) al terminar.
-El último fotograma es la marca completa: si el sistema corta la animación o «Quitar animaciones» está activo, se ve la marca entera, nunca a medias.
+El último fotograma y los valores estáticos del vector son la marca completa: con «Quitar animaciones» activo (o si la animación no llega a arrancar) se ve la marca entera. Si la app está lista antes de que acabe, el splash se retira en el fotograma en que esté: no se alarga para completarla.
 
 **Animación de salida (Android 12+):** en `MainActivity`, `SplashScreen.SetOnExitAnimationListener` (API 31+, sin AndroidX core-splashscreen) desvanece la vista del splash (alfa 1 → 0, ~200 ms) y la quita al terminar. Si `Motion.AnimationsEnabled` es falso, se quita sin animar. La duración, como constante en `Motion` (`SplashExitMilliseconds`). El splash no se alarga artificialmente: se va en cuanto la app está lista.
 
