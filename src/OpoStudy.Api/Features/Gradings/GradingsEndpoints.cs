@@ -100,7 +100,8 @@ internal static class GradingsEndpoints
         var caseId = practicalCase.Id;
         var completed = await db.Gradings
             .AsNoTracking()
-            .Where(g => g.UserId == userId && g.PracticalCaseId == caseId && g.Status == GradingStatus.Completed)
+            // A completed grading always has CompletedAt; the filter only keeps a NULL from sorting first (PostgreSQL DESC puts NULLs first).
+            .Where(g => g.UserId == userId && g.PracticalCaseId == caseId && g.Status == GradingStatus.Completed && g.CompletedAt != null)
             .OrderByDescending(g => g.CompletedAt)
             .ToListAsync(cancellationToken);
         if (completed.Any(g => GradingAnswers.AreSame([.. g.Answers.Select(a => a.Text)], request.Answers)))
