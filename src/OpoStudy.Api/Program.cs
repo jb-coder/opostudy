@@ -40,6 +40,10 @@ builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<A
 builder.Services.AddOptions<AppVersionOptions>()
     .Bind(builder.Configuration.GetSection(AppVersionOptions.SectionName))
     .ValidateOnStart();
+builder.Services.AddOptions<FlashcardsOptions>()
+    .Bind(builder.Configuration.GetSection(FlashcardsOptions.SectionName))
+    .Validate(o => o.ScanBatchSize > 0 && o.MaxScanPasses > 0, "Flashcards scan batch size and passes must be positive.")
+    .ValidateOnStart();
 builder.Services.AddHttpContextAccessor();
 builder.Services.TryAddSingleton(TimeProvider.System);
 builder.Services.AddScoped<CurrentUserService>();

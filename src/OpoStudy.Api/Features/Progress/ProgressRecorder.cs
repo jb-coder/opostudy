@@ -24,6 +24,8 @@ internal sealed class ProgressRecorder(OpoStudyDbContext db, ProgressTracker tra
     /// It also updates the spaced review schedule (FSRS) of <paramref name="questionId"/> from the correctness and the <paramref name="confidence"/>, unless <paramref name="scheduleReview"/> is false
     /// (the questions of a practical case are not part of the spaced review).
     /// If <paramref name="xpOverride"/> is set it replaces the XP of the answer (the goal bonus is still added), e.g. the fixed XP of a flashcard.
+    /// If <paramref name="countOncePerDay"/> is set, only the first answer of the question each day counts: a later one updates the schedule but grants no XP and does not count for the daily goal.
+    /// "Already answered today" is read from the schedule (<see cref="ReviewSchedule.LastReviewedOn"/>), so a question answered in a quiz today also counts as answered.
     /// </summary>
     public async Task<AnswerProgress> RecordAnswerAsync(
         User user,
@@ -33,7 +35,8 @@ internal sealed class ProgressRecorder(OpoStudyDbContext db, ProgressTracker tra
         AnswerConfidence? confidence,
         CancellationToken cancellationToken,
         bool scheduleReview = true,
-        int? xpOverride = null)
+        int? xpOverride = null,
+        bool countOncePerDay = false)
     {
         ArgumentNullException.ThrowIfNull(user);
 
@@ -41,26 +44,35 @@ internal sealed class ProgressRecorder(OpoStudyDbContext db, ProgressTracker tra
         await SettleStreakAsync(user, today, now, cancellationToken);
         var activity = await tracker.GetOrStartActivityAsync(user, today, cancellationToken);
 
+        // FindAsync also finds schedules already tracked in this request (e.g. two answers of one sync).
+        var schedule = scheduleReview || countOncePerDay
+            ? await db.ReviewSchedules.FindAsync([user.Id, questionId], cancellationToken)
+            : null;
+        var alreadyCounted = countOncePerDay && schedule is not null && schedule.LastReviewedOn >= today;
+
         var levelBefore = user.Level;
-        var goalMetNow = activity.RegisterAnswer(now);
+        var goalMetNow = false;
         var bonus = 0;
-        if (goalMetNow)
+        var gained = 0;
+        if (!alreadyCounted)
         {
-            user.Streak.RegisterGoalMet(today);
-            // A late answer for an already settled day: RegisterGoalMet ignores it and CurrentAt can be 0.
-            bonus = XpRules.ForGoalMet(Math.Max(1, user.Streak.CurrentAt(today)));
+            goalMetNow = activity.RegisterAnswer(now);
+            if (goalMetNow)
+            {
+                user.Streak.RegisterGoalMet(today);
+                // A late answer for an already settled day: RegisterGoalMet ignores it and CurrentAt can be 0.
+                bonus = XpRules.ForGoalMet(Math.Max(1, user.Streak.CurrentAt(today)));
+            }
+
+            // Every XP change also touches today's activity (xmin concurrency token), so concurrent answers cannot lose XP.
+            gained = (xpOverride ?? XpRules.ForAnswer(isCorrect)) + bonus;
+            user.GainXp(gained);
+            activity.AddXp(gained);
         }
 
-        // Every XP change also touches today's activity (xmin concurrency token), so concurrent answers cannot lose XP.
-        var gained = (xpOverride ?? XpRules.ForAnswer(isCorrect)) + bonus;
-        user.GainXp(gained);
-        activity.AddXp(gained);
-
-        // FindAsync also finds schedules already tracked in this request (e.g. two answers of one sync).
         if (scheduleReview)
         {
             var rating = ReviewRatings.From(isCorrect, confidence);
-            var schedule = await db.ReviewSchedules.FindAsync([user.Id, questionId], cancellationToken);
             if (schedule is null)
             {
                 db.ReviewSchedules.Add(ReviewSchedule.Start(user.Id, questionId, rating, today, now, user.DesiredRetention));
