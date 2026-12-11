@@ -13,6 +13,7 @@ using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Reminders;
+using OpoStudy.Mobile.Core.Widgets;
 using OpoStudy.Mobile.Core.Search;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.Updates;
@@ -93,6 +94,13 @@ public static class MauiProgram
 #else
         services.AddSingleton<IReminderScheduler, NullReminderScheduler>();
 #endif
+#if ANDROID
+        services.AddSingleton<IStudyWidgetUpdater, Platforms.Android.Widgets.AndroidStudyWidgetUpdater>();
+#else
+        services.AddSingleton<IStudyWidgetUpdater, NullStudyWidgetUpdater>();
+#endif
+        services.AddSingleton<StudyWidgetService>();
+        services.AddSingleton<LaunchActionQueue>();
         services.AddSingleton<ReminderService>();
         services.AddTransient<AuthHeaderHandler>();
 #if ANDROID

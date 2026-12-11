@@ -78,7 +78,7 @@ public sealed class SettingsViewModelTests
             _navigation,
             _auth,
             _dialogs,
-            new ReminderService(_reminderStore, _scheduler, _time),
+            ReminderTestSupport.CreateService(_reminderStore, _scheduler, _time),
             new CrashReportingService(_crashReporter, new PreferencesCrashReportSettings(_preferences)),
             _selectedExams,
             _offline.Quizzes,

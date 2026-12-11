@@ -22,6 +22,7 @@ using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.StudyPlans;
 using OpoStudy.Mobile.Core.Updates;
+using OpoStudy.Mobile.Core.Widgets;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
@@ -34,6 +35,8 @@ public sealed partial class HomeViewModel(
     IDialogService dialogs,
     TimeProvider time,
     ReminderService reminders,
+    StudyWidgetService widget,
+    LaunchActionQueue launchActions,
     IOfflineQuizService offlineQuizzes,
     IOfflineSynchronizer synchronizer,
     OfflineState offlineState,
@@ -191,6 +194,21 @@ public sealed partial class HomeViewModel(
     public bool HasKeepStreakText => KeepStreakText.Length > 0;
 
     public override async Task OnAppearingAsync()
+    {
+        await LoadOnAppearingAsync();
+
+        // A tap on the home screen widget asks for the daily session once Home has loaded; any other case drops it.
+        if (launchActions.TryTake(out var action)
+            && action == LaunchAction.DailySession
+            && auth.UserId is not null
+            && HasSelectedExam
+            && StartDailySessionCommand.CanExecute(null))
+        {
+            await StartDailySessionCommand.ExecuteAsync(null);
+        }
+    }
+
+    private async Task LoadOnAppearingAsync()
     {
         ListenToOfflineState();
         ShowUpdateNotice = updates.ShouldShowUpdateNotice;
@@ -785,6 +803,11 @@ public sealed partial class HomeViewModel(
         DailySessionCountText = visible ? DailySessionTexts.QuestionCount(session!.QuestionCount) : string.Empty;
         DailySessionBreakdownText = visible ? DailySessionTexts.Breakdown(session!) : string.Empty;
         DailySessionDescription = visible ? DailySessionTexts.Description(session!) : string.Empty;
+        if (session is not null)
+        {
+            widget.SaveDueReviews(session.DueCount);
+        }
+
         IsDailySessionGoalMet = visible && session!.GoalMetToday;
         DailySessionDueCount = visible ? session!.DueCount : 0;
         if (!visible)

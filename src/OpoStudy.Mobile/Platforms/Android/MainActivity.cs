@@ -1,4 +1,5 @@
 using Android.App;
+using Android.Content;
 using Android.Content.PM;
 using Android.Content.Res;
 using Android.OS;
@@ -10,6 +11,13 @@ using System.Runtime.Versioning;
 using AndroidX.Core.View;
 
 using Google.Android.Material.AppBar;
+
+using Microsoft.Extensions.DependencyInjection;
+
+using OpoStudy.Mobile.Core.Auth;
+using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.ViewModels;
+using OpoStudy.Mobile.Platforms.Android.Widgets;
 
 namespace OpoStudy.Mobile;
 
@@ -24,6 +32,7 @@ public class MainActivity : MauiAppCompatActivity
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        HandleLaunchIntent(Intent, isNewIntent: false);
         if (OperatingSystem.IsAndroidVersionAtLeast(31))
         {
             SplashScreen.SetOnExitAnimationListener(new SplashExitListener());
@@ -35,6 +44,68 @@ public class MainActivity : MauiAppCompatActivity
         {
             observer.GlobalLayout += OnGlobalLayout;
         }
+    }
+
+    protected override void OnNewIntent(Intent? intent)
+    {
+        base.OnNewIntent(intent);
+        HandleLaunchIntent(intent, isNewIntent: true);
+    }
+
+    /// <summary>
+    /// Reads the widget tap. On a cold start Startup and Home consume the action; with the app open Home is shown only when
+    /// nothing is stacked above it, so a quiz in progress is never abandoned.
+    /// </summary>
+    private static void HandleLaunchIntent(Intent? intent, bool isNewIntent)
+    {
+        if (intent?.GetStringExtra(StudyWidgetProvider.LaunchExtra) is not { } value)
+        {
+            return;
+        }
+
+        intent.RemoveExtra(StudyWidgetProvider.LaunchExtra);
+        if (value != StudyWidgetProvider.DailySessionValue
+            || IPlatformApplication.Current?.Services.GetService<LaunchActionQueue>() is not { } queue)
+        {
+            return;
+        }
+
+        queue.Request(LaunchAction.DailySession);
+
+        // After a process death Android recreates the activity and then delivers the widget intent here while Startup is
+        // still restoring the session: Startup then opens Home, which takes the pending action.
+        if (!isNewIntent
+            || Shell.Current is not { } shell
+            || shell.CurrentPage?.BindingContext is StartupViewModel
+            || IPlatformApplication.Current?.Services.GetService<IAuthService>() is not { IsSignedIn: true })
+        {
+            return;
+        }
+
+        if (shell.Navigation.NavigationStack.Count > 1)
+        {
+            queue.TryTake(out _);
+            return;
+        }
+
+        MainThread.BeginInvokeOnMainThread(async () =>
+        {
+            try
+            {
+                // Navigating to the route already shown does not raise OnAppearing, so Home is asked to run the action itself.
+                if (Shell.Current.CurrentPage?.BindingContext is HomeViewModel home)
+                {
+                    await home.OnAppearingAsync();
+                    return;
+                }
+
+                await Shell.Current.GoToAsync(Routes.Root(Routes.Home));
+            }
+            catch (Exception)
+            {
+                queue.TryTake(out _);
+            }
+        });
     }
 
     protected override void OnDestroy()

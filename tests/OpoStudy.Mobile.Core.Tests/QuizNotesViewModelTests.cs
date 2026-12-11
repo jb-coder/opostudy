@@ -35,6 +35,7 @@ public sealed class QuizNotesViewModelTests
             Substitute.For<IDialogService>(),
             Substitute.For<IScreenReaderAnnouncer>(),
             ReminderTestSupport.CreateService(new FakeReminderStore()),
+            ReminderTestSupport.CreateWidget(),
             _offline.Quizzes,
             _offline.Synchronizer,
             _offline.State,

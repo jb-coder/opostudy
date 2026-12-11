@@ -44,6 +44,7 @@ public sealed class PracticalCaseQuizClockViewModelTests
     {
         var sut = new QuizViewModel(
             _api, Substitute.For<INavigationService>(), Substitute.For<IDialogService>(), _announcer, ReminderTestSupport.CreateService(_reminderStore),
+ReminderTestSupport.CreateWidget(),
             _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), _lifecycle, _time, _clocks,
             Substitute.For<IQuestionNoteStore>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Supuesto padrón" });

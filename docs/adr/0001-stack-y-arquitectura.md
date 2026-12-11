@@ -133,6 +133,7 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | XP disponible (para gastar) | `SpendableXp` |
   | Protector de racha | `StreakFreeze` |
   | Recordatorio diario | `DailyReminder` |
+  | Widget de estudio | `StudyWidget` |
   | Pregunta fallada (pendiente de repaso) | `Mistake` |
   | Repaso (de falladas) | `Review` |
   | Contenido offline (paquete descargado de una oposición) | `OfflineContent` |

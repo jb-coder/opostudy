@@ -23,6 +23,7 @@ using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
+using OpoStudy.Mobile.Core.Widgets;
 using OpoStudy.Mobile.Core.Updates;
 using OpoStudy.Mobile.Core.ViewModels;
 
@@ -373,8 +374,16 @@ public sealed class HomeViewModelTests
 
     private readonly IExternalLinkOpener _linkOpener = Substitute.For<IExternalLinkOpener>();
 
+    private readonly IStudyWidgetUpdater _widgetUpdater = Substitute.For<IStudyWidgetUpdater>();
+
+    private readonly FakePreferencesStore _preferences = new();
+
+    private StudyWidgetService _widget => ReminderTestSupport.CreateWidget(_reminderStore, _preferences, _widgetUpdater, _time);
+
+    private LaunchActionQueue _launchActions { get; } = new(TimeProvider.System);
+
     private HomeViewModel CreateSut() =>
-        new(_api, _navigation, _auth, _selectedExams, _dialogs, _time, new ReminderService(_reminderStore, _scheduler, _time), _offline.Quizzes, _offline.Synchronizer, _offline.State, _announcer, _updates, _linkOpener, NullLogger<HomeViewModel>.Instance);
+        new(_api, _navigation, _auth, _selectedExams, _dialogs, _time, new ReminderService(_reminderStore, _scheduler, _time, _widget), _widget, _launchActions, _offline.Quizzes, _offline.Synchronizer, _offline.State, _announcer, _updates, _linkOpener, NullLogger<HomeViewModel>.Instance);
 
     [Fact]
     public async Task OnAppearingAsync_UpdateRecommended_ShowsNoticeWithLatestVersion()
@@ -715,6 +724,46 @@ public sealed class HomeViewModelTests
         sut.DailySessionBreakdownText.ShouldBe("12 repasos · 5 falladas · 8 nuevas · 3 de refuerzo");
         sut.DailySessionDescription.ShouldBe("Estudiar hoy: 28 preguntas. 12 repasos, 5 falladas, 8 nuevas y 3 de refuerzo.");
         sut.IsDailySessionGoalMet.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task RefreshCommand_DailySession_SavesDueReviewsForTheWidget()
+    {
+        GivenSession(Session(due: 12, mistakes: 5));
+
+        await LoadedAsync();
+
+        _preferences.Values["widget.due-reviews"].ShouldContain("\"Count\":12");
+        _widgetUpdater.Received().RequestUpdate();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_PendingDailySessionAction_StartsTheSession()
+    {
+        GivenSession(Session(due: 2));
+        _api.CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>()).Returns(NewQuiz(Guid.NewGuid()));
+        _launchActions.Request(LaunchAction.DailySession);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        await _api.Received(1).CreateDailySessionAsync(ExamA, Arg.Any<CancellationToken>());
+        _launchActions.TryTake(out _).ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_PendingActionWithoutSelectedExam_DoesNotStartAndConsumesIt()
+    {
+        _auth.UserId.Returns("u1");
+        _selectedExams.Find("u1").Returns((SelectedExam?)null);
+        _api.GetVersionAsync(Arg.Any<CancellationToken>()).Returns(new VersionResponse("0.1.0"));
+        _launchActions.Request(LaunchAction.DailySession);
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        await _api.DidNotReceive().CreateDailySessionAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+        _launchActions.TryTake(out _).ShouldBeFalse();
     }
 
     [Fact]
