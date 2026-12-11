@@ -17,6 +17,11 @@ public sealed class OfflineQuizException : Exception
     /// <summary>The same text as the API's <c>quiz.no_unseen_questions</c>.</summary>
     public const string NoUnseenQuestions = "Ya has respondido todas las preguntas de los temas elegidos.";
 
+    public const string RetakeQuestionsNotCached = "Las preguntas de este test no están en el contenido descargado.";
+
+    /// <summary>The same text as the API's <c>quiz.no_notes</c>.</summary>
+    public const string NoNotesAvailable = "No tienes preguntas con nota aquí.";
+
     public OfflineQuizException(string message)
         : base(message)
     {

@@ -15,6 +15,7 @@ public static class Routes
     public const string Topics = "topics";
     public const string CustomQuiz = "custom-quiz";
     public const string Quiz = "quiz";
+    public const string Flashcards = "flashcards";
     public const string QuizHistory = "quiz-history";
     public const string PracticalCases = "practical-cases";
     public const string PracticalCase = "practical-case";
@@ -24,6 +25,9 @@ public static class Routes
     public const string ExamDate = "exam-date";
     public const string MockExams = "mock-exams";
     public const string MockExam = "mock-exam";
+    public const string NoteEditor = "note-editor";
+    public const string QuestionNotes = "question-notes";
+    public const string QuestionSearch = "question-search";
 
     /// <summary>Relative route that pops the current page.</summary>
     public const string Back = "..";

@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
+using OpoStudy.Mobile.Services;
+
 namespace OpoStudy.Mobile;
 
 public partial class App : Application
@@ -14,6 +16,8 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(_services.GetRequiredService<AppShell>());
+        var window = new Window(_services.GetRequiredService<AppShell>());
+        _services.GetRequiredService<MauiAppLifecycle>().Attach(window);
+        return window;
     }
 }

@@ -25,6 +25,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.Topics, typeof(TopicsPage));
         Routing.RegisterRoute(Routes.CustomQuiz, typeof(CustomQuizPage));
         Routing.RegisterRoute(Routes.Quiz, typeof(QuizPage));
+        Routing.RegisterRoute(Routes.Flashcards, typeof(FlashcardsPage));
         Routing.RegisterRoute(Routes.QuizHistory, typeof(QuizHistoryPage));
         Routing.RegisterRoute(Routes.PracticalCases, typeof(PracticalCasesPage));
         Routing.RegisterRoute(Routes.PracticalCase, typeof(PracticalCasePage));
@@ -33,6 +34,9 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.ExamDate, typeof(ExamDatePage));
         Routing.RegisterRoute(Routes.MockExams, typeof(MockExamsPage));
         Routing.RegisterRoute(Routes.MockExam, typeof(MockExamPage));
+        Routing.RegisterRoute(Routes.NoteEditor, typeof(NoteEditorPage));
+        Routing.RegisterRoute(Routes.QuestionNotes, typeof(QuestionNotesPage));
+        Routing.RegisterRoute(Routes.QuestionSearch, typeof(QuestionSearchPage));
 #if DEBUG
         Routing.RegisterRoute(Routes.StyleGuide, typeof(StyleGuidePage));
 #endif

@@ -12,6 +12,7 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Diagnostics;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Services;
@@ -28,6 +29,7 @@ public sealed partial class SettingsViewModel(
     CrashReportingService crashReporting,
     ISelectedExamStore selectedExams,
     IOfflineQuizService offlineQuizzes,
+    IQuestionNoteStore questionNotes,
     IAppInfoProvider appInfo,
     TimeProvider time,
     IScreenReaderAnnouncer announcer,
@@ -112,6 +114,15 @@ public sealed partial class SettingsViewModel(
 
     public bool HasMemberSince => MemberSinceText.Length > 0;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDesiredRetention), nameof(DesiredRetentionDescription))]
+    public partial string DesiredRetentionText { get; set; } = string.Empty;
+
+    public bool HasDesiredRetention => DesiredRetentionText.Length > 0;
+
+    /// <summary>What the screen reader says for the retention row.</summary>
+    public string DesiredRetentionDescription => HasDesiredRetention ? $"Retención objetivo: {DesiredRetentionText}" : "Retención objetivo";
+
     private static readonly CultureInfo SpanishCulture = CultureInfo.GetCultureInfo("es-ES");
 
     public string VersionText => $"Versión {appInfo.Version} ({appInfo.Build})";
@@ -174,6 +185,7 @@ public sealed partial class SettingsViewModel(
 
         DailyGoalText = string.Empty;
         MemberSinceText = string.Empty;
+        DesiredRetentionText = string.Empty;
         ReminderNotice = string.Empty;
         ErrorMessage = null;
         HasLoadError = false;
@@ -211,7 +223,7 @@ public sealed partial class SettingsViewModel(
             await Task.WhenAll(
                 LoadExamsAsync(cancellationToken),
                 LoadDailyGoalAsync(cancellationToken),
-                LoadMemberSinceAsync(cancellationToken));
+                LoadProfileAsync(cancellationToken));
             HasNoExams = !HasLoadError && Exams.Count == 0;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -232,6 +244,7 @@ public sealed partial class SettingsViewModel(
     {
         RefreshCommand.NotifyCanExecuteChanged();
         ChangeDailyGoalCommand.NotifyCanExecuteChanged();
+        ChangeDesiredRetentionCommand.NotifyCanExecuteChanged();
         SignOutCommand.NotifyCanExecuteChanged();
         DeleteAccountCommand.NotifyCanExecuteChanged();
     }
@@ -290,14 +303,15 @@ public sealed partial class SettingsViewModel(
         }
     }
 
-    /// <summary>Failures are only logged: the line stays hidden and the rest of the screen works.</summary>
-    private async Task LoadMemberSinceAsync(CancellationToken cancellationToken)
+    /// <summary>Failures are only logged: the member-since line and the retention row stay hidden and the rest of the screen works.</summary>
+    private async Task LoadProfileAsync(CancellationToken cancellationToken)
     {
         try
         {
             var me = await api.GetMeAsync(cancellationToken);
             var since = TimeZoneInfo.ConvertTime(me.CreatedAt, time.LocalTimeZone).ToString("d 'de' MMMM 'de' yyyy", SpanishCulture);
             MemberSinceText = $"Miembro desde {since}";
+            DesiredRetentionText = DesiredRetentionChoices.Label(me.DesiredRetentionPercent);
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
@@ -339,6 +353,36 @@ public sealed partial class SettingsViewModel(
         catch (Exception ex)
         {
             LogGoalChangeFailed(ex, ex.GetType().FullName);
+            ErrorMessage = ApiErrorMessages.From(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(IsNotBusy))]
+    private async Task ChangeDesiredRetentionAsync(CancellationToken cancellationToken)
+    {
+        var choice = await dialogs.ChooseAsync(
+            "Retención objetivo",
+            "Cancelar",
+            [.. DesiredRetentionChoices.Values.Select(DesiredRetentionChoices.OptionLabel)]);
+        if (DesiredRetentionChoices.FromOptionLabel(choice) is not { } percent)
+        {
+            return;
+        }
+
+        IsBusy = true;
+        ErrorMessage = null;
+        try
+        {
+            await api.UpdateDesiredRetentionAsync(new UpdateDesiredRetentionRequest(percent), cancellationToken);
+            DesiredRetentionText = DesiredRetentionChoices.Label(percent);
+        }
+        catch (Exception ex)
+        {
+            LogRetentionChangeFailed(ex, ex.GetType().FullName);
             ErrorMessage = ApiErrorMessages.From(ex);
         }
         finally
@@ -496,7 +540,7 @@ public sealed partial class SettingsViewModel(
         }
     }
 
-    /// <summary>Deletes the offline queue of the deleted account. A failure is only logged: the account is already gone.</summary>
+    /// <summary>Deletes the offline queue and the notes of the deleted account. A failure is only logged: the account is already gone.</summary>
     private async Task DeleteLocalDataAsync(string? userId)
     {
         if (userId is null)
@@ -507,6 +551,15 @@ public sealed partial class SettingsViewModel(
         try
         {
             await offlineQuizzes.DeleteUserDataAsync(userId);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogLocalDataFailed(ex, ex.GetType().FullName);
+        }
+
+        try
+        {
+            await questionNotes.DeleteUserDataAsync(userId);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -525,6 +578,9 @@ public sealed partial class SettingsViewModel(
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not load the daily goal ({ExceptionType})")]
     private partial void LogStreakFailed(Exception exception, string? exceptionType);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not change the desired retention ({ExceptionType})")]
+    private partial void LogRetentionChangeFailed(Exception exception, string? exceptionType);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Could not change the daily goal ({ExceptionType})")]
     private partial void LogGoalChangeFailed(Exception exception, string? exceptionType);

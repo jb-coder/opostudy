@@ -28,6 +28,7 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
     private static readonly Uri SyncUri = new("/api/v1/quizzes/sync", UriKind.Relative);
     private static readonly Uri MeUri = new("/api/v1/me", UriKind.Relative);
     private static readonly Uri ZoneUri = new("/api/v1/me/time-zone", UriKind.Relative);
+    private static readonly Uri RetentionUri = new("/api/v1/me/desired-retention", UriKind.Relative);
     private static readonly Uri MockExamsUri = new("/api/v1/mock-exams", UriKind.Relative);
 
     // 11:00 in Madrid (UTC+1 in January).
@@ -41,7 +42,7 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
     // ---- Schedule recording ----
 
     [Fact]
-    public async Task SubmitAnswer_CorrectFirstTime_SchedulesBox1InTwoDays()
+    public async Task SubmitAnswer_CorrectFirstTime_SchedulesFsrsInitialStateInTwoDays()
     {
         var (app, time, content, client, userId) = await StartAsync();
         await using var host = app;
@@ -51,13 +52,14 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
 
         var schedule = await FindAsync(app, userId, question.Id);
         schedule.ShouldNotBeNull();
-        schedule.Box.ShouldBe(1);
+        schedule.Stability.ShouldBe(2.3065, 1e-4);
+        schedule.Difficulty.ShouldBe(2.1181, 1e-4);
         schedule.DueOn.ShouldBe(Day.AddDays(2));
         schedule.LastAnsweredAt.ShouldBe(time.GetUtcNow());
     }
 
     [Fact]
-    public async Task SubmitAnswer_WrongFirstTime_SchedulesBox0ForTomorrow()
+    public async Task SubmitAnswer_WrongFirstTime_SchedulesForTomorrow()
     {
         var (app, _, content, client, userId) = await StartAsync();
         await using var host = app;
@@ -67,17 +69,17 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
 
         var schedule = await FindAsync(app, userId, question.Id);
         schedule.ShouldNotBeNull();
-        schedule.Box.ShouldBe(0);
+        schedule.Stability.ShouldBe(0.212, 1e-4);
         schedule.DueOn.ShouldBe(Day.AddDays(1));
     }
 
     [Fact]
-    public async Task SubmitAnswer_CorrectWhenDueRepeatedly_ClimbsBoxesAndCapsAtSix()
+    public async Task SubmitAnswer_CorrectWhenDueRepeatedly_GrowsIntervalsAndCapsAt365()
     {
         var (app, time, content, client, userId) = await StartAsync();
         await using var host = app;
         var question = content.ActiveQuestionsOf(content.Topic2).First();
-        var expectedIntervals = new[] { 2, 4, 8, 16, 32, 64, 64 };
+        var expectedIntervals = new[] { 2, 11, 46, 163, 365 };
 
         var today = Day;
         for (var i = 0; i < expectedIntervals.Length; i++)
@@ -86,7 +88,6 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
 
             var schedule = await FindAsync(app, userId, question.Id);
             schedule.ShouldNotBeNull();
-            schedule.Box.ShouldBe(Math.Min(i + 1, 6));
             schedule.DueOn.ShouldBe(today.AddDays(expectedIntervals[i]));
 
             time.Advance(TimeSpan.FromDays(expectedIntervals[i]));
@@ -95,7 +96,7 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
-    public async Task SubmitAnswer_WrongAfterClimbing_ResetsToBox0()
+    public async Task SubmitAnswer_WrongAfterGrowing_ShortensStabilityAndIncreasesDifficulty()
     {
         var (app, time, content, client, userId) = await StartAsync();
         await using var host = app;
@@ -103,18 +104,21 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
         await AnswerAsync(client, await CreateTopicQuizAsync(client, content), content, question.Id, correct: true);
         time.Advance(TimeSpan.FromDays(2));
         await AnswerAsync(client, await CreateTopicQuizAsync(client, content), content, question.Id, correct: true);
-        (await FindAsync(app, userId, question.Id))!.Box.ShouldBe(2);
+        var grown = (await FindAsync(app, userId, question.Id))!;
+        grown.Stability.ShouldBe(10.964332, 1e-4);
 
         await AnswerAsync(client, await CreateTopicQuizAsync(client, content), content, question.Id, correct: false);
 
         var schedule = await FindAsync(app, userId, question.Id);
         schedule.ShouldNotBeNull();
-        schedule.Box.ShouldBe(0);
-        schedule.DueOn.ShouldBe(Day.AddDays(3));
+        schedule.Stability.ShouldBeLessThan(grown.Stability);
+        schedule.Difficulty.ShouldBeGreaterThan(grown.Difficulty);
+        // Same-day review: the short-term formula gives a stability of about 3.3 days.
+        schedule.DueOn.ShouldBe(Day.AddDays(2 + 3));
     }
 
     [Fact]
-    public async Task SubmitAnswer_CorrectBeforeDueDate_ChangesNothing()
+    public async Task SubmitAnswer_CorrectTheSameDay_KeepsStabilityAndDueDate()
     {
         var (app, time, content, client, userId) = await StartAsync();
         await using var host = app;
@@ -127,9 +131,146 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
 
         var after = await FindAsync(app, userId, question.Id);
         after.ShouldNotBeNull();
-        after.Box.ShouldBe(1);
-        after.DueOn.ShouldBe(before!.DueOn);
-        after.LastAnsweredAt.ShouldBe(before.LastAnsweredAt);
+        after.Stability.ShouldBe(before!.Stability, 1e-9);
+        after.DueOn.ShouldBe(before.DueOn);
+        after.LastAnsweredAt.ShouldBeGreaterThan(before.LastAnsweredAt);
+    }
+
+    [Fact]
+    public async Task SubmitAnswer_CorrectWithUnsureConfidence_SchedulesSoonerThanWithout()
+    {
+        var (app, _, content, client, userId) = await StartAsync();
+        await using var host = app;
+        var questions = content.ActiveQuestionsOf(content.Topic2).ToList();
+        var quiz = await CreateTopicQuizAsync(client, content);
+
+        await AnswerAsync(client, quiz, content, questions[0].Id, correct: true, confidence: "Unsure");
+        await AnswerAsync(client, quiz, content, questions[1].Id, correct: true);
+        await AnswerAsync(client, quiz, content, questions[2].Id, correct: true, confidence: "Sure");
+
+        var unsure = (await FindAsync(app, userId, questions[0].Id))!;
+        var without = (await FindAsync(app, userId, questions[1].Id))!;
+        var sure = (await FindAsync(app, userId, questions[2].Id))!;
+        unsure.DueOn.ShouldBeLessThan(without.DueOn);
+        unsure.DueOn.ShouldBeLessThan(sure.DueOn);
+        unsure.Stability.ShouldBe(1.2931, 1e-4);
+        unsure.DueOn.ShouldBe(Day.AddDays(1));
+    }
+
+    [Fact]
+    public async Task SyncQuiz_CorrectWithUnsureConfidence_SchedulesSoonerThanWithout()
+    {
+        var (app, time, content, client, userId) = await StartAsync();
+        await using var host = app;
+        var questions = content.ActiveQuestionsOf(content.Topic2).ToList();
+        var at = time.GetUtcNow().AddMinutes(-5);
+        var request = NewSync(
+            content,
+            content.Topic2.Id,
+            questions,
+            [new SyncAnswerRequest(questions[0].Id, questions[0].CorrectOption.Id, at, "Unsure"), Correct(questions[1], at)]);
+
+        (await client.PostAsJsonAsync(SyncUri, request, Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        var unsure = (await FindAsync(app, userId, questions[0].Id))!;
+        var without = (await FindAsync(app, userId, questions[1].Id))!;
+        unsure.DueOn.ShouldBeLessThan(without.DueOn);
+        unsure.DueOn.ShouldBe(Day.AddDays(1));
+        without.DueOn.ShouldBe(Day.AddDays(2));
+    }
+
+    [Fact]
+    public async Task SubmitMockExam_CorrectWithUnsureConfidence_SchedulesSoonerThanWithout()
+    {
+        var (app, _, content, client, userId) = await StartAsync();
+        await using var host = app;
+        var created = await client.PostAsJsonAsync(MockExamsUri, new CreateMockExamRequest(content.Exam.Id, 1, null), Ct);
+        created.StatusCode.ShouldBe(HttpStatusCode.Created);
+        var mockExam = (await created.Content.ReadFromJsonAsync<MockExamResponse>(Ct))!;
+        var q = mockExam.Questions;
+        var request = new SubmitMockExamRequest(
+        [
+            new MockExamAnswer(q[0].QuestionId, content.Questions[q[0].QuestionId].CorrectOption.Id, "Unsure"),
+            new MockExamAnswer(q[1].QuestionId, content.Questions[q[1].QuestionId].CorrectOption.Id),
+        ]);
+
+        var response = await client.PostAsJsonAsync(new Uri($"/api/v1/mock-exams/{mockExam.Id}/submission", UriKind.Relative), request, Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var unsure = (await FindAsync(app, userId, q[0].QuestionId))!;
+        var without = (await FindAsync(app, userId, q[1].QuestionId))!;
+        unsure.DueOn.ShouldBeLessThan(without.DueOn);
+        unsure.DueOn.ShouldBe(Day.AddDays(1));
+        without.DueOn.ShouldBe(Day.AddDays(2));
+    }
+
+    // ---- PUT /me/desired-retention ----
+
+    [Fact]
+    public async Task UpdateDesiredRetention_WithoutToken_Returns401()
+    {
+        using var client = factory.CreateClient();
+
+        var response = await client.PutAsJsonAsync(RetentionUri, new UpdateDesiredRetentionRequest(90), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
+    }
+
+    [Fact]
+    public async Task UpdateDesiredRetention_ValidPercent_Returns204AndIsInTheProfile()
+    {
+        using var client = factory.CreateClientFor(NewUid());
+        (await client.GetFromJsonAsync<UserProfileResponse>(MeUri, Ct))!.DesiredRetentionPercent.ShouldBe(90);
+
+        var response = await client.PutAsJsonAsync(RetentionUri, new UpdateDesiredRetentionRequest(95), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        (await client.GetFromJsonAsync<UserProfileResponse>(MeUri, Ct))!.DesiredRetentionPercent.ShouldBe(95);
+    }
+
+    [Theory]
+    [InlineData(69)]
+    [InlineData(98)]
+    public async Task UpdateDesiredRetention_OutOfRange_Returns400(int percent)
+    {
+        using var client = factory.CreateClientFor(NewUid());
+
+        var response = await client.PutAsJsonAsync(RetentionUri, new UpdateDesiredRetentionRequest(percent), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await response.Content.ReadAsStringAsync(Ct)).ShouldContain("desiredRetentionPercent");
+        (await client.GetFromJsonAsync<UserProfileResponse>(MeUri, Ct))!.DesiredRetentionPercent.ShouldBe(90);
+    }
+
+    [Fact]
+    public async Task SubmitAnswer_HigherDesiredRetention_SchedulesSoonerAndKeepsExistingDates()
+    {
+        var (app, _, content, client, userId) = await StartAsync();
+        await using var host = app;
+        var questions = content.ActiveQuestionsOf(content.Topic2).ToList();
+        var quiz = await CreateTopicQuizAsync(client, content);
+        await AnswerAsync(client, quiz, content, questions[0].Id, correct: true);
+        (await FindAsync(app, userId, questions[0].Id))!.DueOn.ShouldBe(Day.AddDays(2));
+
+        (await client.PutAsJsonAsync(RetentionUri, new UpdateDesiredRetentionRequest(95), Ct)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        await AnswerAsync(client, quiz, content, questions[1].Id, correct: true);
+
+        // The new answer uses 95 % (1 day); the schedule already calculated is not touched.
+        (await FindAsync(app, userId, questions[1].Id))!.DueOn.ShouldBe(Day.AddDays(1));
+        (await FindAsync(app, userId, questions[0].Id))!.DueOn.ShouldBe(Day.AddDays(2));
+    }
+
+    [Fact]
+    public async Task SubmitAnswer_LowerDesiredRetention_SchedulesLater()
+    {
+        var (app, _, content, client, userId) = await StartAsync();
+        await using var host = app;
+        var question = content.ActiveQuestionsOf(content.Topic2).First();
+        (await client.PutAsJsonAsync(RetentionUri, new UpdateDesiredRetentionRequest(80), Ct)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+
+        await AnswerAsync(client, await CreateTopicQuizAsync(client, content), content, question.Id, correct: true);
+
+        (await FindAsync(app, userId, question.Id))!.DueOn.ShouldBe(Day.AddDays(8));
     }
 
     [Fact]
@@ -160,8 +301,8 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
 
         (await client.PostAsJsonAsync(SyncUri, request, Ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
 
-        (await FindAsync(app, userId, questions[0].Id))!.Box.ShouldBe(1);
-        (await FindAsync(app, userId, questions[1].Id))!.Box.ShouldBe(0);
+        (await FindAsync(app, userId, questions[0].Id))!.DueOn.ShouldBe(Day.AddDays(2));
+        (await FindAsync(app, userId, questions[1].Id))!.DueOn.ShouldBe(Day.AddDays(1));
         (await FindAsync(app, userId, questions[2].Id)).ShouldBeNull();
     }
 
@@ -180,8 +321,8 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
 
         var after = await FindAsync(app, userId, questions[0].Id);
         after.ShouldNotBeNull();
-        after.Box.ShouldBe(0);
-        after.DueOn.ShouldBe(before!.DueOn);
+        after.Stability.ShouldBe(before!.Stability);
+        after.DueOn.ShouldBe(before.DueOn);
         after.LastAnsweredAt.ShouldBe(before.LastAnsweredAt);
     }
 
@@ -205,8 +346,8 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
         var response = await client.PostAsJsonAsync(new Uri($"/api/v1/mock-exams/{mockExam.Id}/submission", UriKind.Relative), request, Ct);
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
-        (await FindAsync(app, userId, q[0].QuestionId))!.Box.ShouldBe(1);
-        (await FindAsync(app, userId, q[1].QuestionId))!.Box.ShouldBe(0);
+        (await FindAsync(app, userId, q[0].QuestionId))!.DueOn.ShouldBe(Day.AddDays(2));
+        (await FindAsync(app, userId, q[1].QuestionId))!.DueOn.ShouldBe(Day.AddDays(1));
         (await FindAsync(app, userId, q[2].QuestionId)).ShouldBeNull();
     }
 
@@ -441,13 +582,13 @@ public sealed class ReviewsEndpointsTests(ApiFactory factory)
         return (await response.Content.ReadFromJsonAsync<QuizResponse>(Ct))!;
     }
 
-    private static async Task AnswerAsync(HttpClient client, QuizResponse quiz, SeededContent content, Guid questionId, bool correct)
+    private static async Task AnswerAsync(HttpClient client, QuizResponse quiz, SeededContent content, Guid questionId, bool correct, string? confidence = null)
     {
         var question = content.Questions[questionId];
         var optionId = correct ? question.CorrectOption.Id : question.Options.First(o => !o.IsCorrect).Id;
         var response = await client.PostAsJsonAsync(
             new Uri($"/api/v1/quizzes/{quiz.Id}/answers", UriKind.Relative),
-            new SubmitAnswerRequest(questionId, optionId),
+            new SubmitAnswerRequest(questionId, optionId, confidence),
             Ct);
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
     }

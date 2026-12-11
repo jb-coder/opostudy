@@ -127,6 +127,9 @@ public sealed partial class MockExamQuestionItem : ObservableObject
     [NotifyPropertyChangedFor(nameof(IndexDescription))]
     public partial string? Confidence { get; set; }
 
+    /// <summary>Time spent on the question, adding up every visit while the screen was on and the question was the current one.</summary>
+    public TimeSpan TimeSpent { get; set; }
+
     public bool IsAnswered => SelectedOptionId is not null;
 
     public string StatusText => !IsAnswered ? "en blanco" : Confidence == ConfidenceChoice.Unsure ? "dudosa" : "respondida";
@@ -179,8 +182,11 @@ public sealed record MockExamResultLine(
     string? CaseTitle = null,
     string? OutdatedText = null,
     string? SourceUrl = null,
-    string? SourceChangeNotice = null)
+    string? SourceChangeNotice = null,
+    string? TimeText = null)
 {
+    public bool HasTimeText => !string.IsNullOrEmpty(TimeText);
+
     public bool HasSourceChangeNotice => !string.IsNullOrEmpty(SourceChangeNotice);
 
     /// <summary>The source link is offered with the details of a failed question, when it has a valid one.</summary>
@@ -204,7 +210,7 @@ public sealed record MockExamResultLine(
     public bool HasMetaText => MetaText.Length > 0;
 
     public string AccessibilityText =>
-        $"{(IsReserve ? $"Pregunta {Number}, de reserva" : $"Pregunta {Number}")}: {OutcomeText}. {Statement}{(HasOutdatedText ? $". Aviso: {OutdatedText}" : string.Empty)}{(HasSourceChangeNotice ? $". Aviso: {SourceChangeNotice}" : string.Empty)}";
+        $"{(IsReserve ? $"Pregunta {Number}, de reserva" : $"Pregunta {Number}")}: {OutcomeText}. {Statement}{(HasOutdatedText ? $". Aviso: {OutdatedText}" : string.Empty)}{(HasSourceChangeNotice ? $". Aviso: {SourceChangeNotice}" : string.Empty)}{(HasTimeText ? $". {TimeText}" : string.Empty)}";
 }
 
 /// <summary>A timed mock exam: answer, change or leave questions blank, and submit once (or when the time is up).</summary>
@@ -215,6 +221,7 @@ public sealed partial class MockExamViewModel(
     IScreenReaderAnnouncer announcer,
     IExternalLinkOpener linkOpener,
     TimeProvider timeProvider,
+    IAppLifecycle lifecycle,
     ILogger<MockExamViewModel> logger) : ViewModelBase(announcer), IQueryReceiver, IDisposable
 {
     private const string MissingExerciseMessage = "No se ha podido abrir el ejercicio. Vuelve atrás e inténtalo de nuevo.";
@@ -224,6 +231,11 @@ public sealed partial class MockExamViewModel(
     private static readonly int[] AnnouncementMinutes = [10, 5, 1];
 
     private readonly HashSet<int> _announced = [];
+
+    // Measures the current question only: when the question changes, what it measured is added to the previous one.
+    private readonly QuestionStopwatch _stopwatch = new(timeProvider);
+
+    private bool _pageVisible = true;
 
     private Guid _examId;
 
@@ -382,6 +394,27 @@ public sealed partial class MockExamViewModel(
 
     public bool HasRiskLine => ShowMockBreakdown && UnsureText.Length > 0;
 
+    /// <summary>"Tu ritmo: …" line of a mock exam result; empty without timed answers (and in official exams).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPaceLine))]
+    public partial string PaceText { get; set; } = string.Empty;
+
+    /// <summary>The projection of the whole exam at the user's pace; empty below the minimum of timed answers.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasProjectionLine))]
+    public partial string ProjectionText { get; set; } = string.Empty;
+
+    /// <summary>"Donde más tardaste: …"; empty without timed answers.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSlowestLine))]
+    public partial string SlowestText { get; set; } = string.Empty;
+
+    public bool HasPaceLine => ShowMockBreakdown && PaceText.Length > 0;
+
+    public bool HasProjectionLine => ShowMockBreakdown && ProjectionText.Length > 0;
+
+    public bool HasSlowestLine => ShowMockBreakdown && SlowestText.Length > 0;
+
     [ObservableProperty]
     public partial string TimeText { get; set; } = string.Empty;
 
@@ -435,6 +468,13 @@ public sealed partial class MockExamViewModel(
 
     public override async Task OnAppearingAsync()
     {
+        lifecycle.Stopped -= OnAppStopped;
+        lifecycle.Resumed -= OnAppResumed;
+        lifecycle.Stopped += OnAppStopped;
+        lifecycle.Resumed += OnAppResumed;
+        _pageVisible = true;
+        ResumeQuestionTimer();
+
         if (_createStarted)
         {
             // The page came back (e.g. after a dialog): the timer was stopped when it went away.
@@ -452,14 +492,45 @@ public sealed partial class MockExamViewModel(
 
     public override void OnDisappearing()
     {
+        lifecycle.Stopped -= OnAppStopped;
+        lifecycle.Resumed -= OnAppResumed;
+        _pageVisible = false;
+        _stopwatch.Pause();
         StopTimer();
         base.OnDisappearing();
     }
 
     public void Dispose()
     {
+        lifecycle.Stopped -= OnAppStopped;
+        lifecycle.Resumed -= OnAppResumed;
         StopTimer();
         GC.SuppressFinalize(this);
+    }
+
+    private void OnAppStopped(object? sender, EventArgs e) => _stopwatch.Pause();
+
+    private void OnAppResumed(object? sender, EventArgs e) => ResumeQuestionTimer();
+
+    /// <summary>Continues the time of the current question, if the page is on screen and the exam is not over.</summary>
+    private void ResumeQuestionTimer()
+    {
+        if (_pageVisible && !IsFinished && CurrentQuestion is not null)
+        {
+            _stopwatch.Resume();
+        }
+    }
+
+    /// <summary>Adds what the stopwatch measured to the current question and stops it.</summary>
+    private void CommitQuestionTime()
+    {
+        if (CurrentQuestion is { } question)
+        {
+            _stopwatch.Pause();
+            question.TimeSpent += _stopwatch.Elapsed;
+        }
+
+        _stopwatch.Reset();
     }
 
     partial void OnIsRunningChanged(bool value) => RefreshCommands();
@@ -731,6 +802,7 @@ public sealed partial class MockExamViewModel(
             return;
         }
 
+        CommitQuestionTime();
         foreach (var question in Questions)
         {
             question.IsCurrent = false;
@@ -741,6 +813,7 @@ public sealed partial class MockExamViewModel(
         CurrentQuestion.Case?.MarkShown();
         CurrentIndex = index;
         UpdateProgress();
+        ResumeQuestionTimer();
     }
 
     private bool CanPrevious() => IsRunning && CanGoPrevious;
@@ -797,9 +870,11 @@ public sealed partial class MockExamViewModel(
         SubmitFailed = false;
         try
         {
+            // The time of the question on screen counts up to the submission; the server applies the cap of 5 minutes.
+            CommitQuestionTime();
             var answers = Questions
                 .Where(q => q.SelectedOptionId is not null)
-                .Select(q => new MockExamAnswer(q.Id, q.SelectedOptionId!.Value, q.Confidence))
+                .Select(q => new MockExamAnswer(q.Id, q.SelectedOptionId!.Value, q.Confidence, QuestionStopwatch.ToMilliseconds(q.TimeSpent)))
                 .ToList();
             var (result, xpGained) = await SendAsync(new SubmitMockExamRequest(answers));
             ShowResult(result, xpGained);
@@ -809,6 +884,9 @@ public sealed partial class MockExamViewModel(
             LogSubmitFailed(ex, ex.GetType().FullName);
             ErrorMessage = ApiErrorMessages.From(ex);
             SubmitFailed = true;
+
+            // The exam goes on: the question on screen keeps counting.
+            ResumeQuestionTimer();
         }
         finally
         {
@@ -853,11 +931,14 @@ public sealed partial class MockExamViewModel(
         string NetText,
         string UnsureText,
         string RiskText,
+        string PaceText,
+        string ProjectionText,
+        string SlowestText,
         IReadOnlyList<OfficialPartResultLine> Parts,
         IReadOnlyList<ExamSourceLink> Sources,
         IReadOnlyList<MockExamResultLine> Lines);
 
-    private static ExamResult ToResult(MockExamResultResponse result) => new(
+    private ExamResult ToResult(MockExamResultResponse result) => new(
         result.Title,
         result.StartedAt,
         result.FinishedAt,
@@ -870,6 +951,13 @@ public sealed partial class MockExamViewModel(
         MockExamTexts.NetCalculation(result.CorrectCount, result.IncorrectCount, result.PenaltyRatio),
         result.RiskEffect is null ? string.Empty : MockExamTexts.UnsureAnswered(result.UnsureCorrectCount, result.UnsureIncorrectCount),
         result.RiskEffect is { } effect ? MockExamTexts.RiskEffect(effect) : string.Empty,
+        result.AverageSeconds is { } average
+            ? MockExamTexts.PaceLine(average, result.ExamSecondsPerQuestion, result.QuestionCount, _durationMinutes)
+            : string.Empty,
+        result.AverageSeconds is { } projectedAverage
+            ? MockExamTexts.ProjectionLine(projectedAverage, result.TimedAnswerCount, result.QuestionCount, _durationMinutes)
+            : string.Empty,
+        MockExamTexts.SlowestLine(result.Items.Where(i => i.TimeSpentMs is not null).Select(i => (i.Order + 1, i.TimeSpentMs!.Value))),
         [],
         [],
         [.. result.Items.OrderBy(i => i.Order).Select(ToLine)]);
@@ -886,6 +974,9 @@ public sealed partial class MockExamViewModel(
             OfficialExamTexts.ScoreLine(result.Score, result.MaxScore),
             OfficialExamTexts.PassRequirement(result.PassScore, result.Parts.Any(p => p.PassScore is not null)),
             OfficialExamTexts.NotPassedReason(result),
+            string.Empty,
+            string.Empty,
+            string.Empty,
             string.Empty,
             string.Empty,
             string.Empty,
@@ -911,6 +1002,9 @@ public sealed partial class MockExamViewModel(
         NetText = result.NetText;
         UnsureText = result.UnsureText;
         RiskText = result.RiskText;
+        PaceText = result.PaceText;
+        ProjectionText = result.ProjectionText;
+        SlowestText = result.SlowestText;
         PartLines = result.Parts;
         Sources = result.Sources;
         OnPropertyChanged(nameof(PartLines));
@@ -957,7 +1051,8 @@ public sealed partial class MockExamViewModel(
             item.Explanation,
             $"Fuente: {item.LegalReference}",
             SourceUrl: item.SourceUrl,
-            SourceChangeNotice: SourceChangeTexts.NoticeOrNull(item.SourceChangedOn));
+            SourceChangeNotice: SourceChangeTexts.NoticeOrNull(item.SourceChangedOn),
+            TimeText: item.TimeSpentMs is { } ms ? MockExamTexts.QuestionTime(ms) : null);
     }
 
     private static MockExamResultLine ToLine(OfficialExamResultItem item, IReadOnlyDictionary<string, string> caseTitles)

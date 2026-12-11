@@ -45,7 +45,7 @@ public sealed class TopicsMistakesViewModelTests
     private TopicsViewModel CreateSut()
     {
         _api.GetTopicsAsync(_examId, Arg.Any<CancellationToken>()).Returns([_topic1, _topic2]);
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), Substitute.For<IQuestionNoteStore>(), NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         return sut;
     }
@@ -249,7 +249,7 @@ public sealed class QuizBackAndReviewViewModelTests
 
     private QuizViewModel CreateSut()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), new FakeAppLifecycle(), TimeProvider.System, Substitute.For<IQuestionNoteStore>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Repaso de falladas" });
         return sut;
     }

@@ -6,6 +6,9 @@
     xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    xmlns:flashcards="clr-namespace:OpoStudy.Mobile.Core.Flashcards;assembly=OpoStudy.Mobile.Core"
+    xmlns:notes="clr-namespace:OpoStudy.Mobile.Core.Notes;assembly=OpoStudy.Mobile.Core"
+    xmlns:search="clr-namespace:OpoStudy.Mobile.Core.Search;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:TopicsViewModel"
     Title="{Binding ExamName}">
@@ -76,6 +79,18 @@
                             SemanticProperties.Description="Solo preguntas marcadas" />
                     </Grid>
 
+                    <VerticalStackLayout Spacing="{StaticResource SpaceXs}">
+                        <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
+                            <Label Text="{x:Static flashcards:FlashcardTexts.SwitchLabel}" VerticalOptions="Center" AutomationProperties.IsInAccessibleTree="False" />
+                            <Switch
+                                Grid.Column="1"
+                                IsToggled="{Binding FlashcardMode}"
+                                VerticalOptions="Center"
+                                SemanticProperties.Description="{x:Static flashcards:FlashcardTexts.SwitchLabel}" />
+                        </Grid>
+                        <Label Style="{StaticResource CaptionLabel}" Text="{x:Static flashcards:FlashcardTexts.SwitchHint}" />
+                    </VerticalStackLayout>
+
                     <controls:ListRow
                         Icon="{x:Static res:Icons.MockExam}"
                         Title="Simulacro de examen"
@@ -99,6 +114,18 @@
                         Title="Supuestos prácticos"
                         Detail="Redacta y recibe una corrección"
                         Command="{Binding OpenPracticalCasesCommand}" />
+
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Search}"
+                        Title="{x:Static search:QuestionSearchTexts.RowTitle}"
+                        Detail="{x:Static search:QuestionSearchTexts.RowDetail}"
+                        Command="{Binding OpenSearchCommand}" />
+
+                    <controls:ListRow
+                        Icon="{x:Static res:Icons.Explanation}"
+                        Title="{x:Static notes:QuestionNoteTexts.MyNotesRow}"
+                        Detail="{Binding NotesText}"
+                        Command="{Binding OpenNotesCommand}" />
 
                     <Label
                         Style="{StaticResource CaptionLabel}"

@@ -36,6 +36,7 @@ public static class Limits
     public const int MaxOptions = 6;
     public const int MaxQuestionsPerQuiz = 100;
     public const int MaxTopicsPerQuiz = 200;
+    public const int MaxQuestionNotesPerUser = 2000;
     public const int MaxMockExamMinutes = 240;
     public const int MaxMockExamScore = 100;
 
@@ -58,11 +59,20 @@ public static class Limits
     /// <summary>Most questions of an official exam (ordinary plus reserve); an official exam attempt is not limited by <see cref="MaxQuestionsPerQuiz"/>.</summary>
     public const int MaxOfficialExamQuestions = 200;
 
+    /// <summary>Most results of a question search.</summary>
+    public const int MaxSearchResults = 50;
+
+    public const int MinSearchLength = 2;
+    public const int MaxSearchLength = 100;
+
     public const int TimeZone = 64;
     public const int MinDailyGoal = 5;
     public const int MaxDailyGoal = 100;
     public const int DefaultDailyGoal = 10;
     public const string DefaultTimeZone = "Europe/Madrid";
+    public const int MinDesiredRetentionPercent = 70;
+    public const int MaxDesiredRetentionPercent = 97;
+    public const int DefaultDesiredRetentionPercent = 90;
     public const int StreakHistoryDays = 7;
     public const int MaxStreakFreezes = 2;
 

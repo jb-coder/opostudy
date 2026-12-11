@@ -10,7 +10,7 @@ namespace OpoStudy.Mobile.Core.Offline;
 /// </summary>
 public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposable
 {
-    private const int CurrentVersion = 5;
+    private const int CurrentVersion = 8;
 
     // pending_answers.synced = 1 marks answers the server already has (adopted from an online quiz, or sent already);
     // they are kept only to know what was answered and are never sent again.
@@ -87,6 +87,39 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
     // Not in SchemaV1: fresh installs run V1 and then this ALTER, so the column is added exactly once.
     private const string SchemaV5 = "ALTER TABLE pending_answers ADD COLUMN confidence TEXT NULL;";
 
+    // Same rule as V5: only in the migration, never in SchemaV1.
+    private const string SchemaV6 = "ALTER TABLE pending_answers ADD COLUMN time_spent_ms INTEGER NULL;";
+
+    private const string SchemaV7 = """
+        CREATE TABLE IF NOT EXISTS saved_quiz_setups (
+            id TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            name TEXT NOT NULL,
+            topic_ids TEXT NULL,          -- JSON array of Guid; NULL = whole exam
+            filter TEXT NOT NULL,         -- CustomQuizFilterChoice name
+            question_count INTEGER NOT NULL,
+            created_at TEXT NOT NULL,
+            last_used_at TEXT NULL);
+        CREATE INDEX IF NOT EXISTS ix_saved_quiz_setups_user_exam ON saved_quiz_setups (user_id, exam_id);
+        """;
+
+    // Personal notes (spec 0069). text NULL = deletion pending to be sent; dirty = 1 = not on the server yet.
+    private const string SchemaV8 = """
+        CREATE TABLE IF NOT EXISTS question_notes (
+            user_id TEXT NOT NULL,
+            question_id TEXT NOT NULL,
+            exam_id TEXT NOT NULL,
+            topic_id TEXT NULL,
+            context_title TEXT NULL,
+            statement TEXT NOT NULL,
+            text TEXT NULL,               -- NULL = deletion pending to be sent
+            updated_at TEXT NOT NULL,
+            dirty INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY (user_id, question_id));
+        CREATE INDEX IF NOT EXISTS ix_question_notes_user_exam ON question_notes (user_id, exam_id);
+        """;
+
     private readonly string _connectionString = new SqliteConnectionStringBuilder
     {
         DataSource = options.DatabasePath,
@@ -151,6 +184,13 @@ public sealed class OfflineDatabase(OfflineDatabaseOptions options) : IDisposabl
                     await ExecuteAsync(connection, SchemaV5, cancellationToken, transaction);
                 }
 
+                if (version < 6)
+                {
+                    await ExecuteAsync(connection, SchemaV6, cancellationToken, transaction);
+                }
+
+                await ExecuteAsync(connection, SchemaV7, cancellationToken, transaction);
+                await ExecuteAsync(connection, SchemaV8, cancellationToken, transaction);
                 await ExecuteAsync(connection, $"PRAGMA user_version = {CurrentVersion};", cancellationToken, transaction);
                 await transaction.CommitAsync(cancellationToken);
             }

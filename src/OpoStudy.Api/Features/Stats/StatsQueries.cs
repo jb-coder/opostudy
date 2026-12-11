@@ -5,6 +5,7 @@ using OpoStudy.Contracts.Stats;
 using OpoStudy.Domain.Common;
 using OpoStudy.Domain.Gradings;
 using OpoStudy.Domain.Quizzes;
+using OpoStudy.Domain.Users;
 using OpoStudy.Infrastructure.Persistence;
 
 namespace OpoStudy.Api.Features.Stats;
@@ -12,6 +13,8 @@ namespace OpoStudy.Api.Features.Stats;
 /// <summary>Read-only statistics queries. Every query filters by the user and projects straight from SQL: attempts, answers and rubrics are never materialized.</summary>
 internal static class StatsQueries
 {
+    private const int PaceWeeks = 8;
+
     public static async Task<QuizStatsResponse> GetQuizStatsAsync(OpoStudyDbContext db, Guid userId, Guid examId, CancellationToken cancellationToken)
     {
         // Counts per topic of the question (not of the quiz), so random quizzes and reviews count too.
@@ -27,6 +30,8 @@ internal static class StatsQueries
                 Answered = g.Count(),
                 Correct = g.Count(x => x.IsCorrect == true),
                 Last = g.Max(x => x.AnsweredAt),
+                Timed = g.Count(x => x.TimeSpentMs != null),
+                TimeSum = g.Sum(x => (long?)x.TimeSpentMs) ?? 0,
             })
             .AsNoTracking()
             .ToListAsync(cancellationToken);
@@ -54,7 +59,7 @@ internal static class StatsQueries
             .Select(r =>
             {
                 var t = byTopic[r.TopicId!.Value];
-                return new TopicStatsResponse(t.Id, t.Number, t.Title, t.Section, r.Answered, r.Correct, r.Last!.Value, t.Available);
+                return new TopicStatsResponse(t.Id, t.Number, t.Title, t.Section, r.Answered, r.Correct, r.Last!.Value, t.Available, AverageSeconds(r.TimeSum, r.Timed));
             })
             .ToList();
 
@@ -126,6 +131,73 @@ internal static class StatsQueries
             advice.ToString());
     }
 
+    /// <summary>
+    /// Average time per answer against the pace of the real exam, and the last <see cref="PaceWeeks"/> weeks (Monday to Sunday, in the
+    /// time zone of the user). Both are grouped in the database; answers are never loaded.
+    /// </summary>
+    public static async Task<PaceStatsResponse> GetPaceStatsAsync(
+        OpoStudyDbContext db, User user, Guid examId, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var total = await (
+            from x in db.Set<QuizAnswer>()
+            join a in db.QuizAttempts on x.QuizAttemptId equals a.Id
+            join q in db.Questions on x.QuestionId equals q.Id
+            where a.UserId == user.Id && a.ExamId == examId && x.IsCorrect != null && q.TopicId != null && x.TimeSpentMs != null
+            group x by 1 into g
+            select new { Count = g.Count(), Sum = g.Sum(x => (long?)x.TimeSpentMs) ?? 0 })
+            .AsNoTracking()
+            .FirstOrDefaultAsync(cancellationToken);
+
+        // The pace of the exam is the one of its first exercise.
+        var exercise = await db.ExamExercises
+            .AsNoTracking()
+            .Where(e => e.ExamId == examId)
+            .OrderBy(e => e.Number)
+            .Select(e => new { e.QuestionCount, e.DurationMinutes })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        // Start of every week as a UTC instant; bucket i holds the answers from starts[i] to starts[i + 1].
+        var zone = TimeZoneInfo.FindSystemTimeZoneById(user.TimeZone);
+        var today = user.TodayAt(now);
+        var firstWeek = today.AddDays(-(((int)today.DayOfWeek + 6) % 7) - 7 * (PaceWeeks - 1));
+        var weekStarts = Enumerable.Range(0, PaceWeeks).Select(i => firstWeek.AddDays(7 * i)).ToArray();
+        var starts = weekStarts.Select(d => StartOfDayUtc(d, zone)).ToArray();
+
+        var buckets = await (
+            from x in db.Set<QuizAnswer>()
+            join a in db.QuizAttempts on x.QuizAttemptId equals a.Id
+            join q in db.Questions on x.QuestionId equals q.Id
+            where a.UserId == user.Id && a.ExamId == examId && x.IsCorrect != null && q.TopicId != null
+                && x.TimeSpentMs != null && x.AnsweredAt >= starts[0]
+            group x by (x.AnsweredAt >= starts[7] ? 7
+                : x.AnsweredAt >= starts[6] ? 6
+                : x.AnsweredAt >= starts[5] ? 5
+                : x.AnsweredAt >= starts[4] ? 4
+                : x.AnsweredAt >= starts[3] ? 3
+                : x.AnsweredAt >= starts[2] ? 2
+                : x.AnsweredAt >= starts[1] ? 1
+                : 0) into g
+            select new { Week = g.Key, Count = g.Count(), Sum = g.Sum(x => (long?)x.TimeSpentMs) ?? 0 })
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        var weeks = weekStarts
+            .Select((start, i) =>
+            {
+                var bucket = buckets.FirstOrDefault(b => b.Week == i);
+                return new PaceWeekResponse(start, bucket?.Count ?? 0, bucket is null ? null : AverageSeconds(bucket.Sum, bucket.Count));
+            })
+            .ToList();
+
+        return new PaceStatsResponse(
+            total?.Count ?? 0,
+            total is null ? null : AverageSeconds(total.Sum, total.Count),
+            exercise is { QuestionCount: > 0 } ? AnswerTiming.ExamSecondsPerQuestion(TimeSpan.FromMinutes(exercise.DurationMinutes), exercise.QuestionCount) : null,
+            exercise?.QuestionCount,
+            exercise?.DurationMinutes,
+            weeks);
+    }
+
     public static async Task<PracticalCaseStatsResponse> GetPracticalCaseStatsAsync(OpoStudyDbContext db, Guid userId, Guid examId, CancellationToken cancellationToken)
     {
         var gradings = await (
@@ -190,6 +262,21 @@ internal static class StatsQueries
     }
 
     private static decimal Percent(Row r) => Round(r.Score * 100m / r.MaxPoints);
+
+    private static decimal? AverageSeconds(long sumMs, int count) =>
+        count == 0 ? null : Round((decimal)sumMs / count / 1000m);
+
+    /// <summary>Local midnight of <paramref name="date"/> as a UTC instant (a midnight skipped by a DST change moves to the next valid time).</summary>
+    private static DateTimeOffset StartOfDayUtc(DateOnly date, TimeZoneInfo zone)
+    {
+        var local = date.ToDateTime(TimeOnly.MinValue);
+        while (zone.IsInvalidTime(local))
+        {
+            local = local.AddMinutes(30);
+        }
+
+        return new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(local, zone), TimeSpan.Zero);
+    }
 
     private static decimal Round(decimal value) => Math.Round(value, 1, MidpointRounding.AwayFromZero);
 

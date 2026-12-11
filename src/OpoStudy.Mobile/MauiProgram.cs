@@ -9,9 +9,11 @@ using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Diagnostics;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Reminders;
+using OpoStudy.Mobile.Core.Search;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.Updates;
 using OpoStudy.Mobile.Core.ViewModels;
@@ -46,6 +48,7 @@ public static class MauiProgram
         SelectFieldPlatform.Register();
         CollectionItemFocus.Register();
         PasswordEntrySemantics.Register();
+        SearchBarTouchTargets.Register();
         SelectableLabelSupport.Register();
 #endif
 
@@ -80,6 +83,8 @@ public static class MauiProgram
         services.AddSingleton<CrashReportingService>();
         services.AddSingleton<IAppInfoProvider, MauiAppInfoProvider>();
         services.AddSingleton<IExternalLinkOpener, MauiExternalLinkOpener>();
+        services.AddSingleton<MauiAppLifecycle>();
+        services.AddSingleton<IAppLifecycle>(sp => sp.GetRequiredService<MauiAppLifecycle>());
         services.AddSingleton<IAppUpdateService, AppUpdateService>();
         services.AddSingleton<IPracticalCaseDraftStore, PreferencesPracticalCaseDraftStore>();
 #if ANDROID
@@ -118,7 +123,12 @@ public static class MauiProgram
         services.AddSingleton<LocalQuizStore>();
         services.AddSingleton<KnownMistakeStore>();
         services.AddSingleton<DailySessionStore>();
+        services.AddSingleton<ISavedQuizSetupStore, SavedQuizSetupStore>();
         services.AddSingleton<IOfflineContentStore, OfflineContentStore>();
+        services.AddSingleton<IQuestionNoteSync, QuestionNoteSync>();
+        services.AddSingleton<IQuestionNoteStore, QuestionNoteStore>();
+        services.AddSingleton<IOfflineQuestionSearch, OfflineQuestionSearch>();
+        services.AddSingleton<IQuestionSearchService, QuestionSearchService>();
         services.AddSingleton<IOfflineQuizService, OfflineQuizService>();
         services.AddSingleton<IQuizSyncService, QuizSyncService>();
         services.AddSingleton<OfflineSynchronizer>();
@@ -153,6 +163,8 @@ public static class MauiProgram
         services.AddTransient<CustomQuizPage>();
         services.AddTransient<QuizViewModel>();
         services.AddTransient<QuizPage>();
+        services.AddTransient<FlashcardsViewModel>();
+        services.AddTransient<FlashcardsPage>();
         services.AddTransient<PracticalCasesViewModel>();
         services.AddTransient<PracticalCasesPage>();
         services.AddTransient<PracticalCaseViewModel>();
@@ -171,6 +183,12 @@ public static class MauiProgram
         services.AddTransient<MockExamsPage>();
         services.AddTransient<MockExamViewModel>();
         services.AddTransient<MockExamPage>();
+        services.AddTransient<NoteEditorViewModel>();
+        services.AddTransient<NoteEditorPage>();
+        services.AddTransient<QuestionNotesViewModel>();
+        services.AddTransient<QuestionNotesPage>();
+        services.AddTransient<QuestionSearchViewModel>();
+        services.AddTransient<QuestionSearchPage>();
 #if DEBUG
         services.AddTransient<StyleGuidePage>();
 #endif

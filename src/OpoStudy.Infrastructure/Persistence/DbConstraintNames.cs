@@ -15,6 +15,9 @@ public static class DbConstraintNames
     /// <summary>Primary key of question_bookmarks: a violation means two requests bookmarked the same question at once.</summary>
     public const string QuestionBookmarksPrimaryKey = "pk_question_bookmarks";
 
+    /// <summary>Primary key of question_notes: a violation means two requests created the same note at once.</summary>
+    public const string QuestionNotesPrimaryKey = "pk_question_notes";
+
     /// <summary>Partial unique index of question_reports: a violation means the user already has an open report of the question (also under concurrent requests).</summary>
     public const string QuestionReportsOneOpenPerUserIndex = "ux_question_reports_one_open_per_user";
 
@@ -26,6 +29,15 @@ public static class DbConstraintNames
 
     /// <summary>Partial index of questions flagged as under review (source_changed_on is not null).</summary>
     public const string QuestionsSourceChangedIndex = "ix_questions_source_changed_on";
+
+    /// <summary>Name of the shadow <c>NpgsqlTsVector</c> property (column <c>search_vector</c>) of questions and answer options.</summary>
+    public const string SearchVectorProperty = "SearchVector";
+
+    /// <summary>GIN index over questions.search_vector (full-text search).</summary>
+    public const string QuestionsSearchVectorIndex = "ix_questions_search_vector";
+
+    /// <summary>GIN index over answer_options.search_vector (full-text search).</summary>
+    public const string AnswerOptionsSearchVectorIndex = "ix_answer_options_search_vector";
 
     /// <summary>Primary key of legal_norms.</summary>
     public const string LegalNormsPrimaryKey = "pk_legal_norms";

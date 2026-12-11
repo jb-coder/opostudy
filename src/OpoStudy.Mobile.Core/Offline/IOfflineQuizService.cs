@@ -34,6 +34,24 @@ public interface IOfflineQuizService
         CustomQuizFilter filter,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Creates a <c>Retake</c> quiz with the <paramref name="questionIds"/> that are in the cache of the exam (no duplicates, shuffled),
+    /// keeping <paramref name="topicId"/>. Throws <see cref="OfflineQuizException"/> without content or when none of them is cached.
+    /// </summary>
+    Task<QuizResponse> CreateRetakeAsync(Guid examId, Guid? topicId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Creates a <c>Notes</c> quiz with the <paramref name="questionIds"/> that are in the cache of the exam (no duplicates, shuffled,
+    /// at most 100). Throws <see cref="OfflineQuizException"/> without content or when none of them is cached.
+    /// </summary>
+    Task<QuizResponse> CreateNotesAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Creates a <c>Search</c> quiz with the <paramref name="questionIds"/> that are in the cache of the exam (no duplicates, shuffled,
+    /// at most 100). Throws <see cref="OfflineQuizException"/> without content or when none of them is cached.
+    /// </summary>
+    Task<QuizResponse> CreateSearchAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default);
+
     /// <summary>Stores the server's answered questions of the exam as the local copy.</summary>
     Task SaveAnsweredAsync(Guid examId, AnsweredQuestionsResponse response, CancellationToken cancellationToken = default);
 
@@ -75,7 +93,7 @@ public interface IOfflineQuizService
     /// Corrects the answer with the cache and queues it. Throws <see cref="InvalidOperationException"/> when the quiz or
     /// the question is unknown, the question is not in the cache or it was already answered.
     /// </summary>
-    Task<OfflineAnswerResult> AnswerAsync(Guid quizId, Guid questionId, Guid optionId, string? confidence = null, CancellationToken cancellationToken = default);
+    Task<OfflineAnswerResult> AnswerAsync(Guid quizId, Guid questionId, Guid optionId, string? confidence = null, int? timeSpentMs = null, CancellationToken cancellationToken = default);
 
     /// <summary>The most recent unfinished local quiz of the current user, or <c>null</c>.</summary>
     Task<LocalQuiz?> GetLatestUnfinishedAsync(CancellationToken cancellationToken = default);

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:ViewModelPage
+    x:Class="OpoStudy.Mobile.Views.FlashcardsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:content="clr-namespace:OpoStudy.Mobile.Core.Content;assembly=OpoStudy.Mobile.Core"
+    xmlns:flashcards="clr-namespace:OpoStudy.Mobile.Core.Flashcards;assembly=OpoStudy.Mobile.Core"
+    xmlns:notes="clr-namespace:OpoStudy.Mobile.Core.Notes;assembly=OpoStudy.Mobile.Core"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="vm:FlashcardsViewModel"
+    Title="{Binding Title}">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SpaceL}">
+
+                <!-- Loading -->
+                <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsLoading}">
+                    <ActivityIndicator IsRunning="{Binding IsLoading}" />
+                    <Label Text="Cargando tarjetas…" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <!-- Load error -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowLoadError}">
+                    <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static flashcards:FlashcardTexts.Retry}"
+                        Command="{Binding LoadCommand}"
+                        SemanticProperties.Hint="{x:Static flashcards:FlashcardTexts.RetryHint}" />
+                </VerticalStackLayout>
+
+                <!-- Empty deck -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceL}" IsVisible="{Binding ShowEmpty}">
+                    <Label Text="{Binding EmptyText}" />
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static flashcards:FlashcardTexts.Finish}"
+                        Command="{Binding FinishCommand}" />
+                </VerticalStackLayout>
+
+                <!-- Card. The flip is cosmetic (code-behind): the state is IsAnswerShown. -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceL}" IsVisible="{Binding ShowCard}">
+                    <Border x:Name="Card" Style="{StaticResource CardBorder}">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                            <Label x:Name="ProgressLabel" Style="{StaticResource CaptionLabel}" Text="{Binding ProgressText}" />
+                            <Label Style="{StaticResource CaptionLabel}" Text="{Binding TopicName}" />
+
+                            <!-- Front: the statement, large. Only the front is tappable: a tappable card would make TalkBack read
+                                 the whole back as one node and the focus could not move to the "Respuesta" heading. -->
+                            <Label
+                                Style="{StaticResource SubtitleLabel}"
+                                LineHeight="{StaticResource StatementLineHeight}"
+                                Text="{Binding Statement}"
+                                IsVisible="{Binding IsAnswerHidden}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowAnswerCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                            <!-- Back: the statement stays above, in secondary text -->
+                            <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsAnswerShown}">
+                                <Label
+                                    Style="{StaticResource CaptionLabel}"
+                                    LineHeight="{StaticResource StatementLineHeight}"
+                                    Text="{Binding Statement}" />
+                                <BoxView
+                                    HeightRequest="1"
+                                    Color="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}"
+                                    AutomationProperties.IsInAccessibleTree="False" />
+                                <Label
+                                    x:Name="AnswerHeading"
+                                    Style="{StaticResource CaptionLabel}"
+                                    Text="{x:Static flashcards:FlashcardTexts.AnswerHeading}"
+                                    SemanticProperties.HeadingLevel="Level2" />
+                                <Label
+                                    Style="{StaticResource BodyLabel}"
+                                    FontFamily="AppBold"
+                                    LineHeight="{StaticResource StatementLineHeight}"
+                                    Text="{Binding Answer}" />
+                                <Label
+                                    Style="{StaticResource BodyLabel}"
+                                    Text="{Binding Explanation}"
+                                    IsVisible="{Binding HasExplanation}" />
+                                <Label
+                                    Style="{StaticResource CaptionLabel}"
+                                    Text="{Binding LegalReferenceText}"
+                                    IsVisible="{Binding HasLegalReference}" />
+                                <Button
+                                    Style="{StaticResource TextButton}"
+                                    HorizontalOptions="Start"
+                                    Padding="0,8"
+                                    Text="{Binding SourceLinkText}"
+                                    Command="{Binding OpenSourceUrlCommand}"
+                                    CommandParameter="{Binding SourceUrl}"
+                                    IsVisible="{Binding HasSourceUrl}"
+                                    SemanticProperties.Description="{Binding SourceLinkDescription}"
+                                    SemanticProperties.Hint="{x:Static content:SourceLinkTexts.Hint}" />
+                                <!-- The user's note, read only, under the explanation (the page already shows only the back here) -->
+                                <VerticalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding HasNote}">
+                                    <Label
+                                        Style="{StaticResource CaptionLabel}"
+                                        Text="{x:Static notes:QuestionNoteTexts.YourNote}"
+                                        SemanticProperties.HeadingLevel="Level2" />
+                                    <Label Style="{StaticResource BodyLabel}" Text="{Binding Note}" />
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label
+                        Style="{StaticResource ErrorLabel}"
+                        Text="{Binding ErrorMessage}"
+                        IsVisible="{Binding HasError}" />
+                </VerticalStackLayout>
+
+                <!-- Summary -->
+                <VerticalStackLayout Spacing="{StaticResource SpaceL}" IsVisible="{Binding IsFinished}">
+                    <Border Style="{StaticResource HeroCard}">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                            <Label
+                                Style="{StaticResource DisplayLabel}"
+                                TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                Text="{Binding SummaryText}"
+                                SemanticProperties.HeadingLevel="Level2" />
+                            <Label
+                                Style="{StaticResource HeroLabel}"
+                                Text="{Binding GoalMetText}"
+                                IsVisible="{Binding HasGoalMetText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Button
+                        Style="{StaticResource PrimaryButton}"
+                        Text="{x:Static flashcards:FlashcardTexts.Finish}"
+                        Command="{Binding FinishCommand}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Actions of the card: the margin is on the content, so the row takes no space when there is no card -->
+        <Grid Grid.Row="1" IsVisible="{Binding ShowCard}">
+            <Button
+                Style="{StaticResource PrimaryButton}"
+                Margin="{StaticResource PagePadding}"
+                Text="{x:Static flashcards:FlashcardTexts.ShowAnswer}"
+                Command="{Binding ShowAnswerCommand}"
+                IsVisible="{Binding IsAnswerHidden}"
+                SemanticProperties.Hint="{x:Static flashcards:FlashcardTexts.ShowAnswerHint}" />
+            <Grid
+                Margin="{StaticResource PagePadding}"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="{StaticResource SpaceM}"
+                IsVisible="{Binding IsAnswerShown}">
+                <Button
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static flashcards:FlashcardTexts.DidNotKnow}"
+                    Command="{Binding RateCommand}"
+                    CommandParameter="{x:Boolean False}"
+                    SemanticProperties.Hint="{x:Static flashcards:FlashcardTexts.DidNotKnowHint}" />
+                <Button
+                    Grid.Column="1"
+                    Style="{StaticResource PrimaryButton}"
+                    Text="{x:Static flashcards:FlashcardTexts.Knew}"
+                    Command="{Binding RateCommand}"
+                    CommandParameter="{x:Boolean True}"
+                    SemanticProperties.Hint="{x:Static flashcards:FlashcardTexts.KnewHint}" />
+            </Grid>
+        </Grid>
+    </Grid>
+</views:ViewModelPage>

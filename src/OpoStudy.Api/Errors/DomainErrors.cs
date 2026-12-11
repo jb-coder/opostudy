@@ -27,9 +27,12 @@ internal static class DomainErrors
     public const string MockExamNotSubmitted = "mock_exam.not_submitted";
     public const string QuizForeignQuestion = "quiz.foreign_question";
     public const string QuizNoQuestionsAvailable = "quiz.no_questions_available";
+    public const string QuizRetakeNotAllowed = "quiz.retake_not_allowed";
     public const string QuizNoMistakes = "quiz.no_mistakes";
     public const string QuizNoDueReviews = "quiz.no_due_reviews";
     public const string QuizNoBookmarks = "quiz.no_bookmarks";
+    public const string QuizNoNotes = "quiz.no_notes";
+    public const string QuestionNoteLimitReached = "question_note.limit_reached";
     public const string QuizNoUnseenQuestions = "quiz.no_unseen_questions";
     public const string DailySessionNoQuestions = "daily_session.no_questions";
     public const string QuestionNotFound = "question.not_found";
@@ -41,6 +44,7 @@ internal static class DomainErrors
     public const string GradingAlreadyPending = "grading.already_pending";
     public const string GradingInvalidAnswerCount = "grading.invalid_answer_count";
     public const string GradingQuotaExceeded = "grading.quota_exceeded";
+    public const string FlashcardNotEligible = "flashcard.not_eligible";
     public const string InvalidRequest = "request.invalid";
     public const string ConcurrencyConflict = "concurrency.conflict";
 
@@ -75,12 +79,16 @@ internal static class DomainErrors
             ["quiz.foreign_option"] = (StatusCodes.Status422UnprocessableEntity, "La opción elegida no corresponde a la pregunta."),
             [QuizInvalidQuestions] = (StatusCodes.Status422UnprocessableEntity, "Las preguntas del test no son válidas."),
             [QuizNoQuestionsAvailable] = (StatusCodes.Status422UnprocessableEntity, "No hay preguntas disponibles para este test."),
+            [QuizRetakeNotAllowed] = (StatusCodes.Status422UnprocessableEntity, "Este test no se puede repetir."),
             [QuizNoDueReviews] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas para repasar hoy."),
             [QuizNoMistakes] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas falladas pendientes de repasar aquí."),
             [QuizNoUnseenQuestions] = (StatusCodes.Status422UnprocessableEntity, "Ya has respondido todas las preguntas de los temas elegidos."),
             [DailySessionNoQuestions] = (StatusCodes.Status422UnprocessableEntity, "No hay preguntas disponibles para estudiar hoy."),
             [QuizNoBookmarks] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas marcadas aquí."),
+            [QuizNoNotes] = (StatusCodes.Status422UnprocessableEntity, "No tienes preguntas con nota aquí."),
+            [QuestionNoteLimitReached] = (StatusCodes.Status422UnprocessableEntity, $"Has llegado al máximo de {Limits.MaxQuestionNotesPerUser} notas."),
             [QuestionAlreadyReported] = (StatusCodes.Status409Conflict, "Ya reportaste esta pregunta. La revisaremos pronto."),
+            [FlashcardNotEligible] = (StatusCodes.Status400BadRequest, "Esta pregunta no se puede repasar como tarjeta."),
             [QuestionNotFound] = (StatusCodes.Status404NotFound, "La pregunta no existe."),
             ["quiz.invalid_question_count"] = (StatusCodes.Status422UnprocessableEntity, "Un test debe tener entre 1 y 100 preguntas."),
             [ExamNotFound] = (StatusCodes.Status404NotFound, "La oposición no existe."),

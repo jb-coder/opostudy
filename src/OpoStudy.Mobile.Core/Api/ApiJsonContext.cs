@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 
 using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Exams;
+using OpoStudy.Contracts.Flashcards;
 using OpoStudy.Contracts.Gradings;
 using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.OfficialExams;
@@ -33,7 +34,16 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(AnsweredQuestionsResponse))]
 [JsonSerializable(typeof(IReadOnlyList<QuizSummaryResponse>))]
 [JsonSerializable(typeof(CreateQuizRequest))]
+[JsonSerializable(typeof(FlashcardDeckResponse))]
+[JsonSerializable(typeof(FlashcardReviewRequest))]
+[JsonSerializable(typeof(FlashcardReviewResponse))]
 [JsonSerializable(typeof(CreateQuestionReportRequest))]
+[JsonSerializable(typeof(SaveQuestionNoteRequest))]
+[JsonSerializable(typeof(QuestionNoteResponse))]
+[JsonSerializable(typeof(QuestionSearchResponse))]
+[JsonSerializable(typeof(QuestionSearchResultResponse))]
+[JsonSerializable(typeof(QuestionSearchOptionResponse))]
+[JsonSerializable(typeof(IReadOnlyList<QuestionNoteResponse>))]
 [JsonSerializable(typeof(QuizResponse))]
 [JsonSerializable(typeof(SubmitAnswerRequest))]
 [JsonSerializable(typeof(AnswerFeedbackResponse))]
@@ -42,6 +52,7 @@ namespace OpoStudy.Mobile.Core.Api;
 [JsonSerializable(typeof(LevelResponse))]
 [JsonSerializable(typeof(UpdateDailyGoalRequest))]
 [JsonSerializable(typeof(UpdateTimeZoneRequest))]
+[JsonSerializable(typeof(UpdateDesiredRetentionRequest))]
 [JsonSerializable(typeof(OfflineContentResponse))]
 [JsonSerializable(typeof(SyncQuizRequest))]
 [JsonSerializable(typeof(SyncQuizResponse))]

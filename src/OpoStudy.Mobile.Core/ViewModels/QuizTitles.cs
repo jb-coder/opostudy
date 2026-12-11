@@ -11,14 +11,21 @@ public static class QuizTitles
     public const string ReviewAll = "Repaso de falladas";
     public const string ReviewMode = "Review";
     public const string MockExamMode = "MockExam";
+    public const string OfficialExamMode = "OfficialExam";
     public const string SpacedReviewMode = "SpacedReview";
     public const string DailySessionMode = "DailySession";
     public const string BookmarksMode = "Bookmarks";
+    public const string NotesMode = "Notes";
+    public const string SearchMode = "Search";
     public const string PracticalCaseMode = "PracticalCase";
     public const string CustomMode = "Custom";
+    public const string RetakeMode = "Retake";
     public const string Bookmarks = "Preguntas marcadas";
+    public const string Notes = "Preguntas con nota";
+    public const string Search = "Resultados de búsqueda";
     public const string MockExam = "Simulacro";
     public const string Custom = "Test personalizado";
+    public const string Retake = "Test repetido";
     public const string SpacedReview = "Repaso de hoy";
     public const string DailySession = "Estudiar hoy";
 
@@ -54,9 +61,24 @@ public static class QuizTitles
             return Bookmarks;
         }
 
+        if (quiz.Mode == NotesMode)
+        {
+            return Notes;
+        }
+
+        if (quiz.Mode == SearchMode)
+        {
+            return Search;
+        }
+
         if (quiz.Mode == CustomMode)
         {
             return Custom;
+        }
+
+        if (quiz.Mode == RetakeMode)
+        {
+            return Retake;
         }
 
         if (quiz.Mode == PracticalCaseMode && quiz.PracticalCaseTitle is { } caseTitle)

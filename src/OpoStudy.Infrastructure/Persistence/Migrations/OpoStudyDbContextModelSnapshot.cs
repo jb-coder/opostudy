@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using NpgsqlTypes;
 using OpoStudy.Infrastructure.Persistence;
 
 #nullable disable
@@ -21,6 +22,7 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "unaccent");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("OpoStudy.Domain.Exams.Exam", b =>
@@ -589,6 +591,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("question_id");
 
+                    b.Property<NpgsqlTsVector>("SearchVector")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("tsvector")
+                        .HasColumnName("search_vector")
+                        .HasComputedColumnSql("to_tsvector('es_unaccent', text)", true);
+
                     b.Property<string>("Text")
                         .IsRequired()
                         .HasMaxLength(1000)
@@ -597,6 +605,11 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_answer_options");
+
+                    b.HasIndex("SearchVector")
+                        .HasDatabaseName("ix_answer_options_search_vector");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("SearchVector"), "gin");
 
                     b.HasIndex("QuestionId", "Order")
                         .IsUnique()
@@ -641,6 +654,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("practical_case_id");
 
+                    b.Property<NpgsqlTsVector>("SearchVector")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("tsvector")
+                        .HasColumnName("search_vector")
+                        .HasComputedColumnSql("setweight(to_tsvector('es_unaccent', statement), 'A') || setweight(to_tsvector('es_unaccent', coalesce(explanation, '')), 'C')", true);
+
                     b.Property<DateOnly?>("SourceChangedOn")
                         .HasColumnType("date")
                         .HasColumnName("source_changed_on");
@@ -677,6 +696,11 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.HasIndex("PracticalCaseId")
                         .HasDatabaseName("ix_questions_practical_case_id");
 
+                    b.HasIndex("SearchVector")
+                        .HasDatabaseName("ix_questions_search_vector");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("SearchVector"), "gin");
+
                     b.HasIndex("SourceChangedOn")
                         .HasDatabaseName("ix_questions_source_changed_on")
                         .HasFilter("source_changed_on IS NOT NULL");
@@ -711,6 +735,35 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_question_bookmarks_question_id");
 
                     b.ToTable("question_bookmarks", (string)null);
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionNote", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("text");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("UserId", "QuestionId")
+                        .HasName("pk_question_notes");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_question_notes_question_id");
+
+                    b.ToTable("question_notes", (string)null);
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionReport", b =>
@@ -795,6 +848,10 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("SelectedOptionId")
                         .HasColumnType("uuid")
                         .HasColumnName("selected_option_id");
+
+                    b.Property<int?>("TimeSpentMs")
+                        .HasColumnType("integer")
+                        .HasColumnName("time_spent_ms");
 
                     b.HasKey("QuizAttemptId", "QuestionId")
                         .HasName("pk_quiz_answers");
@@ -946,9 +1003,9 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("question_id");
 
-                    b.Property<int>("Box")
-                        .HasColumnType("integer")
-                        .HasColumnName("box");
+                    b.Property<double>("Difficulty")
+                        .HasColumnType("double precision")
+                        .HasColumnName("difficulty");
 
                     b.Property<DateOnly>("DueOn")
                         .HasColumnType("date")
@@ -957,6 +1014,14 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset>("LastAnsweredAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("last_answered_at");
+
+                    b.Property<DateOnly>("LastReviewedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("last_reviewed_on");
+
+                    b.Property<double>("Stability")
+                        .HasColumnType("double precision")
+                        .HasColumnName("stability");
 
                     b.Property<uint>("Version")
                         .IsConcurrencyToken()
@@ -1066,6 +1131,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasDefaultValue(10)
                         .HasColumnName("daily_goal");
+
+                    b.Property<int>("DesiredRetentionPercent")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(90)
+                        .HasColumnName("desired_retention_percent");
 
                     b.Property<string>("FirebaseUid")
                         .IsRequired()
@@ -1448,6 +1519,23 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_question_bookmarks_users_user_id");
+                });
+
+            modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionNote", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Questions.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_notes_questions_question_id");
+
+                    b.HasOne("OpoStudy.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_notes_users_user_id");
                 });
 
             modelBuilder.Entity("OpoStudy.Domain.Questions.QuestionReport", b =>

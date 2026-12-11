@@ -285,6 +285,9 @@
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding NetText}" IsVisible="{Binding ShowMockBreakdown}" />
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding UnsureText}" IsVisible="{Binding HasRiskLine}" />
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding RiskText}" IsVisible="{Binding HasRiskLine}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding PaceText}" IsVisible="{Binding HasPaceLine}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding ProjectionText}" IsVisible="{Binding HasProjectionLine}" />
+                        <Label Style="{StaticResource HeroLabel}" Text="{Binding SlowestText}" IsVisible="{Binding HasSlowestLine}" />
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding TimeText}" />
                         <Label Style="{StaticResource HeroLabel}" Text="{Binding XpText}" IsVisible="{Binding HasXpText}" />
                     </VerticalStackLayout>
@@ -335,6 +338,7 @@
                                     <Label Style="{StaticResource CaptionLabel}" Text="{Binding MetaText}" IsVisible="{Binding HasMetaText}" />
                                     <Label Style="{StaticResource CaptionLabel}" Text="{Binding YourAnswerText}" />
                                     <Label Style="{StaticResource CaptionLabel}" Text="{Binding CorrectAnswerText}" />
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding TimeText}" IsVisible="{Binding HasTimeText}" />
                                     <!-- Change of the regulation since the exam: icon and text, not only color -->
                                     <Grid
                                         ColumnDefinitions="Auto,*"

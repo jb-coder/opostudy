@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -47,6 +49,13 @@ internal static class QuizzesEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
+
+        api.MapPost("/quizzes/{quizId:guid}/retake", RetakeQuiz)
+            .WithName("RetakeQuiz")
+            .WithTags("Quizzes")
+            .WithSummary("Crea un test nuevo con las preguntas activas de un test propio, en orden aleatorio")
+            .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         api.MapPost("/quizzes/sync", SyncQuiz)
@@ -100,10 +109,26 @@ internal static class QuizzesEndpoints
             (request.DueOnly, "dueOnly"),
             (request.BookmarkedOnly, "bookmarkedOnly"),
             (request.UnseenOnly, "unseenOnly"),
+            (request.NotedOnly, "notedOnly"),
+            (request.QuestionIds is not null, "questionIds"),
         }.Where(f => f.Enabled).ToList();
         if (filters.Count > 1)
         {
             errors[filters[^1].Key] = ["Elige solo un tipo de repaso."];
+        }
+        else if (request.QuestionIds is { } searchIds)
+        {
+            if (request.TopicId is not null || topicIds is not null)
+            {
+                errors["questionIds"] = ["Las preguntas elegidas no se pueden combinar con un tema."];
+            }
+            else if (searchIds.Count == 0
+                || searchIds.Count > Limits.MaxQuestionsPerQuiz
+                || searchIds.Contains(Guid.Empty)
+                || searchIds.Distinct().Count() != searchIds.Count)
+            {
+                errors["questionIds"] = [$"Las preguntas no son válidas (entre 1 y {Limits.MaxQuestionsPerQuiz}, sin repetir)."];
+            }
         }
 
         if (errors.Count > 0)
@@ -152,6 +177,19 @@ internal static class QuizzesEndpoints
                 .Where(q => db.QuestionBookmarks.Any(b => b.UserId == bookmarkUserId && b.QuestionId == q.Id))
                 .Select(q => q.Id);
         }
+        else if (request.NotedOnly)
+        {
+            mode = QuizMode.Notes;
+            var noteUserId = user.Id;
+            candidates = scoped
+                .Where(q => db.QuestionNotes.Any(n => n.UserId == noteUserId && n.QuestionId == q.Id))
+                .Select(q => q.Id);
+        }
+        else if (request.QuestionIds is { } searchIds)
+        {
+            mode = QuizMode.Search;
+            candidates = scoped.Where(q => searchIds.Contains(q.Id)).Select(q => q.Id);
+        }
         else if (request.DueOnly)
         {
             mode = QuizMode.SpacedReview;
@@ -185,12 +223,53 @@ internal static class QuizzesEndpoints
             return DomainErrors.Problem(
                 request.MistakesOnly ? DomainErrors.QuizNoMistakes
                 : request.BookmarkedOnly ? DomainErrors.QuizNoBookmarks
+                : request.NotedOnly ? DomainErrors.QuizNoNotes
                 : request.DueOnly ? DomainErrors.QuizNoDueReviews
                 : request.UnseenOnly ? DomainErrors.QuizNoUnseenQuestions
                 : DomainErrors.QuizNoQuestionsAvailable);
         }
 
         return await PersistNewQuizAsync(db, user.Id, examId, attemptTopicId, mode, questionIds, timeProvider.GetUtcNow(), cancellationToken);
+    }
+
+    private static async Task<Results<Created<QuizResponse>, ProblemHttpResult>> RetakeQuiz(
+        Guid quizId,
+        CurrentUserService currentUser,
+        OpoStudyDbContext db,
+        TimeProvider timeProvider,
+        CancellationToken cancellationToken)
+    {
+        var user = await currentUser.GetOrCreateAsync(cancellationToken);
+
+        var original = await db.QuizAttempts
+            .AsNoTracking()
+            .FirstOrDefaultAsync(q => q.Id == quizId && q.UserId == user.Id, cancellationToken);
+        if (original is null)
+        {
+            return DomainErrors.Problem(DomainErrors.QuizNotFound);
+        }
+
+        if (original.Mode is QuizMode.MockExam or QuizMode.OfficialExam or QuizMode.PracticalCase)
+        {
+            return DomainErrors.Problem(DomainErrors.QuizRetakeNotAllowed);
+        }
+
+        var originalQuestionIds = original.Answers.Select(a => a.QuestionId).ToList();
+        var examId = original.ExamId;
+        var questionIds = await db.Questions
+            .Where(q => originalQuestionIds.Contains(q.Id)
+                && q.IsActive
+                && db.Topics.Any(t => t.Id == q.TopicId && t.ExamId == examId))
+            .Select(q => q.Id)
+            .ToListAsync(cancellationToken);
+        if (questionIds.Count == 0)
+        {
+            return DomainErrors.Problem(DomainErrors.QuizNoQuestionsAvailable);
+        }
+
+        Random.Shared.Shuffle(CollectionsMarshal.AsSpan(questionIds));
+        return await PersistNewQuizAsync(
+            db, user.Id, examId, original.TopicId, QuizMode.Retake, questionIds, timeProvider.GetUtcNow(), cancellationToken);
     }
 
     /// <summary>Creates and saves a quiz with the questions in the given order and builds its <c>201</c> response.</summary>
@@ -340,6 +419,11 @@ internal static class QuizzesEndpoints
             errors["confidence"] = [ConfidenceParser.ErrorMessage];
         }
 
+        if (!TimeSpentValidator.IsValid(request.TimeSpentMs))
+        {
+            errors["timeSpentMs"] = [TimeSpentValidator.ErrorMessage];
+        }
+
         if (errors.Count > 0)
         {
             return TypedResults.ValidationProblem(errors);
@@ -371,9 +455,9 @@ internal static class QuizzesEndpoints
 
         // Domain rule violations are translated by DomainRuleExceptionHandler; so is a concurrency conflict on save.
         var now = timeProvider.GetUtcNow();
-        var result = attempt.Answer(question, request.OptionId, now, confidence);
+        var result = attempt.Answer(question, request.OptionId, now, confidence, request.TimeSpentMs);
         var recorded = await progress.RecordAnswerAsync(
-            user, request.QuestionId, result.IsCorrect, now, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
+            user, request.QuestionId, result.IsCorrect, now, confidence, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
         await db.SaveChangesAsync(cancellationToken);
 
         var feedback = new AnswerFeedback(
@@ -426,14 +510,14 @@ internal static class QuizzesEndpoints
         else
         {
             if (!Enum.TryParse<QuizMode>(request.Mode, ignoreCase: true, out var mode)
-                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom or QuizMode.DailySession)
+                || mode is not (QuizMode.ByTopic or QuizMode.Random or QuizMode.Review or QuizMode.Custom or QuizMode.DailySession or QuizMode.Retake or QuizMode.Notes or QuizMode.Search)
                 || (mode == QuizMode.ByTopic && request.TopicId is null)
                 || (mode == QuizMode.Random && request.TopicId is not null)
                 || (mode == QuizMode.DailySession && request.TopicId is not null))
             {
                 return TypedResults.ValidationProblem(new Dictionary<string, string[]>
                 {
-                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas o la sesión de estudiar hoy."],
+                    ["mode"] = ["El modo del test no es válido: solo se crean sin conexión tests por tema, aleatorios, personalizados, repasos de falladas, tests de notas, tests de resultados de búsqueda o la sesión de estudiar hoy."],
                 });
             }
 
@@ -485,9 +569,10 @@ internal static class QuizzesEndpoints
             }
             else
             {
-                var result = attempt.Answer(question, answer.OptionId, at, ConfidenceParser.ParseValidated(answer.Confidence));
+                var confidence = ConfidenceParser.ParseValidated(answer.Confidence);
+                var result = attempt.Answer(question, answer.OptionId, at, confidence, answer.TimeSpentMs);
                 var recorded = await progress.RecordAnswerAsync(
-                    user, answer.QuestionId, result.IsCorrect, at, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
+                    user, answer.QuestionId, result.IsCorrect, at, confidence, cancellationToken, scheduleReview: attempt.Mode != QuizMode.PracticalCase);
                 xp += recorded.Xp.Gained;
                 answered.Add(answer.QuestionId);
                 accepted++;
@@ -539,6 +624,10 @@ internal static class QuizzesEndpoints
         else if (answers.Any(a => !ConfidenceParser.TryParse(a.Confidence, out _)))
         {
             errors["confidence"] = [ConfidenceParser.ErrorMessage];
+        }
+        else if (answers.Any(a => !TimeSpentValidator.IsValid(a.TimeSpentMs)))
+        {
+            errors["timeSpentMs"] = [TimeSpentValidator.ErrorMessage];
         }
 
         return errors;

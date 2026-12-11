@@ -3,6 +3,9 @@ using Android.Content.PM;
 using Android.Content.Res;
 using Android.OS;
 using Android.Util;
+using Android.Window;
+
+using System.Runtime.Versioning;
 
 using AndroidX.Core.View;
 
@@ -21,6 +24,11 @@ public class MainActivity : MauiAppCompatActivity
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        if (OperatingSystem.IsAndroidVersionAtLeast(31))
+        {
+            SplashScreen.SetOnExitAnimationListener(new SplashExitListener());
+        }
+
         SnapshotFontMetrics();
         ApplySystemBars();
         if (Window?.DecorView?.ViewTreeObserver is { } observer)
@@ -133,5 +141,27 @@ public class MainActivity : MauiAppCompatActivity
 
         var background = new Android.Graphics.Color(AndroidX.Core.Content.ContextCompat.GetColor(this, Resource.Color.appBackground));
         PaintAppBars(decorView, background);
+    }
+
+    /// <summary>
+    /// Exit of the Android 12+ splash screen, called as soon as the app draws its first frame (the splash is never held longer):
+    /// a short fade out, or an immediate removal when animations are off.
+    /// </summary>
+    [SupportedOSPlatform("android31.0")]
+    private sealed class SplashExitListener : Java.Lang.Object, ISplashScreenOnExitAnimationListener
+    {
+        public void OnSplashScreenExit(SplashScreenView view)
+        {
+            if (!Motion.AnimationsEnabled || view.Animate() is not { } animator)
+            {
+                view.Remove();
+                return;
+            }
+
+            animator.Alpha(0f)
+                .SetDuration(Motion.SplashExitMilliseconds)
+                .WithEndAction(new Java.Lang.Runnable(view.Remove))
+                .Start();
+        }
     }
 }

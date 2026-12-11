@@ -188,6 +188,38 @@ public sealed class StreakAndDailyActivityTests
     }
 
     [Fact]
+    public void Create_NewUser_HasDefaultDesiredRetention()
+    {
+        var user = User.Create("uid", DateTimeOffset.UtcNow);
+
+        user.DesiredRetentionPercent.ShouldBe(90);
+        user.DesiredRetention.ShouldBe(0.9, 1e-9);
+    }
+
+    [Theory]
+    [InlineData(70)]
+    [InlineData(97)]
+    public void SetDesiredRetention_WithinLimits_Changes(int percent)
+    {
+        var user = User.Create("uid", DateTimeOffset.UtcNow);
+
+        user.SetDesiredRetention(percent);
+
+        user.DesiredRetentionPercent.ShouldBe(percent);
+    }
+
+    [Theory]
+    [InlineData(69)]
+    [InlineData(98)]
+    public void SetDesiredRetention_OutOfRange_Throws(int percent)
+    {
+        var user = User.Create("uid", DateTimeOffset.UtcNow);
+
+        Should.Throw<DomainRuleException>(() => user.SetDesiredRetention(percent)).Code.ShouldBe("user.invalid_desired_retention");
+        user.DesiredRetentionPercent.ShouldBe(90);
+    }
+
+    [Fact]
     public void SetTimeZone_Valid_Changes()
     {
         var user = User.Create("uid", DateTimeOffset.UtcNow);

@@ -27,6 +27,7 @@ public sealed class SettingsViewModelTests
     private static readonly ExamResponse ExamB = new(Guid.NewGuid(), "b", "Auxiliar C2", "Diputación", "C2");
 
     private static readonly string[] ExpectedGoalChoices = ["10", "20", "30", "50"];
+    private static readonly string[] ExpectedRetentionChoices = ["80 %", "85 %", "90 % (recomendada)", "95 %"];
 
     private readonly IOpoStudyApi _api = Substitute.For<IOpoStudyApi>();
 
@@ -63,11 +64,13 @@ public sealed class SettingsViewModelTests
         _api.GetExamsAsync(Arg.Any<CancellationToken>()).Returns([ExamA, ExamB]);
         _api.GetStreakAsync(Arg.Any<CancellationToken>()).Returns(StreakWith(10));
         _api.GetMeAsync(Arg.Any<CancellationToken>())
-            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 10, 0, 0, TimeSpan.Zero), null, 10, "Europe/Madrid"));
+            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 10, 0, 0, TimeSpan.Zero), null, 10, "Europe/Madrid", 90));
     }
 
     private static StreakResponse StreakWith(int goal) =>
         new(goal, new DateOnly(2026, 11, 20), 7, false, 5, 12, [], 1, 2, 200, 0);
+
+    private readonly IQuestionNoteStore _noteStore = Substitute.For<IQuestionNoteStore>();
 
     private SettingsViewModel CreateSut() =>
         new(
@@ -79,6 +82,7 @@ public sealed class SettingsViewModelTests
             new CrashReportingService(_crashReporter, new PreferencesCrashReportSettings(_preferences)),
             _selectedExams,
             _offline.Quizzes,
+            _noteStore,
             _appInfo,
             _time,
             _announcer,
@@ -174,6 +178,84 @@ public sealed class SettingsViewModelTests
 
         sut.HasError.ShouldBeTrue();
         sut.IsBusy.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ProfileLoaded_ShowsDesiredRetention()
+    {
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasDesiredRetention.ShouldBeTrue();
+        sut.DesiredRetentionText.ShouldBe("90 %");
+        sut.DesiredRetentionDescription.ShouldBe("Retención objetivo: 90 %");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_ProfileFails_HidesDesiredRetention()
+    {
+        _api.GetMeAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.HasDesiredRetention.ShouldBeFalse();
+        sut.DesiredRetentionDescription.ShouldBe("Retención objetivo");
+    }
+
+    [Fact]
+    public async Task ChangeDesiredRetentionCommand_ChoiceMade_UpdatesWithTheApiAndShowsIt()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("95 %");
+        var sut = CreateSut();
+
+        await sut.ChangeDesiredRetentionCommand.ExecuteAsync(null);
+
+        await _api.Received(1).UpdateDesiredRetentionAsync(Arg.Is<UpdateDesiredRetentionRequest>(r => r.DesiredRetentionPercent == 95), Arg.Any<CancellationToken>());
+        sut.DesiredRetentionText.ShouldBe("95 %");
+        await _dialogs.Received(1).ChooseAsync(
+            "Retención objetivo",
+            "Cancelar",
+            Arg.Is<IReadOnlyList<string>>(o => o.SequenceEqual(ExpectedRetentionChoices)));
+    }
+
+    [Fact]
+    public async Task ChangeDesiredRetentionCommand_RecommendedOption_SendsNinety()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("90 % (recomendada)");
+        var sut = CreateSut();
+
+        await sut.ChangeDesiredRetentionCommand.ExecuteAsync(null);
+
+        await _api.Received(1).UpdateDesiredRetentionAsync(Arg.Is<UpdateDesiredRetentionRequest>(r => r.DesiredRetentionPercent == 90), Arg.Any<CancellationToken>());
+        sut.DesiredRetentionText.ShouldBe("90 %");
+    }
+
+    [Fact]
+    public async Task ChangeDesiredRetentionCommand_Dismissed_DoesNotCallApi()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns((string?)null);
+        var sut = CreateSut();
+
+        await sut.ChangeDesiredRetentionCommand.ExecuteAsync(null);
+
+        await _api.DidNotReceive().UpdateDesiredRetentionAsync(Arg.Any<UpdateDesiredRetentionRequest>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task ChangeDesiredRetentionCommand_ApiFails_ShowsErrorAndKeepsTheText()
+    {
+        _dialogs.ChooseAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>()).Returns("85 %");
+        _api.UpdateDesiredRetentionAsync(Arg.Any<UpdateDesiredRetentionRequest>(), Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
+        var sut = CreateSut();
+        await sut.OnAppearingAsync();
+
+        await sut.ChangeDesiredRetentionCommand.ExecuteAsync(null);
+
+        sut.HasError.ShouldBeTrue();
+        sut.IsBusy.ShouldBeFalse();
+        sut.DesiredRetentionText.ShouldBe("90 %");
     }
 
     [Fact]
@@ -540,6 +622,7 @@ public sealed class SettingsViewModelTests
         await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
 
         await _offline.Quizzes.Received(1).DeleteUserDataAsync("uid-1", Arg.Any<CancellationToken>());
+        await _noteStore.Received(1).DeleteUserDataAsync("uid-1", Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -551,6 +634,7 @@ public sealed class SettingsViewModelTests
         await CreateSut().DeleteAccountCommand.ExecuteAsync(null);
 
         await _offline.Quizzes.DidNotReceiveWithAnyArgs().DeleteUserDataAsync(default!, TestContext.Current.CancellationToken);
+        await _noteStore.DidNotReceiveWithAnyArgs().DeleteUserDataAsync(default!, TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -569,7 +653,7 @@ public sealed class SettingsViewModelTests
     {
         _time.SetLocalTimeZone(TimeZoneInfo.CreateCustomTimeZone("test", TimeSpan.FromHours(2), "test", "test"));
         _api.GetMeAsync(Arg.Any<CancellationToken>())
-            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 23, 30, 0, TimeSpan.Zero), null, 10, "Europe/Madrid"));
+            .Returns(new UserProfileResponse(Guid.NewGuid(), new DateTimeOffset(2026, 3, 5, 23, 30, 0, TimeSpan.Zero), null, 10, "Europe/Madrid", 90));
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();

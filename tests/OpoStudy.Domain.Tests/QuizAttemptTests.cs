@@ -99,6 +99,20 @@ public sealed class QuizAttemptTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
+    public void Create_SearchWithOrWithoutTopic_Succeeds(bool withTopic)
+    {
+        Guid? topicId = withTopic ? Guid.CreateVersion7() : null;
+
+        var attempt = QuizAttempt.Create(UserId, ExamId, topicId, QuizMode.Search, [_q1.Id, _q2.Id], Now);
+
+        attempt.Mode.ShouldBe(QuizMode.Search);
+        attempt.TopicId.ShouldBe(topicId);
+        attempt.Answers.Count.ShouldBe(2);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
     public void Create_ReviewWithOrWithoutTopic_Succeeds(bool withTopic)
     {
         Guid? topicId = withTopic ? Guid.CreateVersion7() : null;
@@ -259,5 +273,27 @@ public sealed class QuizAttemptTests
 
         attempt.Answers.Single(a => a.QuestionId == _q1.Id).Confidence.ShouldBe(AnswerConfidence.Unsure);
         attempt.Answers.Single(a => a.QuestionId == _q2.Id).Confidence.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Answer_WithTimeSpent_StoresItNormalized()
+    {
+        var attempt = NewAttempt();
+
+        attempt.Answer(_q1, _q1.CorrectOption.Id, Now, timeSpentMs: 12_000);
+        attempt.Answer(_q2, _q2.CorrectOption.Id, Now, timeSpentMs: 300_001);
+
+        attempt.Answers.Single(a => a.QuestionId == _q1.Id).TimeSpentMs.ShouldBe(12_000);
+        attempt.Answers.Single(a => a.QuestionId == _q2.Id).TimeSpentMs.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Answer_WithoutTimeSpent_StoresNull()
+    {
+        var attempt = NewAttempt();
+
+        attempt.Answer(_q1, _q1.CorrectOption.Id, Now);
+
+        attempt.Answers.Single(a => a.QuestionId == _q1.Id).TimeSpentMs.ShouldBeNull();
     }
 }

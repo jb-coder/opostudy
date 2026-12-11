@@ -88,7 +88,7 @@ public sealed class OfficialMockExamViewModelTests
         _api.SubmitOfficialExamAsync(_attemptId, Arg.Any<SubmitMockExamRequest>(), Arg.Any<CancellationToken>())
             .Returns(call => new SubmitOfficialExamResponse(BuildResult(call.Arg<SubmitMockExamRequest>()), 7));
         _dialogs.ConfirmAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
-        var sut = new MockExamViewModel(_api, _navigation, _dialogs, _announcer, _linkOpener, _time, NullLogger<MockExamViewModel>.Instance);
+        var sut = new MockExamViewModel(_api, _navigation, _dialogs, _announcer, _linkOpener, _time, new FakeAppLifecycle(), NullLogger<MockExamViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.OfficialExamId] = _officialExamId });
         return sut;
     }

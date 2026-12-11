@@ -116,10 +116,17 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Punto de equilibrio de la penalización | `BreakEven` |
   | Recomendación de estrategia (responder o dejar en blanco) | `GuessingAdvice` (`NoPenalty`, `NotEnoughData`, `Answer`, `LeaveBlank`) |
   | Efecto de arriesgar en un simulacro | `RiskEffect` |
+  | Tiempo de respuesta de una pregunta | `TimeSpent` (`TimeSpentMs` en DTOs y columnas) |
+  | Ritmo (tiempo medio por pregunta) | `Pace` |
+  | Ritmo del examen real (duración / preguntas) | `ExamPace` |
   | Racha | `Streak` |
   | Objetivo diario | `DailyGoal` |
   | Actividad diaria | `DailyActivity` |
   | Puntos de experiencia (XP) | `Xp` |
+  | Tarjeta (modo tarjeta) | `Flashcard` |
+  | Valoración de una tarjeta | `FlashcardReview` |
+  | Origen del mazo (todas, pendientes, marcadas) | `FlashcardSource` (`All`, `Due`, `Bookmarked`) |
+  | Apta como tarjeta | `FlashcardEligibility` |
   | Nivel | `Level` |
   | XP disponible (para gastar) | `SpendableXp` |
   | Protector de racha | `StreakFreeze` |
@@ -160,11 +167,18 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Entrega (de un simulacro) | `Submission` |
   | Repaso espaciado | `SpacedReview` |
   | Pregunta marcada (para repasar después) | `QuestionBookmark` (modo de test `Bookmarks`) |
+  | Nota personal (del usuario en una pregunta) | `QuestionNote` (modo de test `Notes`) |
+  | Búsqueda de preguntas | `QuestionSearch` |
+  | Test con resultados de búsqueda | modo de test `Search` |
   | Reporte (de una pregunta que el usuario cree errónea) | `QuestionReport` |
   | Motivo del reporte | `QuestionReportReason` |
   | Estado del reporte | `QuestionReportStatus` |
   | Programación de repaso (de una pregunta) | `ReviewSchedule` |
-  | Caja (de Leitner) | `Box` |
+  | Estabilidad (días hasta que la probabilidad de recordar baja al 90 %) | `Stability` |
+  | Dificultad (de una pregunta para el usuario) | `Difficulty` |
+  | Retención objetivo (probabilidad de recordar al repasar) | `DesiredRetention` |
+  | Valoración del repaso | `ReviewRating` (`Again`, `Hard`, `Good`, `Easy`) |
+  | Retrievabilidad (probabilidad actual de recordar) | `Retrievability` |
   | Fecha de repaso | `DueOn` |
   | Ajustes | `Settings` |
   | Oposición elegida (la que se recuerda entre sesiones) | `SelectedExam` |
@@ -186,6 +200,8 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Aviso de cambio normativo | `OutdatedNote` |
   | Intento de examen oficial | `QuizAttempt` con `Mode = OfficialExam` |
   | Mejor intento | `BestAttempt` |
+  | Test repetido (las mismas preguntas que otro test, en otro orden) | `Retake` (`QuizAttempt` con `Mode = Retake`) |
+  | Configuración guardada (de un test personalizado, solo en el móvil) | `SavedQuizSetup` |
 
 ### Calidad
 - **Tests**:

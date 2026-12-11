@@ -2,7 +2,7 @@ using OpoStudy.Contracts.PracticalCases;
 
 namespace OpoStudy.Contracts.Quizzes;
 
-/// <summary>A quiz with its questions. <paramref name="Mode"/> is <c>"ByTopic"</c>, <c>"Random"</c>, <c>"Review"</c>, <c>"SpacedReview"</c>, <c>"Bookmarks"</c>, <c>"Custom"</c> or <c>"PracticalCase"</c> (then <paramref name="PracticalCase"/> is set).</summary>
+/// <summary>A quiz with its questions. <paramref name="Mode"/> is <c>"ByTopic"</c>, <c>"Random"</c>, <c>"Review"</c>, <c>"SpacedReview"</c>, <c>"Bookmarks"</c>, <c>"Notes"</c>, <c>"Search"</c>, <c>"Custom"</c>, <c>"Retake"</c> or <c>"PracticalCase"</c> (then <paramref name="PracticalCase"/> is set).</summary>
 public sealed record QuizResponse(
     Guid Id,
     Guid ExamId,

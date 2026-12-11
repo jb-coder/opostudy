@@ -7,12 +7,14 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 
 using OpoStudy.Contracts.DailySessions;
+using OpoStudy.Contracts.Flashcards;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Contracts.StudyPlans;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.DailySessions;
+using OpoStudy.Mobile.Core.Flashcards;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
 using OpoStudy.Mobile.Core.Offline;
@@ -681,6 +683,25 @@ public sealed partial class HomeViewModel(
 
     public bool HasDailySessionError => DailySessionErrorMessage is not null;
 
+    /// <summary>Spaced reviews due in the session shown (they can be reviewed as flashcards).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowFlashcardsButton))]
+    [NotifyPropertyChangedFor(nameof(FlashcardsButtonText))]
+    public partial int DailySessionDueCount { get; set; }
+
+    /// <summary>The flashcards button of the card: only with reviews due and a connection (flashcards need the server).</summary>
+    public bool ShowFlashcardsButton => HasDailySession && DailySessionDueCount > 0 && !OfflineState.IsOffline;
+
+    public string FlashcardsButtonText => FlashcardTexts.DueButton(DailySessionDueCount);
+
+    partial void OnHasDailySessionChanged(bool value) => OnPropertyChanged(nameof(ShowFlashcardsButton));
+
+    protected override void RaiseOfflineChanged()
+    {
+        base.RaiseOfflineChanged();
+        OnPropertyChanged(nameof(ShowFlashcardsButton));
+    }
+
     /// <summary>
     /// Loads the "Estudiar hoy" card of the selected exam. It never throws: without a selected exam or on any failure the card
     /// stays hidden (the failure is only logged). When the server cannot be reached it comes from the local copy.
@@ -765,6 +786,7 @@ public sealed partial class HomeViewModel(
         DailySessionBreakdownText = visible ? DailySessionTexts.Breakdown(session!) : string.Empty;
         DailySessionDescription = visible ? DailySessionTexts.Description(session!) : string.Empty;
         IsDailySessionGoalMet = visible && session!.GoalMetToday;
+        DailySessionDueCount = visible ? session!.DueCount : 0;
         if (!visible)
         {
             DailySessionErrorMessage = null;
@@ -829,6 +851,27 @@ public sealed partial class HomeViewModel(
         {
             IsDailySessionEnabled = true;
         }
+    }
+
+    /// <summary>Opens the reviews due today as flashcards (the most overdue first).</summary>
+    [RelayCommand]
+    private async Task OpenFlashcardsAsync()
+    {
+        if (_dailySessionExamId == Guid.Empty || !ShowFlashcardsButton)
+        {
+            return;
+        }
+
+        DailySessionErrorMessage = null;
+        await navigation.GoToAsync(
+            Routes.Flashcards,
+            new Dictionary<string, object>
+            {
+                [QueryKeys.ExamId] = _dailySessionExamId,
+                [QueryKeys.FlashcardSource] = FlashcardSource.Due,
+                [QueryKeys.FlashcardCount] = Math.Min(DailySessionDueCount, FlashcardTexts.MaxDeckSize),
+                [QueryKeys.QuizTitle] = FlashcardTexts.DueTodayTitle,
+            });
     }
 
     partial void OnIsDailySessionEnabledChanged(bool value) => StartDailySessionCommand.NotifyCanExecuteChanged();

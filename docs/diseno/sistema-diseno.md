@@ -93,6 +93,36 @@ Notas:
 - Los pares con `*Container` solo valen para el texto y el trazo de su propio contenedor.
 - Para recalcular a mano: luminancia relativa `L = 0,2126 R + 0,7152 G + 0,0722 B` (con canales sRGB linealizados: `c <= 0,04045 ? c/12,92 : ((c+0,055)/1,055)^2,4`) y ratio `(L1 + 0,05) / (L2 + 0,05)`, con `L1` la mayor.
 
+## Marca
+
+Spec: `docs/specs/0070-icono-y-splash.md`.
+
+**Concepto.** Una «O» con forma de anillo de progreso (el mismo lenguaje que `ProgressRing`: trazo grueso con extremos redondeados), abierta arriba a la derecha, con una ✓ dentro. Se lee como la «O» de OpoStudy, como progreso y como respuesta correcta. Sin texto y sin detalles finos: se reconoce a 36 dp.
+
+**Geometría** (lienzo de 108 × 108, el del icono adaptativo; centro en 54,54):
+- Anillo: radio 20 y trazo de 8,5 (diámetro exterior 48,5). Hueco entre los 18° y los 72° medidos en el sentido de las agujas del reloj desde las 12; el anillo se dibuja en ese sentido, desde los 72° hasta los 18°.
+- ✓: `M46.5,55 L51.5,60 L61.5,49`, mismo trazo de 8,5 con extremos y unión redondeados. El brazo largo apunta al hueco.
+- El símbolo ocupa el 45 % del lienzo: queda dentro de la zona segura (círculo de 66) con 8,75 de margen, así que ninguna máscara del lanzador (círculo, «squircle», cuadrado redondeado, gota) lo recorta.
+
+**Colores** (solo tokens existentes y pares ya validados en «Contraste»: `OnPrimary` sobre `Primary`, 7,45:1 en claro; `Primary` sobre `Background`, 10,17:1 en oscuro):
+
+| Uso | Claro | Oscuro |
+|---|---|---|
+| Icono del lanzador | símbolo `OnPrimary` `#FFFFFF` sobre `Primary` `#2447C9` | igual (el icono no cambia con el tema) |
+| Splash de Android 12+ | `#FFFFFF` sobre `Primary` `#2447C9` | `Primary` oscuro `#A8BBFF` sobre `Background` oscuro `#0E1014` |
+| Splash de Android 7-11 | `#FFFFFF` sobre `#2447C9` | igual (`MauiSplashScreen` solo admite un color) |
+| Icono temático (Android 13+) | el sistema tiñe el primer plano con los colores del fondo de pantalla | |
+
+**Ficheros:**
+- `src/OpoStudy.Mobile/Resources/AppIcon/appicon.svg` (fondo liso) y `appiconfg.svg` (símbolo), en el `MauiIcon` con `Color="#2447C9"`. MAUI genera el icono adaptativo y reutiliza el primer plano como capa `<monochrome>`, así que el icono temático de Android 13+ sale sin trabajo extra; por eso el primer plano tiene que ser de un solo color sobre transparente.
+- `src/OpoStudy.Mobile/Resources/Splash/splash.svg`: el símbolo en un lienzo de 60 × 60 (`MauiSplashScreen` con `Color="#2447C9"` y `BaseSize="128,128"`: unos 104 dp de ancho).
+- Android 12+: `Platforms/Android/Resources/drawable/splash_mark.xml` (el símbolo como `vector` de 240 dp con el mismo lienzo de 108: unos 108 dp de ancho dentro del círculo de 160 dp), `drawable/splash_animated.xml` (`animated-vector`), `animator/splash_*.xml`, colores `splashBackground` y `splashMark` en `values/colors.xml` y `values-night/colors.xml`, y `values-v31/styles.xml`, que redefine `Maui.SplashTheme` con el icono animado (fondo del icono = fondo del splash).
+- README: `docs/assets/readme/icon.svg` (la parte visible del icono, 72 de 108, con esquinas redondeadas).
+
+**Animación del splash (Android 12+).** Entrada de 1000 ms: el anillo se dibuja en 500 ms (`trimPathEnd`, `fast_out_slow_in`), después la ✓ en 300 ms y, al terminar, un rebote leve de escala (1 → 1,08 → 1, 200 ms). Los valores estáticos del vector son la marca completa: con «Quitar animaciones» (o si la animación no llega a arrancar) se ve entera desde el primer fotograma; si el splash se retira mientras se dibuja, desaparece con el fundido de salida en el fotograma en que estaba. Salida: `MainActivity` desvanece el splash en `Motion.SplashExitMilliseconds` (200 ms) en cuanto la app dibuja su primer fotograma (no se alarga), o lo quita sin animar si `Motion.AnimationsEnabled` es falso. Es decorativo, dura menos de 5 s y no parpadea.
+
+**Uso.** Sin texto al lado ni dentro, sin cambiar proporciones ni colores fuera de la tabla, y sin rotarlo (el hueco va siempre arriba a la derecha). No se usa como icono dentro de la app: los iconos de la interfaz salen de la fuente `Icons`.
+
 ## Tipografía
 
 Fuente Atkinson Hyperlegible Next (Regular y Bold), alias `AppRegular` y `AppBold`; licencia OFL (ver `src/OpoStudy.Mobile/Resources/Fonts/LICENSES.md`). El escalado de fuente del sistema está activo: no desactives `FontAutoScalingEnabled`.
@@ -137,6 +167,8 @@ Fuente Material Symbols Rounded (licencia Apache 2.0, alias `Icons`), reducida a
 | `ExpandMore` | `expand_more` | `U+E5CF` | Selector de lista (`Picker`) |
 | `Calendar` | `calendar_today` | `U+E935` | Selector de fecha (`DatePicker`) |
 | `Clock` | `schedule` | `U+EFD6` | Selector de hora (`TimePicker`) |
+| `MoreOptions` | `more_vert` | `U+E5D4` | Más opciones de una fila (siempre con `SemanticProperties.Description`) |
+| `Search` | `search` | `U+EF7A` | Buscar preguntas |
 
 `Wrong` y `Close` comparten glifo (`close`), por eso `icons.txt` tiene una sola línea para ambos.
 
@@ -204,7 +236,7 @@ Escala de 4 (`Spacing.xaml`):
 
 ## Estilos
 
-Implícitos (se aplican solos): `ContentPage` (fondo), `Shell`, `Label` (Body + `OnSurface`), `Button` (principal), `Border` (tarjeta), `Entry` (campo de texto: fondo `Surface`, texto `OnSurface`, marcador `OnSurfaceVariant`, alto mínimo 48), `ProgressBar` (progreso en `Primary`; la pista `Outline` se aplica en Android con `Platforms/Android/ProgressBarTrack.cs`, porque MAUI no tiene propiedad para ella), `Picker` (selector de lista: texto `OnSurface`, título `OnSurfaceVariant`, fondo transparente y alto mínimo 48; siempre dentro de un `SelectField`), `TimePicker` y `DatePicker` (igual, sin título; siempre dentro de un `SelectField`), `ActivityIndicator`, `RefreshView`, `CollectionView`.
+Implícitos (se aplican solos): `ContentPage` (fondo), `Shell`, `Label` (Body + `OnSurface`), `Button` (principal), `Border` (tarjeta), `Entry` (campo de texto: fondo `Surface`, texto `OnSurface`, marcador `OnSurfaceVariant`, alto mínimo 48), `SearchBar` (igual que `Entry`, con el botón de borrar en `OnSurfaceVariant`), `ProgressBar` (progreso en `Primary`; la pista `Outline` se aplica en Android con `Platforms/Android/ProgressBarTrack.cs`, porque MAUI no tiene propiedad para ella), `Picker` (selector de lista: texto `OnSurface`, título `OnSurfaceVariant`, fondo transparente y alto mínimo 48; siempre dentro de un `SelectField`), `TimePicker` y `DatePicker` (igual, sin título; siempre dentro de un `SelectField`), `ActivityIndicator`, `RefreshView`, `CollectionView`.
 
 Con clave:
 
@@ -237,7 +269,7 @@ En modo `Debug`, Ajustes tiene un botón "Catálogo de estilos" (ruta `styleguid
 Controles en `src/OpoStudy.Mobile/Views/Controls/` (namespace `OpoStudy.Mobile.Views.Controls`); su lógica pura de texto está en `OpoStudy.Mobile.Core.Controls`, con tests.
 
 - **`ProgressRing`**: anillo de progreso de 96 dp (`GraphicsView` con `IDrawable`). Propiedades: `Progress` (0 a 1, se recorta), `TrackColor` (por defecto `Surface`), `ProgressColor` (`Primary`), `Thickness` y `Label` (nombre de lo que mide). Muestra el porcentaje centrado y expone `SemanticProperties.Description` («Label: 40 %»). La pista es decorativa. Anima el cambio en 200 ms solo si `Motion.AnimationsEnabled`.
-- **`ListRow`**: fila navegable. Propiedades: `Icon`, `Title`, `Detail`, `Command` y `CommandParameter`. Icono sobre `PrimaryContainer`, título en Bold, detalle en `CaptionLabel` y chevron en `OnSurfaceVariant`; `Surface` con trazo `Outline`. La fila entera es el objetivo táctil (alto mínimo 64) y el lector oye un solo elemento, «Title. Detail».
+- **`ListRow`**: fila navegable. Propiedades: `Icon`, `Title`, `Detail`, `Command` y `CommandParameter`; opcionales `Context` (línea pequeña sobre el título, una sola línea, que el lector oye primero), `TitleMaxLines` y `DetailMaxLines` (por defecto sin límite). Icono sobre `PrimaryContainer`, título en Bold, detalle en `CaptionLabel` y chevron en `OnSurfaceVariant`; `Surface` con trazo `Outline`. La fila entera es el objetivo táctil (alto mínimo 64) y el lector oye un solo elemento, «Title. Detail».
 - **`SelectField`**: marco de un selector nativo (`Picker`, `DatePicker` o `TimePicker`, que se pone como contenido) con un icono de despliegue a la derecha. Propiedad `Icon` (por defecto `ExpandMore`; `Calendar` en fecha y `Clock` en hora). El icono es decorativo (oculto al lector) y no recibe el toque. Un toque en el icono o en el relleno abre el control (`IsOpen`), así que el campo entero es la zona táctil (48 dp mínimo); el marco queda fuera del árbol de accesibilidad y el único nodo es el control nativo. El texto se detiene donde empieza el icono, también con letra grande. El nombre accesible lo lleva el control nativo con su `SemanticProperties.Description`; si el control está deshabilitado, el campo entero se atenúa (`DimmedOpacity`). Una etiqueta visible encima es un `FieldLabel`. En Android, `SelectFieldPlatform` quita el fondo (subrayado) nativo de los tres controles y deja que el valor haga salto de línea. `IsVisible` va en el `SelectField`, no en el control.
 - **Diálogos nativos de los selectores** (lista del `Picker`, calendario y reloj): usan los colores del sistema de diseño en claro y oscuro. Los recursos están en `Platforms/Android/Resources/values*/colors.xml` (`dialogSurface`, `dialogOnSurface`, `dialogAccent`, `dialogOnAccent`, que reflejan `Surface`, `OnSurface`, `Primary` y `OnPrimary`) y en `values/styles.xml`, que redefine `Maui.MainTheme.NoActionBar` (mismo padre que en MAUI, `Maui.MainTheme`, y los mismos atributos) para añadir `alertDialogTheme`, `materialAlertDialogTheme`, `android:datePickerDialogTheme` y `android:timePickerDialogTheme`. El calendario y el reloj tienen además estilo propio (`OpoStudy.DatePicker` y `OpoStudy.TimePicker`): la cabecera usa `dialogHeader` (`Primary` en claro y `PrimaryContainer` en oscuro, donde el sistema mantiene claro el texto de la cabecera) y el número elegido del reloj va en `OnPrimary` sobre `Primary` (`Resources/color/dialog_clock_numbers.xml`). Si cambian los tokens, hay que actualizar esos colores. La fuente de los diálogos sigue siendo la del sistema. Limitación conocida: si el tema del sistema cambia con la app abierta, los diálogos mantienen el tema con el que se abrió la app hasta reiniciarla.
 - **`CollapsibleHeader`**: cabecera de un bloque plegable (`GradingPage`). Propiedades: `Title`, `IsExpanded`, `Description` (título y estado, p. ej. «Respuesta modelo, plegado») y `Command`. Chevron (`Chevron`) con rotación 0 (plegado) o 90 (desplegado), sin animación, y título que hace wrap en `Grid` `Auto,*`. Alto mínimo `MinTouchTarget`. Como `ListRow`, usa `NativeButton`: TalkBack oye un solo botón con su estado.
@@ -256,7 +288,8 @@ Esquinas de 12 dp en tarjetas y botones, 20 dp en la tarjeta destacada y píldor
 `Motion` (`src/OpoStudy.Mobile/Motion.cs`):
 - `AnimationsEnabled`: en Android, `ValueAnimator.AreAnimatorsEnabled()` (API 26 o superior; antes, `true`); en el resto, `true`.
 - `FadeInAsync(VisualElement)`: fundido de 150 ms, o instantáneo con las animaciones desactivadas.
-- Usos permitidos: fundido del contenido al pasar de cargando a éxito y avance de `ProgressRing` y `ProgressBar` (200 ms). Nada más: ni celebraciones ni movimiento decorativo. Toda la información también está en texto (2.3.3).
+- `SplashExitMilliseconds`: fundido de salida del splash de Android 12+ (200 ms; ver «Marca»).
+- Usos permitidos: fundido del contenido al pasar de cargando a éxito, avance de `ProgressRing` y `ProgressBar` (200 ms) y la entrada y salida del splash de Android 12+ (ver «Marca»). Nada más: ni celebraciones ni movimiento decorativo. Toda la información también está en texto (2.3.3).
 
 ## Accesibilidad
 

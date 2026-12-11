@@ -215,7 +215,7 @@ public sealed class QuizAttempt
         return attempt;
     }
 
-    public AnswerResult Answer(Question question, Guid optionId, DateTimeOffset now, AnswerConfidence? confidence = null)
+    public AnswerResult Answer(Question question, Guid optionId, DateTimeOffset now, AnswerConfidence? confidence = null, int? timeSpentMs = null)
     {
         ArgumentNullException.ThrowIfNull(question);
         now = now.ToUniversalTime();
@@ -243,7 +243,7 @@ public sealed class QuizAttempt
         var option = question.Options.SingleOrDefault(o => o.Id == optionId)
             ?? throw new DomainRuleException("quiz.foreign_option", "La opción no pertenece a la pregunta.");
 
-        answer.Record(option.Id, option.IsCorrect, now, confidence);
+        answer.Record(option.Id, option.IsCorrect, now, confidence, timeSpentMs);
         LastAnsweredAt = now;
         Revision++;
         if (_answers.TrueForAll(a => a.IsAnswered))
@@ -262,7 +262,8 @@ public sealed class QuizAttempt
         IReadOnlyCollection<Question> questions,
         IReadOnlyDictionary<Guid, Guid> selections,
         DateTimeOffset now,
-        IReadOnlyDictionary<Guid, AnswerConfidence>? confidences = null)
+        IReadOnlyDictionary<Guid, AnswerConfidence>? confidences = null,
+        IReadOnlyDictionary<Guid, int>? timesSpentMs = null)
     {
         ArgumentNullException.ThrowIfNull(questions);
         ArgumentNullException.ThrowIfNull(selections);
@@ -273,7 +274,7 @@ public sealed class QuizAttempt
             throw new DomainRuleException("quiz.not_mock_exam", "Este test no es un simulacro.");
         }
 
-        var recorded = RecordSubmission(questions, selections, now, confidences);
+        var recorded = RecordSubmission(questions, selections, now, confidences, timesSpentMs);
         Score = MockExamScoring.Calculate(CorrectCount, IncorrectCount, MockExam.QuestionCount, MockExam.MaxScore, MockExam.PenaltyRatio);
         return [.. recorded.Select(r => new SubmittedAnswer(r.Answer.QuestionId, r.IsCorrect))];
     }
@@ -287,7 +288,8 @@ public sealed class QuizAttempt
         IReadOnlyCollection<Question> questions,
         IReadOnlyDictionary<Guid, Guid> selections,
         DateTimeOffset now,
-        IReadOnlyDictionary<Guid, AnswerConfidence>? confidences = null)
+        IReadOnlyDictionary<Guid, AnswerConfidence>? confidences = null,
+        IReadOnlyDictionary<Guid, int>? timesSpentMs = null)
     {
         ArgumentNullException.ThrowIfNull(exam);
         ArgumentNullException.ThrowIfNull(questions);
@@ -299,7 +301,7 @@ public sealed class QuizAttempt
             throw new DomainRuleException("quiz.not_official_exam", "Este test no es un examen oficial.");
         }
 
-        var recorded = RecordSubmission(questions, selections, now, confidences);
+        var recorded = RecordSubmission(questions, selections, now, confidences, timesSpentMs);
         var score = OfficialExamScoring.Calculate(
             exam,
             _answers.Where(a => a.IsAnswered).ToDictionary(a => a.QuestionId, a => a.IsCorrect == true));
@@ -315,7 +317,8 @@ public sealed class QuizAttempt
         IReadOnlyCollection<Question> questions,
         IReadOnlyDictionary<Guid, Guid> selections,
         DateTimeOffset now,
-        IReadOnlyDictionary<Guid, AnswerConfidence>? confidences = null)
+        IReadOnlyDictionary<Guid, AnswerConfidence>? confidences = null,
+        IReadOnlyDictionary<Guid, int>? timesSpentMs = null)
     {
         if (IsFinished)
         {
@@ -336,7 +339,8 @@ public sealed class QuizAttempt
 
         foreach (var (answer, optionId, isCorrect) in recorded)
         {
-            answer.Record(optionId, isCorrect, now, confidences is not null && confidences.TryGetValue(answer.QuestionId, out var c) ? c : null);
+            answer.Record(optionId, isCorrect, now, confidences is not null && confidences.TryGetValue(answer.QuestionId, out var c) ? c : null,
+                timesSpentMs is not null && timesSpentMs.TryGetValue(answer.QuestionId, out var t) ? t : null);
         }
 
         FinishedAt = now;

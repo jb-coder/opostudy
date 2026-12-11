@@ -103,4 +103,31 @@ public sealed class OfflineJsonContextTests
         back.Items.ShouldBe(session.Items);
         back.PracticeCount.ShouldBe(1);
     }
+
+    [Fact]
+    public void SyncAnswerRequest_WithTimeSpent_SerializesItAsTimeSpentMs()
+    {
+        var request = new SyncQuizRequest(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            null,
+            "Random",
+            DateTimeOffset.UtcNow,
+            [],
+            [new SyncAnswerRequest(Guid.NewGuid(), Guid.NewGuid(), DateTimeOffset.UtcNow, null, 48_000)]);
+
+        var json = JsonSerializer.Serialize(request, ApiJsonContext.Default.SyncQuizRequest);
+        var back = JsonSerializer.Deserialize(json, ApiJsonContext.Default.SyncQuizRequest);
+
+        json.ShouldContain("\"timeSpentMs\":48000");
+        back.ShouldNotBeNull().Answers.Single().TimeSpentMs.ShouldBe(48_000);
+    }
+
+    [Fact]
+    public void SubmitAnswerRequest_WithTimeSpent_SerializesItAsTimeSpentMs()
+    {
+        var json = JsonSerializer.Serialize(new SubmitAnswerRequest(Guid.NewGuid(), Guid.NewGuid(), null, 1_500), ApiJsonContext.Default.SubmitAnswerRequest);
+
+        json.ShouldContain("\"timeSpentMs\":1500");
+    }
 }

@@ -41,7 +41,7 @@ public sealed class OfflineCustomQuizServiceTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private OfflineQuizService CreateSut() => new(_store, _known, new DailySessionStore(_temp.Database), _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, new Random(1));
+    private OfflineQuizService CreateSut() => new(_store, _known, new DailySessionStore(_temp.Database), Substitute.For<ISavedQuizSetupStore>(), _content, _auth, _time, NullLogger<OfflineQuizService>.Instance, new Random(1));
 
     private static Guid[] Topics(params int[] numbers) => [.. numbers.Select(OfflineTestData.TopicId)];
 
@@ -95,7 +95,7 @@ public sealed class OfflineCustomQuizServiceTests : IDisposable
         var sut = CreateSut();
         await sut.SaveAnsweredAsync(ExamId, new AnsweredQuestionsResponse([OfflineTestData.QuestionId(1, 1), OfflineTestData.QuestionId(1, 2)]), Ct);
         var local = await sut.CreateCustomAsync(ExamId, Topics(1), 10, CustomQuizFilter.All, Ct);
-        await sut.AnswerAsync(local.Id, OfflineTestData.QuestionId(1, 3), OfflineTestData.CorrectOptionId(1, 3), null, Ct);
+        await sut.AnswerAsync(local.Id, OfflineTestData.QuestionId(1, 3), OfflineTestData.CorrectOptionId(1, 3), null, null, Ct);
 
         var act = () => sut.CreateCustomAsync(ExamId, Topics(1), 10, CustomQuizFilter.Unseen, Ct);
 

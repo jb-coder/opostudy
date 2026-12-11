@@ -162,6 +162,44 @@
                         </VerticalStackLayout>
                     </Border>
 
+                    <!-- Pace: average time per question against the real exam, and the last 8 weeks. The header is one block for the reader; each week is an item with its sentence. -->
+                    <Border IsVisible="{Binding ShowStatsBlocks}">
+                        <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                            <VerticalStackLayout Spacing="{StaticResource SpaceS}" SemanticProperties.Description="{Binding PaceDescription}">
+                                <Label
+                                    Style="{StaticResource SubtitleLabel}"
+                                    Text="{x:Static stats:StatsTexts.PaceSection}"
+                                    AutomationProperties.IsInAccessibleTree="False" />
+                                <Label
+                                    Text="{x:Static stats:StatsTexts.PaceEmpty}"
+                                    IsVisible="{Binding ShowPaceEmpty}"
+                                    AutomationProperties.IsInAccessibleTree="False" />
+                                <VerticalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding HasPaceData}">
+                                    <Label Text="{Binding PaceAverageText}" AutomationProperties.IsInAccessibleTree="False" />
+                                    <Label Style="{StaticResource CaptionLabel}" Text="{Binding PaceExamText}" IsVisible="{Binding HasPaceExamText}" AutomationProperties.IsInAccessibleTree="False" />
+                                    <Label Text="{Binding PaceVerdictText}" IsVisible="{Binding HasPaceVerdictText}" AutomationProperties.IsInAccessibleTree="False" />
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasPaceData}">
+                                <Label
+                                    Style="{StaticResource CaptionLabel}"
+                                    Text="{x:Static stats:StatsTexts.PaceEvolution}"
+                                    IsVisible="{Binding HasPaceWeeks}"
+                                    SemanticProperties.HeadingLevel="Level2" />
+                                <VerticalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding HasPaceWeeks}" BindableLayout.ItemsSource="{Binding PaceWeeks}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PaceWeekItem">
+                                            <VerticalStackLayout Spacing="{StaticResource SpaceXs}" SemanticProperties.Description="{Binding Text}">
+                                                <Label Style="{StaticResource CaptionLabel}" Text="{Binding Text}" AutomationProperties.IsInAccessibleTree="False" />
+                                                <ProgressBar Progress="{Binding Fraction}" IsVisible="{Binding HasData}" AutomationProperties.IsInAccessibleTree="False" />
+                                            </VerticalStackLayout>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
                     <Button
                         Style="{StaticResource SecondaryButton}"
                         Text="{x:Static history:QuizHistoryTexts.OpenHistory}"

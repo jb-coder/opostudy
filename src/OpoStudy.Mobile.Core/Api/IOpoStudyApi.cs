@@ -1,5 +1,6 @@
 using OpoStudy.Contracts.DailySessions;
 using OpoStudy.Contracts.Exams;
+using OpoStudy.Contracts.Flashcards;
 using OpoStudy.Contracts.Gradings;
 using OpoStudy.Contracts.MockExams;
 using OpoStudy.Contracts.OfficialExams;
@@ -57,8 +58,28 @@ public interface IOpoStudyApi
     [Delete("/api/v1/questions/{questionId}/bookmark")]
     Task UnbookmarkQuestionAsync(Guid questionId, CancellationToken cancellationToken = default);
 
+    /// <summary>All the notes of the user (spec 0069).</summary>
+    [Get("/api/v1/question-notes")]
+    Task<IReadOnlyList<QuestionNoteResponse>> GetQuestionNotesAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Saves (or, with empty text, deletes) the note; <c>200</c> returns the stored note, <c>204</c> means no note remains.</summary>
+    [Put("/api/v1/questions/{questionId}/note")]
+    Task<IApiResponse<QuestionNoteResponse>> SaveQuestionNoteAsync(Guid questionId, [Body] SaveQuestionNoteRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>Full-text search of the active topic questions of an exam (spec 0071).</summary>
+    [Get("/api/v1/exams/{examId}/questions/search")]
+    Task<QuestionSearchResponse> SearchQuestionsAsync(Guid examId, [Query] string q, CancellationToken cancellationToken = default);
+
     [Post("/api/v1/questions/{questionId}/reports")]
     Task ReportQuestionAsync(Guid questionId, [Body] CreateQuestionReportRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>Flashcard deck (spec 0068) of the exam, or of <paramref name="topicId"/> if given.</summary>
+    [Get("/api/v1/exams/{examId}/flashcards")]
+    Task<FlashcardDeckResponse> GetFlashcardsAsync(Guid examId, FlashcardSource source, Guid? topicId, int count, CancellationToken cancellationToken = default);
+
+    /// <summary>Rates a flashcard: knew it or not.</summary>
+    [Post("/api/v1/flashcards/reviews")]
+    Task<FlashcardReviewResponse> ReviewFlashcardAsync([Body] FlashcardReviewRequest request, CancellationToken cancellationToken = default);
 
     [Get("/api/v1/reviews/due")]
     Task<DueReviewSummaryResponse> GetDueReviewsAsync(CancellationToken cancellationToken = default);
@@ -75,6 +96,10 @@ public interface IOpoStudyApi
 
     [Get("/api/v1/quizzes/{quizId}")]
     Task<QuizResponse> GetQuizAsync(Guid quizId, CancellationToken cancellationToken = default);
+
+    /// <summary>Creates a <c>Retake</c> quiz with the active questions of one of the user's quizzes, shuffled.</summary>
+    [Post("/api/v1/quizzes/{quizId}/retake")]
+    Task<QuizResponse> RetakeQuizAsync(Guid quizId, CancellationToken cancellationToken = default);
 
     [Post("/api/v1/quizzes/{quizId}/answers")]
     Task<AnswerFeedbackResponse> SubmitAnswerAsync(Guid quizId, [Body] SubmitAnswerRequest request, CancellationToken cancellationToken = default);
@@ -120,6 +145,9 @@ public interface IOpoStudyApi
 
     [Put("/api/v1/me/time-zone")]
     Task UpdateTimeZoneAsync([Body] UpdateTimeZoneRequest request, CancellationToken cancellationToken = default);
+
+    [Put("/api/v1/me/desired-retention")]
+    Task UpdateDesiredRetentionAsync([Body] UpdateDesiredRetentionRequest request, CancellationToken cancellationToken = default);
 
     [Get("/api/v1/exams/{examId}/practical-cases")]
     Task<IReadOnlyList<PracticalCaseSummaryResponse>> GetPracticalCasesAsync(Guid examId, CancellationToken cancellationToken = default);

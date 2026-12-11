@@ -48,7 +48,7 @@ public sealed class QuizQuestionActionsViewModelTests
             _offline.Synchronizer,
             _offline.State,
             Substitute.For<IExternalLinkOpener>(),
-            NullLogger<QuizViewModel>.Instance);
+            new FakeAppLifecycle(), TimeProvider.System, Substitute.For<IQuestionNoteStore>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test" });
         return sut;
     }
@@ -317,7 +317,7 @@ public sealed class TopicsBookmarksViewModelTests
         _api.GetMistakesAsync(_examId, Arg.Any<CancellationToken>()).Returns(new MistakeSummaryResponse(
             mistakes,
             mistakes > 0 ? [new TopicMistakeCountResponse(_topic.Id, mistakes, [])] : []));
-        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), NullLogger<TopicsViewModel>.Instance);
+        var sut = new TopicsViewModel(_api, _navigation, _selectedExams, _offline.Content, _offline.Quizzes, _offline.State, Substitute.For<IScreenReaderAnnouncer>(), Substitute.For<IQuestionNoteStore>(), NullLogger<TopicsViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = "Programador C1" });
         await sut.OnAppearingAsync();
         return sut;

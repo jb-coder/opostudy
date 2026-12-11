@@ -7,6 +7,7 @@
     xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
     xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
     xmlns:content="clr-namespace:OpoStudy.Mobile.Core.Content;assembly=OpoStudy.Mobile.Core"
+    xmlns:notes="clr-namespace:OpoStudy.Mobile.Core.Notes;assembly=OpoStudy.Mobile.Core"
     xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
     x:DataType="vm:QuizViewModel"
     Shell.NavBarIsVisible="False"
@@ -207,6 +208,25 @@
                         </VerticalStackLayout>
                     </Border>
 
+                    <!-- Personal note: only after answering, never before. The card shows when there is a note; the button adds or edits it. -->
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding ShowNoteSection}">
+                        <Border IsVisible="{Binding ShowNoteCard}">
+                            <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                                <Label
+                                    Style="{StaticResource CaptionLabel}"
+                                    FontFamily="AppBold"
+                                    Text="{x:Static notes:QuestionNoteTexts.YourNote}"
+                                    SemanticProperties.HeadingLevel="Level2" />
+                                <controls:SelectableLabel Text="{Binding CurrentNote}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Button
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{Binding NoteButtonText}"
+                            Command="{Binding EditNoteCommand}"
+                            SemanticProperties.Hint="{x:Static notes:QuestionNoteTexts.EditNoteHint}" />
+                    </VerticalStackLayout>
+
                     <Button
                         Style="{StaticResource TextButton}"
                         Text="Reportar error en la pregunta"
@@ -281,12 +301,32 @@
                                                 SemanticProperties.Description="{Binding SourceLinkDescription}"
                                                 SemanticProperties.Hint="{x:Static content:SourceLinkTexts.Hint}" />
                                         </VerticalStackLayout>
+                                        <!-- The test is over: the note shows on every question, answered or not, and can be edited -->
+                                        <VerticalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding HasNote}">
+                                            <Label
+                                                Style="{StaticResource CaptionLabel}"
+                                                FontFamily="AppBold"
+                                                Text="{x:Static notes:QuestionNoteTexts.YourNote}" />
+                                            <controls:SelectableLabel Text="{Binding Note}" />
+                                        </VerticalStackLayout>
+                                        <Button
+                                            Style="{StaticResource SecondaryButton}"
+                                            HorizontalOptions="Start"
+                                            Text="{Binding NoteButtonText}"
+                                            Command="{Binding EditSummaryNoteCommand, Source={RelativeSource AncestorType={x:Type vm:QuizViewModel}}}"
+                                            CommandParameter="{Binding .}"
+                                            SemanticProperties.Hint="{x:Static notes:QuestionNoteTexts.EditNoteHint}" />
                                     </VerticalStackLayout>
                                 </Border>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
 
+                    <Button
+                        Style="{StaticResource SecondaryButton}"
+                        Text="Repetir test"
+                        Command="{Binding RetakeCommand}"
+                        IsVisible="{Binding CanRetake}" />
                     <Button
                         Style="{StaticResource PrimaryButton}"
                         Text="{Binding AnotherQuizText}"
