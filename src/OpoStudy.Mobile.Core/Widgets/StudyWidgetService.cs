@@ -1,5 +1,6 @@
 using System.Text.Json;
 
+using OpoStudy.Contracts.Reviews;
 using OpoStudy.Mobile.Core.Reminders;
 
 namespace OpoStudy.Mobile.Core.Widgets;
@@ -15,11 +16,26 @@ public sealed class StudyWidgetService(
 
     private DateOnly Today => DateOnly.FromDateTime(time.GetLocalNow().DateTime);
 
-    public void SaveDueReviews(int count)
+    public void SaveDueReviews(Guid examId, int count)
     {
-        var snapshot = new DueReviewsSnapshot(Today, Math.Max(count, 0));
+        var snapshot = new DueReviewsSnapshot(Today, Math.Max(count, 0), examId);
         preferences.SetString(DueReviewsKey, JsonSerializer.Serialize(snapshot, WidgetJsonContext.Default.DueReviewsSnapshot));
         updater.RequestUpdate();
+    }
+
+    /// <summary>
+    /// Updates the count for the exam the widget already shows. Nothing happens when nobody is signed in or when no exam is
+    /// known yet (including snapshots saved before the exam was recorded).
+    /// </summary>
+    public void UpdateDueReviews(DueReviewSummaryResponse summary)
+    {
+        ArgumentNullException.ThrowIfNull(summary);
+        if (store.GetSnapshot() is null || ReadDueReviews() is not { ExamId: var examId } || examId == Guid.Empty)
+        {
+            return;
+        }
+
+        SaveDueReviews(examId, summary.Exams.FirstOrDefault(e => e.ExamId == examId)?.Count ?? 0);
     }
 
     public void Refresh() => updater.RequestUpdate();

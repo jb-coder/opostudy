@@ -55,6 +55,12 @@ public sealed class QuizViewModelWidgetTests
         return sut;
     }
 
+    private void GivenWidgetShows(Guid examId, bool signedIn = true)
+    {
+        _store.Snapshot = signedIn ? new ReminderSnapshot(DateOnly.FromDateTime(DateTime.Now), 3, 10, false, 1) : null;
+        _preferences.Values["widget.due-reviews"] = $"{{\"Date\":\"{DateTime.Now:yyyy-MM-dd}\",\"Count\":1,\"ExamId\":\"{examId}\"}}";
+    }
+
     private void GivenFinishedQuiz()
     {
         var optionId = Guid.NewGuid();
@@ -77,7 +83,7 @@ public sealed class QuizViewModelWidgetTests
         _api.GetDueReviewsAsync(Arg.Any<CancellationToken>()).Returns(new DueReviewSummaryResponse(
             9,
             [new ExamDueReviewsResponse(Guid.NewGuid(), "Other", 2), new ExamDueReviewsResponse(_examId, "Programador C1", 7)]));
-        _store.Snapshot = new ReminderSnapshot(DateOnly.FromDateTime(DateTime.Now), 3, 10, false, 1);
+        GivenWidgetShows(_examId);
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();
@@ -90,6 +96,7 @@ public sealed class QuizViewModelWidgetTests
     public async Task OnAppearingAsync_ExamNotListed_SavesZero()
     {
         GivenFinishedQuiz();
+        GivenWidgetShows(Guid.NewGuid());
         _api.GetDueReviewsAsync(Arg.Any<CancellationToken>()).Returns(new DueReviewSummaryResponse(0, []));
         var sut = CreateSut();
 
@@ -102,12 +109,26 @@ public sealed class QuizViewModelWidgetTests
     public async Task OnAppearingAsync_DueReviewsFail_StillShowsTheSummary()
     {
         GivenFinishedQuiz();
+        GivenWidgetShows(_examId);
         _api.GetDueReviewsAsync(Arg.Any<CancellationToken>()).ThrowsAsync(new HttpRequestException());
         var sut = CreateSut();
 
         await sut.OnAppearingAsync();
 
         sut.IsFinished.ShouldBeTrue();
-        _preferences.Values.ShouldNotContainKey("widget.due-reviews");
+        _preferences.Values["widget.due-reviews"].ShouldContain("\"Count\":1");
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_SignedOutBeforeTheReply_DoesNotSave()
+    {
+        GivenFinishedQuiz();
+        GivenWidgetShows(_examId, signedIn: false);
+        _api.GetDueReviewsAsync(Arg.Any<CancellationToken>()).Returns(new DueReviewSummaryResponse(1, [new ExamDueReviewsResponse(_examId, "A", 8)]));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        _preferences.Values["widget.due-reviews"].ShouldContain("\"Count\":1");
     }
 }

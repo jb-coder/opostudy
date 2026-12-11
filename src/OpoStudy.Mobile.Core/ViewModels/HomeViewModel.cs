@@ -805,7 +805,7 @@ public sealed partial class HomeViewModel(
         DailySessionDescription = visible ? DailySessionTexts.Description(session!) : string.Empty;
         if (session is not null)
         {
-            widget.SaveDueReviews(session.DueCount);
+            widget.SaveDueReviews(session.ExamId, session.DueCount);
         }
 
         IsDailySessionGoalMet = visible && session!.GoalMetToday;

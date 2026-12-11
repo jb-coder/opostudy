@@ -2,6 +2,7 @@ using Microsoft.Extensions.Time.Testing;
 
 using NSubstitute;
 
+using OpoStudy.Contracts.Reviews;
 using OpoStudy.Mobile.Core.Reminders;
 using OpoStudy.Mobile.Core.Widgets;
 
@@ -19,6 +20,10 @@ public sealed class StudyWidgetServiceTests
 
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 20, 10, 0, 0, TimeSpan.Zero));
 
+    private static readonly Guid ExamId = Guid.NewGuid();
+
+    private static DueReviewSummaryResponse Summary(params ExamDueReviewsResponse[] exams) => new(exams.Sum(e => e.Count), exams);
+
     public StudyWidgetServiceTests() => _time.SetLocalTimeZone(TimeZoneInfo.Utc);
 
     private StudyWidgetService CreateSut() => new(_store, _preferences, _updater, _time);
@@ -29,7 +34,7 @@ public sealed class StudyWidgetServiceTests
         var sut = CreateSut();
         _store.Snapshot = new ReminderSnapshot(new DateOnly(2026, 11, 20), 3, 10, false, 2);
 
-        sut.SaveDueReviews(7);
+        sut.SaveDueReviews(ExamId, 7);
 
         _preferences.Values.ShouldContainKey("widget.due-reviews");
         sut.GetContent().Reviews.ShouldBe("7");
@@ -49,7 +54,7 @@ public sealed class StudyWidgetServiceTests
     public void OnSignedOut_DueReviewsStored_RemovesThemAndRequestsUpdate()
     {
         var sut = CreateSut();
-        sut.SaveDueReviews(7);
+        sut.SaveDueReviews(ExamId, 7);
         _updater.ClearReceivedCalls();
 
         sut.OnSignedOut();
@@ -71,5 +76,68 @@ public sealed class StudyWidgetServiceTests
     public void GetContent_NoSnapshot_IsSignedOut()
     {
         CreateSut().GetContent().SignedIn.ShouldBeFalse();
+    }
+
+    private void SignedIn() => _store.Snapshot = new ReminderSnapshot(new DateOnly(2026, 11, 20), 3, 10, false, 2);
+
+    [Fact]
+    public void UpdateDueReviews_NoProgress_DoesNotSave()
+    {
+        var sut = CreateSut();
+        sut.SaveDueReviews(ExamId, 1);
+        _updater.ClearReceivedCalls();
+
+        sut.UpdateDueReviews(Summary(new ExamDueReviewsResponse(ExamId, "A", 9)));
+
+        _preferences.Values["widget.due-reviews"].ShouldContain("\"Count\":1");
+        _updater.DidNotReceive().RequestUpdate();
+    }
+
+    [Fact]
+    public void UpdateDueReviews_NoDueReviewsSnapshot_DoesNotSave()
+    {
+        SignedIn();
+
+        CreateSut().UpdateDueReviews(Summary(new ExamDueReviewsResponse(ExamId, "A", 9)));
+
+        _preferences.Values.ShouldNotContainKey("widget.due-reviews");
+    }
+
+    [Fact]
+    public void UpdateDueReviews_SnapshotWithoutExam_DoesNotSave()
+    {
+        SignedIn();
+        const string old = "{\"Date\":\"2026-11-20\",\"Count\":3}";
+        _preferences.Values["widget.due-reviews"] = old;
+
+        CreateSut().UpdateDueReviews(Summary(new ExamDueReviewsResponse(ExamId, "A", 9)));
+
+        _preferences.Values["widget.due-reviews"].ShouldBe(old);
+    }
+
+    [Fact]
+    public void UpdateDueReviews_ExamMissingFromSummary_SavesZero()
+    {
+        SignedIn();
+        var sut = CreateSut();
+        sut.SaveDueReviews(ExamId, 5);
+
+        sut.UpdateDueReviews(Summary(new ExamDueReviewsResponse(Guid.NewGuid(), "B", 4)));
+
+        _preferences.Values["widget.due-reviews"].ShouldContain("\"Count\":0");
+    }
+
+    [Fact]
+    public void UpdateDueReviews_ExamPresent_SavesItsCountAndRequestsUpdate()
+    {
+        SignedIn();
+        var sut = CreateSut();
+        sut.SaveDueReviews(ExamId, 5);
+        _updater.ClearReceivedCalls();
+
+        sut.UpdateDueReviews(Summary(new ExamDueReviewsResponse(Guid.NewGuid(), "B", 4), new ExamDueReviewsResponse(ExamId, "A", 9)));
+
+        sut.GetContent().Reviews.ShouldBe("9");
+        _updater.Received(1).RequestUpdate();
     }
 }

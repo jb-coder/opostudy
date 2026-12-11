@@ -13,6 +13,7 @@ using AndroidX.Core.View;
 using Google.Android.Material.AppBar;
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Navigation;
@@ -32,7 +33,7 @@ public class MainActivity : MauiAppCompatActivity
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
-        HandleLaunchIntent(Intent, isNewIntent: false);
+        HandleLaunchIntent(Intent, isNewIntent: false, restored: savedInstanceState is not null);
         if (OperatingSystem.IsAndroidVersionAtLeast(31))
         {
             SplashScreen.SetOnExitAnimationListener(new SplashExitListener());
@@ -49,14 +50,14 @@ public class MainActivity : MauiAppCompatActivity
     protected override void OnNewIntent(Intent? intent)
     {
         base.OnNewIntent(intent);
-        HandleLaunchIntent(intent, isNewIntent: true);
+        HandleLaunchIntent(intent, isNewIntent: true, restored: false);
     }
 
     /// <summary>
     /// Reads the widget tap. On a cold start Startup and Home consume the action; with the app open Home is shown only when
     /// nothing is stacked above it, so a quiz in progress is never abandoned.
     /// </summary>
-    private static void HandleLaunchIntent(Intent? intent, bool isNewIntent)
+    private static void HandleLaunchIntent(Intent? intent, bool isNewIntent, bool restored)
     {
         if (intent?.GetStringExtra(StudyWidgetProvider.LaunchExtra) is not { } value)
         {
@@ -64,6 +65,13 @@ public class MainActivity : MauiAppCompatActivity
         }
 
         intent.RemoveExtra(StudyWidgetProvider.LaunchExtra);
+
+        // Reopening from Recents or after a process death relaunches the original intent: that is not a new tap.
+        if (restored || intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory))
+        {
+            return;
+        }
+
         if (value != StudyWidgetProvider.DailySessionValue
             || IPlatformApplication.Current?.Services.GetService<LaunchActionQueue>() is not { } queue)
         {
@@ -101,8 +109,13 @@ public class MainActivity : MauiAppCompatActivity
 
                 await Shell.Current.GoToAsync(Routes.Root(Routes.Home));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                if (IPlatformApplication.Current?.Services.GetService<ILoggerFactory>()?.CreateLogger("StudyWidget") is { } logger)
+                {
+                    StudyWidgetLog.NavigationFailed(logger, ex, ex.GetType().FullName);
+                }
+
                 queue.TryTake(out _);
             }
         });

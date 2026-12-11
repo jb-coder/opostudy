@@ -1289,8 +1289,7 @@ public sealed partial class QuizViewModel(
         try
         {
             var summary = await api.GetDueReviewsAsync();
-            var count = summary.Exams.FirstOrDefault(e => e.ExamId == _examId)?.Count ?? 0;
-            widget.SaveDueReviews(count);
+            widget.UpdateDueReviews(summary);
         }
         catch (Exception ex)
         {

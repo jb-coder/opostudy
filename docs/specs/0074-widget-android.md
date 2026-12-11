@@ -26,7 +26,7 @@ Sin cambios en `OpoStudy.Domain`. Glosario del ADR: añadir «Widget de estudio 
 
 Fuentes locales (ya existen o se añaden en Mobile.Core):
 - **Progreso:** `ReminderSnapshot(Date, AnsweredToday, DailyGoal, GoalMetToday, CurrentStreak)`, que guarda `ReminderService` (`UpdateFromStreak` en Inicio y Ajustes, `UpdateFromProgress` tras cada respuesta en `QuizViewModel` y `FlashcardsViewModel`) y que borra `OnSignedOut`. Se reutiliza tal cual.
-- **Repasos:** nuevo `DueReviewsSnapshot(DateOnly Date, int Count)`, JSON en `IPreferencesStore` con la clave `widget.due-reviews` (con contexto `JsonSerializerContext` propio, igual que `ReminderJsonContext`).
+- **Repasos:** nuevo `DueReviewsSnapshot(DateOnly Date, int Count, Guid ExamId)`, JSON en `IPreferencesStore` con la clave `widget.due-reviews` (con contexto `JsonSerializerContext` propio, igual que `ReminderJsonContext`).
 
 Reglas de `StudyWidgetContent.For(ReminderSnapshot? progress, DueReviewsSnapshot? due, DateOnly today)` (función pura en `Mobile.Core/Widgets/`). Devuelve `StudyWidgetContent(bool SignedIn, string Streak, string Goal, bool GoalMet, string Reviews, string ReviewsLabel, string Description)`:
 
@@ -52,13 +52,13 @@ Sin cambios en la BD. Solo la clave local `widget.due-reviews`.
 **Mobile.Core (`Widgets/`):**
 - `IStudyWidgetUpdater { void RequestUpdate(); }`: pide al sistema que repinte el widget. Implementación nula para otras plataformas y para tests.
 - `StudyWidgetService(IReminderStore, IPreferencesStore, IStudyWidgetUpdater, TimeProvider)`, singleton:
-  - `SaveDueReviews(int count)`: guarda `DueReviewsSnapshot(today, count)` y llama a `RequestUpdate()`.
+  - `SaveDueReviews(Guid examId, int count)`: guarda `DueReviewsSnapshot(today, count, examId)` y llama a `RequestUpdate()`.
   - `Refresh()`: solo `RequestUpdate()`.
   - `OnSignedOut()`: borra `widget.due-reviews` y llama a `RequestUpdate()`.
   - `GetContent()`: `StudyWidgetContent.For(store.GetSnapshot(), due, today)`. El «hoy» se calcula como en `ReminderService` (zona local).
 - `ReminderService` recibe `StudyWidgetService` y llama a `widget.Refresh()` después de cada `SaveSnapshot` (`UpdateFromStreak`, `UpdateFromProgress`) y a `widget.OnSignedOut()` en `OnSignedOut`. Así todos los cierres de sesión existentes (Ajustes, `SessionExpiredHandler`) limpian el widget sin tocarlos.
-- `HomeViewModel.ApplyDailySession`: si hay sesión, `widget.SaveDueReviews(session.DueCount)`. Vale para la ruta online y la offline (`DailySessionStore`).
-- `QuizViewModel`: al pasar a `IsFinished = true`, sin esperar y sin bloquear la UI, `GetDueReviewsAsync` y `SaveDueReviews(count)` con el `Count` del examen seleccionado en `Exams` (0 si no aparece). Cualquier excepción (sin red, 401…) se ignora y se registra con `LoggerMessage`.
+- `HomeViewModel.ApplyDailySession`: si hay sesión, `widget.SaveDueReviews(session.ExamId, session.DueCount)`. Vale para la ruta online y la offline (`DailySessionStore`).
+- `QuizViewModel`: al pasar a `IsFinished = true`, sin esperar y sin bloquear la UI, `GetDueReviewsAsync` y `widget.UpdateDueReviews(summary)`. El servicio no hace nada si no hay snapshot de progreso (sesión cerrada) o de repasos con examen; si no, guarda el `Count` del `ExamId` del snapshot (0 si no aparece en `Exams`), así que nunca se usa un examen distinto del que muestra el widget. Cualquier excepción (sin red, 401…) se ignora y se registra con `LoggerMessage`.
 - **Acción de arranque:** `LaunchActionQueue` (singleton en `Navigation/`), con `enum LaunchAction { DailySession }`, `Request(LaunchAction)` y `TryTake(out LaunchAction)`. Guarda la hora con `TimeProvider`, y `TryTake` descarta una acción con más de 30 s.
 - `HomeViewModel.OnAppearingAsync`: después de la carga normal, si `TryTake` devuelve `DailySession`, hay sesión y hay examen seleccionado, llama a `StartDailySessionAsync`. Si no, la acción se descarta y se queda en Inicio.
 
@@ -96,7 +96,7 @@ Sin cambios en la BD. Solo la clave local `widget.due-reviews`.
 ## Plan de tests
 - Unitarios (`OpoStudy.Mobile.Core.Tests`):
   - `StudyWidgetContentTests`: sin snapshot, hoy cumplido, hoy pendiente, ayer cumplido (racha viva), ayer sin cumplir (racha 0), snapshot antiguo, repasos de hoy (0, 1 y n), repasos de otro día («—») y textos de `Description`.
-  - `StudyWidgetServiceTests`: `SaveDueReviews` guarda con la fecha de hoy y pide repintar, y `OnSignedOut` borra y pide repintar (con un `IStudyWidgetUpdater` falso que cuenta las llamadas).
+  - `StudyWidgetServiceTests`: `UpdateDueReviews` (sin progreso, sin snapshot de repasos, examen ausente y presente); `SaveDueReviews` guarda con la fecha de hoy y pide repintar, y `OnSignedOut` borra y pide repintar (con un `IStudyWidgetUpdater` falso que cuenta las llamadas).
   - `ReminderServiceTests`: `UpdateFromStreak`, `UpdateFromProgress` y `OnSignedOut` piden repintar el widget.
   - `LaunchActionQueueTests`: `TryTake` devuelve la acción una sola vez y descarta las de más de 30 s (`FakeTimeProvider`).
   - `HomeViewModelTests`: con la acción pendiente y examen seleccionado inicia la sesión diaria. Sin examen no la inicia y la consume. `ApplyDailySession` guarda los repasos.

@@ -15,7 +15,7 @@ public sealed class StudyWidgetContentTests
     [Fact]
     public void For_NoProgress_ShowsSignedOut()
     {
-        var content = StudyWidgetContent.For(null, new DueReviewsSnapshot(Today, 4), Today);
+        var content = StudyWidgetContent.For(null, new DueReviewsSnapshot(Today, 4, Guid.NewGuid()), Today);
 
         content.SignedIn.ShouldBeFalse();
         content.Description.ShouldBe("OpoStudy. Toca para abrir la app.");
@@ -95,7 +95,7 @@ public sealed class StudyWidgetContentTests
     [InlineData(7, "7", "repasos")]
     public void For_DueReviewsOfToday_ShowsCount(int count, string expected, string label)
     {
-        var content = StudyWidgetContent.For(Progress(Today), new DueReviewsSnapshot(Today, count), Today);
+        var content = StudyWidgetContent.For(Progress(Today), new DueReviewsSnapshot(Today, count, Guid.NewGuid()), Today);
 
         content.Reviews.ShouldBe(expected);
         content.ReviewsLabel.ShouldBe(label);
@@ -104,7 +104,7 @@ public sealed class StudyWidgetContentTests
     [Fact]
     public void For_DueReviewsOfAnotherDay_ShowsDash()
     {
-        var content = StudyWidgetContent.For(Progress(Today), new DueReviewsSnapshot(Today.AddDays(-1), 7), Today);
+        var content = StudyWidgetContent.For(Progress(Today), new DueReviewsSnapshot(Today.AddDays(-1), 7, Guid.NewGuid()), Today);
 
         content.Reviews.ShouldBe("—");
         content.Description.ShouldNotContain("repaso");
@@ -119,7 +119,7 @@ public sealed class StudyWidgetContentTests
     [Fact]
     public void For_FullData_DescribesEverything()
     {
-        var content = StudyWidgetContent.For(Progress(Today), new DueReviewsSnapshot(Today, 7), Today);
+        var content = StudyWidgetContent.For(Progress(Today), new DueReviewsSnapshot(Today, 7, Guid.NewGuid()), Today);
 
         content.Description.ShouldBe("Racha de 12 días. Objetivo de hoy: 3 de 10 preguntas. 7 repasos pendientes. Toca para estudiar hoy.");
     }

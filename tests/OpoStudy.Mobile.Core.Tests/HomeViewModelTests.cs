@@ -734,6 +734,7 @@ public sealed class HomeViewModelTests
         await LoadedAsync();
 
         _preferences.Values["widget.due-reviews"].ShouldContain("\"Count\":12");
+        _preferences.Values["widget.due-reviews"].ShouldContain(ExamA.ToString());
         _widgetUpdater.Received().RequestUpdate();
     }
 
