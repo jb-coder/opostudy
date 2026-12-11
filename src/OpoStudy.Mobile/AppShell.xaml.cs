@@ -36,6 +36,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.MockExam, typeof(MockExamPage));
         Routing.RegisterRoute(Routes.NoteEditor, typeof(NoteEditorPage));
         Routing.RegisterRoute(Routes.QuestionNotes, typeof(QuestionNotesPage));
+        Routing.RegisterRoute(Routes.QuestionSearch, typeof(QuestionSearchPage));
 #if DEBUG
         Routing.RegisterRoute(Routes.StyleGuide, typeof(StyleGuidePage));
 #endif

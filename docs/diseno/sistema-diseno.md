@@ -168,6 +168,7 @@ Fuente Material Symbols Rounded (licencia Apache 2.0, alias `Icons`), reducida a
 | `Calendar` | `calendar_today` | `U+E935` | Selector de fecha (`DatePicker`) |
 | `Clock` | `schedule` | `U+EFD6` | Selector de hora (`TimePicker`) |
 | `MoreOptions` | `more_vert` | `U+E5D4` | Más opciones de una fila (siempre con `SemanticProperties.Description`) |
+| `Search` | `search` | `U+EF7A` | Buscar preguntas |
 
 `Wrong` y `Close` comparten glifo (`close`), por eso `icons.txt` tiene una sola línea para ambos.
 
@@ -235,7 +236,7 @@ Escala de 4 (`Spacing.xaml`):
 
 ## Estilos
 
-Implícitos (se aplican solos): `ContentPage` (fondo), `Shell`, `Label` (Body + `OnSurface`), `Button` (principal), `Border` (tarjeta), `Entry` (campo de texto: fondo `Surface`, texto `OnSurface`, marcador `OnSurfaceVariant`, alto mínimo 48), `ProgressBar` (progreso en `Primary`; la pista `Outline` se aplica en Android con `Platforms/Android/ProgressBarTrack.cs`, porque MAUI no tiene propiedad para ella), `Picker` (selector de lista: texto `OnSurface`, título `OnSurfaceVariant`, fondo transparente y alto mínimo 48; siempre dentro de un `SelectField`), `TimePicker` y `DatePicker` (igual, sin título; siempre dentro de un `SelectField`), `ActivityIndicator`, `RefreshView`, `CollectionView`.
+Implícitos (se aplican solos): `ContentPage` (fondo), `Shell`, `Label` (Body + `OnSurface`), `Button` (principal), `Border` (tarjeta), `Entry` (campo de texto: fondo `Surface`, texto `OnSurface`, marcador `OnSurfaceVariant`, alto mínimo 48), `SearchBar` (igual que `Entry`, con el botón de borrar en `OnSurfaceVariant`), `ProgressBar` (progreso en `Primary`; la pista `Outline` se aplica en Android con `Platforms/Android/ProgressBarTrack.cs`, porque MAUI no tiene propiedad para ella), `Picker` (selector de lista: texto `OnSurface`, título `OnSurfaceVariant`, fondo transparente y alto mínimo 48; siempre dentro de un `SelectField`), `TimePicker` y `DatePicker` (igual, sin título; siempre dentro de un `SelectField`), `ActivityIndicator`, `RefreshView`, `CollectionView`.
 
 Con clave:
 

@@ -46,6 +46,12 @@ public interface IOfflineQuizService
     /// </summary>
     Task<QuizResponse> CreateNotesAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Creates a <c>Search</c> quiz with the <paramref name="questionIds"/> that are in the cache of the exam (no duplicates, shuffled,
+    /// at most 100). Throws <see cref="OfflineQuizException"/> without content or when none of them is cached.
+    /// </summary>
+    Task<QuizResponse> CreateSearchAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default);
+
     /// <summary>Stores the server's answered questions of the exam as the local copy.</summary>
     Task SaveAnsweredAsync(Guid examId, AnsweredQuestionsResponse response, CancellationToken cancellationToken = default);
 

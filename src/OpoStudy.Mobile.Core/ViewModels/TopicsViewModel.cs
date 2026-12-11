@@ -609,6 +609,13 @@ public sealed partial class TopicsViewModel(
             Routes.CustomQuiz,
             new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
 
+    /// <summary>Opens the question search of the exam. Always available: it falls back to the offline copy.</summary>
+    [RelayCommand]
+    private Task OpenSearchAsync() =>
+        navigation.GoToAsync(
+            Routes.QuestionSearch,
+            new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
+
     /// <summary>Opens the list of the user's notes of the exam. Always available: it reads the local database.</summary>
     [RelayCommand]
     private Task OpenNotesAsync() =>

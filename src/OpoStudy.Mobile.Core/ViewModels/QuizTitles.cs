@@ -16,11 +16,13 @@ public static class QuizTitles
     public const string DailySessionMode = "DailySession";
     public const string BookmarksMode = "Bookmarks";
     public const string NotesMode = "Notes";
+    public const string SearchMode = "Search";
     public const string PracticalCaseMode = "PracticalCase";
     public const string CustomMode = "Custom";
     public const string RetakeMode = "Retake";
     public const string Bookmarks = "Preguntas marcadas";
     public const string Notes = "Preguntas con nota";
+    public const string Search = "Resultados de búsqueda";
     public const string MockExam = "Simulacro";
     public const string Custom = "Test personalizado";
     public const string Retake = "Test repetido";
@@ -62,6 +64,11 @@ public static class QuizTitles
         if (quiz.Mode == NotesMode)
         {
             return Notes;
+        }
+
+        if (quiz.Mode == SearchMode)
+        {
+            return Search;
         }
 
         if (quiz.Mode == CustomMode)

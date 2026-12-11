@@ -35,4 +35,5 @@ public static class Icons
     public const string Calendar = "\uE935";       // calendar_today
     public const string Clock = "\uEFD6";          // schedule
     public const string MoreOptions = "\uE5D4";    // more_vert
+    public const string Search = "\uEF7A";         // search
 }
