@@ -14,4 +14,7 @@
     <color name="dialogOnAccent">#FFFFFF</color>
     <!-- Mirrors the light Primary design token (Colors.xaml): header of the calendar and clock dialogs (styles.xml). -->
     <color name="dialogHeader">#2447C9</color>
+    <!-- Splash screen of Android 12+ (splash_animated.xml, values-v31/styles.xml): Primary background and OnPrimary mark (Colors.xaml). -->
+    <color name="splashBackground">#2447C9</color>
+    <color name="splashMark">#FFFFFF</color>
 </resources>

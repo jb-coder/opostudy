@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Redefines MAUI's Maui.SplashTheme for Android 12+ (system splash screen API): keeps its items (maui_splash makes
+         MauiAppCompatActivity switch to Maui.MainTheme.NoActionBar; windowBackground is the static splash) and replaces the
+         splash icon with the animated mark. The colors follow the theme through values-night. The icon background equals the
+         splash background: the system then uses the 240 dp icon box masked by a 160 dp circle. The exit fade is in MainActivity. -->
+    <style name="Maui.SplashTheme" parent="Maui.MainTheme.NoActionBar">
+        <item name="maui_splash">true</item>
+        <item name="android:windowBackground">@drawable/maui_splash</item>
+        <item name="android:windowSplashScreenBackground">@color/splashBackground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splashBackground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_animated</item>
+        <!-- Read by Android 12 (API 31-32) only; later versions take the duration from the animated vector. -->
+        <item name="android:windowSplashScreenAnimationDuration">1000</item>
+    </style>
+</resources>
