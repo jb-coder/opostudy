@@ -130,3 +130,14 @@ Al enviar, `PreviousGradingId` se busca así: la corrección `Completed` del usu
   - El worker o processor da 0 XP de nota sin mejora, la diferencia con mejora y mantiene el bonus del objetivo.
   - La corrección anterior de otro usuario nunca se enlaza.
 - Manual: emulador en tema claro y oscuro y al 200 %, con un reintento completado (corrector falso) que mejora la nota y otro que no la mejora. TalkBack sobre la comparación de criterios, a cargo del usuario.
+
+## Decisiones de implementación
+- **«Repetir supuesto»** pasa a llamarse «Empezar de cero» y queda como botón secundario; «Reintentar» es el principal. Se conserva el comando `RepeatCaseCommand`.
+- **Comparación**: `GradingAnswers.AreSame` y `GradingComparison.Compare` (Domain). `PartComparison.PreviousScore` es `null` si el máximo del apartado cambió; los criterios se emparejan por posición con descripción y puntos iguales. `GradingResponse.Previous` sale también en el 202 y mientras la corrección está pendiente, con la nota de la anterior; `PreviousScore` y `PreviousAwarded` solo con las dos completadas (solo en `GET`).
+- **Comprobación de «sin cambios»** en la API: se cargan las correcciones completadas del usuario y del caso (pocas) y se comparan en memoria, tras el aviso de corrección pendiente y antes de la cuota.
+- **XP**: `ProgressTracker.RecordPracticalCaseAsync` recibe `bestPrevious` (nota y máximo); `GradingProcessor` la calcula en memoria entre las completadas distintas de la actual.
+- **Texto «Sin XP por la nota…»**: el cliente no conoce el bonus por separado, así que sale cuando hay `Previous` y `XpEarned == 0`. Con bonus se muestra el «+N XP» de siempre.
+- **Iconos de subida y bajada**: no se añade ningún glifo nuevo a la fuente; se reutiliza `Icons.Next` (flecha) girada -90° (sube) o 90° (baja). «Igual» solo lleva el signo `=`. El texto va con el signo (`+1`, `−0,5`, `=`) y la descripción hablada en el texto.
+- **Borrador distinto**: la comparación con el borrador guardado en la app replica la normalización del servidor (Mobile.Core no referencia Domain). Un borrador solo con espacios no pide confirmación.
+- **Índices**: `(user_id, practical_case_id)` nuevo y el índice de la FK `previous_grading_id` (creado por EF).
+- `SubmitAsync` no cambia: el detalle de ProblemDetails de `grading.answers_unchanged` ya salía por la rama genérica sin navegar y conservando el borrador (test añadido).
