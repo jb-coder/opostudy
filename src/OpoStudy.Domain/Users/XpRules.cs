@@ -32,6 +32,21 @@ public static class XpRules
         return Math.Clamp(xp, 0, PracticalCaseMaxXp);
     }
 
+    /// <summary>
+    /// XP of a corrected practical case that was already corrected (spec 0073): only the improvement over the best previous score counts.
+    /// Compared in XP (not in points) because the maximum points can change with the rubric. Without a previous score it equals <see cref="ForPracticalCase"/>.
+    /// </summary>
+    public static int ForPracticalCaseImprovement(decimal score, int maxPoints, decimal? bestPreviousScore, int bestPreviousMaxPoints)
+    {
+        var xp = ForPracticalCase(score, maxPoints);
+        if (bestPreviousScore is null)
+        {
+            return xp;
+        }
+
+        return Math.Max(0, xp - ForPracticalCase(bestPreviousScore.Value, bestPreviousMaxPoints));
+    }
+
     /// <summary>Bonus for meeting the daily goal; <paramref name="currentStreak"/> is the streak after meeting today.</summary>
     public static int ForGoalMet(int currentStreak)
     {

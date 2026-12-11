@@ -31,6 +31,10 @@ internal sealed class GradingConfiguration : IEntityTypeConfiguration<Grading>
 
         builder.HasIndex(g => new { g.UserId, g.SubmittedAt }).IsDescending(false, true);
         builder.HasIndex(g => new { g.Status, g.NextAttemptAt });
+        builder.HasIndex(g => new { g.UserId, g.PracticalCaseId });
+
+        // The previous grading of the same case (spec 0073); deleting it only unlinks this one.
+        builder.HasOne<Grading>().WithMany().HasForeignKey(g => g.PreviousGradingId).OnDelete(DeleteBehavior.SetNull);
 
         // At most one grading in progress per user, even with concurrent submissions.
         builder.HasIndex(g => g.UserId)

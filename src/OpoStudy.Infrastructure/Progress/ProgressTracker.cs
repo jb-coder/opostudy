@@ -56,10 +56,11 @@ public sealed class ProgressTracker(OpoStudyDbContext db)
 
     /// <summary>
     /// Records a corrected practical case on the day it was submitted (in the user's time zone, like a late synced answer):
-    /// XP proportional to the score, plus the goal bonus if it meets the goal of that day now.
+    /// XP proportional to the score (only the improvement over <paramref name="bestPrevious"/>, the best earlier completed grading
+    /// of the same case, if any: spec 0073), plus the goal bonus if it meets the goal of that day now.
     /// </summary>
     public async Task<PracticalCaseProgress> RecordPracticalCaseAsync(
-        User user, decimal score, int maxPoints, DateTimeOffset submittedAt, CancellationToken cancellationToken)
+        User user, decimal score, int maxPoints, (decimal Score, int MaxPoints)? bestPrevious, DateTimeOffset submittedAt, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(user);
 
@@ -79,7 +80,7 @@ public sealed class ProgressTracker(OpoStudyDbContext db)
             bonus = XpRules.ForGoalMet(extended ? Math.Max(1, user.Streak.CurrentAt(day)) : 1);
         }
 
-        var xp = XpRules.ForPracticalCase(score, maxPoints) + bonus;
+        var xp = XpRules.ForPracticalCaseImprovement(score, maxPoints, bestPrevious?.Score, bestPrevious?.MaxPoints ?? 1) + bonus;
         if (xp > 0)
         {
             user.GainXp(xp);

@@ -506,6 +506,80 @@ public sealed class GradingProcessorTests(PostgresFixture postgres)
         grading.MetDailyGoal.ShouldBeTrue();
     }
 
+    /// <summary>Adds an earlier completed grading of the same user and case, with the given points per criterion of part 0 (A=2, B=3) and part 1 (C=4).</summary>
+    private async Task SeedCompletedBeforeAsync(Grading seeded, Guid? userId, decimal[] part0, decimal[] part1)
+    {
+        await using var db = postgres.CreateContext();
+        var practicalCase = await db.PracticalCases.SingleAsync(c => c.Id == seeded.PracticalCaseId, Ct);
+        var earlier = Grading.Submit(userId ?? seeded.UserId, practicalCase, ["earlier answer", "earlier"], Start.AddDays(-1));
+        earlier.Start(Start.AddDays(-1));
+        earlier.Complete(
+            new GradingOutcome([new PartOutcome(part0, "f0"), new PartOutcome(part1, "f1")], "general", "stub", 1, 1),
+            Start.AddDays(-1));
+        db.Gradings.Add(earlier);
+        await db.SaveChangesAsync(Ct);
+    }
+
+    [Fact]
+    public async Task ProcessNextAsync_WhenItDoesNotBeatTheBestPreviousScore_GivesNoXpForTheScoreButKeepsTheGoalBonus()
+    {
+        await ClearQueueAsync();
+        var time = new FakeTimeProvider(Start);
+        var seeded = await SeedGradingAsync(Start);
+
+        // 9 of 9 earlier (100 XP): the new 5 of 9 (56 XP) adds nothing; the goal bonus of a streak of 1 (55) stays.
+        await SeedCompletedBeforeAsync(seeded, null, [2m, 3m], [4m]);
+
+        await ProcessWithAsync(time);
+
+        var (user, activity) = await LoadProgressAsync(seeded.UserId, Day);
+        user.Xp.ShouldBe(55);
+        activity.ShouldNotBeNull();
+        activity.IsGoalMet.ShouldBeTrue();
+        var grading = await ReloadAsync(seeded.Id);
+        grading.XpEarned.ShouldBe(55);
+        grading.MetDailyGoal.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task ProcessNextAsync_WhenItBeatsThePreviousScore_GivesOnlyTheDifferenceInXp()
+    {
+        await ClearQueueAsync();
+        var time = new FakeTimeProvider(Start);
+        var seeded = await SeedGradingAsync(Start);
+
+        // 2 of 9 earlier (22 XP): 56 - 22 = 34, plus the bonus of 55.
+        await SeedCompletedBeforeAsync(seeded, null, [2m, 0m], [0m]);
+
+        await ProcessWithAsync(time);
+
+        var (user, _) = await LoadProgressAsync(seeded.UserId, Day);
+        user.Xp.ShouldBe(89);
+        (await ReloadAsync(seeded.Id)).XpEarned.ShouldBe(89);
+    }
+
+    [Fact]
+    public async Task ProcessNextAsync_WithAHigherScoreOfAnotherUser_GivesTheFullXp()
+    {
+        await ClearQueueAsync();
+        var time = new FakeTimeProvider(Start);
+        var seeded = await SeedGradingAsync(Start);
+        Guid otherUserId;
+        await using (var setup = postgres.CreateContext())
+        {
+            var other = User.Create(Unique("uid"), Start);
+            setup.Users.Add(other);
+            await setup.SaveChangesAsync(Ct);
+            otherUserId = other.Id;
+        }
+
+        await SeedCompletedBeforeAsync(seeded, otherUserId, [2m, 3m], [4m]);
+
+        await ProcessWithAsync(time);
+
+        (await ReloadAsync(seeded.Id)).XpEarned.ShouldBe(111);
+    }
+
     [Fact]
     public async Task ProcessNextAsync_WhenTheDayWasAlreadyMet_GivesNoBonus()
     {

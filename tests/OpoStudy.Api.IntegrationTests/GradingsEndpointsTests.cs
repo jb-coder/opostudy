@@ -339,11 +339,11 @@ public sealed class GradingsEndpointsTests(ApiFactory factory)
         using var client = factory.CreateClientFor(NewUid());
         for (var i = 0; i < 2; i++)
         {
-            var grading = await SubmitOkAsync(client, content.PracticalCases.CaseA.Id);
+            var grading = await SubmitOkAsync(client, content.PracticalCases.CaseA.Id, TwoAnswers($"attempt {i}"));
             await CompleteAsync(factory.Services, grading.Id);
         }
 
-        var response = await client.PostAsJsonAsync(SubmitUri(content.PracticalCases.CaseA.Id), TwoAnswers(), Ct);
+        var response = await client.PostAsJsonAsync(SubmitUri(content.PracticalCases.CaseA.Id), TwoAnswers("another attempt"), Ct);
 
         response.StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
         var problem = await response.Content.ReadFromJsonAsync<ProblemBody>(Ct);
@@ -582,5 +582,175 @@ public sealed class GradingsEndpointsTests(ApiFactory factory)
         var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
         (await db.Gradings.CountAsync(g => g.Id == grading.Id, Ct)).ShouldBe(0);
         (await db.Set<GradingAnswer>().CountAsync(a => a.GradingId == grading.Id, Ct)).ShouldBe(0);
+    }
+
+    // ---- Second attempt (spec 0073) ----
+
+    private static Task CompleteWithAsync(IServiceProvider services, Guid gradingId, decimal[] part0, decimal[] part1) =>
+        MutateAsync(services, gradingId, g =>
+        {
+            g.Start(DateTimeOffset.UtcNow);
+            g.Complete(
+                new GradingOutcome([new PartOutcome(part0, "Feedback 0"), new PartOutcome(part1, "Feedback 1")], "General feedback", "test", null, null),
+                DateTimeOffset.UtcNow);
+        });
+
+    private static async Task<Guid?> PreviousIdInDbAsync(IServiceProvider services, Guid gradingId)
+    {
+        using var scope = services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+        return (await db.Gradings.AsNoTracking().SingleAsync(g => g.Id == gradingId, Ct)).PreviousGradingId;
+    }
+
+    [Fact]
+    public async Task SubmitGrading_AfterACompletedOne_LinksItAsPreviousSkippingFailedOnes()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var caseId = content.PracticalCases.CaseA.Id;
+        using var client = factory.CreateClientFor(NewUid());
+        var first = await SubmitOkAsync(client, caseId, TwoAnswers("one", "one"));
+        first.Previous.ShouldBeNull();
+        await CompleteWithAsync(factory.Services, first.Id, [1m, 1m], [1m, 1m]);
+
+        // A failed grading in between is not an attempt (and does not count against the quota of 2).
+        var failed = await SubmitOkAsync(client, caseId, TwoAnswers("failed", "failed"));
+        failed.Previous!.Id.ShouldBe(first.Id);
+        await FailAsync(factory.Services, failed.Id);
+
+        var third = await SubmitOkAsync(client, caseId, TwoAnswers("three", "three"));
+
+        third.Previous.ShouldNotBeNull();
+        third.Previous.Id.ShouldBe(first.Id);
+        third.Previous.Score.ShouldBe(4m);
+        third.Previous.MaxPoints.ShouldBe(10);
+        (await PreviousIdInDbAsync(factory.Services, third.Id)).ShouldBe(first.Id);
+        (await PreviousIdInDbAsync(factory.Services, first.Id)).ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task SubmitGrading_AfterAFailedOne_DoesNotLinkItAsPrevious()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var caseId = content.PracticalCases.CaseA.Id;
+        using var client = factory.CreateClientFor(NewUid());
+        var failed = await SubmitOkAsync(client, caseId);
+        await FailAsync(factory.Services, failed.Id);
+
+        // The same answers are accepted again: a failed grading does not count as an attempt.
+        var retry = await SubmitOkAsync(client, caseId);
+
+        retry.Previous.ShouldBeNull();
+        (await PreviousIdInDbAsync(factory.Services, retry.Id)).ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task SubmitGrading_WithTheSameAnswersAsACompletedOne_Returns422WithoutSpendingQuotaOrCreatingIt()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var caseId = content.PracticalCases.CaseA.Id;
+        using var client = factory.CreateClientFor(NewUid());
+        var first = await SubmitOkAsync(client, caseId, TwoAnswers("one", "uno"));
+        await CompleteAsync(factory.Services, first.Id);
+
+        // Same text apart from the whitespace and the line ending the server normalizes.
+        var response = await client.PostAsJsonAsync(SubmitUri(caseId), TwoAnswers("  one\r\n", "uno "), Ct);
+
+        await response.ShouldBeProblemAsync(HttpStatusCode.UnprocessableEntity, "grading.answers_unchanged");
+        var quota = await client.GetFromJsonAsync<GradingQuotaResponse>(QuotaUri, Ct);
+        quota!.Used.ShouldBe(1);
+        var list = await client.GetFromJsonAsync<List<GradingSummaryResponse>>(GradingsUri, Ct);
+        list!.Count.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task SubmitGrading_WithTheSameAnswersAsAnOlderCompletedOne_Returns422()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var caseId = content.PracticalCases.CaseA.Id;
+        using var client = factory.CreateClientFor(NewUid());
+        var first = await SubmitOkAsync(client, caseId, TwoAnswers("one", "uno"));
+        await CompleteAsync(factory.Services, first.Id);
+        var second = await SubmitOkAsync(client, caseId, TwoAnswers("two", "dos"));
+        await CompleteAsync(factory.Services, second.Id);
+
+        var response = await client.PostAsJsonAsync(SubmitUri(caseId), TwoAnswers("one", "uno"), Ct);
+
+        await response.ShouldBeProblemAsync(HttpStatusCode.UnprocessableEntity, "grading.answers_unchanged");
+    }
+
+    [Fact]
+    public async Task SubmitGrading_WithAnotherUsersAnswersOrCase_IsNotRejectedNorLinked()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var caseId = content.PracticalCases.CaseA.Id;
+        using var owner = factory.CreateClientFor(NewUid());
+        var ownerGrading = await SubmitOkAsync(owner, caseId, TwoAnswers("one", "uno"));
+        await CompleteAsync(factory.Services, ownerGrading.Id);
+        using var other = factory.CreateClientFor(NewUid());
+
+        var otherGrading = await SubmitOkAsync(other, caseId, TwoAnswers("one", "uno"));
+
+        otherGrading.Previous.ShouldBeNull();
+        (await PreviousIdInDbAsync(factory.Services, otherGrading.Id)).ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task GetGrading_WhenCompletedWithPrevious_ReturnsTheComparison()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var caseId = content.PracticalCases.CaseA.Id;
+        using var client = factory.CreateClientFor(NewUid());
+        var first = await SubmitOkAsync(client, caseId, TwoAnswers("one", "uno"));
+        await CompleteWithAsync(factory.Services, first.Id, [1m, 2m], [0m, 3m]);
+        var second = await SubmitOkAsync(client, caseId, TwoAnswers("two", "dos"));
+        await CompleteWithAsync(factory.Services, second.Id, [2m, 3m], [2m, 0m]);
+
+        var detail = await client.GetFromJsonAsync<GradingResponse>(DetailUri(second.Id), Ct);
+
+        detail!.Previous.ShouldNotBeNull();
+        detail.Previous.Id.ShouldBe(first.Id);
+        detail.Previous.Score.ShouldBe(6m);
+        detail.Answers.Select(a => a.PreviousScore).ShouldBe([3m, 3m]);
+        detail.Answers[0].Criteria!.Select(c => c.PreviousAwarded).ShouldBe([1m, 2m]);
+        detail.Answers[1].Criteria!.Select(c => c.PreviousAwarded).ShouldBe([0m, 3m]);
+    }
+
+    [Fact]
+    public async Task GetGrading_WhilePendingWithPrevious_ShowsThePreviousScoreButNoPerCriterionComparison()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var caseId = content.PracticalCases.CaseA.Id;
+        using var client = factory.CreateClientFor(NewUid());
+        var first = await SubmitOkAsync(client, caseId, TwoAnswers("one", "uno"));
+        await CompleteAsync(factory.Services, first.Id);
+        var second = await SubmitOkAsync(client, caseId, TwoAnswers("two", "dos"));
+
+        var detail = await client.GetFromJsonAsync<GradingResponse>(DetailUri(second.Id), Ct);
+
+        detail!.Previous.ShouldNotBeNull();
+        detail.Previous.Score.ShouldBe(10m);
+        detail.Answers.ShouldAllBe(a => a.PreviousScore == null && a.Criteria == null);
+    }
+
+    [Fact]
+    public async Task GetGrading_WhenThePreviousWasDeleted_HasNoPrevious()
+    {
+        var content = await ContentSeeder.SeedAsync(factory.Services);
+        var caseId = content.PracticalCases.CaseA.Id;
+        using var client = factory.CreateClientFor(NewUid());
+        var first = await SubmitOkAsync(client, caseId, TwoAnswers("one", "uno"));
+        await CompleteAsync(factory.Services, first.Id);
+        var second = await SubmitOkAsync(client, caseId, TwoAnswers("two", "dos"));
+        await CompleteAsync(factory.Services, second.Id);
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<OpoStudyDbContext>();
+            await db.Gradings.Where(g => g.Id == first.Id).ExecuteDeleteAsync(Ct);
+        }
+
+        var detail = await client.GetFromJsonAsync<GradingResponse>(DetailUri(second.Id), Ct);
+
+        detail!.Previous.ShouldBeNull();
+        detail.Answers.ShouldAllBe(a => a.PreviousScore == null);
     }
 }
