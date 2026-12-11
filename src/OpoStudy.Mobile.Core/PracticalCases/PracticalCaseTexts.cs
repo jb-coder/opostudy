@@ -73,6 +73,22 @@ public static class PracticalCaseTexts
 
     public const string InProgressHint = "Puedes salir: la corrección sigue en el servidor. Mira el estado desde la lista de supuestos.";
 
+    public const string CountdownSwitchDescription = "Cuenta atrás";
+
+    public const string ResetTime = "Reiniciar tiempo";
+
+    public const string ResetTimeTitle = "¿Reiniciar el tiempo?";
+
+    public const string ResetTimeMessage = "El tiempo empleado volverá a cero.";
+
+    public const string FiveMinutesLeft = "Quedan 5 minutos.";
+
+    public const string TimeUp = "Se acabó el tiempo.";
+
+    public const string TimeUpNotice = "Se acabó el tiempo. Puedes seguir escribiendo y enviar cuando quieras.";
+
+    public const string TimeUpNoticeTest = "Se acabó el tiempo. Puedes seguir respondiendo cuando quieras.";
+
     public const string ProviderUnavailableCode = "grading.provider_unavailable";
 
     public static CultureInfo Culture { get; } = CultureInfo.GetCultureInfo("es-ES");
@@ -159,4 +175,87 @@ public static class PracticalCaseTexts
         };
         return $"{usage} {blanks}";
     }
+
+    // ---- Countdown ----
+
+    public static string CountdownLabel(int estimatedMinutes) => $"Cuenta atrás de {Minutes(estimatedMinutes)}";
+
+    /// <summary>The clock: <c>mm:ss</c> (<c>h:mm:ss</c> from one hour) while there is time, <c>+mm:ss</c> once it is over.</summary>
+    public static string ClockText(TimeSpan remaining)
+    {
+        if (remaining < TimeSpan.Zero)
+        {
+            return "+" + ClockDigits((int)Math.Floor(-remaining.TotalSeconds));
+        }
+
+        return ClockDigits((int)Math.Ceiling(remaining.TotalSeconds));
+    }
+
+    private static string ClockDigits(int totalSeconds)
+    {
+        var seconds = Math.Max(0, totalSeconds);
+        var hours = seconds / 3600;
+        var minutes = seconds % 3600 / 60;
+        return hours > 0
+            ? string.Create(CultureInfo.InvariantCulture, $"{hours}:{minutes:00}:{seconds % 60:00}")
+            : string.Create(CultureInfo.InvariantCulture, $"{minutes:00}:{seconds % 60:00}");
+    }
+
+    /// <summary>What the screen reader says about the clock; it only changes when the minute does.</summary>
+    public static string ClockDescription(TimeSpan remaining)
+    {
+        if (remaining < TimeSpan.Zero)
+        {
+            var over = (int)Math.Floor(-remaining.TotalMinutes);
+            return over switch
+            {
+                < 1 => "Se acabó el tiempo",
+                1 => "Llevas 1\u00A0minuto de más",
+                _ => $"Llevas {over}\u00A0minutos de más",
+            };
+        }
+
+        var minutes = Math.Max(1, (int)Math.Ceiling(remaining.TotalMinutes));
+        return minutes == 1 ? "Queda 1\u00A0minuto" : $"Quedan {minutes}\u00A0minutos";
+    }
+
+    /// <summary>A duration in whole minutes: <c>menos de 1 min</c>, <c>48 min</c>, <c>1 h 12 min</c>, <c>2 h</c>.</summary>
+    public static string Duration(TimeSpan time)
+    {
+        var totalMinutes = (int)Math.Floor(Math.Max(0, time.TotalMinutes));
+        if (totalMinutes < 1)
+        {
+            return "menos de 1\u00A0min";
+        }
+
+        var hours = totalMinutes / 60;
+        var minutes = totalMinutes % 60;
+        if (hours == 0)
+        {
+            return Minutes(minutes);
+        }
+
+        return minutes == 0
+            ? string.Create(CultureInfo.InvariantCulture, $"{hours}\u00A0h")
+            : string.Create(CultureInfo.InvariantCulture, $"{hours}\u00A0h {Minutes(minutes)}");
+    }
+
+    /// <summary>
+    /// The line of the time spent: <c>Tiempo empleado: 1 h 12 min de 90 min</c>, with <c>(22 min de más)</c> when over.
+    /// Without an estimated duration (zero or less) only the time spent is shown.
+    /// </summary>
+    public static string TimeSpentLine(TimeSpan spent, int estimatedMinutes)
+    {
+        if (estimatedMinutes <= 0)
+        {
+            return $"Tiempo empleado: {Duration(spent)}";
+        }
+
+        var estimated = TimeSpan.FromMinutes(estimatedMinutes);
+        var line = $"Tiempo empleado: {Duration(spent)} de {Minutes(estimatedMinutes)}";
+        var over = spent - estimated;
+        return over >= TimeSpan.FromMinutes(1) ? $"{line} ({Duration(over)} de más)" : line;
+    }
+
+    private static string Minutes(int minutes) => string.Create(CultureInfo.InvariantCulture, $"{minutes}\u00A0min");
 }

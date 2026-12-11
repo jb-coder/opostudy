@@ -50,6 +50,10 @@
                                 IsVisible="{Binding HasScore}" />
                             <Label
                                 Style="{StaticResource HeroLabel}"
+                                Text="{Binding TimeSpentText}"
+                                IsVisible="{Binding HasTimeSpent}" />
+                            <Label
+                                Style="{StaticResource HeroLabel}"
                                 Text="{Binding StatusText}"
                                 SemanticProperties.Description="{Binding StatusText}" />
                         </VerticalStackLayout>

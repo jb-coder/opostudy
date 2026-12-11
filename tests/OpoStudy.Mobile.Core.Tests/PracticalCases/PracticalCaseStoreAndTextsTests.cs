@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 
 using NSubstitute;
 
@@ -163,6 +163,30 @@ public sealed class PracticalCaseStoreAndTextsTests
 
         back.ShouldNotBeNull();
         back.Answers.ShouldBe(["uno", string.Empty]);
+    }
+
+    [Fact]
+    public void ApiJsonContext_SubmitGradingRequest_CarriesTheTimeSpentAndKeepsOldClientsWorking()
+    {
+        var withTime = JsonSerializer.Serialize(new SubmitGradingRequest(["uno"], 125), ApiJsonContext.Default.SubmitGradingRequest);
+        var withoutTime = JsonSerializer.Deserialize("{\"answers\":[\"uno\"]}", ApiJsonContext.Default.SubmitGradingRequest);
+
+        JsonSerializer.Deserialize(withTime, ApiJsonContext.Default.SubmitGradingRequest)!.TimeSpentSeconds.ShouldBe(125);
+        withoutTime!.TimeSpentSeconds.ShouldBeNull();
+    }
+
+    [Fact]
+    public void ApiJsonContext_GradingResponseAndQuizPracticalCase_RoundTripTheNewFields()
+    {
+        var grading = PracticalCaseTestData.Grading("Completed", score: 10m) with { TimeSpentSeconds = 4320, EstimatedMinutes = 90 };
+        var practicalCase = new QuizPracticalCaseResponse(Guid.NewGuid(), "T", "S", 45);
+
+        var gradingBack = JsonSerializer.Deserialize(JsonSerializer.Serialize(grading, ApiJsonContext.Default.GradingResponse), ApiJsonContext.Default.GradingResponse);
+        var caseBack = JsonSerializer.Deserialize(JsonSerializer.Serialize(practicalCase, ApiJsonContext.Default.QuizPracticalCaseResponse), ApiJsonContext.Default.QuizPracticalCaseResponse);
+
+        gradingBack!.TimeSpentSeconds.ShouldBe(4320);
+        gradingBack.EstimatedMinutes.ShouldBe(90);
+        caseBack!.EstimatedMinutes.ShouldBe(45);
     }
 
     [Fact]

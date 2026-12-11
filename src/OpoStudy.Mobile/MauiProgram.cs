@@ -87,6 +87,7 @@ public static class MauiProgram
         services.AddSingleton<IAppLifecycle>(sp => sp.GetRequiredService<MauiAppLifecycle>());
         services.AddSingleton<IAppUpdateService, AppUpdateService>();
         services.AddSingleton<IPracticalCaseDraftStore, PreferencesPracticalCaseDraftStore>();
+        services.AddSingleton<IPracticalCaseClockStore, PreferencesPracticalCaseClockStore>();
 #if ANDROID
         services.AddSingleton<IReminderScheduler, Platforms.Android.Reminders.AndroidReminderScheduler>();
 #else
