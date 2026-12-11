@@ -22,6 +22,7 @@ public sealed partial class GradingViewModel(
     INavigationService navigation,
     IDialogService dialogs,
     IPracticalCaseDraftStore drafts,
+    IPracticalCaseClockStore clocks,
     TimeProvider timeProvider,
     IScreenReaderAnnouncer announcer,
     ILogger<GradingViewModel> logger) : ViewModelBase(announcer), IQueryReceiver
@@ -66,6 +67,10 @@ public sealed partial class GradingViewModel(
     [ObservableProperty]
     public partial string? TimeSpentText { get; set; }
 
+    /// <summary>"Antes: 14,5 / 25 · Ahora: 18 / 25 (+3,5)"; <c>null</c> without a comparable previous grading.</summary>
+    [ObservableProperty]
+    public partial string? ComparisonText { get; set; }
+
     /// <summary>General comment of the corrector.</summary>
     [ObservableProperty]
     public partial string? FeedbackText { get; set; }
@@ -98,6 +103,8 @@ public sealed partial class GradingViewModel(
             : 0d;
 
     public bool HasFeedback => !string.IsNullOrWhiteSpace(FeedbackText);
+
+    public bool HasComparison => !string.IsNullOrEmpty(ComparisonText);
 
     public bool HasXp => !string.IsNullOrEmpty(XpText);
 
@@ -273,7 +280,14 @@ public sealed partial class GradingViewModel(
             ? PracticalCaseTexts.TimeSpentLine(TimeSpan.FromSeconds(seconds), grading.EstimatedMinutes)
             : null;
         FeedbackText = IsCompleted ? grading.Feedback : null;
-        XpText = IsCompleted && grading.XpEarned is { } xp ? PracticalCaseTexts.Xp(xp) : null;
+        ComparisonText = IsCompleted && grading.Previous is { } previous
+            ? PracticalCaseTexts.Comparison(previous.Score, previous.MaxPoints, grading.Score, grading.MaxPoints)
+            : null;
+
+        // A retry that does not beat the best score gives no XP for the score: say why instead of "+0 XP" (a goal bonus still shows as XP).
+        XpText = IsCompleted && grading.XpEarned is { } xp
+            ? xp == 0 && grading.Previous is not null ? PracticalCaseTexts.NoXpForScore : PracticalCaseTexts.Xp(xp)
+            : null;
         MetDailyGoal = IsCompleted && grading.MetDailyGoal;
         Parts = IsCompleted ? [.. grading.Answers.OrderBy(a => a.Order).Select(a => new GradingPartItem(a))] : [];
         StatusText = grading.Status switch
@@ -287,6 +301,7 @@ public sealed partial class GradingViewModel(
             _ => PracticalCaseTexts.StatusProcessing,
         };
         RecoverAnswersCommand.NotifyCanExecuteChanged();
+        RetryCommand.NotifyCanExecuteChanged();
 
         // Only a change seen while the page is open is announced, not the status of a grading that was already finished.
         if (previousStatus is { } before && before != grading.Status && grading.Status is GradingStatus.Completed or GradingStatus.Failed)
@@ -302,6 +317,8 @@ public sealed partial class GradingViewModel(
 
     partial void OnFeedbackTextChanged(string? value) => OnPropertyChanged(nameof(HasFeedback));
 
+    partial void OnComparisonTextChanged(string? value) => OnPropertyChanged(nameof(HasComparison));
+
     partial void OnXpTextChanged(string? value) => OnPropertyChanged(nameof(HasXp));
 
     partial void OnScoreTextChanged(string? value) => OnPropertyChanged(nameof(HasScore));
@@ -313,12 +330,35 @@ public sealed partial class GradingViewModel(
     [RelayCommand]
     private Task GoBackAsync() => navigation.GoToAsync(Routes.Back);
 
-    /// <summary>Opens the editor of the same case, on top of this page (a saved draft is recovered as usual).</summary>
+    /// <summary>
+    /// «Empezar de cero»: opens the editor of the same case, on top of this page, with no draft and the clock at zero.
+    /// A stored draft with text (for example, from an unsent «Reintentar») is only discarded after confirmation.
+    /// </summary>
     [RelayCommand]
-    private Task RepeatCaseAsync() =>
-        _grading is { } grading
-            ? navigation.GoToAsync(Routes.PracticalCase, new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = grading.PracticalCaseId })
-            : Task.CompletedTask;
+    private async Task RepeatCaseAsync()
+    {
+        if (_grading is not { } grading)
+        {
+            return;
+        }
+
+        if (drafts.Find(grading.PracticalCaseId) is { } existing
+            && existing.Answers.Any(a => !string.IsNullOrWhiteSpace(a)))
+        {
+            if (!await dialogs.ConfirmAsync(
+                PracticalCaseTexts.StartOverTitle,
+                PracticalCaseTexts.StartOverMessage,
+                PracticalCaseTexts.StartOverAccept,
+                PracticalCaseTexts.StartOverCancel))
+            {
+                return;
+            }
+        }
+
+        drafts.Delete(grading.PracticalCaseId);
+        clocks.Delete(grading.PracticalCaseId);
+        await navigation.GoToAsync(Routes.PracticalCase, new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = grading.PracticalCaseId });
+    }
 
     private bool CanRecoverAnswers() => IsFailed && _grading is { Answers.Count: > 0 };
 
@@ -340,6 +380,48 @@ public sealed partial class GradingViewModel(
             "../" + Routes.PracticalCase,
             new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = grading.PracticalCaseId });
     }
+
+    private bool CanRetry() => IsCompleted && _grading is { Answers.Count: > 0 };
+
+    /// <summary>
+    /// Second attempt (spec 0073): puts the answers of this completed grading in the editor as a draft and restarts the clock.
+    /// If another draft with text is stored, it asks before replacing it.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanRetry))]
+    private async Task RetryAsync()
+    {
+        if (_grading is not { } grading)
+        {
+            return;
+        }
+
+        var answers = grading.Answers.OrderBy(a => a.Order).Select(a => a.Text).ToArray();
+        if (drafts.Find(grading.PracticalCaseId) is { } existing
+            && existing.Answers.Any(a => !string.IsNullOrWhiteSpace(a))
+            && !SameAnswers(existing.Answers, answers)
+            && !await dialogs.ConfirmAsync(
+                PracticalCaseTexts.RetryReplaceTitle,
+                PracticalCaseTexts.RetryReplaceMessage,
+                PracticalCaseTexts.RetryReplaceAccept,
+                PracticalCaseTexts.RetryReplaceCancel))
+        {
+            return;
+        }
+
+        drafts.Save(grading.PracticalCaseId, new PracticalCaseDraft(answers, timeProvider.GetUtcNow()));
+
+        // The time starts from zero, like after "Recuperar mis respuestas".
+        clocks.Delete(grading.PracticalCaseId);
+        await navigation.GoToAsync(
+            "../" + Routes.PracticalCase,
+            new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = grading.PracticalCaseId });
+    }
+
+    // The same normalization as the server (trim and \r\n to \n, ordinal), only to decide whether to ask before replacing.
+    private static bool SameAnswers(IReadOnlyList<string> a, string[] b) =>
+        a.Count == b.Length && a.Zip(b).All(pair => Normalize(pair.First) == Normalize(pair.Second));
+
+    private static string Normalize(string? text) => (text ?? string.Empty).Replace("\r\n", "\n", StringComparison.Ordinal).Trim();
 
     private enum PollResult
     {

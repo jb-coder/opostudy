@@ -332,6 +332,10 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("practical_case_id");
 
+                    b.Property<Guid?>("PreviousGradingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("previous_grading_id");
+
                     b.Property<decimal?>("Score")
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)")
@@ -375,6 +379,9 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.HasIndex("PracticalCaseId")
                         .HasDatabaseName("ix_gradings_practical_case_id");
 
+                    b.HasIndex("PreviousGradingId")
+                        .HasDatabaseName("ix_gradings_previous_grading_id");
+
                     b.HasIndex("UserId")
                         .IsUnique()
                         .HasDatabaseName("ux_gradings_one_in_progress_per_user")
@@ -382,6 +389,9 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("Status", "NextAttemptAt")
                         .HasDatabaseName("ix_gradings_status_next_attempt_at");
+
+                    b.HasIndex("UserId", "PracticalCaseId")
+                        .HasDatabaseName("ix_gradings_user_id_practical_case_id");
 
                     b.HasIndex("UserId", "SubmittedAt")
                         .IsDescending(false, true)
@@ -1370,6 +1380,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_gradings_practical_cases_practical_case_id");
+
+                    b.HasOne("OpoStudy.Domain.Gradings.Grading", null)
+                        .WithMany()
+                        .HasForeignKey("PreviousGradingId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_gradings_gradings_previous_grading_id");
 
                     b.HasOne("OpoStudy.Domain.Users.User", null)
                         .WithMany()

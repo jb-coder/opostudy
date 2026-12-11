@@ -27,13 +27,15 @@ public sealed class GradingViewModelTests
 
     private readonly FakeDraftStore _drafts = new();
 
+    private readonly IPracticalCaseClockStore _clocks = Substitute.For<IPracticalCaseClockStore>();
+
     private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
 
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 23, 9, 0, 0, TimeSpan.Zero));
 
     private GradingViewModel CreateSut()
     {
-        var sut = new GradingViewModel(_api, _navigation, _dialogs, _drafts, _time, _announcer, NullLogger<GradingViewModel>.Instance);
+        var sut = new GradingViewModel(_api, _navigation, _dialogs, _drafts, _clocks, _time, _announcer, NullLogger<GradingViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.GradingId] = PracticalCaseTestData.GradingId });
         return sut;
     }

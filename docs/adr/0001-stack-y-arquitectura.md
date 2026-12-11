@@ -153,6 +153,9 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Respuesta modelo (de un apartado) | `ModelAnswer` |
   | Borrador (de un supuesto) | `PracticalCaseDraft` |
   | Corrección (de un supuesto) | `Grading` |
+  | Reintento (de un supuesto) | `Grading` con `PreviousGradingId` |
+  | Corrección anterior | `PreviousGrading` (`PreviousGradingId`) |
+  | XP por mejora (de un supuesto ya corregido) | `XpRules.ForPracticalCaseImprovement` |
   | Estado de una corrección | `GradingStatus` |
   | Respuesta a un apartado (dentro de una corrección) | `GradingAnswer` |
   | Puntuación de un criterio | `CriterionScore` |

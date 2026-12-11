@@ -23,6 +23,9 @@ public sealed class Grading
     public GradingStatus Status { get; private set; }
     public DateTimeOffset SubmittedAt { get; private set; }
 
+    /// <summary>The latest completed grading of the same user and case when this one was submitted (set by the server); <c>null</c> if there was none or it was deleted.</summary>
+    public Guid? PreviousGradingId { get; private set; }
+
     /// <summary>Earliest time the worker may take it (moved forward by <see cref="Retry"/>).</summary>
     public DateTimeOffset NextAttemptAt { get; private set; }
 
@@ -56,7 +59,7 @@ public sealed class Grading
     public IReadOnlyList<GradingAnswer> Answers => [.. _answers.OrderBy(a => a.Order)];
 
     /// <summary>Creates a pending grading with one answer per part (in the order of the parts), copying the rubric.</summary>
-    public static Grading Submit(Guid userId, PracticalCase practicalCase, IReadOnlyList<string> answers, DateTimeOffset now, int? timeSpentSeconds = null)
+    public static Grading Submit(Guid userId, PracticalCase practicalCase, IReadOnlyList<string> answers, DateTimeOffset now, int? timeSpentSeconds = null, Guid? previousGradingId = null)
     {
         ArgumentNullException.ThrowIfNull(practicalCase);
         ArgumentNullException.ThrowIfNull(answers);
@@ -95,6 +98,7 @@ public sealed class Grading
             PracticalCaseId = practicalCase.Id,
             Status = GradingStatus.Pending,
             SubmittedAt = utcNow,
+            PreviousGradingId = previousGradingId,
             NextAttemptAt = utcNow,
             MaxPoints = practicalCase.MaxPoints,
             TimeSpentSeconds = GradingTiming.Normalize(timeSpentSeconds),

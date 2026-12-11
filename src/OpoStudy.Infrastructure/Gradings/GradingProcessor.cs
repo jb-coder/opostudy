@@ -7,6 +7,7 @@ using Npgsql;
 using OpoStudy.Domain.Common;
 using OpoStudy.Domain.Gradings;
 using OpoStudy.Domain.PracticalCases;
+using OpoStudy.Domain.Users;
 using OpoStudy.Infrastructure.Persistence;
 using OpoStudy.Infrastructure.Progress;
 
@@ -137,7 +138,8 @@ public sealed partial class GradingProcessor(
                 return null;
             }
 
-            var result = await progress.RecordPracticalCaseAsync(user, grading.Score!.Value, grading.MaxPoints, grading.SubmittedAt, cancellationToken);
+            var bestPrevious = await FindBestPreviousAsync(grading, cancellationToken);
+            var result = await progress.RecordPracticalCaseAsync(user, grading.Score!.Value, grading.MaxPoints, bestPrevious, grading.SubmittedAt, cancellationToken);
             grading.RecordProgress(result.XpEarned, result.MetDailyGoal);
 
             try
@@ -153,6 +155,27 @@ public sealed partial class GradingProcessor(
 
         LogSaveGaveUp(logger, gradingId);
         return null;
+    }
+
+    /// <summary>The completed grading of the same user and case, other than this one, that gave the most XP (computed in memory: there are few).</summary>
+    private async Task<(decimal Score, int MaxPoints)?> FindBestPreviousAsync(Grading grading, CancellationToken cancellationToken)
+    {
+        var userId = grading.UserId;
+        var caseId = grading.PracticalCaseId;
+        var gradingId = grading.Id;
+        var rows = await db.Gradings
+            .AsNoTracking()
+            .Where(g => g.UserId == userId && g.PracticalCaseId == caseId && g.Id != gradingId
+                && g.Status == GradingStatus.Completed && g.Score != null)
+            .Select(g => new { Score = g.Score!.Value, g.MaxPoints })
+            .ToListAsync(cancellationToken);
+        if (rows.Count == 0)
+        {
+            return null;
+        }
+
+        var best = rows.MaxBy(r => XpRules.ForPracticalCase(r.Score, r.MaxPoints))!;
+        return (best.Score, best.MaxPoints);
     }
 
     // A concurrent answer of the API inserted today's daily_activities row first: the retry finds it.

@@ -9,6 +9,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Añadido
 
 - Cuenta atrás en los supuestos prácticos: al abrir un supuesto de desarrollo o de tipo test, un interruptor «Cuenta atrás» (que recuerda tu última elección) muestra un reloj con los minutos del supuesto. La app avisa en pantalla y con TalkBack a los 5 minutos y al acabarse el tiempo, sin bloquear nada: el reloj sigue contando el tiempo de más. El tiempo empleado se mide siempre, sin contar la app en segundo plano, y se conserva al salir y volver (también tras cerrar la app). «Reiniciar tiempo» lo pone a cero. La corrección de un supuesto de desarrollo muestra el tiempo empleado frente a sus minutos, y el resultado del tipo test también (#200).
+- Segundo intento en los supuestos: en una corrección completada, «Reintentar» abre el editor con las respuestas de esa corrección (y el reloj a cero) para mejorarlas y volver a enviarlas; «Repetir supuesto» pasa a llamarse «Empezar de cero». El resultado compara el intento nuevo con el anterior: la nota total, la nota de cada apartado y los puntos de cada criterio, con icono, signo y texto para TalkBack. Enviar las mismas respuestas que una corrección anterior de ese supuesto se rechaza sin gastar cuota ni llamar al corrector. El XP de la nota solo premia superar tu mejor nota en ese supuesto (el objetivo diario, la racha y su bonus siguen igual) (#201).
 
 ## [0.12.0] - 2026-12-11
 

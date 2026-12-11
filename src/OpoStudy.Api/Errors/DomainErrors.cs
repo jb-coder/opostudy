@@ -44,6 +44,7 @@ internal static class DomainErrors
     public const string GradingAlreadyPending = "grading.already_pending";
     public const string GradingInvalidAnswerCount = "grading.invalid_answer_count";
     public const string GradingQuotaExceeded = "grading.quota_exceeded";
+    public const string GradingAnswersUnchanged = "grading.answers_unchanged";
     public const string FlashcardNotEligible = "flashcard.not_eligible";
     public const string InvalidRequest = "request.invalid";
     public const string ConcurrencyConflict = "concurrency.conflict";
@@ -69,6 +70,7 @@ internal static class DomainErrors
             [ConcurrencyConflict] = (StatusCodes.Status409Conflict, "Los datos se han modificado desde otra petición. Vuelve a intentarlo."),
             [GradingAlreadyPending] = (StatusCodes.Status409Conflict, "Ya tienes una corrección en curso. Espera a que termine."),
             [GradingQuotaExceeded] = (StatusCodes.Status422UnprocessableEntity, "Has agotado tus correcciones de este mes."),
+            [GradingAnswersUnchanged] = (StatusCodes.Status422UnprocessableEntity, "No has cambiado nada respecto a una corrección anterior de este supuesto. Modifica tu respuesta antes de volver a enviarla."),
             [GradingInvalidAnswerCount] = (StatusCodes.Status422UnprocessableEntity, "Hay que enviar una respuesta por apartado."),
             ["grading.invalid_answer"] = (StatusCodes.Status422UnprocessableEntity, $"Cada respuesta puede tener como máximo {Limits.PartAnswer} caracteres."),
             ["grading.empty"] = (StatusCodes.Status422UnprocessableEntity, "Responde al menos un apartado para pedir la corrección."),
