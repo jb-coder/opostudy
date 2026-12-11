@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Añadido
+
+- Cuenta atrás en los supuestos prácticos: al abrir un supuesto de desarrollo o de tipo test, un interruptor «Cuenta atrás» (que recuerda tu última elección) muestra un reloj con los minutos del supuesto. La app avisa en pantalla y con TalkBack a los 5 minutos y al acabarse el tiempo, sin bloquear nada: el reloj sigue contando el tiempo de más. El tiempo empleado se mide siempre, sin contar la app en segundo plano, y se conserva al salir y volver (también tras cerrar la app). «Reiniciar tiempo» lo pone a cero. La corrección de un supuesto de desarrollo muestra el tiempo empleado frente a sus minutos, y el resultado del tipo test también (#200).
+
 ## [0.12.0] - 2026-12-11
 
 Estudio más eficaz: tiempo por pregunta y ritmo, repetir tests y configuraciones guardadas, repaso espaciado con FSRS, modo tarjeta, notas personales y buscador de preguntas.

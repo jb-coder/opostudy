@@ -98,14 +98,14 @@ Registra en `IOpoStudyApi`/`ApiJsonContext` lo que cambie y añade el store al c
 - No hacen falta secretos.
 
 ## Criterios de aceptación
-- [ ] La cuenta atrás se puede activar o no al empezar el supuesto (desarrollo y tipo test) y recuerda la última elección.
-- [ ] El reloj avisa (en pantalla y TalkBack) a los 5 minutos y al acabarse, una sola vez cada aviso; al acabarse no se bloquea nada y cuenta el tiempo de más.
-- [ ] El tiempo consumido se conserva al salir y volver (también tras cerrar la app); el tiempo en segundo plano no cuenta.
-- [ ] La corrección de un supuesto de desarrollo muestra el tiempo empleado frente a sus minutos; el resultado del tipo test, también.
-- [ ] El tiempo se guarda en `Grading.TimeSpentSeconds`; negativo → 400; más de 24 h → `null`; clientes que no lo envían siguen funcionando.
+- [x] La cuenta atrás se puede activar o no al empezar el supuesto (desarrollo y tipo test) y recuerda la última elección.
+- [x] El reloj avisa (en pantalla y TalkBack) a los 5 minutos y al acabarse, una sola vez cada aviso; al acabarse no se bloquea nada y cuenta el tiempo de más.
+- [x] El tiempo consumido se conserva al salir y volver (también tras cerrar la app); el tiempo en segundo plano no cuenta.
+- [x] La corrección de un supuesto de desarrollo muestra el tiempo empleado frente a sus minutos; el resultado del tipo test, también.
+- [x] El tiempo se guarda en `Grading.TimeSpentSeconds`; negativo → 400; más de 24 h → `null`; clientes que no lo envían siguen funcionando.
 - [ ] TalkBack anuncia los avisos de tiempo sin interrumpir la escritura (el reloj no se lee en cada segundo).
 - [ ] Tema claro y oscuro y fuente al 200 % verificados.
-- [ ] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
+- [x] Glosario, roadmap (README y ADR) y CHANGELOG actualizados.
 
 ## Plan de tests
 - **Unitarios Domain**: `GradingTimingTests` (`null`, 0, tope exacto, tope + 1 → `null`, negativo); `Grading.Submit` guarda el tiempo normalizado.
@@ -126,3 +126,17 @@ Registra en `IOpoStudyApi`/`ApiJsonContext` lo que cambie y añade el store al c
   - Supuesto tipo test con cuenta atrás y su resultado.
   - Con un supuesto de pocos minutos (o el reloj manipulado en un build de depuración), ver el aviso de 5 min, el de fin y el tiempo de más.
   - Claro, oscuro, 200 %, auditoría y TalkBack (los avisos se oyen y el reloj no interrumpe).
+
+## Decisiones de implementación
+- El reloj es un VM reutilizable, `PracticalCaseClockViewModel` (Mobile.Core/ViewModels), que expone cada VM como `Clock` (no como propiedades sueltas de `PracticalCaseViewModel` y `QuizViewModel`). Une `PracticalCaseCountdown`, el `ITimer` de 1 s, el store, los avisos y `ResetTimeCommand`. Los VM solo deciden cuándo pausar y reanudar (`OnAppearingAsync`/`OnDisappearing`/`Stopped`/`Resumed`) y qué cuenta como progreso. En XAML lo muestra el control `PracticalCaseClockCard` (`Views/Controls`), con `BindingContext="{Binding Clock}"`, en las dos pantallas.
+- El panel recibe el anunciador como callback en `Start` y no por constructor, para no capturar `announcer` dos veces en los VM (CS9107, error por `TreatWarningsAsErrors`).
+- `PracticalCaseCountdown.AcknowledgeCrossed()` (no estaba en la spec) marca como hechos los avisos cuyo momento ya pasó. Se llama al cargar, al activar el interruptor a mitad y al reiniciar, así que activar la cuenta atrás con menos de 5 minutos no dice «Quedan 5 minutos» tarde.
+- `IsOvertime` es `Remaining < 0`; el aviso de fin salta con `Remaining <= 0`. Si se salta de golpe por encima de las dos marcas, solo se dice el fin.
+- La línea de tiempo usa el mismo formato en la corrección y en el resultado del test: «Tiempo empleado: 48 min de 60 min» y «… (12 min de más)», con `PracticalCaseTexts.TimeSpentLine`. La spec tenía dos variantes distintas para el test; se unifican. El «de más» solo sale si se pasa al menos 1 min.
+- `PracticalCaseClockViewModel.Close()` borra el reloj, deja de medir y pone `IsAvailable = false` (la tarjeta desaparece al terminar el test). `Save()` no hace nada tras `Close()`.
+- El texto del aviso visible de tiempo agotado en el test es «Se acabó el tiempo. Puedes seguir respondiendo cuando quieras.» (`TimeUpNoticeTest`); en el supuesto de desarrollo, el de la spec.
+- Un fallo al guardar el reloj no se registra ni se propaga (`Save()` traga la excepción): es una comodidad y nunca debe estorbar al supuesto.
+- La API valida el negativo en `SubmitGrading` con un mensaje propio («El tiempo empleado no puede ser negativo.»); no reutiliza `TimeSpentValidator`, que habla del tiempo de respuesta en milisegundos.
+- `PracticalCasesEndpoints` ahora proyecta también `EstimatedMinutes` al crear el test de un supuesto.
+- `ApiJsonContext` no cambia: los DTOs ya estaban registrados y solo ganan campos.
+- Roadmap: el README y el ADR ya listan «cuenta atrás» en la v0.13.0, así que no cambian. Los criterios de TalkBack, claro/oscuro y 200 % quedan sin marcar hasta la revisión en el emulador.

@@ -117,6 +117,8 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Recomendación de estrategia (responder o dejar en blanco) | `GuessingAdvice` (`NoPenalty`, `NotEnoughData`, `Answer`, `LeaveBlank`) |
   | Efecto de arriesgar en un simulacro | `RiskEffect` |
   | Tiempo de respuesta de una pregunta | `TimeSpent` (`TimeSpentMs` en DTOs y columnas) |
+  | Cuenta atrás de un supuesto | `Countdown` |
+  | Tiempo empleado en un supuesto | `TimeSpent` (`TimeSpentSeconds` en DTOs y columnas) |
   | Ritmo (tiempo medio por pregunta) | `Pace` |
   | Ritmo del examen real (duración / preguntas) | `ExamPace` |
   | Racha | `Streak` |
