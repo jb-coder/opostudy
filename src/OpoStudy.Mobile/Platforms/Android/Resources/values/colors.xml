@@ -17,4 +17,10 @@
     <!-- Splash screen of Android 12+ (splash_animated.xml, values-v31/styles.xml): Primary background and OnPrimary mark (Colors.xaml). -->
     <color name="splashBackground">#2447C9</color>
     <color name="splashMark">#FFFFFF</color>
+    <!-- Study widget (spec 0074): Surface, OnSurface, OnSurfaceVariant, Primary and success tokens. -->
+    <color name="widget_surface">#FFFFFF</color>
+    <color name="widget_on_surface">#151922</color>
+    <color name="widget_on_surface_variant">#4A5163</color>
+    <color name="widget_primary">#2447C9</color>
+    <color name="widget_success">#17793F</color>
 </resources>

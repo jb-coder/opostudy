@@ -117,6 +117,8 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Recomendación de estrategia (responder o dejar en blanco) | `GuessingAdvice` (`NoPenalty`, `NotEnoughData`, `Answer`, `LeaveBlank`) |
   | Efecto de arriesgar en un simulacro | `RiskEffect` |
   | Tiempo de respuesta de una pregunta | `TimeSpent` (`TimeSpentMs` en DTOs y columnas) |
+  | Cuenta atrás de un supuesto | `Countdown` |
+  | Tiempo empleado en un supuesto | `TimeSpent` (`TimeSpentSeconds` en DTOs y columnas) |
   | Ritmo (tiempo medio por pregunta) | `Pace` |
   | Ritmo del examen real (duración / preguntas) | `ExamPace` |
   | Racha | `Streak` |
@@ -131,6 +133,7 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | XP disponible (para gastar) | `SpendableXp` |
   | Protector de racha | `StreakFreeze` |
   | Recordatorio diario | `DailyReminder` |
+  | Widget de estudio | `StudyWidget` |
   | Pregunta fallada (pendiente de repaso) | `Mistake` |
   | Repaso (de falladas) | `Review` |
   | Contenido offline (paquete descargado de una oposición) | `OfflineContent` |
@@ -147,10 +150,16 @@ Milestones de GitHub (título y descripción tal como figuran allí):
   | Supuesto tipo test | `PracticalCase` con `Format = Test`; sus preguntas son `Question` con `PracticalCaseId` |
   | Test de un supuesto | `QuizAttempt` con `Mode = PracticalCase` |
   | Apartado (de un supuesto) | `PracticalCasePart` |
+  | Ficha de repaso | `ReviewSheet` |
+  | Sección de ficha | `ReviewSheetSection` |
+  | Fila de ficha | `ReviewSheetRow` |
   | Criterio de corrección (de la rúbrica de un apartado) | `GradingCriterion` |
   | Respuesta modelo (de un apartado) | `ModelAnswer` |
   | Borrador (de un supuesto) | `PracticalCaseDraft` |
   | Corrección (de un supuesto) | `Grading` |
+  | Reintento (de un supuesto) | `Grading` con `PreviousGradingId` |
+  | Corrección anterior | `PreviousGrading` (`PreviousGradingId`) |
+  | XP por mejora (de un supuesto ya corregido) | `XpRules.ForPracticalCaseImprovement` |
   | Estado de una corrección | `GradingStatus` |
   | Respuesta a un apartado (dentro de una corrección) | `GradingAnswer` |
   | Puntuación de un criterio | `CriterionScore` |

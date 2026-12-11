@@ -27,13 +27,15 @@ public sealed class GradingViewModelTests
 
     private readonly FakeDraftStore _drafts = new();
 
+    private readonly IPracticalCaseClockStore _clocks = Substitute.For<IPracticalCaseClockStore>();
+
     private readonly IScreenReaderAnnouncer _announcer = Substitute.For<IScreenReaderAnnouncer>();
 
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 23, 9, 0, 0, TimeSpan.Zero));
 
     private GradingViewModel CreateSut()
     {
-        var sut = new GradingViewModel(_api, _navigation, _dialogs, _drafts, _time, _announcer, NullLogger<GradingViewModel>.Instance);
+        var sut = new GradingViewModel(_api, _navigation, _dialogs, _drafts, _clocks, _time, _announcer, NullLogger<GradingViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.GradingId] = PracticalCaseTestData.GradingId });
         return sut;
     }
@@ -69,6 +71,34 @@ public sealed class GradingViewModelTests
         sut.IsInProgress.ShouldBeTrue();
         sut.CaseTitle.ShouldBe("Supuesto 1");
         sut.OnDisappearing();
+    }
+
+    [Theory]
+    [InlineData(4320, 90, "Tiempo empleado: 1\u00A0h 12\u00A0min de 90\u00A0min")]
+    [InlineData(7020, 90, "Tiempo empleado: 1\u00A0h 57\u00A0min de 90\u00A0min (27\u00A0min de más)")]
+    [InlineData(20, 90, "Tiempo empleado: menos de 1\u00A0min de 90\u00A0min")]
+    [InlineData(4320, 0, "Tiempo empleado: 1\u00A0h 12\u00A0min")]
+    public async Task OnAppearingAsync_CompletedWithTimeSpent_ShowsTheTimeLine(int seconds, int estimatedMinutes, string expected)
+    {
+        GivenResponses(PracticalCaseTestData.Grading("Completed", score: 18.5m) with { TimeSpentSeconds = seconds, EstimatedMinutes = estimatedMinutes });
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.TimeSpentText.ShouldBe(expected);
+        sut.HasTimeSpent.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task OnAppearingAsync_CompletedWithoutTimeSpent_ShowsNoTimeLine()
+    {
+        GivenResponses(PracticalCaseTestData.Grading("Completed", score: 18.5m));
+        var sut = CreateSut();
+
+        await sut.OnAppearingAsync();
+
+        sut.TimeSpentText.ShouldBeNull();
+        sut.HasTimeSpent.ShouldBeFalse();
     }
 
     [Fact]

@@ -49,7 +49,9 @@ internal static class GradingsEndpoints
         return api;
     }
 
-    private static async Task<Results<Accepted<GradingResponse>, ProblemHttpResult>> SubmitGrading(
+    /// <param name="id">Id of the practical case.</param>
+    /// <param name="request">The answers and, optionally, <c>TimeSpentSeconds</c> (negative is a 400; above 24 h it is stored as null).</param>
+    private static async Task<Results<Accepted<GradingResponse>, ProblemHttpResult, ValidationProblem>> SubmitGrading(
         Guid id,
         SubmitGradingRequest request,
         CurrentUserService currentUser,
@@ -61,6 +63,14 @@ internal static class GradingsEndpoints
         if (request.Answers is null || request.Answers.Count > Limits.MaxCaseParts)
         {
             return DomainErrors.Problem(DomainErrors.GradingInvalidAnswerCount);
+        }
+
+        if (request.TimeSpentSeconds is < 0)
+        {
+            return TypedResults.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["timeSpentSeconds"] = ["El tiempo empleado no puede ser negativo."],
+            });
         }
 
         var user = await currentUser.GetOrCreateAsync(cancellationToken);
@@ -86,6 +96,21 @@ internal static class GradingsEndpoints
             return DomainErrors.Problem(DomainErrors.GradingAlreadyPending);
         }
 
+        // Completed gradings of this user and case: the latest one is the previous attempt, and none may have the same answers.
+        var caseId = practicalCase.Id;
+        var completed = await db.Gradings
+            .AsNoTracking()
+            // A completed grading always has CompletedAt; the filter only keeps a NULL from sorting first (PostgreSQL DESC puts NULLs first).
+            .Where(g => g.UserId == userId && g.PracticalCaseId == caseId && g.Status == GradingStatus.Completed && g.CompletedAt != null)
+            .OrderByDescending(g => g.CompletedAt)
+            .ToListAsync(cancellationToken);
+        if (completed.Any(g => GradingAnswers.AreSame([.. g.Answers.Select(a => a.Text)], request.Answers)))
+        {
+            return DomainErrors.Problem(DomainErrors.GradingAnswersUnchanged);
+        }
+
+        var previous = completed.FirstOrDefault();
+
         var now = timeProvider.GetUtcNow();
         var limit = options.Value.MonthlyQuota;
         if (await CountUsedAsync(db, user, now, cancellationToken) >= limit)
@@ -95,11 +120,11 @@ internal static class GradingsEndpoints
 
         // The domain validates the answers. If another request created a grading in progress meanwhile, the partial
         // unique index rejects this insert and the exception handler answers 409.
-        var grading = Grading.Submit(userId, practicalCase, request.Answers, now);
+        var grading = Grading.Submit(userId, practicalCase, request.Answers, now, request.TimeSpentSeconds, previous?.Id);
         db.Gradings.Add(grading);
         await db.SaveChangesAsync(cancellationToken);
 
-        return TypedResults.Accepted($"/api/v1/gradings/{grading.Id}", ToResponse(grading, practicalCase));
+        return TypedResults.Accepted($"/api/v1/gradings/{grading.Id}", ToResponse(grading, practicalCase, previous, withComparison: false));
     }
 
     private static async Task<Results<Ok<GradingResponse>, ProblemHttpResult>> GetGrading(
@@ -123,7 +148,17 @@ internal static class GradingsEndpoints
         var practicalCase = await db.PracticalCases
             .AsNoTracking()
             .SingleAsync(c => c.Id == grading.PracticalCaseId, cancellationToken);
-        return TypedResults.Ok(ToResponse(grading, practicalCase));
+
+        // The previous grading is always the user's own (the server sets it), but the filter stays anyway.
+        Grading? previous = null;
+        if (grading.PreviousGradingId is { } previousId)
+        {
+            previous = await db.Gradings
+                .AsNoTracking()
+                .FirstOrDefaultAsync(g => g.Id == previousId && g.UserId == userId, cancellationToken);
+        }
+
+        return TypedResults.Ok(ToResponse(grading, practicalCase, previous, withComparison: true));
     }
 
     private static async Task<Results<Ok<IReadOnlyList<GradingSummaryResponse>>, ValidationProblem>> ListGradings(
@@ -206,10 +241,15 @@ internal static class GradingsEndpoints
             cancellationToken);
     }
 
-    private static GradingResponse ToResponse(Grading grading, PracticalCase practicalCase)
+    private static GradingResponse ToResponse(Grading grading, PracticalCase practicalCase, Grading? previous, bool withComparison)
     {
         var parts = practicalCase.Parts;
         var completed = grading.Status == GradingStatus.Completed;
+
+        // The comparison per part and criterion needs both gradings completed.
+        var comparison = withComparison && previous is not null
+            ? GradingComparison.Compare(previous, grading).ToDictionary(c => c.Order)
+            : [];
 
         // The rubric and the model answers stay hidden until the grading is completed.
         var answers = grading.Answers
@@ -217,6 +257,7 @@ internal static class GradingsEndpoints
             {
                 // The case may have changed since the submission: a missing part must not turn the read into a 500.
                 var part = parts.FirstOrDefault(p => p.Order == a.Order);
+                comparison.TryGetValue(a.Order, out var compared);
                 return new GradingAnswerResponse(
                     a.Order,
                     part?.Statement ?? string.Empty,
@@ -225,7 +266,11 @@ internal static class GradingsEndpoints
                     completed ? a.Score : null,
                     completed ? a.Feedback : null,
                     completed ? part?.ModelAnswer : null,
-                    completed ? [.. a.Criteria.Select(c => new CriterionScoreResponse(c.Description, c.Points, c.Awarded ?? 0m))] : null);
+                    completed
+                        ? [.. a.Criteria.Select((c, i) => new CriterionScoreResponse(
+                            c.Description, c.Points, c.Awarded ?? 0m, compared is not null ? compared.PreviousAwarded[i] : null))]
+                        : null,
+                    compared?.PreviousScore);
             })
             .ToList();
 
@@ -243,6 +288,15 @@ internal static class GradingsEndpoints
             grading.FailureCode,
             answers,
             completed ? grading.XpEarned : null,
-            completed && grading.MetDailyGoal);
+            completed && grading.MetDailyGoal,
+            grading.TimeSpentSeconds,
+            practicalCase.EstimatedMinutes,
+            previous is null
+                ? null
+                : new PreviousGradingResponse(
+                    previous.Id,
+                    previous.SubmittedAt,
+                    previous.MaxPoints,
+                    previous.Status == GradingStatus.Completed ? previous.Score : null));
     }
 }

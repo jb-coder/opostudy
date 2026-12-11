@@ -12,6 +12,7 @@ public static class QueryKeys
     public const string ExamDate = "examDate";
     public const string Today = "today";
     public const string PracticalCaseId = "practicalCaseId";
+    public const string ReviewSheetId = "reviewSheetId";
     public const string GradingId = "gradingId";
     public const string QuizId = "quizId";
     public const string QuizTitle = "quizTitle";

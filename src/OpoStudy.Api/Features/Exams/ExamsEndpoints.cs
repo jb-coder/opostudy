@@ -131,8 +131,32 @@ internal static class ExamsEndpoints
                     .ToList()))
             .ToListAsync(cancellationToken);
 
-        // The version covers everything the app stores (exam and topics): the payload is hashed once with an empty version.
-        var unversioned = new OfflineContentResponse(examId, string.Empty, exam, topics);
+        // Sorted in memory: the title order must be ordinal, which the database collation would not guarantee.
+        var sheetRows = await (
+            from sheet in db.ReviewSheets.AsNoTracking()
+            join topic in db.Topics on sheet.TopicId equals topic.Id
+            where sheet.ExamId == examId
+            select new { Sheet = sheet, TopicNumber = topic.Number })
+            .ToListAsync(cancellationToken);
+        IReadOnlyList<ReviewSheetResponse> reviewSheets = [.. sheetRows
+            .OrderBy(r => r.TopicNumber)
+            .ThenBy(r => r.Sheet.Title, StringComparer.Ordinal)
+            .Select(r => new ReviewSheetResponse(
+                r.Sheet.Id,
+                r.Sheet.TopicId,
+                r.TopicNumber,
+                r.Sheet.Slug,
+                r.Sheet.Title,
+                r.Sheet.Sources,
+                r.Sheet.SourceVerifiedOn,
+                [.. r.Sheet.Sections.Select(s => new ReviewSheetSectionResponse(
+                    s.Title,
+                    s.Columns,
+                    [.. s.Rows.Select(row => new ReviewSheetRowResponse(row.Cells, row.Reference))],
+                    s.Note))]))];
+
+        // The version covers everything the app stores (exam, topics and review sheets): the payload is hashed once with an empty version.
+        var unversioned = new OfflineContentResponse(examId, string.Empty, exam, topics, reviewSheets);
         var version = Convert.ToHexStringLower(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(unversioned, JsonSerializerOptions.Web)));
         http.Response.Headers.ETag = $"\"{version}\"";
         http.Response.Headers.CacheControl = "no-cache";

@@ -16,4 +16,10 @@
     <!-- Splash screen of Android 12+: dark Background and dark Primary design tokens (Colors.xaml). -->
     <color name="splashBackground">#0E1014</color>
     <color name="splashMark">#A8BBFF</color>
+    <!-- Study widget (spec 0074): dark tokens. -->
+    <color name="widget_surface">#191C23</color>
+    <color name="widget_on_surface">#E6E8EE</color>
+    <color name="widget_on_surface_variant">#AEB4C2</color>
+    <color name="widget_primary">#A8BBFF</color>
+    <color name="widget_success">#7DD89D</color>
 </resources>

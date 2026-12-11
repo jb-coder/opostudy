@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../schema/review-sheet.schema.json",
+  "slug": "lpac-plazos-procedimiento",
+  "topic": "lpac-fases-procedimiento",
+  "title": "Plazos del procedimiento administrativo común",
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+  ],
+  "sourceVerifiedOn": "2026-12-11",
+  "sections": [
+    {
+      "title": "Iniciación y ordenación",
+      "columns": [
+        "Trámite",
+        "Plazo",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Subsanación de la solicitud",
+            "Diez días",
+            "Si no se subsana, se tiene al interesado por desistido de su petición, previa resolución en los términos del art. 21"
+          ],
+          "reference": "Art. 68.1 LPAC"
+        },
+        {
+          "cells": [
+            "Ampliación del plazo de subsanación",
+            "Hasta cinco días",
+            "A petición del interesado o por iniciativa del órgano si la aportación presenta dificultades especiales; no en procedimientos selectivos ni de concurrencia competitiva"
+          ],
+          "reference": "Art. 68.2 LPAC"
+        },
+        {
+          "cells": [
+            "Medidas provisionales antes de la iniciación",
+            "El acuerdo de iniciación, dentro de los quince días siguientes a su adopción, las confirma, modifica o levanta",
+            "Solo en urgencia inaplazable. Quedan sin efecto si no se inicia el procedimiento en ese plazo o si el acuerdo de iniciación no se pronuncia expresamente sobre ellas"
+          ],
+          "reference": "Art. 56.2 LPAC"
+        },
+        {
+          "cells": [
+            "Medidas provisionales con el procedimiento iniciado",
+            "Se extinguen cuando surte efectos la resolución que pone fin al procedimiento",
+            "Las adopta motivadamente el órgano competente para resolver, de oficio o a instancia de parte; pueden alzarse o modificarse por circunstancias sobrevenidas"
+          ],
+          "reference": "Art. 56.1 y 56.5 LPAC"
+        },
+        {
+          "cells": [
+            "Trámites a cumplimentar por los interesados",
+            "Diez días a partir del siguiente al de la notificación del acto",
+            "Salvo plazo distinto en la norma. Si no cumplen, se les puede declarar decaídos en su derecho, pero se admite su actuación hasta el día en que se notifique esa resolución"
+          ],
+          "reference": "Art. 73.1 y 73.3 LPAC"
+        },
+        {
+          "cells": [
+            "Acto del interesado que no reúne los requisitos necesarios",
+            "Diez días",
+            "La Administración lo pone en conocimiento de su autor en cualquier momento del procedimiento y le concede ese plazo para cumplimentarlo"
+          ],
+          "reference": "Art. 73.2 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Instrucción",
+      "columns": [
+        "Trámite",
+        "Plazo",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Alegaciones",
+            "En cualquier momento anterior al trámite de audiencia",
+            "Se tienen en cuenta al redactar la propuesta de resolución"
+          ],
+          "reference": "Art. 76.1 LPAC"
+        },
+        {
+          "cells": [
+            "Período de prueba",
+            "No superior a treinta días ni inferior a diez",
+            "Lo abre el instructor cuando la Administración no tiene por ciertos los hechos alegados o la naturaleza del procedimiento lo exige"
+          ],
+          "reference": "Art. 77.2 LPAC"
+        },
+        {
+          "cells": [
+            "Período extraordinario de prueba",
+            "No superior a diez días",
+            "A petición de los interesados, cuando el instructor lo considere necesario"
+          ],
+          "reference": "Art. 77.2 LPAC"
+        },
+        {
+          "cells": [
+            "Informes",
+            "Diez días, salvo que una disposición o el resto de plazos del procedimiento permitan o exijan otro mayor o menor",
+            "Salvo disposición expresa en contrario son facultativos y no vinculantes. Se emiten por medios electrónicos"
+          ],
+          "reference": "Art. 80.1 y 80.2 LPAC"
+        },
+        {
+          "cells": [
+            "Informe no emitido en plazo",
+            "Transcurrido el plazo del informe",
+            "Se pueden proseguir las actuaciones, salvo si es preceptivo: entonces se puede suspender el plazo máximo para resolver (art. 22.1.d)"
+          ],
+          "reference": "Art. 80.3 LPAC"
+        },
+        {
+          "cells": [
+            "Informe del servicio en responsabilidad patrimonial",
+            "No puede exceder de diez días",
+            "Preceptivo: lo emite el servicio cuyo funcionamiento haya ocasionado la presunta lesión indemnizable"
+          ],
+          "reference": "Art. 81.1 LPAC"
+        },
+        {
+          "cells": [
+            "Dictamen del Consejo de Estado u órgano consultivo autonómico (responsabilidad patrimonial)",
+            "Se emite en el plazo de dos meses",
+            "Preceptivo si la indemnización es igual o superior a 50.000 euros (o la cuantía autonómica). El instructor remite la propuesta de resolución en diez días desde el fin de la audiencia"
+          ],
+          "reference": "Art. 81.2 LPAC"
+        },
+        {
+          "cells": [
+            "Trámite de audiencia",
+            "No inferior a diez días ni superior a quince",
+            "Inmediatamente antes de redactar la propuesta de resolución y antes de solicitar el informe jurídico o el dictamen del Consejo de Estado u órgano consultivo, si forman parte del procedimiento"
+          ],
+          "reference": "Art. 82.1 y 82.2 LPAC"
+        },
+        {
+          "cells": [
+            "Renuncia a alegar en la audiencia",
+            "Antes del vencimiento del plazo de audiencia",
+            "Si los interesados manifiestan que no efectuarán alegaciones ni aportarán nuevos documentos, se tiene por realizado el trámite"
+          ],
+          "reference": "Art. 82.3 LPAC"
+        },
+        {
+          "cells": [
+            "Información pública",
+            "Plazo para alegaciones: en ningún caso inferior a veinte días",
+            "La acuerda el órgano que resuelve cuando la naturaleza del procedimiento lo requiera; se anuncia en el Diario oficial correspondiente"
+          ],
+          "reference": "Art. 83.1 y 83.2 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Finalización",
+      "columns": [
+        "Figura",
+        "Plazo",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Desistimiento o renuncia del interesado: continuación pedida por terceros",
+            "Diez días desde que los terceros personados fueron notificados",
+            "La Administración acepta de plano y declara concluso el procedimiento, salvo que esos terceros insten su continuación"
+          ],
+          "reference": "Art. 94.4 LPAC"
+        },
+        {
+          "cells": [
+            "Alcance del desistimiento o la renuncia",
+            "Sin plazo propio",
+            "Con dos o más interesados solo afecta a quienes lo formulan; si hay interés general, la Administración puede limitar sus efectos al interesado y seguir el procedimiento"
+          ],
+          "reference": "Art. 94.2 y 94.5 LPAC"
+        },
+        {
+          "cells": [
+            "Desistimiento de la Administración",
+            "Sin plazo propio",
+            "Solo en procedimientos iniciados de oficio, de forma motivada, en los supuestos y con los requisitos previstos en las Leyes"
+          ],
+          "reference": "Art. 93 LPAC"
+        },
+        {
+          "cells": [
+            "Caducidad por paralización imputable al interesado (procedimientos a solicitud)",
+            "Tres meses, de los que la Administración advierte al interesado",
+            "Consumido el plazo sin que reanude la tramitación, se acuerda el archivo de las actuaciones y se notifica; cabe recurso contra la resolución que la declara"
+          ],
+          "reference": "Art. 95.1 LPAC"
+        },
+        {
+          "cells": [
+            "Inactividad del interesado en trámites no indispensables",
+            "No procede la caducidad",
+            "Solo tiene el efecto de la pérdida de su derecho al trámite"
+          ],
+          "reference": "Art. 95.2 LPAC"
+        },
+        {
+          "cells": [
+            "Caducidad y prescripción",
+            "Sin plazo propio",
+            "No produce por sí sola la prescripción, pero el procedimiento caducado no interrumpe su plazo. En un nuevo procedimiento deben repetirse alegaciones, proposición de prueba y audiencia"
+          ],
+          "reference": "Art. 95.3 LPAC"
+        },
+        {
+          "cells": [
+            "Excepción a la caducidad",
+            "Sin plazo propio",
+            "Puede no aplicarse si la cuestión afecta al interés general o conviene sustanciarla para su definición y esclarecimiento"
+          ],
+          "reference": "Art. 95.4 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Ejecución",
+      "columns": [
+        "Figura",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Requisito previo",
+            "No se inicia ninguna actuación material de ejecución que limite derechos sin resolución previa que le sirva de fundamento jurídico, y se notifica al interesado la resolución que la autoriza"
+          ],
+          "reference": "Art. 97.1 y 97.2 LPAC"
+        },
+        {
+          "cells": [
+            "Ejecutoriedad",
+            "Los actos son inmediatamente ejecutivos, salvo suspensión, resolución sancionadora recurrible en vía administrativa (incluida la reposición potestativa), disposición en contrario o necesidad de aprobación o autorización superior"
+          ],
+          "reference": "Art. 98.1 LPAC"
+        },
+        {
+          "cells": [
+            "Apercibimiento y ejecución forzosa",
+            "La ejecución forzosa requiere previo apercibimiento, salvo suspensión de la ejecución o cuando la Constitución o la Ley exijan la intervención de un órgano judicial"
+          ],
+          "reference": "Art. 99 LPAC"
+        },
+        {
+          "cells": [
+            "Medios de ejecución forzosa",
+            "Apremio sobre el patrimonio, ejecución subsidiaria, multa coercitiva y compulsión sobre las personas, con proporcionalidad; si hay varios medios admisibles, se elige el menos restrictivo de la libertad individual"
+          ],
+          "reference": "Art. 100.1 y 100.2 LPAC"
+        },
+        {
+          "cells": [
+            "Entrada en el domicilio del afectado",
+            "Consentimiento del afectado o, en su defecto, autorización judicial"
+          ],
+          "reference": "Art. 100.3 LPAC"
+        },
+        {
+          "cells": [
+            "Apremio sobre el patrimonio",
+            "Para satisfacer cantidad líquida se sigue el procedimiento de apremio; no puede imponerse una obligación pecuniaria sin norma de rango legal"
+          ],
+          "reference": "Art. 101 LPAC"
+        },
+        {
+          "cells": [
+            "Ejecución subsidiaria",
+            "Para actos no personalísimos que puede realizar otro sujeto; la Administración los realiza a costa del obligado y el importe puede liquidarse provisionalmente antes de ejecutar"
+          ],
+          "reference": "Art. 102 LPAC"
+        },
+        {
+          "cells": [
+            "Multa coercitiva",
+            "Cuando lo autoricen las Leyes, en la forma y cuantía que determinen, reiterada por lapsos de tiempo suficientes para cumplir lo ordenado"
+          ],
+          "reference": "Art. 103.1 LPAC"
+        },
+        {
+          "cells": [
+            "Supuestos de multa coercitiva",
+            "Actos personalísimos sin compulsión directa, actos en que la Administración no estime conveniente la compulsión y actos cuya ejecución el obligado pueda encargar a otra persona"
+          ],
+          "reference": "Art. 103.1.a-c LPAC"
+        },
+        {
+          "cells": [
+            "Multa coercitiva y sanciones",
+            "Es independiente de las sanciones que puedan imponerse con tal carácter y compatible con ellas"
+          ],
+          "reference": "Art. 103.2 LPAC"
+        },
+        {
+          "cells": [
+            "Compulsión sobre las personas",
+            "Obligaciones personalísimas de no hacer o soportar, solo si la ley lo autoriza expresamente; si no se realiza una obligación personalísima de hacer, el obligado resarce daños y perjuicios"
+          ],
+          "reference": "Art. 104.1 y 104.2 LPAC"
+        }
+      ]
+    }
+  ]
+}

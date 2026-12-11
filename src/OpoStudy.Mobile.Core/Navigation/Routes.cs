@@ -28,6 +28,8 @@ public static class Routes
     public const string NoteEditor = "note-editor";
     public const string QuestionNotes = "question-notes";
     public const string QuestionSearch = "question-search";
+    public const string ReviewSheets = "review-sheets";
+    public const string ReviewSheet = "review-sheet";
 
     /// <summary>Relative route that pops the current page.</summary>
     public const string Back = "..";

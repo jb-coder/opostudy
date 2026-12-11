@@ -6,10 +6,36 @@ using OpoStudy.Mobile.Core.PracticalCases;
 
 namespace OpoStudy.Mobile.Core.ViewModels;
 
+/// <summary>
+/// The difference of a score against the previous grading. It is text plus an icon (chosen by the view), never only colour.
+/// </summary>
+/// <param name="Text">Signed amount (<c>+1</c>, <c>−0,5</c>, <c>=</c>).</param>
+/// <param name="Description">What the screen reader says (<c>sube 1 punto</c>).</param>
+/// <param name="Sign">1, -1 or 0.</param>
+public sealed record ScoreChange(string Text, string Description, int Sign)
+{
+    public bool IsUp => Sign > 0;
+
+    public bool IsDown => Sign < 0;
+
+    public bool IsSame => Sign == 0;
+
+    /// <summary><c>null</c> when there is nothing to compare with.</summary>
+    public static ScoreChange? From(decimal now, decimal? before) =>
+        before is { } previous
+            ? new ScoreChange(
+                now == previous ? PracticalCaseTexts.Same : PracticalCaseTexts.SignedPoints(now - previous),
+                PracticalCaseTexts.DifferenceDescription(now - previous),
+                Math.Sign(now - previous))
+            : null;
+}
+
 /// <summary>A criterion of the rubric with the points awarded. The mark is text plus icon (chosen by the view), never only colour.</summary>
-public sealed record CriterionItem(string Description, string PointsText, string MarkText, bool IsComplete, bool IsNone)
+public sealed record CriterionItem(string Description, string PointsText, string MarkText, bool IsComplete, bool IsNone, ScoreChange? Change = null)
 {
     public bool IsPartial => !IsComplete && !IsNone;
+
+    public bool HasChange => Change is not null;
 
     public static CriterionItem From(CriterionScoreResponse criterion)
     {
@@ -25,7 +51,8 @@ public sealed record CriterionItem(string Description, string PointsText, string
             PracticalCaseTexts.Ratio(criterion.Awarded, criterion.Points),
             text,
             complete,
-            none);
+            none,
+            ScoreChange.From(criterion.Awarded, criterion.PreviousAwarded));
     }
 }
 
@@ -56,6 +83,7 @@ public sealed class GradingPartItem
 
         Order = answer.Order;
         Title = PracticalCaseTexts.PartResult(answer.Order, answer.Score, answer.MaxPoints);
+        Change = ScoreChange.From(answer.Score ?? 0, answer.PreviousScore);
         Feedback = string.IsNullOrWhiteSpace(answer.Feedback) ? null : answer.Feedback;
         Criteria = [.. (answer.Criteria ?? []).Select(CriterionItem.From)];
         Statement = new GradingBlock(PracticalCaseTexts.StatementBlock, answer.Statement);
@@ -69,6 +97,11 @@ public sealed class GradingPartItem
     public int Order { get; }
 
     public string Title { get; }
+
+    /// <summary>Difference of the score of the part against the previous grading; <c>null</c> when it cannot be compared.</summary>
+    public ScoreChange? Change { get; }
+
+    public bool HasChange => Change is not null;
 
     public string? Feedback { get; }
 

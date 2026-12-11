@@ -71,6 +71,16 @@ public static partial class ContentReader
         ["practical_case.invalid_criterion_count"] = "criteria",
         ["practical_case.invalid_criterion_description"] = "description",
         ["practical_case.invalid_criterion_points"] = "points",
+        ["review_sheet.invalid_slug"] = "slug",
+        ["review_sheet.invalid_title"] = "title",
+        ["review_sheet.invalid_sources"] = "sources",
+        ["review_sheet.invalid_sections"] = "sections",
+        ["review_sheet.invalid_section_title"] = "title",
+        ["review_sheet.invalid_columns"] = "columns",
+        ["review_sheet.invalid_rows"] = "rows",
+        ["review_sheet.invalid_cells"] = "cells",
+        ["review_sheet.invalid_reference"] = "reference",
+        ["review_sheet.invalid_note"] = "note",
     };
 
     /// <summary>Reads the content under <paramref name="contentRoot"/>. <see cref="ContentReadResult.Exams"/> is empty if there are errors.</summary>
@@ -141,7 +151,7 @@ public static partial class ContentReader
                 || parts[0] == "schema"
                 || (parts[0] == "exams"
                     && ((parts.Length == 3 && parts[2] == "exam.json")
-                        || (parts.Length == 4 && parts[2] is "topics" or "practical-cases" or "official-exams" && parts[3].EndsWith(".json", StringComparison.Ordinal))));
+                        || (parts.Length == 4 && parts[2] is "topics" or "practical-cases" or "official-exams" or "review-sheets" && parts[3].EndsWith(".json", StringComparison.Ordinal))));
             if (!valid)
             {
                 errors.Add(new ContentError(Relative(root, file), "$", "El fichero está fuera de la estructura de contenido esperada."));
@@ -166,6 +176,7 @@ public static partial class ContentReader
         var topicsDir = Path.Combine(examDir, "topics");
         var casesDir = Path.Combine(examDir, "practical-cases");
         var officialExamsDir = Path.Combine(examDir, "official-exams");
+        var reviewSheetsDir = Path.Combine(examDir, "review-sheets");
 
         ExamFile? examFile = null;
         if (File.Exists(examFilePath) && IsLink(examFilePath))
@@ -215,6 +226,17 @@ public static partial class ContentReader
             }
         }
 
+        // Review sheet files are read too when exam.json is broken, for the same reason (the topic is only checked when it is valid).
+        var reviewSheets = new List<ReviewSheetContent>();
+        var reviewSheetSlugs = new HashSet<string>(StringComparer.Ordinal);
+        if (Directory.Exists(reviewSheetsDir) && !IsLink(reviewSheetsDir))
+        {
+            foreach (var sheetPath in Directory.GetFiles(reviewSheetsDir, "*.json").Where(f => !IsLink(f)).Order(StringComparer.Ordinal))
+            {
+                ReadReviewSheetFile(root, sheetPath, examValid ? topics : null, reviewSheetSlugs, reviewSheets, errors);
+            }
+        }
+
         if (!examValid)
         {
             return null;
@@ -228,7 +250,8 @@ public static partial class ContentReader
             [.. topics.Select(t => t with { Questions = questionsByTopic.GetValueOrDefault(t.Slug) ?? [] })],
             cases,
             exercises,
-            officialExams);
+            officialExams,
+            reviewSheets);
     }
 
     private static bool ValidateExam(ExamFile exam, string folderName, string file, List<ContentError> errors)
@@ -697,6 +720,104 @@ public static partial class ContentReader
 
         void Probe(PracticalCasePartData probe, string path) =>
             Guarded(() => PracticalCase.Create(examId, "k", "t", null, "s", Limits.MinEstimatedMinutes, [probe]), file, path, errors);
+    }
+
+    private static void ReadReviewSheetFile(
+        string root,
+        string sheetPath,
+        List<TopicContent>? examTopics,
+        HashSet<string> slugs,
+        List<ReviewSheetContent> sheets,
+        List<ContentError> errors)
+    {
+        var file = Relative(root, sheetPath);
+        var source = ReadJson<ReviewSheetFile>(root, sheetPath, errors);
+        if (source is null)
+        {
+            return;
+        }
+
+        var before = errors.Count;
+        var expected = Path.GetFileNameWithoutExtension(sheetPath);
+        if (source.Slug != expected)
+        {
+            errors.Add(new ContentError(file, "$.slug", $"El slug '{source.Slug}' no coincide con el nombre del fichero '{expected}'."));
+        }
+        else if (!slugs.Add(source.Slug))
+        {
+            errors.Add(new ContentError(file, "$.slug", $"El slug '{source.Slug}' está repetido."));
+        }
+
+        if (examTopics is not null && examTopics.All(t => t.Slug != source.Topic))
+        {
+            errors.Add(new ContentError(file, "$.topic", $"El tema '{source.Topic}' no figura en exam.json."));
+        }
+
+        // One day of margin so that a date that is already "today" in Spain (UTC+1/+2) is not rejected after UTC midnight.
+        if (source.SourceVerifiedOn > DateOnly.FromDateTime(DateTime.UtcNow).AddDays(1))
+        {
+            errors.Add(new ContentError(file, "$.sourceVerifiedOn", $"La fecha de verificación '{source.SourceVerifiedOn:yyyy-MM-dd}' es futura."));
+        }
+
+        var sections = source.Sections
+            .Select(s => new ReviewSheetSection(s.Title, s.Columns, [.. s.Rows.Select(r => new ReviewSheetRow(r.Cells, r.Reference))], s.Note))
+            .ToList();
+        ValidateReviewSheet(source, sections, file, errors);
+
+        if (errors.Count == before)
+        {
+            sheets.Add(new ReviewSheetContent(source.Slug, source.Topic, source.Title, source.Sources, source.SourceVerifiedOn, sections));
+        }
+    }
+
+    /// <summary>
+    /// Applies the domain rules of a review sheet. To report the exact JSON path (e.g. <c>$.sections[1].rows[3].cells</c>),
+    /// each element is validated on its own by building a throwaway sheet in which everything else is valid filler.
+    /// </summary>
+    private static void ValidateReviewSheet(ReviewSheetFile source, List<ReviewSheetSection> sections, string file, List<ContentError> errors)
+    {
+        ReviewSheetRow fillerRow = new(["x", "x"], "x");
+        ReviewSheetSection fillerSection = new("x", ["a", "b"], [fillerRow], null);
+
+        Guarded(() => Build(source.Slug, "x", ["https://www.boe.es/x"], [fillerSection]), file, "$", errors);
+        Guarded(() => Build("valid-slug", "x", source.Sources, [fillerSection]), file, "$", errors);
+        Guarded(() => Build("valid-slug", source.Title, ["https://www.boe.es/x"], [fillerSection]), file, "$", errors);
+        if (sections.Count is < 1 or > ReviewSheet.MaxSections)
+        {
+            Guarded(() => Build("valid-slug", "x", ["https://www.boe.es/x"], [.. Enumerable.Repeat(fillerSection, sections.Count)]), file, "$", errors);
+        }
+
+        for (var i = 0; i < sections.Count; i++)
+        {
+            var section = sections[i];
+            var path = $"$.sections[{i}]";
+
+            // Title and note with filler columns, so a column problem is not reported twice.
+            Probe(new ReviewSheetSection(section.Title, ["a", "b"], [fillerRow], section.Note), path);
+            var columnsOk = Guarded(() => Build("valid-slug", "x", ["https://www.boe.es/x"], [new ReviewSheetSection("x", section.Columns, [FillerRowFor(section.Columns)], null)]), file, path, errors);
+            if (section.Rows.Count is < 1 or > ReviewSheet.MaxRows)
+            {
+                Probe(new ReviewSheetSection("x", ["a", "b"], [.. Enumerable.Repeat(fillerRow, section.Rows.Count)], null), path);
+            }
+
+            if (!columnsOk)
+            {
+                continue;
+            }
+
+            for (var j = 0; j < section.Rows.Count; j++)
+            {
+                Probe(new ReviewSheetSection("x", section.Columns, [section.Rows[j]], null), $"{path}.rows[{j}]");
+            }
+        }
+
+        void Probe(ReviewSheetSection probe, string path) =>
+            Guarded(() => Build("valid-slug", "x", ["https://www.boe.es/x"], [probe]), file, path, errors);
+
+        static ReviewSheetRow FillerRowFor(IReadOnlyList<string> columns) => new([.. columns.Select(_ => "x")], "x");
+
+        static ReviewSheet Build(string slug, string title, IReadOnlyList<string> sources, IReadOnlyList<ReviewSheetSection> sections) =>
+            ReviewSheet.Create(Guid.Empty, Guid.Empty, slug, title, sources, new DateOnly(2000, 1, 1), sections);
     }
 
     private static T? ReadJson<T>(string root, string path, List<ContentError> errors)

@@ -630,6 +630,13 @@ public sealed partial class TopicsViewModel(
             Routes.PracticalCases,
             new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
 
+    /// <summary>Opens the review sheets of the exam. Always available: the list reads the local copy and handles the empty and offline states.</summary>
+    [RelayCommand]
+    private Task OpenReviewSheetsAsync() =>
+        navigation.GoToAsync(
+            Routes.ReviewSheets,
+            new Dictionary<string, object> { [QueryKeys.ExamId] = _examId, [QueryKeys.ExamName] = ExamName });
+
     /// <summary>Opens the exercises of the exam (mock exams). Always available: the list handles the empty and offline states.</summary>
     [RelayCommand]
     private Task StartMockExamAsync() =>

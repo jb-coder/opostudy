@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="study_widget_label">OpoStudy: estudiar hoy</string>
+    <string name="study_widget_description">Racha, objetivo de hoy y repasos pendientes</string>
+    <string name="study_widget_streak_label">racha</string>
+    <string name="study_widget_goal_label">hoy</string>
+    <string name="study_widget_reviews_label">repasos</string>
+</resources>

@@ -17,6 +17,7 @@ using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Auth;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
 
@@ -249,7 +250,7 @@ public sealed class QuizBackAndReviewViewModelTests
 
     private QuizViewModel CreateSut()
     {
-        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), new FakeAppLifecycle(), TimeProvider.System, Substitute.For<IQuestionNoteStore>(), NullLogger<QuizViewModel>.Instance);
+        var sut = new QuizViewModel(_api, _navigation, _dialogs, Substitute.For<IScreenReaderAnnouncer>(), ReminderTestSupport.CreateService(), ReminderTestSupport.CreateWidget(), _offline.Quizzes, _offline.Synchronizer, _offline.State, Substitute.For<IExternalLinkOpener>(), new FakeAppLifecycle(), TimeProvider.System, Substitute.For<IPracticalCaseClockStore>(), Substitute.For<IQuestionNoteStore>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Repaso de falladas" });
         return sut;
     }

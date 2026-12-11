@@ -84,6 +84,7 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         var caseCounts = new Counter();
         var exerciseCounts = new Counter();
         var officialExamCounts = new Counter();
+        var reviewSheetCounts = new Counter();
         var warnings = new List<string>();
 
         var slugs = exams.Select(e => e.Slug).ToList();
@@ -113,6 +114,7 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             .ToDictionaryAsync(q => q.Key, StringComparer.Ordinal, ct);
 
         var dbExercises = await db.ExamExercises.Where(x => examIds.Contains(x.ExamId)).ToListAsync(ct);
+        var dbReviewSheets = await db.ReviewSheets.Where(s => examIds.Contains(s.ExamId)).ToListAsync(ct);
 
         foreach (var content in exams)
         {
@@ -129,6 +131,7 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             }
 
             UpsertExercises(exam, content, dbExercises, exerciseCounts);
+            UpsertReviewSheets(exam, content, topicIdsBySlug, dbReviewSheets, reviewSheetCounts);
 
             foreach (var practicalCase in content.PracticalCases)
             {
@@ -177,7 +180,8 @@ public sealed class ContentImporter(OpoStudyDbContext db)
             warnings,
             dryRun,
             exerciseCounts.ToCounts(),
-            officialExamCounts.ToCounts());
+            officialExamCounts.ToCounts(),
+            reviewSheetCounts.ToCounts());
     }
 
     /// <summary>
@@ -300,6 +304,48 @@ public sealed class ContentImporter(OpoStudyDbContext db)
         foreach (var removed in existing.Values.Where(x => !numbers.Contains(x.Number)))
         {
             db.ExamExercises.Remove(removed);
+            counts.Deactivated++;
+        }
+    }
+
+    /// <summary>
+    /// Upserts the review sheets by slug. Sheets no longer in the content are deleted (counted as Deactivated):
+    /// no user data points to a sheet.
+    /// </summary>
+    private void UpsertReviewSheets(
+        Exam exam,
+        ExamContent content,
+        Dictionary<string, Guid> topicIdsBySlug,
+        List<ReviewSheet> dbReviewSheets,
+        Counter counts)
+    {
+        var existing = dbReviewSheets.Where(s => s.ExamId == exam.Id).ToDictionary(s => s.Slug, StringComparer.Ordinal);
+        foreach (var item in content.ReviewSheetItems)
+        {
+            var topicId = topicIdsBySlug[item.TopicSlug];
+            try
+            {
+                if (!existing.TryGetValue(item.Slug, out var sheet))
+                {
+                    db.ReviewSheets.Add(ReviewSheet.Create(exam.Id, topicId, item.Slug, item.Title, item.Sources, item.SourceVerifiedOn, item.Sections));
+                    counts.Created++;
+                }
+                else if (!sheet.HasSameDetailsAs(topicId, item.Title, item.Sources, item.SourceVerifiedOn, item.Sections))
+                {
+                    sheet.Update(topicId, item.Title, item.Sources, item.SourceVerifiedOn, item.Sections);
+                    counts.Updated++;
+                }
+            }
+            catch (DomainRuleException ex)
+            {
+                throw new ContentImportException($"No se puede importar la ficha '{item.Slug}': {ex.Message} [{ex.Code}]", ex);
+            }
+        }
+
+        var slugs = content.ReviewSheetItems.Select(s => s.Slug).ToHashSet(StringComparer.Ordinal);
+        foreach (var removed in existing.Values.Where(s => !slugs.Contains(s.Slug)))
+        {
+            db.ReviewSheets.Remove(removed);
             counts.Deactivated++;
         }
     }

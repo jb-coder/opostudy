@@ -281,26 +281,18 @@ internal static class QuestionsEndpoints
 
         if (!exists)
         {
-            if (await db.QuestionNotes.CountAsync(n => n.UserId == userId, cancellationToken) >= Limits.MaxQuestionNotesPerUser)
+            var created = await TryCreateNoteAsync(db, userId, questionId, text, at, cancellationToken);
+            if (created == NoteCreation.LimitReached)
             {
                 return DomainErrors.Problem(DomainErrors.QuestionNoteLimitReached);
             }
 
-            db.QuestionNotes.Add(QuestionNote.Create(userId, questionId, text, at));
-            try
+            if (created == NoteCreation.Created)
             {
-                await db.SaveChangesAsync(cancellationToken);
                 return TypedResults.Ok(await LoadNoteResponseAsync(db, userId, questionId, cancellationToken));
             }
-            catch (DbUpdateException ex) when (ex.InnerException is PostgresException
-            {
-                SqlState: PostgresErrorCodes.UniqueViolation,
-                ConstraintName: DbConstraintNames.QuestionNotesPrimaryKey,
-            })
-            {
-                // A concurrent request created the note first: continue as if it already existed.
-                db.ChangeTracker.Clear();
-            }
+
+            // A concurrent request created the note first: continue as if it already existed.
         }
 
         var updated = await db.QuestionNotes
@@ -314,6 +306,53 @@ internal static class QuestionsEndpoints
         }
 
         return TypedResults.Ok(await LoadNoteResponseAsync(db, userId, questionId, cancellationToken));
+    }
+
+    private enum NoteCreation
+    {
+        Created,
+        LimitReached,
+        AlreadyExists,
+    }
+
+    /// <summary>
+    /// Counts the user's notes and inserts the new one atomically: a per-user advisory lock held until the transaction ends
+    /// serializes concurrent creations of the same user, so the limit cannot be exceeded.
+    /// </summary>
+    private static Task<NoteCreation> TryCreateNoteAsync(
+        OpoStudyDbContext db, Guid userId, Guid questionId, string text, DateTimeOffset at, CancellationToken cancellationToken)
+    {
+        var lockKey = $"question-notes:{userId}";
+        return db.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
+        {
+            // A retry starts from a clean tracker.
+            db.ChangeTracker.Clear();
+            await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+            await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtextextended({lockKey}, 0))", cancellationToken);
+
+            if (await db.QuestionNotes.CountAsync(n => n.UserId == userId, cancellationToken) >= Limits.MaxQuestionNotesPerUser)
+            {
+                return NoteCreation.LimitReached;
+            }
+
+            db.QuestionNotes.Add(QuestionNote.Create(userId, questionId, text, at));
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+                await transaction.CommitAsync(cancellationToken);
+                return NoteCreation.Created;
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException
+            {
+                SqlState: PostgresErrorCodes.UniqueViolation,
+                ConstraintName: DbConstraintNames.QuestionNotesPrimaryKey,
+            })
+            {
+                // The transaction is aborted and rolls back on dispose.
+                db.ChangeTracker.Clear();
+                return NoteCreation.AlreadyExists;
+            }
+        });
     }
 
     /// <summary>What the server holds after a write that lost against a newer edit: 200 with the note, or 204 if it is gone.</summary>

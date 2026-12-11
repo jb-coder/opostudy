@@ -44,7 +44,7 @@ public sealed class PracticalCaseViewModelTests
     private PracticalCaseViewModel CreateSut()
     {
         var sut = new PracticalCaseViewModel(
-            _api, _navigation, _dialogs, _drafts, _offline.State, _time, _announcer, NullLogger<PracticalCaseViewModel>.Instance);
+            _api, _navigation, _dialogs, _drafts, Substitute.For<IPracticalCaseClockStore>(), new FakeAppLifecycle(), _offline.State, _time, _announcer, NullLogger<PracticalCaseViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = PracticalCaseTestData.CaseId });
         return sut;
     }
@@ -292,6 +292,22 @@ public sealed class PracticalCaseViewModelTests
         await sut.SubmitCommand.ExecuteAsync(null);
 
         sut.ErrorMessage.ShouldBe("Ya hay una");
+        await _navigation.DidNotReceiveWithAnyArgs().GoToAsync(default!, default);
+    }
+
+    [Fact]
+    public async Task SubmitCommand_AnswersUnchanged_ShowsDetailKeepsDraftAndDoesNotNavigate()
+    {
+        _api.SubmitGradingAsync(default, default!, Arg.Any<CancellationToken>()).ReturnsForAnyArgs(
+            Task.FromException<GradingResponse>(await PracticalCaseTestData.ApiExceptionAsync(HttpStatusCode.UnprocessableEntity, "grading.answers_unchanged", "Sin cambios")));
+        var sut = await LoadedAsync();
+        sut.Parts[0].Answer = "algo";
+
+        await sut.SubmitCommand.ExecuteAsync(null);
+
+        sut.ErrorMessage.ShouldBe("Sin cambios");
+        sut.SubmitCommand.CanExecute(null).ShouldBeTrue();
+        _drafts.Drafts.ShouldContainKey(PracticalCaseTestData.CaseId);
         await _navigation.DidNotReceiveWithAnyArgs().GoToAsync(default!, default);
     }
 

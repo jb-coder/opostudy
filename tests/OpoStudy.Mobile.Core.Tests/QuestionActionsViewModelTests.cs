@@ -13,6 +13,7 @@ using OpoStudy.Contracts.Quizzes;
 using OpoStudy.Mobile.Core.Api;
 using OpoStudy.Mobile.Core.Exams;
 using OpoStudy.Mobile.Core.Navigation;
+using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.ViewModels;
 
@@ -44,11 +45,12 @@ public sealed class QuizQuestionActionsViewModelTests
             _dialogs,
             Substitute.For<IScreenReaderAnnouncer>(),
             ReminderTestSupport.CreateService(new FakeReminderStore()),
+            ReminderTestSupport.CreateWidget(),
             _offline.Quizzes,
             _offline.Synchronizer,
             _offline.State,
             Substitute.For<IExternalLinkOpener>(),
-            new FakeAppLifecycle(), TimeProvider.System, Substitute.For<IQuestionNoteStore>(), NullLogger<QuizViewModel>.Instance);
+            new FakeAppLifecycle(), TimeProvider.System, Substitute.For<IPracticalCaseClockStore>(), Substitute.For<IQuestionNoteStore>(), NullLogger<QuizViewModel>.Instance);
         sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.QuizId] = _quizId, [QueryKeys.QuizTitle] = "Test" });
         return sut;
     }

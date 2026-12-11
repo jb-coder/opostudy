@@ -50,6 +50,14 @@
                                 IsVisible="{Binding HasScore}" />
                             <Label
                                 Style="{StaticResource HeroLabel}"
+                                Text="{Binding ComparisonText}"
+                                IsVisible="{Binding HasComparison}" />
+                            <Label
+                                Style="{StaticResource HeroLabel}"
+                                Text="{Binding TimeSpentText}"
+                                IsVisible="{Binding HasTimeSpent}" />
+                            <Label
+                                Style="{StaticResource HeroLabel}"
                                 Text="{Binding StatusText}"
                                 SemanticProperties.Description="{Binding StatusText}" />
                         </VerticalStackLayout>
@@ -131,6 +139,24 @@
                                     Style="{StaticResource SubtitleLabel}"
                                     Text="{Binding Title}"
                                     SemanticProperties.HeadingLevel="Level2" />
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{StaticResource SpaceXs}" IsVisible="{Binding HasChange}">
+                                    <!-- The direction is icon (the arrow is rotated) plus signed text plus a spoken description, never only colour. -->
+                                    <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="-90" MinimumWidthRequest="{StaticResource FontSizeIcon}" IsVisible="{Binding Change.IsUp}" />
+                                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="90" IsVisible="{Binding Change.IsDown}" MinimumWidthRequest="{StaticResource FontSizeIcon}" />
+                                    <!-- No icon for "equal": the sign takes the icon's place so the text stays aligned. -->
+                                    <Label Style="{StaticResource IconLabel}" FontFamily="AppBold" Text="=" MinimumWidthRequest="{StaticResource FontSizeIcon}" IsVisible="{Binding Change.IsSame}" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontFamily="AppBold"
+                                        Text="{Binding Change.Text}"
+                                        VerticalOptions="Center"
+                                        SemanticProperties.Description="{Binding Change.Description}" />
+                                    <Label
+                                        Grid.Column="2"
+                                        Style="{StaticResource CaptionLabel}"
+                                        Text="{x:Static texts:PracticalCaseTexts.ChangeCaption}"
+                                        VerticalOptions="Center" />
+                                </Grid>
                                 <Label Text="{Binding Feedback}" IsVisible="{Binding HasFeedback}" />
 
                                 <VerticalStackLayout
@@ -163,6 +189,20 @@
                                                         Text="{Binding PointsText}"
                                                         HorizontalTextAlignment="End"
                                                         VerticalOptions="Center" />
+                                                </Grid>
+                                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{StaticResource SpaceXs}" IsVisible="{Binding HasChange}">
+                                                    <!-- The direction is icon (the arrow is rotated) plus signed text plus a spoken description, never only colour. -->
+                                                    <Label Style="{StaticResource SuccessIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="-90" MinimumWidthRequest="{StaticResource FontSizeIcon}" IsVisible="{Binding Change.IsUp}" />
+                                                    <Label Style="{StaticResource ErrorIconLabel}" Text="{x:Static res:Icons.Next}" Rotation="90" IsVisible="{Binding Change.IsDown}" MinimumWidthRequest="{StaticResource FontSizeIcon}" />
+                                                    <!-- No icon for "equal": the sign takes the icon's place so the text stays aligned. -->
+                                                    <Label Style="{StaticResource IconLabel}" FontFamily="AppBold" Text="=" MinimumWidthRequest="{StaticResource FontSizeIcon}" IsVisible="{Binding Change.IsSame}" />
+                                                    <Label
+                                                        Grid.Column="1"
+                                                        FontFamily="AppBold"
+                                                        Text="{Binding Change.Text}"
+                                                        VerticalOptions="Center"
+                                                        SemanticProperties.Description="{Binding Change.Description}" />
+                                                    <!-- No "frente al intento anterior" caption per criterion: the part row above already says it. -->
                                                 </Grid>
                                             </VerticalStackLayout>
                                         </DataTemplate>
@@ -207,6 +247,12 @@
                 IsVisible="{Binding IsFailed}" />
             <Button
                 Style="{StaticResource PrimaryButton}"
+                Text="{x:Static texts:PracticalCaseTexts.Retry}"
+                Command="{Binding RetryCommand}"
+                IsVisible="{Binding IsCompleted}"
+                SemanticProperties.Hint="{x:Static texts:PracticalCaseTexts.RetryHint}" />
+            <Button
+                Style="{StaticResource SecondaryButton}"
                 Text="{x:Static texts:PracticalCaseTexts.RepeatCase}"
                 Command="{Binding RepeatCaseCommand}"
                 IsVisible="{Binding IsCompleted}" />

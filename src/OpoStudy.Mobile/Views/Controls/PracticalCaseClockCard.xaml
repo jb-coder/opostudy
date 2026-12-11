@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="OpoStudy.Mobile.Views.Controls.PracticalCaseClockCard"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    xmlns:texts="clr-namespace:OpoStudy.Mobile.Core.PracticalCases;assembly=OpoStudy.Mobile.Core"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="vm:PracticalCaseClockViewModel">
+
+    <!-- Countdown of a practical case: the switch, and while it is on the clock, the time-up notice and "Reiniciar tiempo". The BindingContext is the clock view model. -->
+    <Border Style="{StaticResource CardBorder}">
+        <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+            <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="{StaticResource MinTouchTarget}">
+                <Label
+                    Text="{Binding CountdownLabel}"
+                    FontFamily="AppBold"
+                    VerticalOptions="Center"
+                    AutomationProperties.IsInAccessibleTree="False" />
+                <Switch
+                    Grid.Column="1"
+                    IsToggled="{Binding IsCountdownEnabled}"
+                    MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                    MinimumWidthRequest="{StaticResource MinTouchTarget}"
+                    VerticalOptions="Center"
+                    SemanticProperties.Description="{Binding CountdownLabel}" />
+            </Grid>
+
+            <VerticalStackLayout Spacing="{StaticResource SpaceS}" IsVisible="{Binding ShowClock}">
+                <HorizontalStackLayout Spacing="{StaticResource SpaceS}" HorizontalOptions="Center">
+                    <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Clock}" VerticalOptions="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" x:DataType="vm:PracticalCaseClockViewModel" Binding="{Binding IsTimeLow}" Value="True">
+                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Label
+                        Style="{StaticResource SubtitleLabel}"
+                        Text="{Binding ClockText}"
+                        VerticalOptions="Center"
+                        SemanticProperties.Description="{Binding ClockDescription}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" x:DataType="vm:PracticalCaseClockViewModel" Binding="{Binding IsTimeLow}" Value="True">
+                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningLight}, Dark={StaticResource WarningDark}}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </HorizontalStackLayout>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceS}" IsVisible="{Binding HasTimeUpNotice}">
+                    <Label Style="{StaticResource WarningIconLabel}" Text="{x:Static res:Icons.Warning}" VerticalOptions="Start" />
+                    <Label Grid.Column="1" Style="{StaticResource WarningLabel}" Text="{Binding TimeUpNotice}" VerticalOptions="Center" />
+                </Grid>
+                <Button
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static texts:PracticalCaseTexts.ResetTime}"
+                    Command="{Binding ResetTimeCommand}"
+                    SemanticProperties.Hint="Pone el tiempo empleado a cero" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

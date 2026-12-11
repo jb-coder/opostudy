@@ -1,0 +1,294 @@
+{
+  "$schema": "../../../schema/review-sheet.schema.json",
+  "slug": "lpac-plazos-actividad",
+  "topic": "lpac-interesados-actividad",
+  "title": "Plazos de la actividad administrativa",
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+  ],
+  "sourceVerifiedOn": "2026-12-11",
+  "sections": [
+    {
+      "title": "Obligación de resolver",
+      "columns": [
+        "Supuesto",
+        "Plazo o regla",
+        "Cómputo o forma"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Plazo máximo para notificar la resolución expresa",
+            "Lo fija la norma del procedimiento; no puede exceder de seis meses salvo norma con rango de Ley que fije uno mayor o Derecho de la Unión Europea",
+            "De oficio: desde la fecha del acuerdo de iniciación. A solicitud: desde la entrada de la solicitud en el registro electrónico del órgano competente"
+          ],
+          "reference": "Art. 21.2 y 21.3.a-b LPAC"
+        },
+        {
+          "cells": [
+            "Plazo máximo si la norma del procedimiento no lo fija",
+            "Tres meses",
+            "Igual que el anterior: de oficio, desde el acuerdo de iniciación; a solicitud, desde la entrada en el registro electrónico"
+          ],
+          "reference": "Art. 21.3 LPAC"
+        },
+        {
+          "cells": [
+            "Información al interesado del plazo máximo y de los efectos del silencio",
+            "En la comunicación al interesado dentro de los diez días siguientes a la recepción de la solicitud en el registro electrónico",
+            "En los procedimientos de oficio, en la notificación o publicación del acuerdo de iniciación"
+          ],
+          "reference": "Art. 21.4 LPAC"
+        }
+      ],
+      "note": "No hay obligación de resolver de forma expresa en la terminación por pacto o convenio ni en los procedimientos sometidos solo a declaración responsable o comunicación (art. 21.1 LPAC)."
+    },
+    {
+      "title": "Suspensión y ampliación del plazo máximo",
+      "columns": [
+        "Supuesto",
+        "Efecto o límite"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Requerimiento al interesado para subsanar o aportar documentos (se podrá suspender)",
+            "Por el tiempo entre la notificación del requerimiento y su cumplimiento o, en su defecto, hasta el fin del plazo concedido"
+          ],
+          "reference": "Art. 22.1.a LPAC"
+        },
+        {
+          "cells": [
+            "Informes preceptivos solicitados a un órgano de la misma o de distinta Administración (se podrá suspender)",
+            "Entre la petición y la recepción del informe; la suspensión no puede exceder en ningún caso de tres meses y, si el informe no llega, el procedimiento prosigue"
+          ],
+          "reference": "Art. 22.1.d LPAC"
+        },
+        {
+          "cells": [
+            "Recusación promovida por los interesados (se suspenderá)",
+            "Desde que se plantea hasta que la resuelve el superior jerárquico del recusado"
+          ],
+          "reference": "Art. 22.2.c LPAC"
+        },
+        {
+          "cells": [
+            "Ampliación excepcional del plazo máximo",
+            "Acuerdo motivado del órgano competente para resolver, agotados los medios personales y materiales; no puede ser superior al plazo establecido para tramitar el procedimiento; no cabe recurso"
+          ],
+          "reference": "Art. 23.1 y 23.2 LPAC"
+        },
+        {
+          "cells": [
+            "Procedimiento de oficio paralizado por causa imputable al interesado",
+            "Se interrumpe el cómputo del plazo para resolver y notificar"
+          ],
+          "reference": "Art. 25.2 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Silencio administrativo",
+      "columns": [
+        "Procedimiento",
+        "Sentido",
+        "Efecto"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "A solicitud del interesado (regla general)",
+            "Estimatorio",
+            "Salvo que lo contrario establezca una norma con rango de ley, de Derecho de la UE o de Derecho internacional aplicable en España. La estimación es acto finalizador del procedimiento"
+          ],
+          "reference": "Art. 24.1 y 24.2 LPAC"
+        },
+        {
+          "cells": [
+            "A solicitud: derecho de petición, facultades sobre dominio o servicio público, actividades que puedan dañar el medio ambiente y responsabilidad patrimonial",
+            "Desestimatorio",
+            "Solo permite a los interesados interponer el recurso administrativo o contencioso-administrativo que proceda"
+          ],
+          "reference": "Art. 24.1 y 24.2 LPAC"
+        },
+        {
+          "cells": [
+            "A solicitud: impugnación de actos y disposiciones y revisión de oficio",
+            "Desestimatorio",
+            "Excepción: el recurso de alzada contra una desestimación por silencio se entiende estimado si no se resuelve y notifica en plazo, salvo en las materias del caso anterior"
+          ],
+          "reference": "Art. 24.1 LPAC"
+        },
+        {
+          "cells": [
+            "De oficio: puede derivarse el reconocimiento o la constitución de derechos o situaciones favorables",
+            "Los interesados comparecidos pueden entender desestimadas sus pretensiones",
+            "El vencimiento del plazo no exime a la Administración de la obligación de resolver"
+          ],
+          "reference": "Art. 25.1.a LPAC"
+        },
+        {
+          "cells": [
+            "De oficio: potestades sancionadoras o de intervención con efectos desfavorables o de gravamen",
+            "Caducidad",
+            "La resolución que declara la caducidad ordena el archivo de las actuaciones, con los efectos del art. 95"
+          ],
+          "reference": "Art. 25.1.b LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Efectos del silencio y resolución tardía",
+      "columns": [
+        "Concepto",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Resolución expresa posterior a una estimación por silencio",
+            "Solo puede dictarse si es confirmatoria del acto"
+          ],
+          "reference": "Art. 24.3.a LPAC"
+        },
+        {
+          "cells": [
+            "Resolución expresa posterior a una desestimación por silencio",
+            "Se adopta sin vinculación alguna al sentido del silencio"
+          ],
+          "reference": "Art. 24.3.b LPAC"
+        },
+        {
+          "cells": [
+            "Eficacia del acto producido por silencio",
+            "Produce efectos desde el vencimiento del plazo máximo y puede acreditarse por cualquier medio de prueba admitido en Derecho, incluido el certificado de silencio"
+          ],
+          "reference": "Art. 24.4 LPAC"
+        },
+        {
+          "cells": [
+            "Certificado de silencio",
+            "De oficio, en quince días desde que expira el plazo máximo; si lo pide el interesado, el plazo cuenta desde el día siguiente a la entrada de la petición en el registro electrónico"
+          ],
+          "reference": "Art. 24.4 LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Cómputo de plazos",
+      "columns": [
+        "Plazo señalado en",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Horas",
+            "Son hábiles todas las horas de un día hábil; se cuentan de hora en hora y de minuto en minuto desde la notificación o publicación y no pueden durar más de veinticuatro horas (si no, se expresan en días)"
+          ],
+          "reference": "Art. 30.1 LPAC"
+        },
+        {
+          "cells": [
+            "Días",
+            "Hábiles, con exclusión de sábados, domingos y festivos, salvo que una ley o el Derecho de la UE señalen otro cómputo; los días naturales fijados por ley o por Derecho de la UE se hacen constar en las notificaciones"
+          ],
+          "reference": "Art. 30.2 LPAC"
+        },
+        {
+          "cells": [
+            "Días: inicio del cómputo",
+            "A partir del día siguiente a la notificación o publicación del acto, o al de la estimación o desestimación por silencio administrativo"
+          ],
+          "reference": "Art. 30.3 LPAC"
+        },
+        {
+          "cells": [
+            "Meses o años",
+            "Desde el día siguiente a la notificación, publicación o silencio; concluyen el mismo día del mes o año de vencimiento y, si ese mes no tiene día equivalente, el último día del mes"
+          ],
+          "reference": "Art. 30.4 LPAC"
+        },
+        {
+          "cells": [
+            "Último día del plazo inhábil",
+            "Se entiende prorrogado al primer día hábil siguiente"
+          ],
+          "reference": "Art. 30.5 LPAC"
+        },
+        {
+          "cells": [
+            "Día hábil donde reside el interesado e inhábil en la sede del órgano (o a la inversa)",
+            "Se considera inhábil en todo caso"
+          ],
+          "reference": "Art. 30.6 LPAC"
+        },
+        {
+          "cells": [
+            "Presentación en el registro electrónico",
+            "Admite presentación todos los días del año, 24 horas. En plazos en días hábiles de los interesados, la presentación en día inhábil se entiende hecha en la primera hora del primer día hábil siguiente, salvo norma que permita la recepción en día inhábil"
+          ],
+          "reference": "Art. 31.2.a-b LPAC"
+        },
+        {
+          "cells": [
+            "Plazos que debe cumplir la Administración",
+            "El cómputo se inicia en la fecha y hora de presentación en el registro electrónico, que deben comunicarse a quien presentó el documento"
+          ],
+          "reference": "Art. 31.2.c LPAC"
+        }
+      ]
+    },
+    {
+      "title": "Ampliación de plazos y tramitación de urgencia",
+      "columns": [
+        "Figura",
+        "Regla"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Ampliación de plazos",
+            "De oficio o a petición de los interesados, hasta la mitad del plazo, si las circunstancias lo aconsejan y no se perjudican derechos de tercero; el acuerdo se notifica"
+          ],
+          "reference": "Art. 32.1 LPAC"
+        },
+        {
+          "cells": [
+            "Momento y recursos de la ampliación",
+            "Petición y decisión antes del vencimiento; un plazo vencido no puede ampliarse; los acuerdos sobre ampliación o su denegación no son recurribles de forma independiente"
+          ],
+          "reference": "Art. 32.3 LPAC"
+        },
+        {
+          "cells": [
+            "Ampliación por el tiempo máximo permitido",
+            "Se aplica en todo caso a procedimientos de misiones diplomáticas y oficinas consulares, a los que exijan un trámite en el extranjero o en los que intervengan interesados residentes fuera de España"
+          ],
+          "reference": "Art. 32.2 LPAC"
+        },
+        {
+          "cells": [
+            "Incidencia técnica",
+            "La Administración puede ampliar los plazos no vencidos hasta que se solucione y debe publicar en la sede electrónica la incidencia y la ampliación concreta"
+          ],
+          "reference": "Art. 32.4 LPAC"
+        },
+        {
+          "cells": [
+            "Ciberincidente",
+            "Si afecta gravemente a los servicios y sistemas de tramitación, la Administración puede acordar la ampliación general de plazos de los procedimientos"
+          ],
+          "reference": "Art. 32.5 LPAC"
+        },
+        {
+          "cells": [
+            "Tramitación de urgencia",
+            "Por razones de interés público, de oficio o a petición del interesado: se reducen a la mitad los plazos del procedimiento ordinario, salvo los de presentación de solicitudes y recursos; el acuerdo no es recurrible de forma independiente"
+          ],
+          "reference": "Art. 33.1 y 33.2 LPAC"
+        }
+      ]
+    }
+  ]
+}

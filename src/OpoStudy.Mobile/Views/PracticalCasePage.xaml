@@ -52,6 +52,8 @@
                         <Label Style="{StaticResource CaptionLabel}" Text="{Binding Header}" />
                     </VerticalStackLayout>
 
+                    <controls:PracticalCaseClockCard BindingContext="{Binding Clock}" IsVisible="{Binding Clock.IsAvailable}" />
+
                     <Border>
                         <Label Text="{Binding Statement}" LineHeight="{StaticResource StatementLineHeight}" />
                     </Border>

@@ -80,6 +80,22 @@ public sealed class GradingTests
     }
 
     [Fact]
+    public void Submit_WithoutTimeSpent_StoresNull() =>
+        NewGrading().TimeSpentSeconds.ShouldBeNull();
+
+    [Fact]
+    public void Submit_WithTimeSpent_StoresIt() =>
+        Grading.Submit(UserId, NewCase(), ["a", "b"], Now, 4320).TimeSpentSeconds.ShouldBe(4320);
+
+    [Fact]
+    public void Submit_WithTimeSpentAboveTheCap_StoresNull() =>
+        Grading.Submit(UserId, NewCase(), ["a", "b"], Now, (int)GradingTiming.MaxTimeSpent.TotalSeconds + 1).TimeSpentSeconds.ShouldBeNull();
+
+    [Fact]
+    public void Submit_WithNegativeTimeSpent_Throws() =>
+        Should.Throw<ArgumentOutOfRangeException>(() => Grading.Submit(UserId, NewCase(), ["a", "b"], Now, -1));
+
+    [Fact]
     public void Submit_WithOneBlankAnswer_KeepsItEmpty()
     {
         var grading = NewGrading("answer", "   ");

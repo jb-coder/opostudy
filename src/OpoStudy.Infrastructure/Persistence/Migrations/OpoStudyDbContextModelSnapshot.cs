@@ -232,6 +232,59 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.ToTable("official_exam_questions", (string)null);
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Exams.ReviewSheet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("exam_id");
+
+                    b.Property<string>("Sections")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("sections");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("slug");
+
+                    b.Property<DateOnly>("SourceVerifiedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("source_verified_on");
+
+                    b.PrimitiveCollection<string[]>("Sources")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("sources");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("title");
+
+                    b.Property<Guid>("TopicId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("topic_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_review_sheets");
+
+                    b.HasIndex("TopicId")
+                        .HasDatabaseName("ix_review_sheets_topic_id");
+
+                    b.HasIndex("ExamId", "Slug")
+                        .IsUnique()
+                        .HasDatabaseName("ix_review_sheets_exam_id_slug");
+
+                    b.ToTable("review_sheets", (string)null);
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Exams.Topic", b =>
                 {
                     b.Property<Guid>("Id")
@@ -332,6 +385,10 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("practical_case_id");
 
+                    b.Property<Guid?>("PreviousGradingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("previous_grading_id");
+
                     b.Property<decimal?>("Score")
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)")
@@ -350,6 +407,10 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset>("SubmittedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("submitted_at");
+
+                    b.Property<int?>("TimeSpentSeconds")
+                        .HasColumnType("integer")
+                        .HasColumnName("time_spent_seconds");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid")
@@ -371,6 +432,9 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                     b.HasIndex("PracticalCaseId")
                         .HasDatabaseName("ix_gradings_practical_case_id");
 
+                    b.HasIndex("PreviousGradingId")
+                        .HasDatabaseName("ix_gradings_previous_grading_id");
+
                     b.HasIndex("UserId")
                         .IsUnique()
                         .HasDatabaseName("ux_gradings_one_in_progress_per_user")
@@ -378,6 +442,9 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("Status", "NextAttemptAt")
                         .HasDatabaseName("ix_gradings_status_next_attempt_at");
+
+                    b.HasIndex("UserId", "PracticalCaseId")
+                        .HasDatabaseName("ix_gradings_user_id_practical_case_id");
 
                     b.HasIndex("UserId", "SubmittedAt")
                         .IsDescending(false, true)
@@ -1348,6 +1415,23 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_official_exam_questions_questions_question_id");
                 });
 
+            modelBuilder.Entity("OpoStudy.Domain.Exams.ReviewSheet", b =>
+                {
+                    b.HasOne("OpoStudy.Domain.Exams.Exam", null)
+                        .WithMany()
+                        .HasForeignKey("ExamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_review_sheets_exams_exam_id");
+
+                    b.HasOne("OpoStudy.Domain.Exams.Topic", null)
+                        .WithMany()
+                        .HasForeignKey("TopicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_review_sheets_topics_topic_id");
+                });
+
             modelBuilder.Entity("OpoStudy.Domain.Exams.Topic", b =>
                 {
                     b.HasOne("OpoStudy.Domain.Exams.Exam", null)
@@ -1366,6 +1450,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_gradings_practical_cases_practical_case_id");
+
+                    b.HasOne("OpoStudy.Domain.Gradings.Grading", null)
+                        .WithMany()
+                        .HasForeignKey("PreviousGradingId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_gradings_gradings_previous_grading_id");
 
                     b.HasOne("OpoStudy.Domain.Users.User", null)
                         .WithMany()
