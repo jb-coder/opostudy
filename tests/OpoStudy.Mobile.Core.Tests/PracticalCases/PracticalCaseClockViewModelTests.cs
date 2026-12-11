@@ -145,6 +145,28 @@ public sealed class PracticalCaseClockViewModelTests
     }
 
     [Fact]
+    public async Task OnAppearingAsync_LoadFinishesInTheBackground_DoesNotCountUntilResumed()
+    {
+        var pending = new TaskCompletionSource<Contracts.PracticalCases.PracticalCaseResponse>();
+        _api.GetPracticalCaseAsync(PracticalCaseTestData.CaseId, Arg.Any<CancellationToken>()).Returns(pending.Task);
+        var sut = new PracticalCaseViewModel(
+            _api, Substitute.For<INavigationService>(), _dialogs, _drafts, _clocks, _lifecycle, _offline.State, _time, _announcer, NullLogger<PracticalCaseViewModel>.Instance);
+        sut.ApplyQuery(new Dictionary<string, object> { [QueryKeys.PracticalCaseId] = PracticalCaseTestData.CaseId });
+        var appearing = sut.OnAppearingAsync();
+
+        _lifecycle.Stop();
+        pending.SetResult(PracticalCaseTestData.Case());
+        await appearing;
+        _time.Advance(TimeSpan.FromMinutes(5));
+
+        sut.Clock.ElapsedSeconds.ShouldBe(0);
+
+        _lifecycle.Resume();
+        _time.Advance(TimeSpan.FromSeconds(20));
+        sut.Clock.ElapsedSeconds.ShouldBe(20);
+    }
+
+    [Fact]
     public async Task AppStopped_PausesAndSavesAndResumedContinues()
     {
         _clocks.CountdownDefault = true;

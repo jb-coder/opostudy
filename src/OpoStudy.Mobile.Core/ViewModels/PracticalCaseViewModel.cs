@@ -76,6 +76,11 @@ public sealed partial class PracticalCaseViewModel(
     /// <summary>The answers were sent (or the case no longer exists): the draft must not be written again.</summary>
     private bool _draftClosed;
 
+    // The page starts visible when it is created; OnDisappearing hides it.
+    private bool _pageVisible = true;
+
+    private bool _appStopped;
+
     private bool _submitBlocked;
 
     private CancellationTokenSource? _saveCancellation;
@@ -145,7 +150,9 @@ public sealed partial class PracticalCaseViewModel(
         lifecycle.Resumed -= OnAppResumed;
         lifecycle.Stopped += OnAppStopped;
         lifecycle.Resumed += OnAppResumed;
-        Clock.Resume();
+        _pageVisible = true;
+        _appStopped = false;
+        ResumeClock();
 
         // Only the first time: coming back to the page neither reloads nor overwrites what was written.
         if (_loaded)
@@ -169,6 +176,7 @@ public sealed partial class PracticalCaseViewModel(
     {
         lifecycle.Stopped -= OnAppStopped;
         lifecycle.Resumed -= OnAppResumed;
+        _pageVisible = false;
         CancelPendingSave();
         SaveDraftNow();
         Clock.Pause();
@@ -178,13 +186,27 @@ public sealed partial class PracticalCaseViewModel(
 
     private void OnAppStopped(object? sender, EventArgs e)
     {
+        _appStopped = true;
         CancelPendingSave();
         SaveDraftNow();
         Clock.Pause();
         SaveClockNow();
     }
 
-    private void OnAppResumed(object? sender, EventArgs e) => Clock.Resume();
+    private void OnAppResumed(object? sender, EventArgs e)
+    {
+        _appStopped = false;
+        ResumeClock();
+    }
+
+    /// <summary>Measures time only with the page on screen and the app in the foreground (loading may finish in the background).</summary>
+    private void ResumeClock()
+    {
+        if (_pageVisible && !_appStopped)
+        {
+            Clock.Resume();
+        }
+    }
 
     /// <summary>Stores the time (or clears it when nothing was written and the countdown is off), unless the case was already sent.</summary>
     private void SaveClockNow()
@@ -316,7 +338,7 @@ public sealed partial class PracticalCaseViewModel(
         }
 
         Clock.Start(_practicalCaseId, practicalCase.EstimatedMinutes, () => Parts.Any(p => p.HasContent), Announce);
-        Clock.Resume();
+        ResumeClock();
 
         SubmitCommand.NotifyCanExecuteChanged();
     }

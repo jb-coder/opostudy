@@ -73,8 +73,6 @@ public static class PracticalCaseTexts
 
     public const string InProgressHint = "Puedes salir: la corrección sigue en el servidor. Mira el estado desde la lista de supuestos.";
 
-    public const string CountdownSwitchDescription = "Cuenta atrás";
-
     public const string ResetTime = "Reiniciar tiempo";
 
     public const string ResetTimeTitle = "¿Reiniciar el tiempo?";

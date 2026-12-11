@@ -175,6 +175,8 @@ public sealed partial class QuizViewModel(
 
     private bool _pageVisible = true;
 
+    private bool _appStopped;
+
     private Guid _quizId;
 
     private Guid _examId;
@@ -467,8 +469,9 @@ public sealed partial class QuizViewModel(
         notes.Changed -= OnNoteChanged;
         notes.Changed += OnNoteChanged;
         _pageVisible = true;
+        _appStopped = false;
         ResumeTimer();
-        Clock.Resume();
+        ResumeClock();
         if (IsLoaded)
         {
             await ReloadNotesAsync(PageToken);
@@ -495,6 +498,7 @@ public sealed partial class QuizViewModel(
 
     private void OnAppStopped(object? sender, EventArgs e)
     {
+        _appStopped = true;
         _stopwatch.Pause();
         Clock.Pause();
         Clock.Save();
@@ -502,8 +506,15 @@ public sealed partial class QuizViewModel(
 
     private void OnAppResumed(object? sender, EventArgs e)
     {
+        _appStopped = false;
         ResumeTimer();
-        if (_pageVisible)
+        ResumeClock();
+    }
+
+    /// <summary>Measures the practical case time only with the page on screen and the app in the foreground (loading may finish in the background).</summary>
+    private void ResumeClock()
+    {
+        if (_pageVisible && !_appStopped)
         {
             Clock.Resume();
         }
@@ -1047,10 +1058,7 @@ public sealed partial class QuizViewModel(
         }
 
         Clock.Start(_quizId, practicalCase.EstimatedMinutes, () => _questions.Any(q => q.Feedback is not null), Announce);
-        if (_pageVisible)
-        {
-            Clock.Resume();
-        }
+        ResumeClock();
     }
 
     private void ApplyQuiz(QuizResponse quiz)

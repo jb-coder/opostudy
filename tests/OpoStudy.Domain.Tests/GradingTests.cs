@@ -1,4 +1,4 @@
-﻿using OpoStudy.Domain.Common;
+using OpoStudy.Domain.Common;
 using OpoStudy.Domain.Gradings;
 using OpoStudy.Domain.PracticalCases;
 
