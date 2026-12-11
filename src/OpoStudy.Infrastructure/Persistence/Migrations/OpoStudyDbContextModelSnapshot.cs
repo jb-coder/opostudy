@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using NpgsqlTypes;
 using OpoStudy.Infrastructure.Persistence;
 
 #nullable disable
@@ -21,6 +22,7 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "unaccent");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("OpoStudy.Domain.Exams.Exam", b =>
@@ -589,6 +591,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("question_id");
 
+                    b.Property<NpgsqlTsVector>("SearchVector")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("tsvector")
+                        .HasColumnName("search_vector")
+                        .HasComputedColumnSql("to_tsvector('es_unaccent', text)", true);
+
                     b.Property<string>("Text")
                         .IsRequired()
                         .HasMaxLength(1000)
@@ -597,6 +605,11 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_answer_options");
+
+                    b.HasIndex("SearchVector")
+                        .HasDatabaseName("ix_answer_options_search_vector");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("SearchVector"), "gin");
 
                     b.HasIndex("QuestionId", "Order")
                         .IsUnique()
@@ -641,6 +654,12 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("practical_case_id");
 
+                    b.Property<NpgsqlTsVector>("SearchVector")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("tsvector")
+                        .HasColumnName("search_vector")
+                        .HasComputedColumnSql("setweight(to_tsvector('es_unaccent', statement), 'A') || setweight(to_tsvector('es_unaccent', coalesce(explanation, '')), 'C')", true);
+
                     b.Property<DateOnly?>("SourceChangedOn")
                         .HasColumnType("date")
                         .HasColumnName("source_changed_on");
@@ -676,6 +695,11 @@ namespace OpoStudy.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("PracticalCaseId")
                         .HasDatabaseName("ix_questions_practical_case_id");
+
+                    b.HasIndex("SearchVector")
+                        .HasDatabaseName("ix_questions_search_vector");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("SearchVector"), "gin");
 
                     b.HasIndex("SourceChangedOn")
                         .HasDatabaseName("ix_questions_source_changed_on")

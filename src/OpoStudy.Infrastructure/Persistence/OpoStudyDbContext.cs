@@ -42,6 +42,7 @@ public sealed class OpoStudyDbContext(DbContextOptions<OpoStudyDbContext> option
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasPostgresExtension("unaccent");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(OpoStudyDbContext).Assembly);
     }
 }

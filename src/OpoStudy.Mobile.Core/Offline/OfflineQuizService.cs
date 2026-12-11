@@ -258,7 +258,20 @@ public sealed partial class OfflineQuizService(
             ?? throw new InvalidOperationException("A quiz built from the cache must be buildable.");
     }
 
-    public async Task<QuizResponse> CreateNotesAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default)
+    public Task<QuizResponse> CreateNotesAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default) =>
+        CreateFromQuestionsAsync(examId, questionIds, QuizTitles.NotesMode, QuizTitles.Notes, OfflineQuizException.NoNotesAvailable, cancellationToken);
+
+    public Task<QuizResponse> CreateSearchAsync(Guid examId, IReadOnlyList<Guid> questionIds, CancellationToken cancellationToken = default) =>
+        CreateFromQuestionsAsync(examId, questionIds, QuizTitles.SearchMode, QuizTitles.Search, OfflineQuizException.NoQuestionsAvailable, cancellationToken);
+
+    /// <summary>A topic-less quiz of the given mode with the ids that are in the cache (no duplicates, shuffled, at most 100).</summary>
+    private async Task<QuizResponse> CreateFromQuestionsAsync(
+        Guid examId,
+        IReadOnlyList<Guid> questionIds,
+        string mode,
+        string title,
+        string noQuestionsMessage,
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(questionIds);
         var userId = RequireUser();
@@ -269,7 +282,7 @@ public sealed partial class OfflineQuizService(
         var pool = questionIds.Distinct().Where(cached.ContainsKey).ToArray();
         if (pool.Length == 0)
         {
-            throw new OfflineQuizException(OfflineQuizException.NoNotesAvailable);
+            throw new OfflineQuizException(noQuestionsMessage);
         }
 
         _random.Shuffle(pool);
@@ -278,8 +291,8 @@ public sealed partial class OfflineQuizService(
             userId,
             examId,
             null,
-            QuizTitles.NotesMode,
-            QuizTitles.Notes,
+            mode,
+            title,
             time.GetUtcNow(),
             [.. pool.Take(QuestionNoteTexts.MaxQuizQuestions)],
             Finished: false);

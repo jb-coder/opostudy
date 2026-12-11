@@ -34,4 +34,7 @@ public enum QuizMode
 
     /// <summary>Review of the questions the user has a note on; the topic is optional.</summary>
     Notes,
+
+    /// <summary>Quiz over the results of a question search; the topic is optional.</summary>
+    Search,
 }

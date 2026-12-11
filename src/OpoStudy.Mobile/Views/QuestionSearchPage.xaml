@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:ViewModelPage
+    x:Class="OpoStudy.Mobile.Views.QuestionSearchPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:OpoStudy.Mobile.Views"
+    xmlns:controls="clr-namespace:OpoStudy.Mobile.Views.Controls"
+    xmlns:res="clr-namespace:OpoStudy.Mobile.Resources"
+    xmlns:search="clr-namespace:OpoStudy.Mobile.Core.Search;assembly=OpoStudy.Mobile.Core"
+    xmlns:notes="clr-namespace:OpoStudy.Mobile.Core.Notes;assembly=OpoStudy.Mobile.Core"
+    xmlns:vm="clr-namespace:OpoStudy.Mobile.Core.ViewModels;assembly=OpoStudy.Mobile.Core"
+    x:DataType="vm:QuestionSearchViewModel"
+    Title="{x:Static search:QuestionSearchTexts.Title}">
+
+    <CollectionView
+        ItemsSource="{Binding Groups}"
+        IsGrouped="True"
+        Margin="{StaticResource PagePadding}">
+        <CollectionView.Header>
+            <VerticalStackLayout Spacing="{StaticResource SpaceM}" Padding="{StaticResource ListHeaderPadding}">
+                <Label
+                    Style="{StaticResource TitleLabel}"
+                    Text="{x:Static search:QuestionSearchTexts.Title}"
+                    SemanticProperties.HeadingLevel="Level1" />
+                <Label Style="{StaticResource CaptionLabel}" Text="{Binding ExamName}" />
+
+                <controls:OfflineBanner IsVisible="{Binding ShowOfflineBanner}" Text="{Binding OfflineBannerText}" />
+
+                <SearchBar
+                    Text="{Binding SearchText}"
+                    SearchCommand="{Binding SearchCommand}"
+                    Placeholder="{x:Static search:QuestionSearchTexts.Placeholder}"
+                    MaxLength="{x:Static search:QuestionSearchTexts.MaxLength}" />
+
+                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
+
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{x:Static vm:QuestionSearchViewModel.HelpText}"
+                    IsVisible="{Binding ShowHelp}" />
+
+                <HorizontalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsSearching}">
+                    <ActivityIndicator IsRunning="{Binding IsSearching}" />
+                    <Label Text="{x:Static search:QuestionSearchTexts.Searching}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <Label
+                    Style="{StaticResource CaptionLabel}"
+                    Text="{Binding NoResultsText}"
+                    IsVisible="{Binding ShowNoResults}" />
+
+                <VerticalStackLayout Spacing="{StaticResource SpaceXs}" IsVisible="{Binding HasResults}">
+                    <Label Style="{StaticResource SubtitleLabel}" Text="{Binding CountText}" />
+                    <Label
+                        Style="{StaticResource CaptionLabel}"
+                        Text="{x:Static vm:QuestionSearchViewModel.HasMoreText}"
+                        IsVisible="{Binding HasMore}" />
+                    <Label
+                        Style="{StaticResource CaptionLabel}"
+                        Text="{x:Static vm:QuestionSearchViewModel.OfflineResultsText}"
+                        IsVisible="{Binding IsOfflineResult}" />
+                </VerticalStackLayout>
+
+                <Button
+                    Style="{StaticResource PrimaryButton}"
+                    Text="{x:Static search:QuestionSearchTexts.StartQuiz}"
+                    Command="{Binding StartQuizCommand}"
+                    IsVisible="{Binding HasResults}"
+                    SemanticProperties.Hint="{x:Static search:QuestionSearchTexts.StartQuizHint}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="{StaticResource SpaceM}" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.GroupHeaderTemplate>
+            <DataTemplate x:DataType="vm:QuestionSearchGroup">
+                <!-- One element for the reader: the topic title and "2 preguntas", as a heading. -->
+                <VerticalStackLayout Padding="{StaticResource GroupHeaderPadding}">
+                    <Label
+                        Style="{StaticResource SubtitleLabel}"
+                        Text="{Binding Title}"
+                        SemanticProperties.HeadingLevel="Level2"
+                        SemanticProperties.Description="{Binding Description}" />
+                    <Label
+                        Style="{StaticResource CaptionLabel}"
+                        Text="{Binding CountText}"
+                        AutomationProperties.IsInAccessibleTree="False" />
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CollectionView.GroupHeaderTemplate>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="vm:QuestionSearchItem">
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}">
+                        <!-- The header is the touch target and the one element the reader gets: the statement and "desplegado" / "plegado". -->
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            ColumnSpacing="{StaticResource SpaceM}"
+                            MinimumHeightRequest="{StaticResource MinTouchTarget}"
+                            SemanticProperties.Description="{Binding Description}"
+                            SemanticProperties.Hint="{Binding Hint}">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding ToggleItemCommand, Source={RelativeSource AncestorType={x:Type vm:QuestionSearchViewModel}}}"
+                                    CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <Label
+                                FontFamily="AppBold"
+                                VerticalOptions="Center"
+                                Text="{Binding Statement}"
+                                MaxLines="{Binding CollapsedStatementLines}"
+                                LineBreakMode="TailTruncation"
+                                AutomationProperties.IsInAccessibleTree="False" />
+                            <Label
+                                Grid.Column="1"
+                                Style="{StaticResource IconLabel}"
+                                Text="{x:Static res:Icons.ExpandMore}"
+                                VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="True">
+                                        <Setter Property="Rotation" Value="180" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding IsExpanded}">
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Options}" Spacing="{StaticResource SpaceS}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:QuestionSearchOptionItem">
+                                        <!-- The correct option is marked with an icon and the word "Correcta", never by colour alone. -->
+                                        <Grid
+                                            ColumnDefinitions="Auto,*"
+                                            ColumnSpacing="{StaticResource SpaceS}"
+                                            SemanticProperties.Description="{Binding Description}">
+                                            <Label
+                                                Style="{StaticResource SuccessIconLabel}"
+                                                Text="{x:Static res:Icons.Correct}"
+                                                VerticalOptions="Start"
+                                                IsVisible="{Binding IsCorrect}" />
+                                            <VerticalStackLayout Grid.Column="1" AutomationProperties.IsInAccessibleTree="False">
+                                                <Label
+                                                    Style="{StaticResource AnswerCorrectLabel}"
+                                                    Text="{x:Static vm:QuestionSearchOptionItem.CorrectText}"
+                                                    IsVisible="{Binding IsCorrect}" />
+                                                <Label Text="{Binding Text}" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding HasExplanation}">
+                                <Label
+                                    Style="{StaticResource CaptionLabel}"
+                                    Text="{x:Static search:QuestionSearchTexts.Explanation}"
+                                    SemanticProperties.HeadingLevel="Level3" />
+                                <Label Text="{Binding Explanation}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding HasLegalReference}">
+                                <Label Style="{StaticResource CaptionLabel}" Text="{x:Static search:QuestionSearchTexts.LegalReference}" />
+                                <Label Text="{Binding LegalReference}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding HasNote}">
+                                <Label Style="{StaticResource CaptionLabel}" Text="{x:Static notes:QuestionNoteTexts.YourNote}" />
+                                <Label Text="{Binding NoteText}" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</views:ViewModelPage>

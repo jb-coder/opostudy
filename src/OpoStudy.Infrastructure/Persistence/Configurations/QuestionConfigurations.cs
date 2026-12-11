@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
+using NpgsqlTypes;
+
 using OpoStudy.Domain.Common;
 using OpoStudy.Domain.Exams;
 using OpoStudy.Domain.PracticalCases;
@@ -23,6 +25,16 @@ internal sealed class QuestionConfiguration : IEntityTypeConfiguration<Question>
         builder.Property(q => q.SourceVerifiedOn).HasColumnType("date");
         builder.Property(q => q.SourceChangedOn).HasColumnType("date");
         builder.Ignore(q => q.CorrectOption);
+
+        // Full-text search column (spec 0071): shadow property, so the domain does not depend on Npgsql.
+        builder.Property<NpgsqlTsVector>(DbConstraintNames.SearchVectorProperty)
+            .HasColumnName("search_vector")
+            .HasComputedColumnSql(
+                "setweight(to_tsvector('es_unaccent', statement), 'A') || setweight(to_tsvector('es_unaccent', coalesce(explanation, '')), 'C')",
+                stored: true);
+        builder.HasIndex(DbConstraintNames.SearchVectorProperty)
+            .HasMethod("gin")
+            .HasDatabaseName(DbConstraintNames.QuestionsSearchVectorIndex);
 
         builder.Ignore(q => q.IsPracticalCaseQuestion);
         builder.Ignore(q => q.IsOfficialExamQuestion);
@@ -54,6 +66,12 @@ internal sealed class AnswerOptionConfiguration : IEntityTypeConfiguration<Answe
         builder.HasKey(o => o.Id);
         builder.Property(o => o.Id).ValueGeneratedNever();
         builder.Property(o => o.Text).HasMaxLength(Limits.OptionText);
+        builder.Property<NpgsqlTsVector>(DbConstraintNames.SearchVectorProperty)
+            .HasColumnName("search_vector")
+            .HasComputedColumnSql("to_tsvector('es_unaccent', text)", stored: true);
+        builder.HasIndex(DbConstraintNames.SearchVectorProperty)
+            .HasMethod("gin")
+            .HasDatabaseName(DbConstraintNames.AnswerOptionsSearchVectorIndex);
         builder.HasIndex(o => new { o.QuestionId, o.Order }).IsUnique();
     }
 }

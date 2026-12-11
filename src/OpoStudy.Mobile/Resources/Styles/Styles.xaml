@@ -303,6 +303,17 @@
         <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
     </Style>
 
+    <!-- Search field (SearchBar): same colours as Entry so it follows the theme; the search icon and the clear button take the secondary text colour. -->
+    <Style TargetType="SearchBar">
+        <Setter Property="FontFamily" Value="AppRegular" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceLight}, Dark={StaticResource OnSurfaceDark}}" />
+        <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="CancelButtonColor" Value="{AppThemeBinding Light={StaticResource OnSurfaceVariantLight}, Dark={StaticResource OnSurfaceVariantDark}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchTarget}" />
+    </Style>
+
     <!-- Multi-line answer field of the practical cases: about six lines tall, grows with the text (AutoSize on the control). -->
     <Style x:Key="AnswerEditorStyle" TargetType="Editor">
         <Setter Property="FontFamily" Value="AppRegular" />

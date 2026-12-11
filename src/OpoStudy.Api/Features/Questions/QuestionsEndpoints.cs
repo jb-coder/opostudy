@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
 using Npgsql;
+using NpgsqlTypes;
 
 using OpoStudy.Api.Errors;
 using OpoStudy.Api.Features.Users;
@@ -16,6 +17,14 @@ internal static class QuestionsEndpoints
 {
     public static RouteGroupBuilder MapQuestionsEndpoints(this RouteGroupBuilder api)
     {
+        api.MapGet("/exams/{examId:guid}/questions/search", SearchQuestions)
+            .WithName("SearchQuestions")
+            .WithTags("Questions")
+            .WithSummary("Busca preguntas de los temas de una oposición por texto (enunciado, opciones, aclaración y nota propia), por relevancia")
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization();
+
         api.MapPut("/questions/{questionId:guid}/bookmark", BookmarkQuestion)
             .WithName("BookmarkQuestion")
             .WithTags("Questions")
@@ -54,6 +63,98 @@ internal static class QuestionsEndpoints
             .RequireAuthorization();
 
         return api;
+    }
+
+    /// <summary>Weight added to the rank when an option or the user's own note matches (the statement and explanation are ranked by the vector itself).</summary>
+    private const float SearchSecondaryMatchBoost = 0.1f;
+
+    private static async Task<Results<Ok<QuestionSearchResponse>, ValidationProblem, ProblemHttpResult>> SearchQuestions(
+        Guid examId,
+        string? q,
+        CurrentUserService currentUser,
+        OpoStudyDbContext db,
+        CancellationToken cancellationToken)
+    {
+        // The search text is user input: it is never logged, only passed as a parameter.
+        var text = q?.Trim() ?? string.Empty;
+        if (text.Length < Limits.MinSearchLength || text.Length > Limits.MaxSearchLength)
+        {
+            return TypedResults.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["q"] = [$"Escribe entre {Limits.MinSearchLength} y {Limits.MaxSearchLength} caracteres para buscar."],
+            });
+        }
+
+        var user = await currentUser.GetOrCreateAsync(cancellationToken);
+        var userId = user.Id;
+
+        if (!await db.Exams.AnyAsync(e => e.Id == examId && e.IsActive, cancellationToken))
+        {
+            return DomainErrors.Problem(DomainErrors.ExamNotFound);
+        }
+
+        // A query made only of stop words is an empty tsquery: it matches nothing, so the result is empty.
+        // Query 1: ids in relevance order (one extra row tells whether there are more results).
+        var ids = await (
+            from question in db.Questions.AsNoTracking()
+            where question.IsActive && db.Topics.Any(t => t.Id == question.TopicId && t.ExamId == examId)
+            let query = EF.Functions.WebSearchToTsQuery("es_unaccent", text)
+            let optionMatch = question.Options.Any(o => EF.Property<NpgsqlTsVector>(o, "SearchVector").Matches(query))
+            let noteMatch = db.QuestionNotes.Any(n => n.UserId == userId
+                && n.QuestionId == question.Id
+                && EF.Functions.ToTsVector("es_unaccent", n.Text).Matches(query))
+            where EF.Property<NpgsqlTsVector>(question, "SearchVector").Matches(query) || optionMatch || noteMatch
+            orderby EF.Property<NpgsqlTsVector>(question, "SearchVector").Rank(query)
+                + (optionMatch ? SearchSecondaryMatchBoost : 0f)
+                + (noteMatch ? SearchSecondaryMatchBoost : 0f) descending,
+                question.Key
+            select question.Id)
+            .Take(Limits.MaxSearchResults + 1)
+            .ToListAsync(cancellationToken);
+
+        var hasMore = ids.Count > Limits.MaxSearchResults;
+        if (hasMore)
+        {
+            ids.RemoveAt(ids.Count - 1);
+        }
+
+        if (ids.Count == 0)
+        {
+            return TypedResults.Ok(new QuestionSearchResponse([], false));
+        }
+
+        // Query 2: detail of those questions with their options and topic.
+        var details = await (
+            from question in db.Questions.AsNoTracking()
+            where ids.Contains(question.Id)
+            join t in db.Topics on question.TopicId equals t.Id
+            select new
+            {
+                question.Id,
+                TopicId = t.Id,
+                t.Number,
+                t.Title,
+                question.Statement,
+                Options = question.Options
+                    .OrderBy(o => o.Order)
+                    .Select(o => new QuestionSearchOptionResponse(o.Id, o.Text, o.IsCorrect))
+                    .ToList(),
+                question.Explanation,
+                question.LegalReference,
+                question.SourceUrl,
+            })
+            .ToDictionaryAsync(d => d.Id, cancellationToken);
+
+        var results = ids
+            .Where(details.ContainsKey)
+            .Select(id =>
+            {
+                var d = details[id];
+                return new QuestionSearchResultResponse(
+                    d.Id, d.TopicId, d.Number, d.Title, d.Statement, d.Options, d.Explanation, d.LegalReference, d.SourceUrl);
+            })
+            .ToList();
+        return TypedResults.Ok(new QuestionSearchResponse(results, hasMore));
     }
 
     private static async Task<Results<NoContent, ProblemHttpResult>> BookmarkQuestion(

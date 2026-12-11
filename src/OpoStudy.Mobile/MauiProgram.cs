@@ -13,6 +13,7 @@ using OpoStudy.Mobile.Core.Notes;
 using OpoStudy.Mobile.Core.Offline;
 using OpoStudy.Mobile.Core.PracticalCases;
 using OpoStudy.Mobile.Core.Reminders;
+using OpoStudy.Mobile.Core.Search;
 using OpoStudy.Mobile.Core.Services;
 using OpoStudy.Mobile.Core.Updates;
 using OpoStudy.Mobile.Core.ViewModels;
@@ -47,6 +48,7 @@ public static class MauiProgram
         SelectFieldPlatform.Register();
         CollectionItemFocus.Register();
         PasswordEntrySemantics.Register();
+        SearchBarTouchTargets.Register();
         SelectableLabelSupport.Register();
 #endif
 
@@ -125,6 +127,8 @@ public static class MauiProgram
         services.AddSingleton<IOfflineContentStore, OfflineContentStore>();
         services.AddSingleton<IQuestionNoteSync, QuestionNoteSync>();
         services.AddSingleton<IQuestionNoteStore, QuestionNoteStore>();
+        services.AddSingleton<IOfflineQuestionSearch, OfflineQuestionSearch>();
+        services.AddSingleton<IQuestionSearchService, QuestionSearchService>();
         services.AddSingleton<IOfflineQuizService, OfflineQuizService>();
         services.AddSingleton<IQuizSyncService, QuizSyncService>();
         services.AddSingleton<OfflineSynchronizer>();
@@ -183,6 +187,8 @@ public static class MauiProgram
         services.AddTransient<NoteEditorPage>();
         services.AddTransient<QuestionNotesViewModel>();
         services.AddTransient<QuestionNotesPage>();
+        services.AddTransient<QuestionSearchViewModel>();
+        services.AddTransient<QuestionSearchPage>();
 #if DEBUG
         services.AddTransient<StyleGuidePage>();
 #endif

@@ -95,4 +95,45 @@ public sealed class OfflineNotesQuizServiceTests : IDisposable
 
         await Should.ThrowAsync<InvalidOperationException>(() => _sut.CreateNotesAsync(ExamId, [OfflineTestData.QuestionId(1, 1)], Ct));
     }
+
+    [Fact]
+    public async Task CreateSearchAsync_CachedQuestions_CreatesASearchQuizWithThemAndNoTopic()
+    {
+        var ids = new[] { OfflineTestData.QuestionId(1, 1), OfflineTestData.QuestionId(2, 3) };
+
+        var quiz = await _sut.CreateSearchAsync(ExamId, ids, Ct);
+
+        quiz.Mode.ShouldBe("Search");
+        quiz.TopicId.ShouldBeNull();
+        quiz.Questions.Select(q => q.QuestionId).OrderBy(id => id).ShouldBe(ids.OrderBy(id => id));
+        var stored = (await _store.GetAsync(quiz.Id, "user-a", Ct))!;
+        stored.Title.ShouldBe("Resultados de búsqueda");
+        stored.Mode.ShouldBe("Search");
+    }
+
+    [Fact]
+    public async Task CreateSearchAsync_QuestionsOutsideTheCopyAndDuplicates_AreDropped()
+    {
+        var known = OfflineTestData.QuestionId(1, 2);
+
+        var quiz = await _sut.CreateSearchAsync(ExamId, [known, known, Guid.NewGuid()], Ct);
+
+        quiz.Questions.ShouldHaveSingleItem().QuestionId.ShouldBe(known);
+    }
+
+    [Fact]
+    public async Task CreateSearchAsync_NoneCached_ThrowsNoQuestionsAvailable()
+    {
+        var ex = await Should.ThrowAsync<OfflineQuizException>(() => _sut.CreateSearchAsync(ExamId, [Guid.NewGuid()], Ct));
+
+        ex.Message.ShouldBe(OfflineQuizException.NoQuestionsAvailable);
+    }
+
+    [Fact]
+    public async Task CreateSearchAsync_ExamWithoutContent_ThrowsNoContentDownloaded()
+    {
+        var ex = await Should.ThrowAsync<OfflineQuizException>(() => _sut.CreateSearchAsync(Guid.NewGuid(), [Guid.NewGuid()], Ct));
+
+        ex.Message.ShouldBe(OfflineQuizException.NoContentDownloaded);
+    }
 }
