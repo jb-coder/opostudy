@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Time.Testing;
 
+using OpoStudy.Api.Features.Flashcards;
 using OpoStudy.Contracts.Flashcards;
 using OpoStudy.Contracts.Progress;
 using OpoStudy.Contracts.Quizzes;
@@ -88,6 +89,48 @@ public sealed class FlashcardsEndpointsTests(ApiFactory factory)
         deck.Cards.Select(c => c.QuestionId).ShouldNotContain(allAnswers);
         deck.Cards.Count.ShouldBe(3);
         deck.ExcludedCount.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task GetFlashcards_MoreIneligibleThanOneBatch_KeepsScanningAndCountsExcluded()
+    {
+        var (app, _, content, _, _) = await StartAsync();
+        await using var host = app;
+        var small = app.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+            services.Configure<FlashcardsOptions>(o =>
+            {
+                o.ScanBatchSize = 2;
+                o.MaxScanPasses = 10;
+            })));
+        var client = ApiFactory.CreateClientFor(small, NewUid());
+        // The seeded topic 2 questions are eligible; the new ones are not, and are more than one batch.
+        for (var i = 0; i < 5; i++)
+        {
+            await AddQuestionAsync(app, content.Topic2.Id, "¿Cuál es incorrecta?", "Una respuesta", $"bad{i}");
+        }
+
+        var deck = await GetDeckAsync(client, DeckUri(content.Exam.Id, $"?topicId={content.Topic2.Id}&count=100"));
+
+        deck.Cards.Count.ShouldBe(3);
+        deck.ExcludedCount.ShouldBe(5);
+    }
+
+    [Fact]
+    public async Task ReviewFlashcard_QuestionAnsweredInAQuizToday_GivesNoXpNorGoalProgress()
+    {
+        var (app, _, content, client, _) = await StartAsync();
+        await using var host = app;
+        var question = content.ActiveQuestionsOf(content.Topic2).First();
+        await AnswerInQuizAsync(client, content, question, correct: true);
+        var before = (await client.GetFromJsonAsync<LevelResponse>(new Uri("/api/v1/me/level", UriKind.Relative), Ct))!;
+
+        var response = await client.PostAsJsonAsync(ReviewUri, new FlashcardReviewRequest(question.Id, true), Ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var body = (await response.Content.ReadFromJsonAsync<FlashcardReviewResponse>(Ct))!;
+        body.Xp.Gained.ShouldBe(0);
+        body.Xp.TotalXp.ShouldBe(before.TotalXp);
+        body.Daily.AnsweredToday.ShouldBe(1);
     }
 
     [Fact]

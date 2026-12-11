@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 using OpoStudy.Api.Errors;
 using OpoStudy.Api.Features.Progress;
@@ -15,10 +16,6 @@ namespace OpoStudy.Api.Features.Flashcards;
 internal static class FlashcardsEndpoints
 {
     private const int DefaultCount = 20;
-
-    // Eligibility (regex + normalization) is a C# rule that cannot be translated to SQL, so the candidates are
-    // scanned in memory. The cap bounds that work; ExcludedCount is exact only when the candidates fit under it.
-    private const int MaxScannedCandidates = 500;
 
     public static RouteGroupBuilder MapFlashcardsEndpoints(this RouteGroupBuilder api)
     {
@@ -46,6 +43,7 @@ internal static class FlashcardsEndpoints
         CurrentUserService currentUser,
         OpoStudyDbContext db,
         TimeProvider timeProvider,
+        IOptions<FlashcardsOptions> options,
         CancellationToken cancellationToken,
         FlashcardSource source = FlashcardSource.All,
         Guid? topicId = null,
@@ -93,32 +91,47 @@ internal static class FlashcardsEndpoints
             scoped = scoped.Where(q => db.QuestionBookmarks.Any(b => b.UserId == userId && b.QuestionId == q.Id));
         }
 
-        // Phase 1 (SQL): a lightweight, already ordered sample of the candidates.
-        IQueryable<Scanned> scan;
-        if (source == FlashcardSource.Due)
+        // Phase 1 (SQL): ordered batches of lightweight rows. Eligibility is a C# rule, so it is applied in memory;
+        // if a batch does not yield enough eligible cards, the next one excludes the ids already scanned (the random order
+        // is not stable across queries, so Skip cannot be used). Passes are capped to bound the work.
+        var batchSize = options.Value.ScanBatchSize;
+        var scannedIds = new List<Guid>();
+        var eligible = new List<Scanned>();
+        var excluded = 0;
+        DateOnly? dueToday = source == FlashcardSource.Due ? user.TodayAt(timeProvider.GetUtcNow()) : null;
+        for (var pass = 0; pass < options.Value.MaxScanPasses && eligible.Count < count; pass++)
         {
-            var today = user.TodayAt(timeProvider.GetUtcNow());
-            // Most overdue first, then random among the same day.
-            scan = db.ReviewSchedules
-                .Where(r => r.UserId == userId && r.DueOn <= today)
-                .Join(scoped, r => r.QuestionId, q => q.Id, (r, q) => new { r.DueOn, Question = q })
-                .OrderBy(x => x.DueOn)
-                .ThenBy(_ => EF.Functions.Random())
-                .Select(x => new Scanned(
-                    x.Question.Id, x.Question.Statement, x.Question.Options.Where(o => o.IsCorrect).Select(o => o.Text).First()));
-        }
-        else
-        {
-            scan = scoped
-                .OrderBy(_ => EF.Functions.Random())
-                .Select(q => new Scanned(q.Id, q.Statement, q.Options.Where(o => o.IsCorrect).Select(o => o.Text).First()));
+            var remaining = scoped.Where(q => !scannedIds.Contains(q.Id));
+            IQueryable<Scanned> scan;
+            if (dueToday is { } today)
+            {
+                // Most overdue first, then random among the same day.
+                scan = db.ReviewSchedules
+                    .Where(r => r.UserId == userId && r.DueOn <= today)
+                    .Join(remaining, r => r.QuestionId, q => q.Id, (r, q) => new { r.DueOn, Question = q })
+                    .OrderBy(x => x.DueOn)
+                    .ThenBy(_ => EF.Functions.Random())
+                    .Select(x => new Scanned(
+                        x.Question.Id, x.Question.Statement, x.Question.Options.Where(o => o.IsCorrect).Select(o => o.Text).First()));
+            }
+            else
+            {
+                scan = remaining
+                    .OrderBy(_ => EF.Functions.Random())
+                    .Select(q => new Scanned(q.Id, q.Statement, q.Options.Where(o => o.IsCorrect).Select(o => o.Text).First()));
+            }
+
+            var batch = await scan.Take(batchSize).ToListAsync(cancellationToken);
+            var batchEligible = batch.Where(c => FlashcardEligibility.IsEligible(c.Statement, c.Answer)).ToList();
+            eligible.AddRange(batchEligible);
+            excluded += batch.Count - batchEligible.Count;
+            scannedIds.AddRange(batch.Select(c => c.QuestionId));
+            if (batch.Count < batchSize)
+            {
+                break;
+            }
         }
 
-        var scanned = await scan.Take(MaxScannedCandidates).ToListAsync(cancellationToken);
-
-        // Eligibility is a C# rule, so it is applied here, keeping the SQL order.
-        var eligible = scanned.Where(c => FlashcardEligibility.IsEligible(c.Statement, c.Answer)).ToList();
-        var excluded = scanned.Count - eligible.Count;
         var selectedIds = eligible.Take(count).Select(c => c.QuestionId).ToList();
 
         // Phase 2 (SQL): the full card data only for the selected questions, in the phase 1 order.
