@@ -293,6 +293,35 @@ public sealed class FlashcardsEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task ReviewFlashcard_SameCardTwiceOnTheSameDay_SecondGivesNoXpNorGoalProgressButUpdatesTheSchedule()
+    {
+        var (app, time, content, client, userId) = await StartAsync();
+        await using var host = app;
+        var question = content.ActiveQuestionsOf(content.Topic1).First();
+
+        var first = (await (await client.PostAsJsonAsync(ReviewUri, new FlashcardReviewRequest(question.Id, true), Ct))
+            .Content.ReadFromJsonAsync<FlashcardReviewResponse>(Ct))!;
+        var scheduleAfterFirst = (await FindScheduleAsync(app, userId, question.Id))!;
+        time.Advance(TimeSpan.FromHours(1));
+
+        var secondResponse = await client.PostAsJsonAsync(ReviewUri, new FlashcardReviewRequest(question.Id, false), Ct);
+
+        secondResponse.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var second = (await secondResponse.Content.ReadFromJsonAsync<FlashcardReviewResponse>(Ct))!;
+        first.Xp.Gained.ShouldBe(XpRules.Flashcard);
+        second.Xp.Gained.ShouldBe(0);
+        second.Xp.Bonus.ShouldBe(0);
+        second.Xp.TotalXp.ShouldBe(first.Xp.TotalXp);
+        second.Xp.LeveledUp.ShouldBeFalse();
+        second.Daily.AnsweredToday.ShouldBe(first.Daily.AnsweredToday);
+        second.Daily.GoalMetNow.ShouldBeFalse();
+
+        var scheduleAfterSecond = (await FindScheduleAsync(app, userId, question.Id))!;
+        scheduleAfterSecond.LastAnsweredAt.ShouldBeGreaterThan(scheduleAfterFirst.LastAnsweredAt);
+        scheduleAfterSecond.Difficulty.ShouldNotBe(scheduleAfterFirst.Difficulty);
+    }
+
+    [Fact]
     public async Task ReviewFlashcard_DidNotKnow_DoesNotCreateAQuizNorAMistake()
     {
         var (app, _, content, client, _) = await StartAsync();

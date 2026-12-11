@@ -290,6 +290,22 @@ public sealed class QuestionNotesEndpointsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task SaveNote_ConcurrentCreationsOfDifferentNotesAtTheLimit_OnlyOneSucceeds()
+    {
+        var (content, client, userId) = await StartAsync();
+        await SeedNotesAsync(userId, content.Topic2.Id, Limits.MaxQuestionNotesPerUser - 1);
+        var questions = content.ActiveQuestionsOf(content.Topic1).Concat(content.ActiveQuestionsOf(content.Topic2)).Take(5).ToList();
+        questions.Count.ShouldBe(5);
+
+        var responses = await Task.WhenAll(questions
+            .Select(q => client.PutAsJsonAsync(NoteUri(q.Id), new SaveQuestionNoteRequest("race", DateTimeOffset.UtcNow.AddMinutes(-1)), Ct)));
+
+        responses.Count(r => r.StatusCode == HttpStatusCode.OK).ShouldBe(1);
+        responses.Count(r => r.StatusCode == HttpStatusCode.UnprocessableEntity).ShouldBe(questions.Count - 1);
+        (await CountNotesAsync(userId)).ShouldBe(Limits.MaxQuestionNotesPerUser);
+    }
+
+    [Fact]
     public async Task SaveNote_WithoutToken_Returns401()
     {
         using var client = factory.CreateClient();
